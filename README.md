@@ -18,7 +18,7 @@ npm run preview
 
 ## Pages
 
-Four hand-written HTML entries, wired in `vite.config.js`:
+Hand-written HTML entries are wired in `vite.config.js`:
 
 | File | Language | Purpose |
 |---|---|---|
@@ -28,6 +28,7 @@ Four hand-written HTML entries, wired in `vite.config.js`:
 | `changelog.html` | English | Dated site and business history, newest first |
 | `consulting.html` | BM | Booking page for the 30 minute funnel review session: agenda, preparation, fit, questions. Links out to the Google Calendar appointment schedule |
 | `privacy.html` | English | Privacy policy for the Meta apps built by this business (data, sharing, retention, deletion, contact) |
+| `blog/youtube-hype/index.html` | BM | YouTube Hype guide for Malaysian brands, with availability and source notes |
 
 The three English pages exist so a crawler or an automated review system can
 confirm the business and the site are real and how old they are. They carry
