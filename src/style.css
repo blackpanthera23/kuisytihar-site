@@ -72,9 +72,8 @@
     z-index: 40;
     top: 0;
     height: var(--header-height);
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    background: var(--paper);
     border-bottom: 1px solid var(--ink);
-    backdrop-filter: blur(8px);
   }
 
   .header-inner {
