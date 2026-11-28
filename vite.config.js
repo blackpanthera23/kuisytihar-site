@@ -19,6 +19,7 @@ export default defineConfig({
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         oauthCallback: resolve(import.meta.dirname, 'oauth-callback.html'),
         portfolio: resolve(import.meta.dirname, 'portfolio.html'),
+        youtubeHype: resolve(import.meta.dirname, 'blog/youtube-hype/index.html'),
       },
     },
   },
