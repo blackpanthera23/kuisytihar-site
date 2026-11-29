@@ -50,6 +50,10 @@ describe('renderPage with a manifest record', () => {
     for (const landmark of ['header', 'nav', 'main', 'footer']) {
       expect(document.querySelector(landmark), landmark).not.toBeNull();
     }
+    // The markers audits/nav.js uses to find the shared header and footer.
+    expect(document.querySelectorAll('[data-partial]')).toHaveLength(2);
+    expect(document.querySelector('[data-partial="header"]')).toBe(document.querySelector('header'));
+    expect(document.querySelector('[data-partial="footer"]')).toBe(document.querySelector('footer'));
     expect(document.querySelector('a[href], button').getAttribute('href')).toBe('#main');
     expect(document.querySelector('header a.wordmark').getAttribute('href')).toBe('index.html');
     expect(document.querySelector('button')).toBeNull();
