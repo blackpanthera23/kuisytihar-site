@@ -78,3 +78,22 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Action taken:** the decision column of the asset decision table above was filled in. No asset was moved, copied, archived or deleted, and `.gitignore` was not edited.
 - **Unblocks:** task 3.3 (carry out the decisions that do not wait for the visual direction).
 - **Action taken, task 3.3 (2026-11-29):** the three approved files were moved with `mv -n` to `.backups/site-revamp-archive/public/` (git-ignored), keeping the working-tree versions. SHA-256 of each archived file was checked before and after the move against the task 1 record and matched: poster `52f7a4b9...ff4c7`, video `c042079e...ce253`, `og-image.png` `4622c1ba...46ce`. The list is in `.backups/site-revamp-archive/MANIFEST.txt`. Commit `24b25dc` records the removal of the two tracked hero files from `public/` and adds `variants/` to `.gitignore`. `public/og-image.jpg`, `img/plate-*.webp` and `.backups/` were left untouched. `index.html:128` still references both hero files, so the old home page video 404s on this branch until task 15.1 replaces the home page.
+
+## 2026-11-30: task 10.1, utility pages
+
+- **Task:** 10.1 [OWNER] Confirm the utility pages (Requirements 13.2 and 13.3).
+- **What Akmal was shown:**
+  - `oauth-callback.html`: 104 lines, added 2026-10-13 in commit `578db68`, title "Threads authorization callback", `noindex`. It is the page Meta redirects to after he approves the Threads app. If the Threads app's redirect URI in the Meta dashboard points at it, removing it breaks token refresh.
+  - `start-here.html`: 813 lines, last changed 2026-10-27, brainaline operating notes, `noindex`. It depends on the old site stylesheet, so keeping it means freezing a self-contained copy of those styles.
+- **Question asked:** "What should happen to each?"
+- **Akmal's answer, verbatim:** "Keep both"
+- **Text of the option he chose:** "Both pages stay at the same URLs, unchanged and hidden. start-here.html gets a frozen copy of the old styles so the rebuild can't break it."
+- **Decisions:**
+  - `start-here.html`: keep at its current URL with its content unchanged (Requirement 13.3). It is not retired.
+  - `oauth-callback.html`: keep at its current URL with its behaviour unchanged (Requirement 13.2).
+  - Both stay `noindex`, out of Navigation and out of `public/sitemap.xml`.
+- **Not checked:** whether the Threads app's redirect URI in the Meta dashboard points at `oauth-callback.html`. Keeping the page unchanged makes that question moot for now. It matters again only if the page moves or is retired (see task 26.3).
+- **Exemptions:** because Requirement 13.3 freezes its content, `start-here.html` is exempt from the copy audit and the nav audit. Measured on 2026-11-30 at `459318f`: the page has 29 em dashes, and its `<header>` holds the wordmark link plus ten legacy links (nine nav links and the `consulting.html` button). Its styles are already exempt from the style audit (`FROZEN_STYLE_FILES` in `audits/styles.js`). The material shown to Akmal did not mention the em dashes or the header; these exemptions follow from his decision to keep the page unchanged.
+- **Consequence for task 10.2:** take the Keep branch. Make `start-here.html` self-contained by snapshotting what it uses from the legacy `src/style.css` and `src/main.js` into `src/legacy/`; its `<body>` stays byte-identical to `main`. Do not retire it or take it out of the build.
+- **Consequence for task 10.4:** keep `oauth-callback.html` unchanged. Task 10.4 allows changing `href="/privacy.html"` (line 45) to `href="privacy.html"` only if Akmal confirmed the page is in use. He chose "unchanged" and did not confirm use, so the agent's reading is that the file stays byte-identical, line 45 included. It stays outside the partials.
+- **Action taken:** this entry only. No page, the manifest or the build was edited.
