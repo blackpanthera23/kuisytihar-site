@@ -21,7 +21,7 @@
 //     package was added.
 //   - Sources: every *.css file under src/, plus the <style> blocks and
 //     style="" attributes of the built Core_Pages (isCorePage) in dist/. The
-//     frozen start-here styles (src/start-here.css) and the frozen pages are
+//     frozen start-here styles (FROZEN_STYLE_FILES) and the frozen pages are
 //     exempt and reported. Non-core pages that are not frozen (book/) are not
 //     Core_Pages and are reported as exempt. dist/assets/*.css is not read,
 //     because it is built from src/.
@@ -117,7 +117,9 @@ export const RULES = Object.freeze({
 export const CONTRAST_THRESHOLDS = Object.freeze({ body: 4.5, large: 3, ui: 3, focus: 3 });
 export const TOKENS_FILE = 'src/tokens.css';
 export const PAIRS_FILE = 'src/tokens.pairs.json';
-export const FROZEN_STYLE_FILES = Object.freeze(['src/start-here.css']);
+// src/legacy/ holds the frozen snapshot start-here.html loads (task 10.2);
+// src/start-here.css is the same file at its old path.
+export const FROZEN_STYLE_FILES = Object.freeze(['src/legacy/start-here.css', 'src/legacy/style.css', 'src/start-here.css']);
 export const HERO_MOTION_SELECTORS = Object.freeze([]);
 export const MAX_FONT_FILES = 2;
 export const NEUTRAL_CHROMA = 16;
