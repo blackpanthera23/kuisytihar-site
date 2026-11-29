@@ -1,3 +1,5 @@
+> **Superseded on 2026-11-29.** These notes were written for the Declaration Sheet version of kuisytihar.com, which is now retired. The `site-revamp` spec in `.kiro/specs/site-revamp/` and the interim `DESIGN.md` and `CONTENT-GUIDE.md` replace their conclusions. Some points below are out of date; for example, the site now has a booking link. Do not use this file to guide design or copy. It is kept for history (Requirement 15.13); remove it only with Akmal's approval.
+
 # Website Research Notes
 
 ## Scope and safety

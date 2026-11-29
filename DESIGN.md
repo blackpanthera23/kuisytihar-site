@@ -1,68 +1,154 @@
-# Kuisytihar Design Direction
+# Kuisytihar Design Brief (interim)
 
-## Design read
+Status: the visual identity is pending the Direction-Selection Checkpoint (task 20). No palette, type pairing or motif has been chosen. Do not pick one, and do not take one from `variants/` or from older notes. Task 21.3 completes this file as the Design_Brief, with the references, the palette as named hex values, the type stacks, the motif and the contrast table.
 
-A Decide/Learn marketing page for Malaysian SME owners. The visual language is an editorial working document from an operator's desk, not an agency brochure.
+This file holds the rules that apply whatever identity is chosen. They come from `.kiro/specs/site-revamp/design.md` and `requirements.md`. If this file and the spec disagree, the spec wins.
 
-Dial: ENERGY 2 / RHYTHM 3 / MOTION 1
+## How the identity will be chosen (task 20)
 
-## Identity
+1. Akmal supplies at least three visual references, each with a one-line note on what to take from it, plus likes, dislikes and any palette or font preference (Requirement 1.2). They are recorded in this file.
+2. Two or three style tiles are built in `styletiles/`, outside the build inputs. Each applies a candidate palette, type pairing and motif through its own token file to the same components (header, a service block, a portfolio entry, a button, a fact table) at 390 and 1280 CSS pixels, and ships its own contrast table.
+3. Akmal picks one tile or rejects all with notes. The pick is recorded here and in `acceptance/owner-decisions.md`. Only then is the identity rolled across the pages.
 
-**Concept:** The Declaration Sheet.
+The new identity must differ from the retired Declaration Sheet in palette, type pairing, layout system and motif (Requirement 1.1). The archived `variants/` experiments are inputs to that conversation, not pre-approved choices.
 
-Kuisytihar means to declare. The page should feel like a statement of work: warm paper, dark ink, labelled rules, margin numbers and concise annotations. Structure is the visual identity. Avoid decorative illustrations that do not explain the work.
+## Design tokens
 
-## Palette
+All palette, type, spacing, grid, radius and motion values are CSS custom properties in `src/tokens.css` (task 11.1). Every page uses only these values, through `var(...)` (Requirement 1.3). Until task 21.1 the values are neutral placeholders: an accessible greyscale and system font stacks.
 
-- Paper: `#F3EEDF`. Warm base that separates the brand from generic white SaaS pages.
-- Paper light: `#FBF8EF`. Raised working surfaces only.
-- Ink: `#171912`. Main text and strong rules.
-- Muted ink: `#55584E`. Secondary text. Use only where WCAG AA passes.
-- Signal green: `#116B43`. Actions, focus and one availability stamp only.
-- Rule: `#B8B29F`. Dividers and low-priority structure.
+| Group | Token names |
+|---|---|
+| Colour | `--color-bg`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-accent`, `--color-accent-ink`, `--color-rule`, `--color-focus` |
+| Type families | `--font-display`, `--font-body`, `--font-mono`, each a stack with fallbacks |
+| Type sizes | `--fs-00` to `--fs-07` |
+| Space | `--space-0` to `--space-9` |
+| Measure | `--measure` |
+| Grid | `--page-x`, `--content-max`, `--grid-cols`, `--gutter` |
+| Radius | `--radius-0`, `--radius-1` |
+| Motion | `--motion-fast`, `--motion-base`, `--ease` |
+| Layout | `--header-height` |
 
-Green is a signal, not a wash. It should cover less than roughly 3% of the page.
+The style audit (task 8.6) flags colour and length literals for palette, type, spacing or grid anywhere outside `src/tokens.css`.
 
-## Typography
+## Type scale
 
-- Display: Georgia, Charter, Cambria, serif. The serif makes declarations feel authored and editorial without loading a remote font.
-- Body/UI: Arial, Helvetica, sans-serif. Familiar and fast on every device.
-- Labels/data: ui-monospace. Use only for section numbers, metadata and small operational labels.
+- `--fs-00` to `--fs-07` are fluid `clamp()` steps. The ratio is about 1.25 on mobile, rising to about 1.333 on desktop.
+- Body line length is capped by `--measure: 66ch`.
+- Web fonts: system stacks only, or at most two self-hosted font files in total. Each `@font-face` declares `font-display: swap`, and each font's licence must allow self-hosting (Requirements 1.11 and 1.12). No remote font service unless Akmal approves it and `CLAUDE.md` records the approval.
 
-Display headings stay tight. Body measure is capped near 66 characters.
+## Spacing scale
 
-## Composition
+- Based on a 4 px unit: 4, 8, 12, 16, 24, 32, 48, 64 and 96 px, named `--space-0` to `--space-9`.
+- Open point: the design lists ten names and nine values. Task 11.1 settles which name takes which value. Do not guess it here.
 
-- Surface: Decide/Learn.
-- One idea per section.
-- Not every section is a card grid.
-- Use asymmetric desktop compositions, then a deliberate one-column mobile flow.
-- A thin rule and section number introduce each section.
-- Portfolio is shown as working systems, not invented client case studies.
+## Grid
 
-## Motif
+- `--page-x: clamp(20px, 5vw, 76px)` for the horizontal page padding.
+- `--content-max: 1200px`.
+- `--grid-cols: 12`, with `--gutter` between columns. Task 11.1 sets the gutter value.
+- Mobile-first: base styles target narrow viewports, and wider layouts are added through `min-width` media queries (Requirement 6.1).
 
-- Hairline document rules.
+## Breakpoints
+
+- `min-width` only: 480, 768, 1024 and 1280 CSS pixels. The style audit flags `max-width` media queries.
+- Test widths: 360, 390, 768, 1024 and 1280 CSS pixels. Each page shows zero page-level horizontal overflow at every one (Requirement 6.2).
+- A table or code block wider than its container scrolls inside its own container.
+- Below 768 CSS pixels, every tap target is at least 44 by 44 CSS pixels.
+
+## CSS structure
+
+- `src/tokens.css`, `src/base.css` and `src/components.css`. `src/style.css` becomes the entry that imports the three, so no file is deleted (task 11.1).
+- Cascade layers: `@layer reset, base, components, utilities, responsive`.
+
+## Component inventory
+
+Shared partials (task 9.1), filled from the page manifest `site.manifest.js`. Changing the navigation is a one-file edit.
+
+- `partials/head-meta.html`: charset, viewport, title, description, canonical, Open Graph, Twitter card, theme-color, favicon, the build-commit marker, and an optional JSON-LD slot.
+- `partials/header.html`: the logo link to `index.html`, the mobile-menu toggle and the nav.
+- `partials/nav.html`: five or fewer header links plus the Primary_CTA, with `aria-current="page"` on the link to the current page.
+- `partials/footer.html`: links to every Core_Page except `404.html`, the Business_Email and a link to the Booking_URL.
+
+Components (task 11.1):
+
+- Header, nav and mobile menu. Without JavaScript the nav stays a visible list of links.
+- Footer.
+- Skip link: the first focusable element, targeting `#main`.
+- Button. The Primary_CTA is marked `data-cta="primary"`, is labelled "Tempah sesi 30 minit", and appears once per page. If a page needs it in more than one place, ask Akmal (task 8.4).
+- Section layout variants, marked `data-layout`. A page with four or more sections uses at least two different variants (Requirement 1.8). Every section has a heading.
+- Service block, marked `data-service`, with the five parts `data-part="for"`, `do`, `provide`, `receive` and `next`, all present and non-empty.
+- Portfolio entry. The content rules are in `CONTENT-GUIDE.md`.
+- Steps, for how a call proceeds.
+- Fit check.
+- Fact table: a caption or `aria-label`, `scope` on header cells, and scrolling inside its own container.
+- Code block, scrolling inside its own container.
+- Changelog list: `time` elements, newest first.
+- Prose: body text capped at `--measure`.
+
+Page templates (design.md, Components and Interfaces):
+
+- Landing: `index.html`. Sections in this order: positioning, the three services (`id="servis"`), selected work (`id="kerja"`), how a call proceeds (`id="proses"`), fit check, booking. Keep those three ids, because `start-here.html` and existing links target them. The first viewport at 390 and 1280 CSS pixels states who KDH is for, what KDH does and the Primary_CTA.
+- Portfolio: `portfolio.html`.
+- Booking: `consulting.html`.
+- Document: `about.html`, `facts.html`, `changelog.html` and `privacy.html`.
+- 404: `public/404.html`, generated in task 17.1, with absolute `https://kuisytihar.com/` URLs and no script.
+
+## Motion rules
+
+- Motion on the Core_Pages is limited to hover, focus, menu state, anchor navigation and one optional authored hero motion piece (Requirement 7.11). Anything else is banned, including scroll reveals, parallax and animated counters.
+- `@keyframes` and `animation` appear only on the one element marked as the hero motion piece. The style audit flags them anywhere else.
+- Durations and easing come from `--motion-fast`, `--motion-base` and `--ease`.
+- Under `prefers-reduced-motion: reduce`: no smooth scrolling, no transitions, no animations, and a static poster in place of any video (Requirement 7.10).
+- A hero video exists only if Akmal keeps or replaces one (tasks 3.2 and 23.3). It shows real KDH material, loads only after the first viewport has rendered, has a poster of 150 KB or less, has no autoplay audio, and shows only the poster under reduced motion or a data-saver preference (Requirements 8.6 and 8.7).
+
+## Accessibility rules (WCAG 2.2 AA)
+
+- Contrast: at least 4.5 to 1 for body text, 3 to 1 for large text, and 3 to 1 for UI components and focus indicators (Requirement 7.1). Task 21.2 adds a table to this file of every foreground and background pair in use with its measured ratio (Requirement 7.2).
+- Colour is never the only way to show a state or a meaning.
+- Every link, button, form control and `summary` shows a visible focus indicator. `scroll-padding-top` keeps the focused element clear of the sticky header.
+- A skip link is the first focusable element on each page, and its `#main` target exists.
+- `html lang` is `ms` or `en` to match the page. A block in the other language longer than one sentence carries its own `lang`.
+- Each page has the landmarks `header`, `nav`, `main` and `footer`, exactly one `h1`, and no skipped heading levels.
+- Informative images carry a descriptive `alt`. Decorative images carry `alt=""`.
+- Every `table` has a caption or `aria-label`, and `scope` on its header cells.
+- Link names make sense out of context. "click here", "read more", "klik sini" and "baca lagi" are never a whole link name. External links carry `rel="noopener"`, and a link that opens a new tab says so in its name.
+- The viewport meta is `width=device-width, initial-scale=1`, with no zoom lock. Content stays usable at 200 percent text size.
+- Mobile menu: one toggle button whose `aria-expanded` matches its state. Escape closes the menu and returns focus to the toggle. Activating a link inside the menu closes it.
+- Lighthouse Accessibility score of at least 95 on each Core_Page.
+
+## Images
+
+- Only authored images that show real KDH work or a real KDH system. No fabricated client, result or person (Requirement 1.9), and no stock photographs.
+- WebP or AVIF, with `width` and `height`, `srcset` when more than one display size exists, and `loading="lazy"` below the first viewport.
+
+## Banned: AI_Slop_Patterns
+
+Each pattern below is banned on the site (Requirement 1.4). The visible-in-review test is what Akmal checks by eye on the home page at 1280 and 390 CSS pixels and on every Core_Page screenshot, recording absent or present for each pattern in the Acceptance_Checklist (Requirement 1.10, task 26.2). The lint column names what the style audit catches automatically (task 8.6). A clean lint does not replace the eye test.
+
+| Pattern | Visible-in-review test: it fails if | Lint |
+|---|---|---|
+| Gradient wash | any background area blends two or more colours instead of showing one flat token colour | `linear-gradient`, `radial-gradient` and `conic-gradient` backgrounds |
+| Glow or blur effect, including blurred orbs | any element has a soft halo or a coloured shadow spreading past its edge, or a blurred shape sits behind content | `filter: blur`, glow `box-shadow` |
+| Glassmorphism | any translucent panel shows blurred content through it | `backdrop-filter` |
+| Bento grid | any section is a grid of tiles in mixed sizes, each boxing a separate feature, number or claim | eye test only |
+| Row of identical icon cards | three or more cards repeat the same shape with the same icon, heading and short-text pattern | eye test only |
+| Stock imagery | Akmal cannot name the real KDH work or system an image or video shows, or it is a stock photo or a picture of an invented person, client or result | eye test only |
+| Template hero section | with the logo covered, the first viewport could belong to any other agency, or it does not state who KDH is for, what KDH does and the Primary_CTA | eye test only |
+| Filler copy | a sentence can be removed without changing what the visitor learns, or pasted onto another business's site unchanged, or a section heading is a bare label that states no point | eye test; the content audit checks sentence length and headings (task 6.4) |
+
+## Retired, do not restore
+
+These belong to the Declaration Sheet identity, which Akmal retired on kuisytihar.com at task 2.1 (2026-11-29, recorded in `acceptance/owner-decisions.md`). Do not bring any of them back, whole or in part.
+
+- The old palette: Paper `#F3EEDF`, Paper light `#FBF8EF`, Ink `#171912`, Muted ink `#55584E`, Signal green `#116B43`, Rule `#B8B29F`.
+- The Georgia and Arial pairing: Georgia (with Charter and Cambria) for display, Arial (with Helvetica) for body and UI.
 - Margin section numbers.
-- Small registration marks at selected boundaries.
-- One outlined availability stamp, used once.
-- Short human annotations where they add operator context.
+- Registration marks at section boundaries.
+- The outlined availability stamp.
+- The Declaration Sheet concept as a whole: warm paper and dark ink styled as a statement of work.
+- The ENERGY 2 / RHYTHM 3 / MOTION 1 dial from the old guides.
 
-## Motion
+Two limits on this list:
 
-MOTION 1 for page UI. Only hover, focus, menu state and smooth anchor navigation. No scroll reveals, parallax, counters or decorative UI animation. Respect `prefers-reduced-motion`.
-
-Exception: one authored hero motion piece (video) is allowed. It must explain the work (the lead path), use the brand palette and type, and show a static poster frame under `prefers-reduced-motion`.
-
-## Major decisions and reasons
-
-- Warm paper: supports the declaration/document concept and avoids generic agency white/blue.
-- Serif display: gives the business an authored voice; sans body keeps service copy easy to scan.
-- Signal green: marks action and WhatsApp-adjacent local familiarity without copying WhatsApp branding.
-- Asymmetric layout: separates the site from centered AI landing-page templates.
-- Imagery: AI-generated images are allowed when they are crafted, specific and on-palette. Never use them as fake proof (fake clients, fake results, fake founder photos).
-- Portfolio as systems: evidence exists in KDH playbooks, but client outcome numbers and permissions are not available.
-
-## Hard bans
-
-No blue-purple gradients, blurred orbs, glassmorphism, bento grid, fake metrics, fake testimonials, generic logo wall, stock handshake photos, generic AI slop imagery, icon-per-feature grid, dead controls, generic CTAs or em dashes.
+- If Akmal keeps `start-here.html` frozen (task 10.1), it keeps its old look through a snapshot of the legacy styles in `src/legacy/` (task 10.2). That snapshot is the only place these values may live.
+- The design describes the current hero video footage and `public/og-image.png` as Declaration Sheet material. Their fate, and the poster's, is Akmal's asset decision at task 3.2. This list does not decide it.
