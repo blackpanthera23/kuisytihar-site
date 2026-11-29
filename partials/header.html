@@ -1,0 +1,11 @@
+{{!--
+  Shared header (task 9.1; Requirements 4.4, 6.10): the skip link first, so it
+  is the first focusable element, then the logo link to index.html and the
+  nav. Without JavaScript the nav stays a visible list of links; task 11.2
+  adds the mobile-menu enhancement in src/main.js.
+--}}
+<a class="skip-link" href="#main">{{labels.skipLink}}</a>
+<header class="site-header">
+  <a class="wordmark" href="{{homeHref}}" aria-label="{{labels.homeLink}}">KUISYTIHAR</a>
+  {{> nav }}
+</header>

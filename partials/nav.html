@@ -1,0 +1,14 @@
+{{!--
+  Header nav (task 9.1; Requirements 4.1, 4.4, 5.4): the manifest's
+  inHeaderNav pages in manifest order, aria-current="page" on the current
+  page's link, then the one Primary_CTA. A plain visible list; no menu button
+  here (task 11.2 adds it).
+--}}
+<nav class="primary-nav" id="primary-nav" aria-label="{{labels.nav}}">
+  <ul class="nav-list">
+    {{#each nav}}
+    <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
+    {{/each}}
+  </ul>
+  <a class="nav-cta" href="{{site.bookingUrl}}" rel="noopener" data-cta="primary">{{site.primaryCtaLabel}}</a>
+</nav>

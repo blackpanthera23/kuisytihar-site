@@ -4,7 +4,8 @@
 // Spec: .kiro/specs/site-revamp/design.md, "PageRecord (page manifest entry)"
 // and "Site constants and build marker".
 //
-// Readers: the partials step in vite.config.js (task 9.1), the sitemap and
+// Readers: the partials step in vite.config.js and build/partials.js
+// (task 9.1), the sitemap and
 // robots generator (task 5.2) and the audits (tasks 6 to 13).
 
 // Site constants. Change each value here only, in a single release
@@ -38,10 +39,13 @@ export function isCorePage(page) {
 }
 
 // Builds one PageRecord. `canonical` defaults to SITE_ORIGIN + url.
+// `navLabel` is the short link text in the header nav and footer, in the
+// page's own language; pages in neither keep null.
 function record(fields) {
   return Object.freeze({
     frozen: false,
     canonical: `${SITE_ORIGIN}${fields.url}`,
+    navLabel: null,
     jsonld: null,
     ...fields,
   });
@@ -67,6 +71,7 @@ export const pages = Object.freeze([
     url: '/',
     lang: 'ms',
     group: 'core',
+    navLabel: 'Laman utama',
     title: 'Kuisytihar Digital Hub | Digital marketing untuk SME',
     description:
       'Saya Akmal. Saya urus paid lead generation, akaun Threads dan growth audit untuk SME Malaysia, seorang diri. Mula dengan sesi semakan 30 minit di Google Meet.',
@@ -84,6 +89,7 @@ export const pages = Object.freeze([
     url: '/portfolio.html',
     lang: 'ms',
     group: 'core',
+    navLabel: 'Portfolio',
     title: 'Contoh kerja sebenar | Kuisytihar Digital Hub',
     description:
       'Sistem dan kerja sebenar Kuisytihar Digital Hub: masalah asal, apa yang saya buat dan logik setiap keputusan. Tiada nama klien atau angka tanpa kebenaran.',
@@ -101,6 +107,7 @@ export const pages = Object.freeze([
     url: '/consulting',
     lang: 'ms',
     group: 'core',
+    navLabel: 'Sesi semakan',
     title: 'Sesi semakan funnel 30 minit | Kuisytihar Digital Hub',
     description:
       'Sesi 30 minit di Google Meet, Isnin hingga Jumaat, 9 pagi hingga 5 petang waktu Malaysia. Lihat apa perlu disediakan, apa anda dapat dan apa yang tak diliputi.',
@@ -118,6 +125,7 @@ export const pages = Object.freeze([
     url: '/about.html',
     lang: 'en',
     group: 'verification',
+    navLabel: 'About',
     title: 'About Kuisytihar Digital Hub | A solo Malaysian practice',
     description:
       'Who runs Kuisytihar Digital Hub, what this one-person practice does and does not claim, and how to contact it by email.',
@@ -135,6 +143,7 @@ export const pages = Object.freeze([
     url: '/facts.html',
     lang: 'en',
     group: 'verification',
+    navLabel: 'Facts',
     title: 'Company facts | Kuisytihar Digital Hub',
     description:
       'Registration and key dates for Kuisytihar Digital Hub: SSM certificate 202403000557 (JM0997416-U), the SSM renewal, the domain and the site build.',
@@ -152,6 +161,7 @@ export const pages = Object.freeze([
     url: '/changelog.html',
     lang: 'en',
     group: 'verification',
+    navLabel: 'Changelog',
     title: 'Changelog | Kuisytihar Digital Hub',
     description:
       'Dated changes to the Kuisytihar Digital Hub website, newest first, starting with the domain registration on 16 March 2025.',
@@ -171,6 +181,7 @@ export const pages = Object.freeze([
     url: '/privacy.html',
     lang: 'en',
     group: 'core',
+    navLabel: 'Privacy',
     title: 'Privacy Policy | Kuisytihar Digital Hub',
     description:
       'How the Meta apps built by Kuisytihar Digital Hub handle data: what they collect, why, who it is shared with, how long it is kept and how to request deletion.',
@@ -341,6 +352,11 @@ export function validateManifest(pages) {
     // Footer lists every Core_Page except 404.html (Requirement 4.5).
     if (isCorePage(page) && page.outPath !== '404.html' && page.inFooter !== true) {
       problems.push(`${name}: Core_Page missing from the footer`);
+    }
+
+    // Header nav and footer links take their text from navLabel.
+    if ((page.inHeaderNav === true || page.inFooter === true) && !isFilled(page.navLabel)) {
+      problems.push(`${name}: empty required field navLabel (the page is in the header nav or footer)`);
     }
 
     // noindex pages stay out of the sitemap and are not indexable, and every
