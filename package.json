@@ -6,9 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest --run"
   },
   "devDependencies": {
-    "vite": "^7.1.5"
+    "@fast-check/vitest": "0.6.0",
+    "fast-check": "4.11.0",
+    "happy-dom": "21.0.4",
+    "linkedom": "0.18.15",
+    "vite": "^7.1.5",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
   }
 }
