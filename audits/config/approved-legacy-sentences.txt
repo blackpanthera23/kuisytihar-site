@@ -1,0 +1,17 @@
+# Approved legacy sentences for the copy audit (audits/copy.js, task 6.2, Requirement 2.1).
+#
+# A sentence from the old index.html, portfolio.html or consulting.html may stay on the site
+# only when Akmal approves that sentence in writing. An entry here counts only when
+# acceptance/owner-decisions.md records that approval, with the date and Akmal's words, and
+# quotes the entry's full hash. Without that record the audit reports the entry and still
+# fails the sentence.
+#
+# One entry per line:
+#
+#   <sha256 of the normalized sentence>  <short neutral label>
+#
+# Store the hash, never the sentence. The label says where the sentence is used (for example
+# "home, booking button") and never holds the sentence text or a brand, account or personal
+# name. Get the hash with: node scripts/legacy-hashes.mjs --hash "<sentence>"
+#
+# No sentence is approved yet.
