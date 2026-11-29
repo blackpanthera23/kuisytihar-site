@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "generate": "node scripts/generate.mjs",
+    "audit": "node audits/run.js",
     "test": "vitest --run"
   },
   "devDependencies": {
