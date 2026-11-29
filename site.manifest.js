@@ -1,0 +1,380 @@
+// Page manifest for kuisytihar.com: the single source of truth for which pages
+// exist, their language, titles, descriptions, canonical URLs, header and
+// footer membership, sitemap inclusion and indexability.
+// Spec: .kiro/specs/site-revamp/design.md, "PageRecord (page manifest entry)"
+// and "Site constants and build marker".
+//
+// Readers: the partials step in vite.config.js (task 9.1), the sitemap and
+// robots generator (task 5.2) and the audits (tasks 6 to 13).
+
+// Site constants. Change each value here only, in a single release
+// (Requirements 4.1, 13.8, 13.9).
+export const BOOKING_URL = 'https://calendar.app.google/xdUFWLS56EgWv47c6';
+export const BUSINESS_EMAIL = 'akmal@kuisytihar.com';
+export const SITE_ORIGIN = 'https://kuisytihar.com';
+export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
+
+// Interim Open Graph image: public/og-image.jpg, 1200x630 (Open Decision 7 in
+// design.md). Task 23.5 replaces it with an on-identity image.
+const INTERIM_OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
+
+// Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
+// They stay out of the sitemap (Requirement 9.5).
+export const NOINDEX_PAGES = Object.freeze([
+  '404.html',
+  'book/index.html',
+  'start-here.html',
+  'oauth-callback.html',
+]);
+
+// Core_Pages in requirements.md are the "core" group plus the "verification"
+// group (about, facts, changelog).
+const CORE_GROUPS = ['core', 'verification'];
+const GROUPS = ['core', 'verification', 'utility', 'content'];
+const LANGS = ['ms', 'en'];
+
+export function isCorePage(page) {
+  return CORE_GROUPS.includes(page.group);
+}
+
+// Builds one PageRecord. `canonical` defaults to SITE_ORIGIN + url.
+function record(fields) {
+  return Object.freeze({
+    frozen: false,
+    canonical: `${SITE_ORIGIN}${fields.url}`,
+    jsonld: null,
+    ...fields,
+  });
+}
+
+// One PageRecord per page on `main`. Array order is the order of the header
+// nav links and the footer links.
+//
+// lastmod: copied from public/sitemap.xml on `main`; null for pages that are
+// not in the sitemap.
+//
+// DRAFT titles and descriptions: tasks 15 to 17 finalise them. Frozen pages
+// mirror the head they already have, because Requirement 13.3 keeps their
+// content unchanged and the partials never render them.
+//
+// jsonld: the Verification_Pages keep their JSON-LD in the page source until
+// tasks 16.2 to 16.4 rebuild them, so every record is null for now.
+export const pages = Object.freeze([
+  record({
+    id: 'home',
+    file: 'index.html',
+    outPath: 'index.html',
+    url: '/',
+    lang: 'ms',
+    group: 'core',
+    title: 'Kuisytihar Digital Hub | Digital marketing untuk SME',
+    description:
+      'Saya Akmal. Saya urus paid lead generation, akaun Threads dan growth audit untuk SME Malaysia, seorang diri. Mula dengan sesi semakan 30 minit di Google Meet.',
+    inHeaderNav: false, // the logo link already goes to index.html (Requirement 4.4)
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-18',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    id: 'portfolio',
+    file: 'portfolio.html',
+    outPath: 'portfolio.html',
+    url: '/portfolio.html',
+    lang: 'ms',
+    group: 'core',
+    title: 'Contoh kerja sebenar | Kuisytihar Digital Hub',
+    description:
+      'Sistem dan kerja sebenar Kuisytihar Digital Hub: masalah asal, apa yang saya buat dan logik setiap keputusan. Tiada nama klien atau angka tanpa kebenaran.',
+    inHeaderNav: true,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-27',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    id: 'consulting',
+    file: 'consulting.html',
+    outPath: 'consulting.html',
+    url: '/consulting',
+    lang: 'ms',
+    group: 'core',
+    title: 'Sesi semakan funnel 30 minit | Kuisytihar Digital Hub',
+    description:
+      'Sesi 30 minit di Google Meet, Isnin hingga Jumaat, 9 pagi hingga 5 petang waktu Malaysia. Lihat apa perlu disediakan, apa anda dapat dan apa yang tak diliputi.',
+    inHeaderNav: true,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-18',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    id: 'about',
+    file: 'about.html',
+    outPath: 'about.html',
+    url: '/about.html',
+    lang: 'en',
+    group: 'verification',
+    title: 'About Kuisytihar Digital Hub | A solo Malaysian practice',
+    description:
+      'Who runs Kuisytihar Digital Hub, what this one-person practice does and does not claim, and how to contact it by email.',
+    inHeaderNav: true,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-18',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    id: 'facts',
+    file: 'facts.html',
+    outPath: 'facts.html',
+    url: '/facts.html',
+    lang: 'en',
+    group: 'verification',
+    title: 'Company facts | Kuisytihar Digital Hub',
+    description:
+      'Registration and key dates for Kuisytihar Digital Hub: SSM certificate 202403000557 (JM0997416-U), the SSM renewal, the domain and the site build.',
+    inHeaderNav: false,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-18',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    id: 'changelog',
+    file: 'changelog.html',
+    outPath: 'changelog.html',
+    url: '/changelog.html',
+    lang: 'en',
+    group: 'verification',
+    title: 'Changelog | Kuisytihar Digital Hub',
+    description:
+      'Dated changes to the Kuisytihar Digital Hub website, newest first, starting with the domain registration on 16 March 2025.',
+    inHeaderNav: false,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-18',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    // Privacy Policy URL for Meta app review. Keep this exact path
+    // (Requirement 12.1).
+    id: 'privacy',
+    file: 'privacy.html',
+    outPath: 'privacy.html',
+    url: '/privacy.html',
+    lang: 'en',
+    group: 'core',
+    title: 'Privacy Policy | Kuisytihar Digital Hub',
+    description:
+      'How the Meta apps built by Kuisytihar Digital Hub handle data: what they collect, why, who it is shared with, how long it is kept and how to request deletion.',
+    inHeaderNav: false,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-10-18',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    // Copied from public/ by Vite, so it is not a rollupOptions input.
+    id: 'not-found',
+    file: 'public/404.html',
+    outPath: '404.html',
+    url: '/404.html',
+    lang: 'ms',
+    group: 'core',
+    title: 'Halaman tidak dijumpai | Kuisytihar Digital Hub',
+    description:
+      'Halaman ini tiada di kuisytihar.com. Pergi ke laman utama, atau tempah sesi semakan 30 minit.',
+    inHeaderNav: false,
+    inFooter: false, // Requirement 4.5 leaves 404 out of the footer
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
+    // The /book/ short link: redirects to BOOKING_URL (Requirement 13.1).
+    // Its canonical points at /consulting, as on `main`.
+    id: 'book',
+    file: 'book/index.html',
+    outPath: 'book/index.html',
+    url: '/book/',
+    canonical: `${SITE_ORIGIN}/consulting`,
+    lang: 'ms',
+    group: 'utility',
+    title: 'Membuka kalendar tempahan | Kuisytihar Digital Hub',
+    description: null,
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: null,
+  }),
+  record({
+    // Frozen: content unchanged (Requirement 13.3); task 10.1 asks the owner
+    // whether it stays.
+    id: 'start-here',
+    file: 'start-here.html',
+    outPath: 'start-here.html',
+    url: '/start-here.html',
+    lang: 'ms',
+    group: 'utility',
+    frozen: true,
+    title: 'Start Here: cara sistem kreatif ni berfungsi | Kuisytihar Digital Hub',
+    description:
+      'Nota operasi brainaline: tiga lapisan, peranan, anatomi prompt, pembina prompt dan senarai semak sebelum deploy. Contoh kaedah sahaja, tiada pelaksanaan.',
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: null,
+  }),
+  record({
+    // Frozen: Threads OAuth callback, behaviour unchanged (Requirement 13.2).
+    // The page has no meta description.
+    id: 'oauth-callback',
+    file: 'oauth-callback.html',
+    outPath: 'oauth-callback.html',
+    url: '/oauth-callback.html',
+    lang: 'en',
+    group: 'utility',
+    frozen: true,
+    title: 'Threads authorization callback',
+    description: null,
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: null,
+  }),
+]);
+
+const MAX_HEADER_LINKS = 5;
+const MAX_TITLE = 60;
+const MAX_DESCRIPTION = 160;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const BOOLEAN_FIELDS = ['frozen', 'inHeaderNav', 'inFooter', 'indexable', 'inSitemap'];
+const STRING_FIELDS = ['id', 'file', 'outPath', 'url', 'canonical', 'title'];
+
+function isFilled(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function charLength(value) {
+  return [...value].length;
+}
+
+function isIsoDate(value) {
+  if (typeof value !== 'string' || !ISO_DATE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+// Reports each repeated value of `field` among `list`.
+function findDuplicates(list, field, problems) {
+  const seen = new Map();
+  for (const page of list) {
+    const value = page[field];
+    if (!isFilled(value)) continue;
+    if (seen.has(value)) {
+      problems.push(`duplicate ${field} on ${seen.get(value)} and ${page.id}: "${value}"`);
+    } else {
+      seen.set(value, page.id);
+    }
+  }
+}
+
+// Throws one Error listing every violation; returns `pages` when valid.
+// The error carries the list as `error.violations`.
+export function validateManifest(pages) {
+  if (!Array.isArray(pages)) {
+    throw new TypeError('validateManifest expects an array of PageRecord');
+  }
+
+  const problems = [];
+
+  pages.forEach((page, index) => {
+    const name = isFilled(page?.id) ? page.id : `pages[${index}]`;
+    if (page === null || typeof page !== 'object') {
+      problems.push(`${name}: not an object`);
+      return;
+    }
+
+    for (const field of STRING_FIELDS) {
+      if (!isFilled(page[field])) problems.push(`${name}: empty required field ${field}`);
+    }
+    for (const field of BOOLEAN_FIELDS) {
+      if (typeof page[field] !== 'boolean') problems.push(`${name}: ${field} must be true or false`);
+    }
+    if (!LANGS.includes(page.lang)) problems.push(`${name}: lang must be one of ${LANGS.join(', ')}`);
+    if (!GROUPS.includes(page.group)) problems.push(`${name}: group must be one of ${GROUPS.join(', ')}`);
+    if (isFilled(page.canonical) && !page.canonical.startsWith(`${SITE_ORIGIN}/`)) {
+      problems.push(`${name}: canonical must be an absolute ${SITE_ORIGIN}/ URL`);
+    }
+    if (page.jsonld !== null && (typeof page.jsonld !== 'object' || Array.isArray(page.jsonld))) {
+      problems.push(`${name}: jsonld must be an object or null`);
+    }
+
+    // Core_Pages need a description and an Open Graph image (Requirements 9.1, 9.3).
+    if (isCorePage(page)) {
+      if (!isFilled(page.description)) problems.push(`${name}: empty required field description`);
+      if (!isFilled(page.ogImage)) problems.push(`${name}: empty required field ogImage`);
+    }
+
+    // lastmod may be null only for a page outside the sitemap (Requirement 9.5).
+    if (page.inSitemap === true && !isIsoDate(page.lastmod)) {
+      problems.push(`${name}: inSitemap needs lastmod as a YYYY-MM-DD date`);
+    } else if (page.lastmod !== null && page.lastmod !== undefined && !isIsoDate(page.lastmod)) {
+      problems.push(`${name}: lastmod must be a YYYY-MM-DD date or null`);
+    }
+
+    // Footer lists every Core_Page except 404.html (Requirement 4.5).
+    if (isCorePage(page) && page.outPath !== '404.html' && page.inFooter !== true) {
+      problems.push(`${name}: Core_Page missing from the footer`);
+    }
+
+    // noindex pages stay out of the sitemap and are not indexable, and every
+    // other page is indexable (Requirements 9.5, 9.7; design.md invariant).
+    const noindex = NOINDEX_PAGES.includes(page.outPath);
+    if (noindex && page.inSitemap === true) problems.push(`${name}: noindex page listed in the sitemap`);
+    if (noindex && page.indexable === true) problems.push(`${name}: indexable is true on a noindex page`);
+    if (!noindex && page.indexable === false) problems.push(`${name}: indexable is false on a page outside NOINDEX_PAGES`);
+
+    // Title and description caps (Requirement 9.1). Frozen pages keep the
+    // head they have on `main` (Requirement 13.3), so they are exempt.
+    if (page.frozen !== true) {
+      if (isFilled(page.title) && charLength(page.title) > MAX_TITLE) {
+        problems.push(`${name}: title is ${charLength(page.title)} characters, over ${MAX_TITLE}`);
+      }
+      if (isFilled(page.description) && charLength(page.description) > MAX_DESCRIPTION) {
+        problems.push(`${name}: description is ${charLength(page.description)} characters, over ${MAX_DESCRIPTION}`);
+      }
+    }
+  });
+
+  const headerLinks = pages.filter((page) => page?.inHeaderNav === true);
+  if (headerLinks.length > MAX_HEADER_LINKS) {
+    problems.push(`header has ${headerLinks.length} nav links, over ${MAX_HEADER_LINKS}: ${headerLinks.map((p) => p.id).join(', ')}`);
+  }
+
+  const templated = pages.filter((page) => page && typeof page === 'object' && page.frozen !== true);
+  findDuplicates(templated, 'title', problems);
+  findDuplicates(templated, 'description', problems);
+
+  if (problems.length > 0) {
+    const error = new Error(`site.manifest.js is invalid:\n- ${problems.join('\n- ')}`);
+    error.violations = problems;
+    throw error;
+  }
+  return pages;
+}
