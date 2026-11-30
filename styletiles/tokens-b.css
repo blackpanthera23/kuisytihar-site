@@ -1,0 +1,111 @@
+/*
+  Style tile B, "Majalah kerja" (task 20.2). Loaded instead of
+  src/tokens.css by styletiles/tile-b.html. Defines every token name in
+  src/tokens.css; only the values differ.
+
+  References: popular-web-designs/templates/posthog.md (sage canvas, sage
+  borders, near-black buttons, long magazine-like pages) and
+  design/03-logo-identity.md (fixed brand parts kept apart from the surface).
+
+  Palette: PostHog's sage canvas #eeefe9 and near-black CTA #1e1f23, plus one
+  warm brick accent (--color-warm, tile-only) for editorial rules, the
+  service part labels and the focus ring. The accent never animates.
+  PostHog's border #bfc1b7 measures 1.58 to 1 on the canvas, below the 3 to 1
+  UI threshold, so the rule token is darkened to #7c7f74 (3.53 to 1).
+  Type: IBM Plex Sans 400 and 700, self-hosted, two files, SIL OFL 1.1
+  (styletiles/fonts/SOURCES.md).
+  Layout: one editorial column about 66ch wide, centred, with rules between
+  sections (motif-b.css).
+
+  The layer order is declared here because the tile does not load
+  src/style.css.
+*/
+
+@layer reset, base, components, utilities, responsive;
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --color-bg: #eeefe9; /* PostHog sage canvas */
+  --color-surface: #e2e4db; /* band surface, one step darker sage */
+  --color-ink: #1e1f23; /* near-black text and headings */
+  --color-muted: #4f5058; /* cool slate labels and captions */
+  --color-accent: #1e1f23; /* booking button and buttons, PostHog near-black */
+  --color-accent-ink: #eeefe9; /* text on the buttons */
+  --color-rule: #7c7f74; /* rules; PostHog #bfc1b7 fails 3 to 1 here */
+  --color-focus: #a3401a; /* focus ring, the warm accent */
+
+  /* Tile-only: the warm brick accent (motif-b.css). */
+  --color-warm: #a3401a;
+
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* 16 to 18 px body, ratio 1.25 rising to 1.333 (same steps as src/tokens.css). */
+  --fs-00: clamp(0.8rem, 0.7828rem + 0.0765vw, 0.844rem);
+  --fs-01: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
+  --fs-02: clamp(1.25rem, 1.1523rem + 0.4341vw, 1.4996rem);
+  --fs-03: clamp(1.5625rem, 1.3917rem + 0.7591vw, 1.999rem);
+  --fs-04: clamp(1.9531rem, 1.6747rem + 1.2375vw, 2.6647rem);
+  --fs-05: clamp(2.4414rem, 2.0068rem + 1.9315vw, 3.552rem);
+  --fs-06: clamp(3.0518rem, 2.3932rem + 2.9271vw, 4.7348rem);
+  --fs-07: clamp(3.8147rem, 2.8377rem + 4.3423vw, 6.3115rem);
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --measure: 66ch;
+
+  /* One column: the content width is the reading width. */
+  --page-x: clamp(20px, 5vw, 48px);
+  --content-max: 44rem;
+  --grid-cols: 12;
+  --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
+
+  /* Near-square corners. */
+  --radius-0: 0;
+  --radius-1: 2px;
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --header-height: 4rem;
+
+  --lh-body: 1.65;
+  --lh-tight: 1.2;
+  --hairline: 1px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --tap-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

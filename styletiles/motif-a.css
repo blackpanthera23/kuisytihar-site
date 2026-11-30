@@ -1,0 +1,45 @@
+/*
+  Motif for tile A, "Sistem yang nampak" (task 20.2): the portfolio diagram
+  is the main picture. Its flow lines (the SVG path elements: arrows and
+  connectors) take the signal colour; the boxes and labels stay in ink.
+  Tokens only. Unlayered, so it overrides the layered components without
+  editing src/. Mobile first, min-width queries only.
+*/
+
+.portfolio-entry__diagram svg {
+  max-inline-size: 100%;
+}
+
+.portfolio-entry__diagram path {
+  stroke: var(--color-accent);
+  stroke-width: var(--flow-width);
+}
+
+/* The diagram sits on the plain canvas with a hairline frame, no shadow. */
+.portfolio-entry__diagram {
+  padding: var(--space-4);
+  border: var(--hairline) solid var(--color-rule);
+}
+
+@media (min-width: 1024px) {
+  /* Facts in 5 columns on the left, the diagram in 7 on the right. */
+  .portfolio-entry {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    gap: var(--space-4) var(--gutter);
+    align-items: start;
+  }
+
+  .portfolio-entry > * {
+    grid-column: 1 / -1;
+    margin-block-start: 0;
+  }
+
+  .portfolio-entry > .portfolio-entry__facts {
+    grid-column: 1 / span 5;
+  }
+
+  .portfolio-entry > .portfolio-entry__diagram {
+    grid-column: 6 / -1;
+  }
+}

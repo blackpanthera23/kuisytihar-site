@@ -1,0 +1,74 @@
+/*
+  Tile chrome shared by the three style tiles (task 20.2): the direction
+  label at the top and the colour and type specimen at the end. Tokens
+  only, so each tile shows its own values. Unlayered. Not part of the site.
+*/
+
+.tile-label {
+  padding-block: var(--space-3);
+  padding-inline: max(var(--page-x), (100% - var(--content-max)) / 2);
+  border-block-end: var(--hairline) solid var(--color-rule);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--fs-00);
+}
+
+.tile-label p + p {
+  margin-block-start: var(--space-1);
+}
+
+.tile-label code {
+  overflow-wrap: anywhere;
+}
+
+.specimen-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.specimen-swatches li {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-00);
+}
+
+.swatch {
+  display: block;
+  min-height: var(--space-8);
+  border: var(--hairline) solid var(--color-rule);
+}
+
+.swatch[data-token="bg"] { background-color: var(--color-bg); }
+.swatch[data-token="surface"] { background-color: var(--color-surface); }
+.swatch[data-token="ink"] { background-color: var(--color-ink); }
+.swatch[data-token="muted"] { background-color: var(--color-muted); }
+.swatch[data-token="accent"] { background-color: var(--color-accent); }
+.swatch[data-token="accent-ink"] { background-color: var(--color-accent-ink); }
+.swatch[data-token="rule"] { background-color: var(--color-rule); }
+.swatch[data-token="focus"] { background-color: var(--color-focus); }
+
+.specimen-type > * + * {
+  margin-block-start: var(--space-3);
+}
+
+.specimen-type .display {
+  font-family: var(--font-display);
+  font-size: var(--fs-05);
+  font-weight: bold;
+  line-height: var(--lh-tight);
+}
+
+.specimen-type .note {
+  color: var(--color-muted);
+  font-size: var(--fs-00);
+}
+
+@media (min-width: 768px) {
+  .specimen-swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

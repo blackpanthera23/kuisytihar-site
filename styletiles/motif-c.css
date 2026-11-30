@@ -1,0 +1,85 @@
+/*
+  Motif for tile C, "Papan tanda" (task 20.2): a signboard. The BM headline
+  is set in Archivo Black at billboard size; sections are short and dense,
+  each opened by a heavy ink rule. Lime appears on the booking button only.
+  No pill shapes, no scale or movement on hover. Tokens only. Unlayered, so
+  it overrides the layered components without editing src/. Mobile first,
+  min-width queries only.
+*/
+
+/* Archivo Black has one weight; stop the browser faking a bolder one. */
+h1,
+h2,
+h3,
+.wordmark,
+.specimen-type .display {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--fs-06);
+}
+
+/* Short dense sections, each opened by a heavy ink rule. */
+main > section {
+  padding-block: var(--space-7);
+  border-block-start: calc(var(--hairline) * 4) solid var(--color-rule);
+}
+
+/* The booking button: lime with a dark green edge and text. On hover only
+   the underline appears (from components.css); the colours stay. */
+[data-cta="primary"] {
+  border-color: var(--color-accent-ink);
+}
+
+[data-cta="primary"]:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Every other button is near-black with canvas text, so lime stays unique. */
+.button:not([data-cta="primary"]),
+.button:not([data-cta="primary"]):hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+/* The diagram in ink on the canvas, framed by a heavy rule. */
+.portfolio-entry__diagram {
+  padding: var(--space-4);
+  border: calc(var(--hairline) * 2) solid var(--color-ink);
+}
+
+.portfolio-entry__diagram svg {
+  max-inline-size: 100%;
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    max-width: 18ch;
+    font-size: var(--fs-07);
+  }
+
+  /* Facts and diagram side by side: dense, half and half. */
+  .portfolio-entry {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    gap: var(--space-4) var(--gutter);
+    align-items: start;
+  }
+
+  .portfolio-entry > * {
+    grid-column: 1 / -1;
+    margin-block-start: 0;
+  }
+
+  .portfolio-entry > .portfolio-entry__facts {
+    grid-column: 1 / span 6;
+  }
+
+  .portfolio-entry > .portfolio-entry__diagram {
+    grid-column: 7 / -1;
+  }
+}

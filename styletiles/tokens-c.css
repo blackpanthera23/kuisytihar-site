@@ -1,0 +1,101 @@
+/*
+  Style tile C, "Papan tanda" (task 20.2). Loaded instead of
+  src/tokens.css by styletiles/tile-c.html. Defines every token name in
+  src/tokens.css; only the values differ.
+
+  References: popular-web-designs/templates/wise.md (billboard-scale heavy
+  headlines, near-black #0e0f0c, lime #9fe870 with dark green #163300 text on
+  the button) and popular-web-designs/templates/cal.md (monochrome restraint
+  everywhere else).
+
+  Palette: near-black on an off-white canvas (not pure white). Lime appears
+  on the booking button only, with #163300 text (9.45 to 1) and a #163300
+  hairline so its edge shows on the canvas (lime alone is 1.34 to 1 there).
+  Lime is kept at Wise's value: the text contrast passes and the colour
+  covers one button, so it does not read as a neon wash. Darken it here if
+  Akmal judges otherwise. Other buttons are near-black (motif-c.css).
+  Type: Archivo Black (one file, SIL OFL 1.1, styletiles/fonts/SOURCES.md)
+  for headings and the wordmark; a system stack for body text.
+  Layout: full 1200 px width, short dense sections split by heavy rules.
+
+  The layer order is declared here because the tile does not load
+  src/style.css.
+*/
+
+@layer reset, base, components, utilities, responsive;
+
+@font-face {
+  font-family: "Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/archivo-black-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  --color-bg: #f4f5f0; /* off-white canvas */
+  --color-surface: #e7e9e1; /* band surface */
+  --color-ink: #0e0f0c; /* Wise near-black: text, headings, rules, buttons */
+  --color-muted: #454745; /* Wise gray: labels and captions */
+  --color-accent: #9fe870; /* Wise lime: the booking button only */
+  --color-accent-ink: #163300; /* Wise dark green: text and edge on lime */
+  --color-rule: #0e0f0c; /* rules in ink, heavy where the motif says */
+  --color-focus: #163300; /* focus ring */
+
+  --font-display: "Archivo Black", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* 16 to 18 px body, ratio 1.25 rising to 1.333 (same steps as src/tokens.css). */
+  --fs-00: clamp(0.8rem, 0.7828rem + 0.0765vw, 0.844rem);
+  --fs-01: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
+  --fs-02: clamp(1.25rem, 1.1523rem + 0.4341vw, 1.4996rem);
+  --fs-03: clamp(1.5625rem, 1.3917rem + 0.7591vw, 1.999rem);
+  --fs-04: clamp(1.9531rem, 1.6747rem + 1.2375vw, 2.6647rem);
+  --fs-05: clamp(2.4414rem, 2.0068rem + 1.9315vw, 3.552rem);
+  --fs-06: clamp(3.0518rem, 2.3932rem + 2.9271vw, 4.7348rem);
+  --fs-07: clamp(3.8147rem, 2.8377rem + 4.3423vw, 6.3115rem);
+
+  /* Tighter steps than the other tiles: short dense sections. */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.75rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4.5rem;
+
+  --measure: 60ch;
+
+  --page-x: clamp(16px, 4vw, 64px);
+  --content-max: 1200px;
+  --grid-cols: 12;
+  --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
+
+  /* Square corners, no pills. */
+  --radius-0: 0;
+  --radius-1: 0;
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --header-height: 4rem;
+
+  --lh-body: 1.5;
+  --lh-tight: 1.02;
+  --hairline: 1px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --tap-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
