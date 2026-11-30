@@ -284,7 +284,8 @@ describe('commit mode, pure parts', () => {
   });
 });
 
-describe('commit mode on a temporary git repository', () => {
+// These tests build real git repositories; under the parallel full suite they can pass the 5 s default.
+describe('commit mode on a temporary git repository', { timeout: 30000 }, () => {
   const ENV = {
     ...process.env,
     GIT_CONFIG_GLOBAL: '/dev/null',
