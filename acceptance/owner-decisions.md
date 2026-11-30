@@ -137,3 +137,19 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Approved statement ids (punctuation only):** P06, P08, P10, P12, P13, P14, P27, P28, P29, P32, P33, P34. No statement needs restoring.
 - **Consequence:** `privacy.html` keeps "we". The copy audit's 23 "we" review warnings on that page are accepted by the owner. They are warnings, not failures, and the audit is not changed. `CONTENT-GUIDE.md` records the exception under "Voice".
 - **Action taken:** this entry and one line in `CONTENT-GUIDE.md` only. `privacy.html` and other pages were not edited, and no browser was opened.
+## 2026-11-30: Magnific illustrations (DESIGN.md "Images" exception)
+- **Question asked:** may four generated illustrations be used under an exception to the "no stock or fabricated imagery" rule, and is the Magnific credit balance enough to make them.
+- **Akmal's answers, verbatim:** "ok do both" (the exception in `DESIGN.md` "Images" and the credit check), "Generate all four", "Use all four".
+- **Plan and credits:** Magnific Plus. Credits before generation: 43,762. Estimated cost 135 per image, 540 for four. No further generation after these four.
+- **Creation ids and prompts** (the id is the suffix of the original file name; originals are git-ignored under `/Users/akmal/kuisytihar/.backups/magnific-20261130/`):
+  - `bxeFPgB5Y2`, `hero-path-bxeFPgB5Y2.png` (2688x1520): "Flat risograph-style illustration of folded paper shapes forming a winding path that narrows from many small scraps into one clear channel, on a soft sage background #eeefe9, shapes in near-black #1e1f23 and one brick-red #a3401a strip marking the main route, visible print grain, generous empty space on the left, top-down view, no people, no text, no numbers, no screens, no logos."
+  - `SyfsziuUb8`, `leadgen-envelope-SyfsziuUb8.png` (2048x1536): "Flat risograph illustration of several thin paper strips converging into a single folded envelope, sage background #eeefe9, near-black #1e1f23 strips, one brick-red #a3401a strip, print grain, centred composition, no people, no text, no numbers, no screens, no logos."
+  - `xSIk34bjfW`, `threads-spool-xSIk34bjfW.png` (2048x1536): "Flat risograph illustration of one continuous thread looping into a neat woven knot on a wooden spool, sage background #eeefe9, near-black #1e1f23 thread with a brick-red #a3401a section, print grain, centred, no people, no text, no numbers, no screens, no logos."
+  - `VXycuaPMMU`, `audit-map-VXycuaPMMU.png` (2048x1536): "Flat risograph illustration of a folded paper map with a simple magnifying glass resting on one fold, a brick-red #a3401a mark under the lens, sage background #eeefe9, near-black #1e1f23 lines, print grain, no people, no text, no numbers, no screens, no logos."
+- **Files and placement** (WebP in `public/img/`, quality 78, metadata stripped, no PNG in `public/`):
+  - `hero-path-800.webp`, `hero-path-1280.webp`, `hero-path-1920.webp`: home hero (`index.html`, `section.hero`).
+  - `service-leadgen-480.webp`, `service-leadgen-800.webp`: paid lead generation block in `#servis`.
+  - `service-threads-480.webp`, `service-threads-800.webp`: Threads account management block in `#servis`.
+  - `service-audit-480.webp`, `service-audit-800.webp`: growth audit block in `#servis`.
+- **Rules kept:** all four are decorative (`alt=""`), sit outside every `data-claim` element, and show no people, text, numbers, screens or logos. No claim text changed and no claim added.
+- **Action taken:** images converted, placed and styled (`src/components.css`). No browser was opened and no Magnific tool was called in this step.
