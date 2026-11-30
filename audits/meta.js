@@ -38,7 +38,8 @@
 //          equals a kuisytihar.com page URL: SITE_ORIGIN + url, or the
 //          canonical, of a page in the manifest.
 //     Each fact value must appear in the values loaded from claims/facts.yaml
-//     plus the Source_Record files. design.md ("Claim register and
+//     plus the structured value fields of the Source_Record files (free text
+//     never counts; see below). design.md ("Claim register and
 //     Source_Record") puts Source_Records under claims/sources/.
 //   - If claims/facts.yaml is missing, every Core_Page that has JSON-LD gets
 //     one violation, "claims/facts.yaml missing; task 12.1 creates it". It is
@@ -58,11 +59,18 @@
 //     left to the visual audits.
 //   - JSON-LD scripts are matched on type, trimmed and lowercased.
 //   - Fact values are compared as strings after trimming and collapsing
-//     whitespace; a number compares as String(number). From the claims files,
-//     every string and number scalar at any depth is a fact value; keys and
-//     booleans are not. Source_Records are the .yaml, .yml and .json files
-//     anywhere under claims/sources/ (JSON is parsed as YAML); other files
-//     there are ignored. A missing claims/sources/ gives an empty set.
+//     whitespace; a number compares as String(number). From claims/facts.yaml,
+//     every string and number scalar at any depth is a fact value (value,
+//     iso_date, the site_constants group and the rest); keys and booleans are
+//     not. Source_Records are the .yaml, .yml and .json files anywhere under
+//     claims/sources/ (JSON is parsed as YAML); other files there are ignored.
+//     A missing claims/sources/ gives an empty set.
+//   - Free-text fields never count as sources. From a Source_Record only the
+//     top-level fields in SOURCE_VALUE_FIELDS count: `date`, the one field of
+//     the design.md SourceRecord schema that holds a fact value. document,
+//     note and confirmed_by are free text, claim_ids are identifiers, and any
+//     other field is ignored, so a date or number mentioned in a note or a
+//     document description is not sourced by it.
 //   - A claims file that does not parse is reported like a missing
 //     facts.yaml: one violation per Core_Page with JSON-LD, and that page's
 //     values are not checked one by one.
@@ -107,6 +115,8 @@ export const PAGE_URL_KEYS = Object.freeze(['url', 'mainEntityOfPage', 'sameAs']
 export const FACTS_FILE = 'claims/facts.yaml';
 export const SOURCES_DIR = 'claims/sources';
 export const FACTS_MISSING = 'claims/facts.yaml missing; task 12.1 creates it';
+// The Source_Record fields that count as sources (header: "Free-text fields").
+export const SOURCE_VALUE_FIELDS = Object.freeze(['date']);
 const SOURCE_EXTENSIONS = ['.yaml', '.yml', '.json'];
 
 function finding(element, value, message) {
@@ -401,9 +411,19 @@ export function scalarValues(value) {
   return [];
 }
 
-// Builds the fact set from parsed documents: { values: Set, errors: [] }.
-export function factSetFrom(documents = [], errors = []) {
-  return { values: new Set(documents.flatMap(scalarValues)), errors: [...errors] };
+// The values one parsed Source_Record contributes: the scalars under its
+// top-level SOURCE_VALUE_FIELDS. A record that is not a mapping gives none.
+export function sourceRecordValues(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return [];
+  return SOURCE_VALUE_FIELDS.flatMap((field) => scalarValues(record[field]));
+}
+
+// Builds the fact set: { values: Set, errors: [] }. documents are parsed
+// facts files (every scalar counts); sourceRecords are parsed Source_Records
+// (only sourceRecordValues() counts).
+export function factSetFrom(documents = [], errors = [], sourceRecords = []) {
+  const values = [...documents.flatMap(scalarValues), ...sourceRecords.flatMap(sourceRecordValues)];
+  return { values: new Set(values), errors: [...errors] };
 }
 
 // Findings for each fact value not in the fact set. With fact-set errors
@@ -482,24 +502,26 @@ function sourceFiles(dir) {
     .sort();
 }
 
-// Loads claims/facts.yaml and the Source_Records under claims/sources/ from
-// repoRoot. Returns { values: Set, errors: [] }; a missing facts.yaml or a
-// file that does not parse becomes an error, never an empty pass.
+// Loads claims/facts.yaml (every scalar) and the SOURCE_VALUE_FIELDS of the
+// Source_Records under claims/sources/ from repoRoot. Returns
+// { values: Set, errors: [] }; a missing facts.yaml or a file that does not
+// parse becomes an error, never an empty pass.
 export function loadFactSet(repoRoot) {
   const documents = [];
+  const sourceRecords = [];
   const errors = [];
-  const factsPath = join(repoRoot, FACTS_FILE);
-  const files = existsSync(factsPath) ? [factsPath] : [];
-  if (files.length === 0) errors.push(FACTS_MISSING);
-  files.push(...sourceFiles(join(repoRoot, SOURCES_DIR)));
-  for (const path of files) {
+  const read = (path, into) => {
     try {
-      documents.push(parseYaml(readFileSync(path, 'utf8')));
+      into.push(parseYaml(readFileSync(path, 'utf8')));
     } catch (error) {
       errors.push(`${relative(repoRoot, path)} does not parse: ${normalize(error.message)}`);
     }
-  }
-  return factSetFrom(documents, errors);
+  };
+  const factsPath = join(repoRoot, FACTS_FILE);
+  if (existsSync(factsPath)) read(factsPath, documents);
+  else errors.push(FACTS_MISSING);
+  for (const path of sourceFiles(join(repoRoot, SOURCES_DIR))) read(path, sourceRecords);
+  return factSetFrom(documents, errors, sourceRecords);
 }
 
 // ---------------------------------------------------------------------------

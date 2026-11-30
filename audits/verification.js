@@ -71,8 +71,11 @@
 //     upper-cased without hyphens.
 //   - The sourced value set is every date, number and credential found by
 //     scanValues() in every string loaded by meta.js loadFactSet(): all fields
-//     of claims/facts.yaml (value, iso_date, site constants) and of every
-//     Source_Record, including its free-text document and note fields.
+//     of claims/facts.yaml (value, iso_date, site constants) and, from each
+//     Source_Record, only the structured value fields in meta.js
+//     SOURCE_VALUE_FIELDS (`date`). Free-text fields never count as sources:
+//     a date or number that appears only in a Source_Record's note, document
+//     or confirmed_by field, or in its claim_ids, is not sourced.
 //   - The Requirement 11.2 facts are the `facts` list of claims/facts.yaml,
 //     read by loadRequirementFacts() with the same yaml parser, because
 //     loadFactSet() returns flat values without ids.

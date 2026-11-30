@@ -266,13 +266,29 @@ describe('loadFactSet and run', () => {
     root = mkdtempSync(join(tmpdir(), 'meta-claims-'));
     expect(loadFactSet(root).errors).toEqual([FACTS_MISSING]);
     write('claims/facts.yaml', 'founded: 2023-12-30\nname: Kuisytihar Digital Hub\n');
-    write('claims/sources/ssm.yaml', 'document: SSM certificate\nclaim_ids: [ssm-number]\n');
+    write('claims/sources/ssm.yaml', 'document: SSM certificate\nclaim_ids: [ssm-number]\ndate: "2024-01-05"\n');
     write('claims/sources/notes.md', 'ignored: yes');
     const set = loadFactSet(root);
     expect(set.errors).toEqual([]);
-    expect([...set.values].sort()).toEqual(['2023-12-30', 'Kuisytihar Digital Hub', 'SSM certificate', 'ssm-number']);
+    expect([...set.values].sort()).toEqual(['2023-12-30', '2024-01-05', 'Kuisytihar Digital Hub']);
     write('claims/sources/bad.yaml', 'a: [');
     expect(loadFactSet(root).errors[0]).toMatch(/claims\/sources\/bad\.yaml does not parse/);
+  });
+
+  test('a date or number in a Source_Record note or document is not a source; its date field is', () => {
+    root = mkdtempSync(join(tmpdir(), 'meta-free-text-'));
+    write('claims/facts.yaml', 'name: Kuisytihar Digital Hub\n');
+    write(
+      'claims/sources/build.yaml',
+      'claim_ids: [static-build]\ndocument: README.md (lines 44 to 46)\ndate: "2026-09-16"\nconfirmed_by: ""\nnote: First commit dated 8 October 2026, 2026-10-08, 44.\n',
+    );
+    const factSet = loadFactSet(root);
+    for (const value of ['2026-10-08', '8 October 2026', '44', 'README.md (lines 44 to 46)', 'static-build']) {
+      expect(factSet.values.has(value)).toBe(false);
+    }
+    const block = { '@context': 'https://schema.org', name: 'Kuisytihar Digital Hub', dateModified: '2026-09-16', dateCreated: '2026-10-08', size: 44 };
+    const found = checkPage(html({}, ld(block)), { page: PAGE, factSet, pageUrls: pageUrlSet([PAGE], ORIGIN) });
+    expect(found.filter((v) => v.rule === RULES.JSONLD_FACTS).map((v) => v.value)).toEqual(['2026-10-08', '44']);
   });
 
   test('run checks Core_Pages, exempts frozen and utility pages, and logs per-rule counts', () => {

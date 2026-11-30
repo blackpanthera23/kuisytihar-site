@@ -201,6 +201,21 @@ describe('run', () => {
     expect(log).toMatch(/rebuild-entry 1/);
   });
 
+  test('a date or number in a Source_Record note or document is not sourced; its date field is', () => {
+    setup();
+    write(
+      'claims/sources/build.yaml',
+      'claim_ids: [static-build]\ndocument: README.md (lines 44 to 46)\ndate: "2026-09-16"\nconfirmed_by: ""\nnote: The first commit is dated 8 October 2026.\n',
+    );
+    write('dist/about.html', page('<p>Built 16 September 2026, first commit 8 October 2026, lines 44 to 46.</p>'));
+    const found = audit({}).violations.filter((v) => v.rule === RULES.SOURCED);
+    expect(found.map((v) => [v.page, v.value])).toEqual([
+      ['about.html', '8 October 2026'],
+      ['about.html', '44'],
+      ['about.html', '46'],
+    ]);
+  });
+
   test('a missing facts.yaml and a missing page are violations, never a silent pass', () => {
     setup({ facts: false });
     rmSync(join(root, 'dist/about.html'));
