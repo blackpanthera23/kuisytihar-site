@@ -68,6 +68,34 @@ const CONSULTING_JSONLD = Object.freeze({
   potentialAction: BOOKING_ACTION,
 });
 
+// About JSON-LD (task 16.2): the AboutPage, Organization and PropertyValue
+// types the page had on `main`, holding only values the meta audit can source
+// (Requirements 9.8, 9.9). foundingDate is the `date` of
+// claims/sources/business-start.yaml, carried over from the old about page
+// and unconfirmed until task 17.3. Left out until a fact in
+// claims/facts.yaml backs them: the page name, datePublished and
+// dateModified, the organization name and alternateName, knowsAbout, the
+// PostalAddress (Kedah, MY) and the founder Person (the owner's name). A
+// Source_Record sources only its `date` field, so those strings cannot be
+// sourced there.
+const ABOUT_JSONLD = Object.freeze({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE_ORIGIN}/about.html`,
+  inLanguage: 'en',
+  mainEntity: Object.freeze({
+    '@type': 'Organization',
+    url: `${SITE_ORIGIN}/`,
+    email: BUSINESS_EMAIL,
+    foundingDate: '2023-12-30',
+    identifier: Object.freeze({
+      '@type': 'PropertyValue',
+      propertyID: 'SSM certificate',
+      value: '202403000557 (JM0997416-U)',
+    }),
+  }),
+});
+
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
 // They stay out of the sitemap (Requirement 9.5).
 export const NOINDEX_PAGES = Object.freeze([
@@ -111,9 +139,10 @@ function record(fields) {
 // content unchanged and the partials never render them.
 //
 // jsonld: rendered by partials/head-meta.html. The home record carries
-// HOME_JSONLD (task 15.1) and the consulting record CONSULTING_JSONLD (task
-// 15.2). The Verification_Pages keep their JSON-LD in the
-// page source until tasks 16.2 to 16.4 rebuild them, so their records are null.
+// HOME_JSONLD (task 15.1), the consulting record CONSULTING_JSONLD (task
+// 15.2) and the about record ABOUT_JSONLD (task 16.2). facts and changelog
+// keep their JSON-LD in the page source until tasks 16.3 and 16.4 rebuild
+// them, so their records are null.
 export const pages = Object.freeze([
   record({
     id: 'home',
@@ -180,9 +209,10 @@ export const pages = Object.freeze([
     lang: 'en',
     group: 'verification',
     navLabel: 'About',
-    title: 'About Kuisytihar Digital Hub | A solo Malaysian practice',
+    title: 'About Akmal, who runs KDH alone | Kuisytihar Digital Hub',
     description:
-      'Who runs Kuisytihar Digital Hub, what this one-person practice does and does not claim, and how to contact it by email.',
+      'Kuisytihar Digital Hub is run by one person, Akmal. What the business does, what this site does and does not claim, and the email to contact it.',
+    jsonld: ABOUT_JSONLD,
     inHeaderNav: true,
     inFooter: true,
     indexable: true,

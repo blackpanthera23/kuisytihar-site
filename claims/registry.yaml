@@ -30,7 +30,11 @@
 # portfolio-* entries are the Claims on portfolio.html (task 16.1): the
 # heading, the intro, the order sentence and one per Portfolio_Entry, whose
 # text comes from content/portfolio.yaml. Editing an entry there changes its
-# hash, so update the entry here in the same commit.
+# hash, so update the entry here in the same commit. The about-* entries are
+# the Claims on about.html (task 16.2), hashed and unconfirmed the same way.
+# about-owner, about-business-type, about-state, about-business-start and
+# about-registered are carried over from the about page on main; Akmal
+# confirms or rejects each at task 17.3.
 
 claims:
   - id: facts-ssm-certificate
@@ -236,4 +240,69 @@ claims:
     page: portfolio
     text_hash: "859bc021b071"
     source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: about-heading
+    page: about
+    text_hash: "d2ae09c568c4"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: about-owner
+    page: about
+    text_hash: "b1cfa61bb53a"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: about-solo
+    page: about
+    text_hash: "c1daa32e6b9e"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: about-business-type
+    page: about
+    text_hash: "f5579dbe36ca"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: about-state
+    page: about
+    text_hash: "4785032b671c"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: about-ssm-certificate
+    page: about
+    text_hash: "db6b0ea8baae"
+    source_record: claims/sources/ssm-certificate.yaml
+    confirmed: ""
+  - id: about-business-start
+    page: about
+    text_hash: "d9dbb2af95ed"
+    source_record: claims/sources/business-start.yaml
+    confirmed: ""
+  - id: about-registered
+    page: about
+    text_hash: "12b3ab2dabd4"
+    source_record: claims/sources/business-registration-date.yaml
+    confirmed: ""
+  - id: about-services
+    page: about
+    text_hash: "e4b7b1d14c88"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: about-claim-policy
+    page: about
+    text_hash: "87c1a282718e"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: about-not-claimed
+    page: about
+    text_hash: "44cd7492475b"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: about-portfolio-anonymized
+    page: about
+    text_hash: "29374a525f52"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: about-corrections
+    page: about
+    text_hash: "572e47809e51"
+    source_record: claims/sources/about-page.yaml
     confirmed: ""

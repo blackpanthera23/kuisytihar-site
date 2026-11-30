@@ -6,6 +6,7 @@
 
 claim_ids:
   - facts-ssm-certificate
+  - about-ssm-certificate
 document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which cite the SSM certificate
 date: ""
 confirmed_by: ""
