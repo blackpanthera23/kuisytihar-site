@@ -68,7 +68,9 @@ describe('portfolio rendering', () => {
     expect(document.querySelector('[data-portfolio-order]').textContent).toBe('Disusun ikut nombor.');
     const first = document.querySelector('[data-portfolio-entry]');
     expect(first.querySelector('h3').textContent).toBe('Kategori 1');
-    expect([...first.querySelectorAll('dd')].map((dd) => dd.textContent)).toEqual(['Konteks 1.', 'Kerja 1.', 'Logik 1.']);
+    // Task 22.2: the context is a line under the heading; work and decision logic stay dt/dd rows.
+    expect(first.querySelector('.portfolio-entry__context').textContent).toBe('Konteks Konteks 1.');
+    expect([...first.querySelectorAll('dd')].map((dd) => dd.textContent)).toEqual(['Kerja 1.', 'Logik 1.']);
   });
 
   test('computes one ad account count as the sum, null excluded, shown only when enabled', () => {

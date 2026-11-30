@@ -14,6 +14,8 @@
     { "name": "Menu toggle border on canvas", "fg": "#1e1f23", "bg": "#eeefe9", "use": "ui", "fgToken": "--color-ink", "bgToken": "--color-bg" },
     { "name": "Menu toggle border, open (surface fill)", "fg": "#1e1f23", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-ink", "bgToken": "--color-surface" },
     { "name": "Diagram lines on surface", "fg": "#1e1f23", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-ink", "bgToken": "--color-surface" },
+    { "name": "Diagram main-flow connectors on surface (warm)", "fg": "#a3401a", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-warm", "bgToken": "--color-surface" },
+    { "name": "Diagram secondary box on surface (rule, dashed)", "fg": "#7c7f74", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-rule", "bgToken": "--color-surface" },
     { "name": "Focus ring on canvas", "fg": "#a3401a", "bg": "#eeefe9", "use": "focus", "fgToken": "--color-focus", "bgToken": "--color-bg" },
     { "name": "Focus ring on surface", "fg": "#a3401a", "bg": "#e2e4db", "use": "focus", "fgToken": "--color-focus", "bgToken": "--color-surface" },
     { "name": "Rules and borders on canvas", "fg": "#7c7f74", "bg": "#eeefe9", "use": "ui", "fgToken": "--color-rule", "bgToken": "--color-bg" },

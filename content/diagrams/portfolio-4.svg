@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="portfolio-diagram" viewBox="0 0 320 136" role="img" aria-label="Rajah kempen: kempen jualan tiket dan kempen lead berjalan pada akaun iklan yang sama.">
-  <g fill="none" stroke="currentColor" stroke-width="1.5">
-    <rect x="60" y="12" width="200" height="40" rx="4"/>
-    <rect x="12" y="84" width="144" height="40" rx="4"/>
-    <rect x="164" y="84" width="144" height="40" rx="4"/>
+  <g class="diagram-box" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="60" y="12" width="200" height="40" rx="2"/>
+    <rect x="12" y="84" width="144" height="40" rx="2"/>
+    <rect x="164" y="84" width="144" height="40" rx="2"/>
+  </g>
+  <g class="diagram-flow" fill="none" stroke="currentColor" stroke-width="2">
     <path d="M160 52v10M84 62h152M84 62v20M79 76l5 6 5-6M236 62v20M231 76l5 6 5-6"/>
   </g>
-  <g fill="currentColor" font-size="14" text-anchor="middle" dominant-baseline="central">
+  <g class="diagram-label" fill="currentColor" font-size="14" text-anchor="middle" dominant-baseline="central">
     <text x="160" y="32">Akaun iklan yang sama</text>
     <text x="84" y="104" font-size="13">Kempen jualan tiket</text>
     <text x="236" y="104" font-size="13">Kempen lead</text>

@@ -9,6 +9,13 @@
   but not to the YAML.
   A diagram is the SVG file named by the entry's artifact, inlined with
   triple braces. build/portfolio.js loadDiagram() checks the file first.
+  Task 22.2 changed only markup: the text block is wrapped so an entry with
+  an artifact (modifier portfolio-entry--media) can put its figure beside
+  the text from 1024 px, and the context is a line under the heading. The
+  visible text and its order are unchanged, so the claim hashes still match.
+  A raster artifact (none exists yet) must be WebP or AVIF with width,
+  height and srcset (DESIGN.md "Images"); this <img> branch has no source
+  for those yet.
 --}}
 <p class="portfolio-order" data-portfolio-order data-claim="portfolio-order">{{portfolio.orderNote}}</p>
 {{#if portfolio.showAdAccountCount}}
@@ -16,16 +23,21 @@
 {{/if}}
 <ol class="portfolio-list">
   {{#each portfolio.entries}}
-  <li class="portfolio-entry" data-portfolio-entry data-order="{{order}}" data-anonymized="{{#if anonymized}}true{{else}}false{{/if}}" data-claim="portfolio-entry-{{order}}">
-    <h3 class="portfolio-entry__category">{{category}}</h3>
-    <dl class="portfolio-entry__facts">
-      <dt>Konteks</dt>
-      <dd>{{context}}</dd>
-      <dt>Kerja saya</dt>
-      <dd>{{work}}</dd>
-      <dt>Logik keputusan</dt>
-      <dd>{{decisionLogic}}</dd>
-    </dl>
+  <li class="portfolio-entry{{#if artifact}} portfolio-entry--media{{/if}}" data-portfolio-entry data-order="{{order}}" data-anonymized="{{#if anonymized}}true{{else}}false{{/if}}" data-claim="portfolio-entry-{{order}}">
+    <div class="portfolio-entry__text">
+      <h3 class="portfolio-entry__category">{{category}}</h3>
+      <p class="portfolio-entry__context"><span class="portfolio-entry__label">Konteks</span> {{context}}</p>
+      <dl class="portfolio-entry__facts">
+        <div>
+          <dt>Kerja saya</dt>
+          <dd>{{work}}</dd>
+        </div>
+        <div>
+          <dt>Logik keputusan</dt>
+          <dd>{{decisionLogic}}</dd>
+        </div>
+      </dl>
+    </div>
     {{#if diagram}}
     <figure class="portfolio-entry__diagram">
       {{{diagram}}}

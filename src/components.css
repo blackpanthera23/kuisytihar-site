@@ -30,7 +30,9 @@
     Service block   [data-service] > [data-part="for" | "do" | "provide" |
                     "receive" | "next"], each part a label element followed
                     by its text, for example <h4>…</h4><p>…</p>
-    Portfolio entry article.portfolio-entry (figure, optional details)
+    Portfolio entry li.portfolio-entry > .portfolio-entry__text, then an
+                    optional figure and details; portfolio-entry--media when
+                    the entry has an artifact (task 22.2)
     Steps           ol.steps
     Fit check       .fit-check with two children: suits you, does not suit you
     Fact table      .fact-table wrapper (tabindex="0", role="region" and an
@@ -360,18 +362,76 @@
     font-weight: bold;
   }
 
-  /* Portfolio entry. */
+  /* Portfolio (task 22.2). The order sentence sits right under the list
+     heading in bold, so the reader knows why entry 1 comes first before
+     reading it. Rule: "Uniform Section Rhythm" (hierarchy, not one flat
+     strip), antislop-ui/SKILL.md. */
+  .portfolio-order {
+    max-width: var(--measure);
+    font-weight: bold;
+  }
+
+  /* The entries are a ruled editorial list with the ol's own numbers, not
+     nine identical boxed cards. Rule: "Copy-Paste Feature Cards",
+     antislop-ui/SKILL.md; tell #6 "3 feature cards in a row",
+     kdh/vibe-coded-tells.md. */
+  .portfolio-list {
+    margin-block-end: 0;
+    padding-inline-start: var(--space-5);
+  }
+
+  .portfolio-list > li::marker {
+    color: var(--color-muted);
+    font-family: var(--font-display);
+    font-weight: bold;
+  }
+
   .portfolio-entry {
+    max-width: none;
     padding-block-start: var(--space-5);
     border-block-start: var(--hairline) solid var(--color-rule);
   }
 
   .portfolio-entry + .portfolio-entry {
-    margin-block-start: var(--space-8);
+    margin-block-start: var(--space-7);
   }
 
-  .portfolio-entry > * + * {
+  .portfolio-entry > * + *,
+  .portfolio-entry__text > * + * {
     margin-block-start: var(--space-4);
+  }
+
+  .portfolio-entry__category {
+    font-size: var(--fs-02);
+  }
+
+  /* Context line: the problem before the work, at body size in ink, with
+     its label inline and muted. Rule: "Uniform Section Rhythm" (heading,
+     context, then detail), antislop-ui/SKILL.md; "Editorial pacing",
+     posthog.md section 5. */
+  .portfolio-entry__context {
+    max-width: var(--measure);
+  }
+
+  .portfolio-entry__label {
+    margin-inline-end: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  /* Work and decision logic: dt/dd rows with a hairline between them, like
+     the service parts. Rule: "Copy-Paste Feature Cards", antislop-ui/
+     SKILL.md; the fact-table motif in DESIGN.md (editorial rules only). */
+  .portfolio-entry__facts {
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  .portfolio-entry__facts > div + div {
+    margin-block-start: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--hairline) solid var(--color-rule);
   }
 
   .portfolio-entry figure img {
@@ -407,27 +467,58 @@
     font-weight: bold;
   }
 
-  :is(.portfolio-entry__facts, .portfolio-guide) dd + dt {
+  .portfolio-guide dd + dt {
     margin-block-start: var(--space-3);
   }
 
-  /* Motif (tile B): the diagram stays in ink, framed by a hairline on the
-     surface. The frame fits the drawing, so the 36ch cap below keeps the
-     320-unit viewBox near 1:1 and its labels near body size. */
+  /* Motif (tile B): the diagram sits on the surface in a hairline frame
+     with square corners. Below 768 px the frame padding drops to 12 px so
+     the drawing keeps about 1:1 scale at 360 and 390 px. The drawing never
+     renders under 288 px (labels about 12.6 px); a narrower frame scrolls
+     inside itself, never the page. Rule: "Horizontal Scroll Leak",
+     antislop-layoutmobile/SKILL.md; "Illustrations With No Connection"
+     (each diagram is the entry's real flow), antislop-ui/SKILL.md. */
   .portfolio-entry__diagram {
     inline-size: fit-content;
     max-inline-size: 100%;
-    padding: var(--space-4);
+    margin-inline: 0;
+    padding: var(--space-3);
+    overflow-x: auto;
     border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-0);
     background-color: var(--color-surface);
   }
 
-  /* Inline SVG diagram (task 16.1): strokes and text use currentColor. */
+  /* Inline SVG diagram: the SVG files carry currentColor and classes only
+     (build/portfolio.js loadDiagram()), and the colours come from here.
+     Boxes and labels in ink (12.82 to 1 on surface); the warm accent only
+     on the main flow connectors (4.95 to 1); a secondary box, such as the
+     retargeting loop, in the rule colour (3.18 to 1) and dashed, so it does
+     not rely on colour. Rule: "Excessive Accent Color", antislop-ui/
+     SKILL.md; "Non-Text Contrast", antislop-human/SKILL.md. */
   .portfolio-entry__diagram svg {
+    display: block;
     inline-size: 100%;
+    min-inline-size: calc(var(--space-9) * 3);
     max-inline-size: 36ch;
     color: var(--color-ink);
     font-family: var(--font-body);
+  }
+
+  .portfolio-diagram .diagram-box {
+    stroke: var(--color-ink);
+  }
+
+  .portfolio-diagram .diagram-flow {
+    stroke: var(--color-warm);
+  }
+
+  .portfolio-diagram .diagram-aside {
+    stroke: var(--color-rule);
+  }
+
+  .portfolio-diagram .diagram-label {
+    fill: var(--color-ink);
   }
 
   /* Steps: how a call proceeds, with the list's own numbers. */
@@ -726,6 +817,11 @@
       grid-column: 1 / -1;
     }
 
+    /* Task 22.2: the diagram frame gets its 16 px padding back. */
+    .portfolio-entry__diagram {
+      padding: var(--space-4);
+    }
+
     /* Task 22.1: hero top padding one step under the 64 px section
        padding ("Huge Empty Padding", antislop-layoutmobile/SKILL.md). */
     main > .hero[data-layout] {
@@ -816,6 +912,34 @@
        hero), antislop-ui/SKILL.md; "Editorial pacing", posthog.md section 5. */
     main > .hero[data-layout] {
       padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    }
+
+    /* Task 22.2: the portfolio list takes the wider frame, so an entry with
+       a diagram puts the text in 7 of 12 columns and the diagram beside it
+       in the other 5. An entry without one keeps the text column and its
+       --measure cap, so no empty column is left. Rule: "Monotonous Template
+       Layout" (structure from the content), antislop-ui/SKILL.md;
+       "Editorial pacing" and "asymmetric layouts", posthog.md section 5. */
+    .portfolio-entries[data-layout] {
+      padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    }
+
+    .portfolio-entry--media {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+
+    .portfolio-entry--media > * {
+      grid-column: 1 / span 7;
+    }
+
+    .portfolio-entry--media > :is(figure, img) {
+      grid-column: 8 / -1;
+      grid-row: 1 / span 2;
+      justify-self: start;
+      margin-block-start: 0;
     }
   }
 
