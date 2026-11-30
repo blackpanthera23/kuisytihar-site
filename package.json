@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "generate": "node scripts/generate.mjs",
     "audit": "node audits/run.js",
+    "contrast:table": "node scripts/contrast-table.mjs",
     "claims:check": "node scripts/claims-check.mjs",
     "privacy:diff": "node scripts/privacy-diff.mjs",
     "test": "vitest --run"
