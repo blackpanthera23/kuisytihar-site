@@ -6,36 +6,63 @@
   file. base.css and components.css use these values only through var(), so
   the token lint in audits/styles.js passes on them.
 
-  PLACEHOLDER VALUES. The identity is not chosen yet (task 20, the
-  Direction-Selection Checkpoint). Until task 21.1 replaces the values, the
-  palette is an accessible greyscale plus one focus-ring colour, and the type
-  families are system stacks. No web fonts are loaded. The names stay fixed;
-  only the values change at the checkpoint.
+  VALUES: style tile B, "Majalah kerja", picked by Akmal at task 20.3
+  (DESIGN.md "Chosen identity"). Task 21.1 copied every value from
+  styletiles/tokens-b.css; the token names are unchanged. --color-warm is
+  the one name tile B added (the brick accent of the motif). References:
+  popular-web-designs/templates/posthog.md and design/03-logo-identity.md.
 
-  The tokens are unlayered on purpose: they only define custom properties,
-  and a style tile (task 20) overrides them by loading its own token file
-  after this one.
+  The tokens are unlayered on purpose: they only define custom properties
+  and the two @font-face rules, and a style tile (task 20) overrides them by
+  loading its own token file after this one.
 */
 
-:root {
-  /* Colour. Measured WCAG ratios for these placeholder values:
-     ink on bg 17.40, ink on surface 15.55, muted on bg 7.00, muted on
-     surface 6.26, accent-ink on accent 14.16, rule on bg 4.54, rule on
-     surface 4.06, focus on bg 6.39, focus on surface 5.70. Task 21.2 writes
-     the real pairs to src/tokens.pairs.json. */
-  --color-bg: #ffffff;
-  --color-surface: #f2f2f2;
-  --color-ink: #1a1a1a;
-  --color-muted: #595959;
-  --color-accent: #2b2b2b;
-  --color-accent-ink: #ffffff;
-  --color-rule: #767676;
-  --color-focus: #0b57d0;
+/* Web fonts (Requirements 1.11, 1.12, 8.5): IBM Plex Sans 400 and 700, the
+   two files allowed, self-hosted under public/fonts/ (SIL OFL 1.1; sources
+   and SHA-256 in public/fonts/SOURCES.md). font-display: swap shows the
+   fallback stack at once. The URLs are root-relative public/ paths: Vite
+   rewrites them in the built stylesheet to ../fonts/..., relative to
+   dist/assets/, so they resolve from every page depth and under a project
+   subpath. scripts/generate.mjs copies this file byte for byte into the
+   inline <style> of public/404.html, where /fonts/... resolves against the
+   domain root at any URL depth on kuisytihar.com; task 22.3 regenerates it
+   and decides whether it needs absolute https://kuisytihar.com/fonts/ URLs. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
 
-  /* Type families: system stacks only (Requirements 1.11, 1.12). None of
-     the retired Declaration Sheet faces is listed. */
-  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  /* Colour, from styletiles/tokens-b.css. Measured WCAG ratios
+     (styletiles/contrast-b.md): ink on bg 14.24, ink on surface 12.82,
+     muted on bg 6.93, muted on surface 6.24, accent-ink on accent 14.24,
+     rule on bg 3.53, focus and warm on bg 5.49, focus on surface 4.95.
+     Task 21.2 writes the full pair list to src/tokens.pairs.json. */
+  --color-bg: #eeefe9; /* PostHog sage canvas */
+  --color-surface: #e2e4db; /* band surface, one step darker sage */
+  --color-ink: #1e1f23; /* near-black text and headings */
+  --color-muted: #4f5058; /* cool slate labels and captions */
+  --color-accent: #1e1f23; /* booking button and buttons, PostHog near-black */
+  --color-accent-ink: #eeefe9; /* text on the buttons */
+  --color-rule: #7c7f74; /* rules; PostHog #bfc1b7 fails 3 to 1 here */
+  --color-focus: #a3401a; /* focus ring, the warm accent */
+  --color-warm: #a3401a; /* brick accent: section rules and service labels; never animates */
+
+  /* Type families: IBM Plex Sans (above), then system stacks (Requirements
+     1.11, 1.12). None of the retired Declaration Sheet faces is listed. */
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
 
   /* Type sizes: fluid clamp() steps between 360 and 1280 CSS px viewports.
@@ -75,14 +102,14 @@
   /* Grid: 12 columns inside --content-max, with --page-x as the minimum
      side padding. The gutter runs fluidly from 16 px (--space-4) at narrow
      viewports to 32 px (--space-6) at wide ones. */
-  --page-x: clamp(20px, 5vw, 76px);
-  --content-max: 1200px;
+  --page-x: clamp(20px, 5vw, 48px);
+  --content-max: 44rem; /* tile B: one editorial column; the content width is the reading width */
   --grid-cols: 12;
   --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
 
-  /* Radius. */
+  /* Radius: near-square corners. */
   --radius-0: 0;
-  --radius-1: 0.25rem;
+  --radius-1: 2px;
 
   /* Motion: hover, focus and menu state only (Requirement 7.11). Set to
      0ms under reduced motion below, and base.css also switches off
@@ -97,8 +124,8 @@
 
   /* Supporting tokens (task 11.1), so base.css and components.css hold no
      literals. Task 21.3 lists them in DESIGN.md with the rest. */
-  --lh-body: 1.6;
-  --lh-tight: 1.15;
+  --lh-body: 1.65;
+  --lh-tight: 1.2;
   --hairline: 1px; /* rules, borders and the visually-hidden box */
   --focus-width: 3px; /* at least 2 CSS px (Requirement 7.3) */
   --focus-offset: 2px;

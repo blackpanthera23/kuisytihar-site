@@ -111,26 +111,59 @@
     text-wrap: balance;
   }
 
-  /* --fs-06 and --fs-07 are left for the hero display line (task 22). */
+  /* Heading sizes, mobile first (task 21.1). Below 768 px each heading
+     takes one step smaller, so a long BM h1 does not fill the phone screen
+     and the first viewport still shows who KDH is for and what it does.
+     Rule: "Desktop-Sized Everything" and "Fixed Pixel Type", antislop-
+     layoutmobile/SKILL.md; "Display sizes reduce across breakpoints",
+     posthog.md section 8. The steps stay in this layer, so components can
+     still restyle a heading used as a label (service part labels).
+     --fs-06 and --fs-07 are left for the hero display line (task 22). */
   h1 {
-    font-size: var(--fs-05);
-  }
-
-  h2 {
     font-size: var(--fs-04);
   }
 
-  h3 {
+  h2 {
     font-size: var(--fs-03);
   }
 
-  h4 {
+  h3 {
     font-size: var(--fs-02);
+  }
+
+  h4 {
+    font-size: var(--fs-01);
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: var(--fs-05);
+    }
+
+    h2 {
+      font-size: var(--fs-04);
+    }
+
+    h3 {
+      font-size: var(--fs-03);
+    }
+
+    h4 {
+      font-size: var(--fs-02);
+    }
   }
 
   h5,
   h6 {
     font-size: var(--fs-01);
+  }
+
+  /* Paragraphs avoid a one-word last line where the browser supports it;
+     BM words are long, so an orphan is common at 390 px. Rule: "Readability:
+     line length, line-height", design/06-apps-mobile-patterns.md checklist
+     item 7. */
+  p {
+    text-wrap: pretty;
   }
 
   /* Body line length (Requirement 2.9, --measure). */
@@ -157,8 +190,10 @@
 
   /* Focus (Requirement 7.3): every link, button, form control, summary and
      focusable region gets a solid ring of at least 2 CSS px, offset from the
-     element so it sits on the page background. --color-focus measures 6.39
-     to 1 on --color-bg and 5.70 to 1 on --color-surface. */
+     element so it sits on the page background. --color-focus (brick
+     #a3401a) measures 5.49 to 1 on --color-bg and 4.95 to 1 on
+     --color-surface, above the 3 to 1 the rule "Weak or Invisible Focus
+     Indicator" asks for (antislop-human/SKILL.md). */
   :focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: var(--focus-offset);
