@@ -12,6 +12,39 @@ This file holds the rules that apply whatever identity is chosen. They come from
 
 The new identity must differ from the retired Declaration Sheet in palette, type pairing, layout system and motif (Requirement 1.1). The archived `variants/` experiments are inputs to that conversation, not pre-approved choices.
 
+### Direction-Selection Checkpoint: references for task 20.2 (recorded 2026-11-30, task 20.1)
+
+Deviation from task 20.1: no Phase 0 screenshots were sent. Akmal's hard rule `stack/no-new-browser-hardrule-20261030.md` forbids launching a browser on his Mac. Instead, Akmal directed that the directions be based on his reference library. The orchestrator read the site-revamp handoff note, ran `reflib query --json` with `--tag web-design`, `--tag landing-page` and `--tag design`, read `kdh/vibe-coded-tells.md` and the top results, and proposed three directions, each based on named references. Picking a direction also accepted its named references as the "three or more references". Akmal answered "All three: A, B and C", so task 20.2 builds three tiles. The decision is in `acceptance/owner-decisions.md` (2026-11-30, task 20.1).
+
+Library paths are relative to `/Users/akmal/.hermes/references/`. Template paths are relative to the skills folder (`popular-web-designs/templates/`).
+
+**A. "Sistem yang nampak" (real systems as the pictures)**
+- References: `popular-web-designs/templates/cal.md` (Cal.com: monochrome restraint; the product UI is the main visual). `design/karpathy-ai-the-united-states-as-a-strategy-game-map.md` (real data drawn as a map; only the note's summary was read, not the page).
+- Reason: vibe-coded tell #18, no real product demos.
+- Take: off-white canvas (not pure white), near-black text, one signal colour used only for flow lines and the booking button, the portfolio SVG diagrams as the main imagery, square corners, thin rules, no shadows.
+- Avoid: Cal's 11 shadow styles (tell #5); heavy monospace that reads like a terminal (tell #14).
+- Risk: only 5 of 9 portfolio entries have diagrams.
+
+**B. "Majalah kerja" (readable editorial page)**
+- References: `popular-web-designs/templates/posthog.md` (PostHog: sage canvas `#eeefe9`, sage borders `#bfc1b7`, near-black buttons `#1e1f23`, magazine-like long pages). `design/03-logo-identity.md` (separate the fixed brand parts from the surface).
+- Take: bold IBM Plex Sans headings, self-hosted, at most two font files; 66ch reading width; one warm non-green accent that does not animate.
+- Avoid: PostHog's hover-only accent (tell #28).
+- Rejected: `popular-web-designs/templates/claude.md`, because its parchment `#f5f4ed` canvas with serif headlines is too close to the retired "warm paper and dark ink" concept (see "Retired, do not restore").
+
+**C. "Papan tanda" (bold signboard for phone readers)**
+- References: `popular-web-designs/templates/wise.md` (Wise: billboard-scale, tight, heavy headlines; one strong accent, lime `#9fe870` with dark green text `#163300`, on the button). `popular-web-designs/templates/cal.md` for monochrome restraint.
+- Take: a heavy BM headline that fills a phone screen, short dense sections, the accent only on the single booking button.
+- Avoid: Wise's scale hover (tell #28); pill buttons and 30 to 40 px rounded cards (tell #19).
+- Risk: lime is near neon (tell #29), so its contrast must be computed; the heavy headline needs one web font file.
+
+**Checklist for every tile:** the 30 tells in `kdh/vibe-coded-tells.md` (0 to 3 present is acceptable) and the AI_Slop_Pattern table in this file ("Banned: AI_Slop_Patterns").
+
+**Notes read but not used:**
+- `design/robiinluca-steal-these-font-pairings.md`: holds only links, no pairings.
+- `kdh/21-sites-vibe-coder.md`: a gallery index, not a taste choice.
+- `design/08-inspiration-galleries.md`: a gallery index; the note says a gallery is not Akmal's taste until he picks examples.
+- `design/tiktok-mega-sale-splash.md`: a promo-specific style.
+
 ## Design tokens
 
 All palette, type, spacing, grid, radius and motion values are CSS custom properties in `src/tokens.css` (task 11.1). Every page uses only these values, through `var(...)` (Requirement 1.3). Until task 21.1 the values are neutral placeholders: an accessible greyscale and system font stacks.

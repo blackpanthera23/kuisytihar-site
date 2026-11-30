@@ -106,3 +106,16 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Why the push does not publish:** `deploy-pages.yml` runs only on a push to `main` and on `workflow_dispatch`, and task 14.1 leaves that trigger unchanged. A push to `site-revamp` runs `checks.yml` only, which has `contents: read` and no deploy step.
 - **Expected CI result:** `build-and-audit` fails until the rebuilt pages replace the old ones, because the old pages violate the audits. No audit is weakened to make it pass.
 - **Still open (design.md, Open Decision 3):** blocking a commit from reaching `main` needs a branch protection rule or ruleset on `main` that requires a pull request and the `claim-register-check` status check. This push does not change any GitHub setting.
+## 2026-11-30: task 20.1, visual references
+- **Task:** 20.1 [OWNER] Supply at least three visual references (Requirement 1.2).
+- **Deviation:** no Phase 0 screenshots were sent. Akmal's hard rule `stack/no-new-browser-hardrule-20261030.md` (in `/Users/akmal/.hermes/references/`) forbids launching a browser on his Mac. Akmal directed that the directions be based on his reference library instead.
+- **How the options were made:** the orchestrator read the site-revamp handoff note, ran `reflib query --json` with `--tag web-design`, `--tag landing-page` and `--tag design`, read `kdh/vibe-coded-tells.md` and the top results, and proposed three directions, each based on named references.
+- **Question asked:** which directions to build as style tiles, with the statement that picking also accepts the named references as the "three or more references".
+- **Akmal's answer, verbatim:** "All three: A, B and C"
+- **References accepted (library paths relative to `/Users/akmal/.hermes/references/`, templates relative to the skills folder):**
+  - A. "Sistem yang nampak": `popular-web-designs/templates/cal.md`; `design/karpathy-ai-the-united-states-as-a-strategy-game-map.md` (summary only).
+  - B. "Majalah kerja": `popular-web-designs/templates/posthog.md`; `design/03-logo-identity.md`. `popular-web-designs/templates/claude.md` was rejected as too close to the retired Declaration Sheet.
+  - C. "Papan tanda": `popular-web-designs/templates/wise.md`; `popular-web-designs/templates/cal.md`.
+  - Checklist for every tile: `kdh/vibe-coded-tells.md` and the AI_Slop_Pattern table in `DESIGN.md`.
+- **Decision:** task 20.2 builds three style tiles, one per direction. The take, avoid and risk notes for each are in `DESIGN.md` under "Direction-Selection Checkpoint: references for task 20.2".
+- **Action taken:** this entry and the `DESIGN.md` section only. No tile, CSS or page was edited, and no browser was opened.
