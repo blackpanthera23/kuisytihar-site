@@ -129,3 +129,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
   - `img/plate-meja-1200.webp`, `img/plate-meja-2400.webp`, `img/plate-sampul-1200.webp`, `img/plate-sampul-2400.webp`: marked "Decide at task 20" at task 3.2. Still pending; Akmal will be asked at task 23.5 whether to keep, replace or archive them.
   - `public/og-image.jpg`: marked "Keep for now, replace once the look is chosen" at task 3.2. The look is now chosen, so task 23.2 applies.
 - **Action taken:** this entry and the `DESIGN.md` note only. No CSS, token file or page was edited. Tasks from 21 onward may start once 20.3 is checked.
+## 2026-11-30: task 16.6, privacy statement review
+- **Task:** 16.6 [OWNER] Review every privacy statement the diff reports as removed or changed (Requirement 12.3).
+- **What was shown:** the `npm run privacy:diff` result against `acceptance/privacy-baseline.md`: 68 baseline statements, 56 unchanged, 12 changed in punctuation only, 0 changed in wording, 0 missing. The 12 punctuation changes replace the em dash after a bold list label with a colon. The orchestrator also raised that `privacy.html` uses "we" about 23 times while `CONTENT-GUIDE.md` asks for "saya", and that switching would reword about 30 statements on the Meta-reviewed page.
+- **Akmal's answer, verbatim:** "Approve, keep \"we\""
+- **Text of the option he chose:** "Accept the 12 punctuation changes and leave the Meta-reviewed wording alone"
+- **Approved statement ids (punctuation only):** P06, P08, P10, P12, P13, P14, P27, P28, P29, P32, P33, P34. No statement needs restoring.
+- **Consequence:** `privacy.html` keeps "we". The copy audit's 23 "we" review warnings on that page are accepted by the owner. They are warnings, not failures, and the audit is not changed. `CONTENT-GUIDE.md` records the exception under "Voice".
+- **Action taken:** this entry and one line in `CONTENT-GUIDE.md` only. `privacy.html` and other pages were not edited, and no browser was opened.

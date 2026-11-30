@@ -14,6 +14,7 @@ This guide covers the voice, the banned words, the claim process and how to add 
 
 - First-person singular: "saya" for the operator, everywhere. Never "aku" or "kau", and never a mix of registers.
 - Solo operation. Akmal runs KDH alone, and the copy says so. Do not imply a team: no "kami", "pasukan", "we" or "our team". The copy audit flags these for review.
+- `privacy.html` keeps the first-person plural "we" of the Meta-reviewed policy, approved by Akmal at task 16.6; every other page uses "saya" / "I".
 - Short, specific sentences. The average sentence on a BM page is 20 words or fewer. Body line length stays near 66 characters, set by `--measure` in `DESIGN.md`.
 - Natural BM-English code-switching for familiar marketing terms, the way Malaysian SME owners talk. Do not force formal BM.
 - Say what happens next at each decision point. Wherever the visitor can act (the Primary_CTA, the fit check, the booking page), one sentence tells them what happens after they act.
