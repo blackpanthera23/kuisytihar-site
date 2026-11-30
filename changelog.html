@@ -1,197 +1,122 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{page.lang}}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Changelog | Kuisytihar Digital Hub Website History</title>
-  <meta name="description" content="Dated history of the Kuisytihar Digital Hub website: domain registration on 16 March 2025, WordPress install on 5 August 2026, static site built 16 September 2026, verification pages added 8 October 2026, booking page added 18 October 2026, consulting page added 18 October 2026.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kuisytihar.com/changelog.html">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="en_MY">
-  <meta property="og:url" content="https://kuisytihar.com/changelog.html">
-  <meta property="og:title" content="Changelog | Kuisytihar Digital Hub">
-  <meta property="og:description" content="What changed on this website, with dates.">
-  <meta property="og:image" content="https://kuisytihar.com/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KUISYTIHAR. Diukur, bukan diagak. Lead gen untuk klinik dan dental.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://kuisytihar.com/og-image.jpg">
-  <meta name="theme-color" content="#f3eedf">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%23171912%22/><text x=%2214%22 y=%2244%22 font-size=%2238%22 fill=%22%23f3eedf%22>K</text></svg>">
-  <script type="module" src="/src/main.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "url": "https://kuisytihar.com/changelog.html",
-    "name": "Changelog",
-    "description": "Dated history of the kuisytihar.com website.",
-    "datePublished": "2026-10-08",
-    "dateModified": "2026-10-18",
-    "inLanguage": "en",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Kuisytihar Digital Hub",
-      "url": "https://kuisytihar.com/"
-    }
-  }
-  </script>
+  {{> head-meta }}
+  <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Terus ke kandungan</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="index.html" aria-label="Kuisytihar, back to home">KUISYTIHAR<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-        <span>Menu</span>
-        <span class="menu-lines" aria-hidden="true"></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
-        <a href="index.html#servis">Servis</a>
-        <a href="index.html#proses">Proses</a>
-        <a href="index.html#kerja">Kerja</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="facts.html">Facts</a>
-        <a href="changelog.html" aria-current="page">Changelog</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="nav-cta" href="consulting.html">Tempah sesi 30 minit</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="doc-main">
-    <div class="section-head">
-      <span class="section-number">A3</span>
-      <p>CHANGELOG</p>
-    </div>
-
-    <h1 class="doc-title">What changed, and when.</h1>
-    <p class="doc-lede">Newest first. Each entry is a date and the thing that happened on that date. No entry is backdated.</p>
-
-    <ol class="doc-log">
-      <li class="doc-entry">
-        <p class="doc-date">27 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Portfolio page and GA4 site data</h2>
-          <p>Added <a href="portfolio.html">kuisytihar.com/portfolio.html</a>, nine brands and 25 readable Meta ad accounts with lifetime and 90 day numbers pulled from the Meta Ads API, plus a site analytics table from the GA4 Data API for the three properties that actually send events. Every figure is a snapshot: Meta on 22 October 2026, GA4 on 27 October 2026. Revenue is Meta attributed purchase value, not audited sales, and the page says so. Linked from the header and footer of every page and added to <code>sitemap.xml</code>.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">18 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Short link</h2>
-          <p>Added <a href="https://kuisytihar.com/book/">kuisytihar.com/book</a>, a short link that opens the Google Calendar appointment schedule. It exists to give the booking link a branded URL instead of the raw <code>calendar.app.google</code> address. It is excluded from search results because Google Calendar is the page that should be indexed for bookings, through <a href="consulting.html">/consulting</a>.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">18 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Consulting page</h2>
-          <p>Added <a href="https://kuisytihar.com/consulting">kuisytihar.com/consulting</a>, a page that explains the 30 minute funnel review session: what happens in the call, what to bring, what makes it useful, and answers to common questions. The header call to action on every page, the hero and contact buttons on the home page and the footer link now point at that page instead of sending visitors straight to Google Calendar. The page itself links out to the calendar at <a href="https://calendar.app.google/xdUFWLS56EgWv47c6" target="_blank" rel="noopener">calendar.app.google/xdUFWLS56EgWv47c6</a>.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">18 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Booking page added</h2>
-          <p>Added a Google Calendar appointment schedule at <a href="https://calendar.app.google/xdUFWLS56EgWv47c6" target="_blank" rel="noopener">calendar.app.google/xdUFWLS56EgWv47c6</a>: 30 minute funnel review sessions, Monday to Friday, 9am to 5pm Malaysia time, with a Google Meet link created on booking. The header call to action and the contact section on every page now point to it. Email remains available as a fallback.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">16 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Business email, share image and two photographs</h2>
-          <p>Contact links on every page now point to the business address akmal@kuisytihar.com instead of a personal Gmail address. Every page now has a share image for link previews. The home page gained two still photographs: a desk below the opening section and an envelope in the contact section. Both photographs are AI-generated, contain no people and no text, and are labelled here so no one mistakes them for a real office.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">13 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Privacy policy published</h2>
-          <p>Added a <a href="privacy.html">privacy policy</a> covering the Meta apps built by this business. It states what data the Instagram and Threads integrations collect, how it is used, who it is shared with, how long it is kept, and how to request deletion. It is linked from the header and footer of every page and listed in the sitemap.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">8 October 2026</p>
-        <div>
-          <h2 class="doc-h3">Verification pages published</h2>
-          <p>Added this changelog, the <a href="facts.html">company facts page</a> and the <a href="about.html">about page</a>, in English, with structured data and dates. Reason: the site carried no dated, crawlable statement of what the business is and when it started.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">16 September 2026</p>
-        <div>
-          <h2 class="doc-h3">Static site built</h2>
-          <p>Replaced the placeholder WordPress install with a hand-written static site covering services, process, working systems and contact. Built with Vite. No analytics, no tracking pixels, no third-party embeds.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">5 August 2026</p>
-        <div>
-          <h2 class="doc-h3">WordPress installed on the domain</h2>
-          <p>A default WordPress installation was created on kuisytihar.com. It contained only the stock sample post and sample page and was never published as the real site.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">25 September 2025</p>
-        <div>
-          <h2 class="doc-h3">Business registration renewed</h2>
-          <p>SSM trade name registration JM0997416-U renewed for the following term.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">16 March 2025</p>
-        <div>
-          <h2 class="doc-h3">Domain registered</h2>
-          <p>kuisytihar.com was registered and pointed at Cloudflare nameservers. Before this date the domain did not exist, so no earlier website history exists for it.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">2 January 2024</p>
-        <div>
-          <h2 class="doc-h3">Registered with SSM</h2>
-          <p>Kuisytihar Digital Hub registered as a sole proprietorship, registration number 202403000557 (JM0997416-U), under the Business Registration Act 1956.</p>
-        </div>
-      </li>
-      <li class="doc-entry">
-        <p class="doc-date">30 December 2023</p>
-        <div>
-          <h2 class="doc-h3">Business operations started</h2>
-          <p>The practice began trading. This is the earliest date in the record.</p>
-        </div>
-      </li>
-    </ol>
-
-    <div class="doc-note">
-      <p>Dates before 16 March 2025 concern the business, not this website. The domain and this site are newer than the business, and this page says so rather than implying otherwise.</p>
-    </div>
-
-    <nav class="doc-links" aria-label="Verification pages">
-      <a href="about.html">About</a>
-      <a href="facts.html">Company facts</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="index.html">Home</a>
-    </nav>
+  {{> header }}
+  <main id="main">
+    {{!--
+      Changelog (task 16.4; Requirements 9.8, 11.1, 11.3, 11.4, 11.5, 11.8).
+      English on purpose. The entries are the entries of changelog.html on
+      `main` at b2ec0dd, newest first, reworded in plain English. Each <li>
+      is one Claim: its data-claim covers the time element, the heading and
+      the description, so a change to the date changes the text hash too.
+      Each <time> has datetime="YYYY-MM-DD" and shows the same day.
+      audits/verification.js reads the [data-changelog] list: the datetimes
+      must be non-increasing, and every date and number, in the visible text
+      and in the datetime attribute, must be in claims/facts.yaml or a
+      Source_Record `date` field.
+      Sources: the entries from 8 to 27 October 2026 cite the commits on
+      `main` that made each change (claims/sources/changelog-YYYY-MM-DD.yaml,
+      one record per date). The older entries reuse the Source_Records the
+      facts and about pages already use.
+      Removed from main's entries (Requirements 10, 11.5): every Result_Figure
+      and count from the old portfolio entry, every third-party and tool name,
+      and the numbers no record sources (the session length, the booking
+      hours, the year of the Act). Task 28.1 adds the rebuild entry.
+      No Handlebars inside a data-claim element: the claim check hashes the
+      source and the build, so both must hold the same text.
+      Its JSON-LD is CHANGELOG_JSONLD in site.manifest.js.
+      The Primary_CTA is the header's a.header-cta[data-cta="primary"]
+      (partials/nav.html). This page adds no second CTA.
+    --}}
+    <section data-section="intro" data-layout="stack" data-first-view>
+      <h1>What changed on this website, and when</h1>
+      <div class="prose">
+        <p>This page lists the dated changes to the Kuisytihar Digital Hub (KDH) website, newest first, together with the key dates of the business behind it.</p>
+      </div>
+    </section>
+    <section data-section="entries" data-layout="stack">
+      <h2>Changes to the site and the business, newest first</h2>
+      <ol class="changelog" data-changelog>
+        <li data-claim="changelog-portfolio-page">
+          <time datetime="2026-10-27">27 October 2026</time>
+          <h3>Portfolio page added</h3>
+          <p>Added the <a href="portfolio.html">portfolio page</a> with examples of advertising work for clients. It was linked from the header and footer of every page and listed in the sitemap.</p>
+        </li>
+        <li data-claim="changelog-book-short-link">
+          <time datetime="2026-10-18">18 October 2026</time>
+          <h3>Booking short link added</h3>
+          <p>Added the short link kuisytihar.com/book, which opens the booking schedule for the review session. Search engines are asked not to index it.</p>
+        </li>
+        <li data-claim="changelog-review-session-page">
+          <time datetime="2026-10-18">18 October 2026</time>
+          <h3>Review session page added</h3>
+          <p>Added the <a href="consulting.html">review session page</a>, which explains the agenda of the session, what to prepare, who it suits and common questions. The booking buttons across the site were changed to open this page first.</p>
+        </li>
+        <li data-claim="changelog-online-booking">
+          <time datetime="2026-10-18">18 October 2026</time>
+          <h3>Online booking added</h3>
+          <p>Added an online booking schedule for the review session. The booking buttons on every page were pointed at it, and email stayed available as another way to get in touch.</p>
+        </li>
+        <li data-claim="changelog-business-email">
+          <time datetime="2026-10-16">16 October 2026</time>
+          <h3>Business email, share image and two photographs</h3>
+          <p>Contact links on every page were changed from a personal email address to the business email address. Every page gained a share image for link previews. The home page gained two still photographs, both generated by AI, with no people and no text in them.</p>
+        </li>
+        <li data-claim="changelog-privacy-policy">
+          <time datetime="2026-10-13">13 October 2026</time>
+          <h3>Privacy policy published</h3>
+          <p>Published the <a href="privacy.html">privacy policy</a> for the Meta apps built by this business. It states what data the apps collect, how the data is used and shared, how long it is kept and how to ask for it to be deleted.</p>
+        </li>
+        <li data-claim="changelog-verification-pages">
+          <time datetime="2026-10-08">8 October 2026</time>
+          <h3>Verification pages published</h3>
+          <p>Published this changelog, the <a href="facts.html">company facts page</a> and the <a href="about.html">about page</a> in English, so that anyone can check what the business is and when it started.</p>
+        </li>
+        <li data-claim="changelog-static-build">
+          <time datetime="2026-09-16">16 September 2026</time>
+          <h3>Static site built</h3>
+          <p>Replaced the placeholder WordPress install with a hand-written static site.</p>
+        </li>
+        <li data-claim="changelog-wordpress-installed">
+          <time datetime="2026-08-05">5 August 2026</time>
+          <h3>WordPress installed on the domain</h3>
+          <p>A default WordPress install was set up on kuisytihar.com. It held only the sample content and was never published as the real site.</p>
+        </li>
+        <li data-claim="changelog-ssm-renewal">
+          <time datetime="2025-09-25">25 September 2025</time>
+          <h3>Business registration renewed</h3>
+          <p>The business registration with the Companies Commission of Malaysia (SSM) was renewed. The renewal receipt carries this date.</p>
+        </li>
+        <li data-claim="changelog-domain-registered">
+          <time datetime="2025-03-16">16 March 2025</time>
+          <h3>Domain registered</h3>
+          <p>The domain kuisytihar.com was registered. The website has no history before this date.</p>
+        </li>
+        <li data-claim="changelog-ssm-registered">
+          <time datetime="2024-01-02">2 January 2024</time>
+          <h3>Business registered with SSM</h3>
+          <p>Kuisytihar Digital Hub was registered with SSM under registration number 202403000557 (JM0997416-U).</p>
+        </li>
+        <li data-claim="changelog-business-start">
+          <time datetime="2023-12-30">30 December 2023</time>
+          <h3>Business operations started</h3>
+          <p>Kuisytihar Digital Hub started trading. This is the earliest date in this record.</p>
+        </li>
+      </ol>
+    </section>
+    <section data-section="corrections" data-layout="split">
+      <div>
+        <h2>Tell KDH if an entry is wrong</h2>
+      </div>
+      <div class="prose">
+        <p>If a date or a description on this page is wrong, email <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>. The <a href="facts.html">company facts page</a> lists the registration details in one table, and the <a href="about.html">about page</a> explains who runs KDH.</p>
+      </div>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <a class="wordmark footer-mark" href="index.html">KUISYTIHAR<span>.</span></a>
-    <p>Paid lead generation, Threads management dan growth audit untuk SME Malaysia.</p>
-    <div class="footer-links">
-      <a href="index.html#servis">Servis</a>
-      <a href="index.html#proses">Proses</a>
-      <a href="index.html#kerja">Kerja</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="about.html">About</a>
-      <a href="facts.html">Facts</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="consulting.html">Consulting</a>
-    </div>
-  </footer>
+  {{> footer }}
 </body>
 </html>

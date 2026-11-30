@@ -40,6 +40,13 @@
 # are the rows of the facts page on main, with the Source_Records the about
 # page already uses, plus business-nature.yaml and facts-page.yaml, which
 # cite that old page. Unconfirmed until task 17.3.
+#
+# The changelog-* entries, at the end, are the dated entries on
+# changelog.html (task 16.4), one per list item, each hashed as the whole
+# item (date, heading and description). The 8 to 27 October 2026 entries
+# cite the commits on main in claims/sources/changelog-YYYY-MM-DD.yaml; the
+# older ones reuse the Source_Records of the facts and about pages.
+# Unconfirmed until task 17.3.
 
 claims:
   - id: facts-ssm-certificate
@@ -380,4 +387,69 @@ claims:
     page: facts
     text_hash: "d18e7255b621"
     source_record: claims/sources/facts-page.yaml
+    confirmed: ""
+  - id: changelog-portfolio-page
+    page: changelog
+    text_hash: "536afee8a2a9"
+    source_record: claims/sources/changelog-2026-10-27.yaml
+    confirmed: ""
+  - id: changelog-book-short-link
+    page: changelog
+    text_hash: "9ec9dd3f78cd"
+    source_record: claims/sources/changelog-2026-10-18.yaml
+    confirmed: ""
+  - id: changelog-review-session-page
+    page: changelog
+    text_hash: "275ba18c2ba1"
+    source_record: claims/sources/changelog-2026-10-18.yaml
+    confirmed: ""
+  - id: changelog-online-booking
+    page: changelog
+    text_hash: "6db0045a7b1b"
+    source_record: claims/sources/changelog-2026-10-18.yaml
+    confirmed: ""
+  - id: changelog-business-email
+    page: changelog
+    text_hash: "2033970e4389"
+    source_record: claims/sources/changelog-2026-10-16.yaml
+    confirmed: ""
+  - id: changelog-privacy-policy
+    page: changelog
+    text_hash: "cb41609a3002"
+    source_record: claims/sources/changelog-2026-10-13.yaml
+    confirmed: ""
+  - id: changelog-verification-pages
+    page: changelog
+    text_hash: "297abc5ad77a"
+    source_record: claims/sources/changelog-2026-10-08.yaml
+    confirmed: ""
+  - id: changelog-static-build
+    page: changelog
+    text_hash: "b695c184d20e"
+    source_record: claims/sources/static-build.yaml
+    confirmed: ""
+  - id: changelog-wordpress-installed
+    page: changelog
+    text_hash: "23ffa34d96fe"
+    source_record: claims/sources/wordpress-install.yaml
+    confirmed: ""
+  - id: changelog-ssm-renewal
+    page: changelog
+    text_hash: "78c0b0afee71"
+    source_record: claims/sources/ssm-renewal-receipt.yaml
+    confirmed: ""
+  - id: changelog-domain-registered
+    page: changelog
+    text_hash: "b2fe3ffa6261"
+    source_record: claims/sources/domain-registration.yaml
+    confirmed: ""
+  - id: changelog-ssm-registered
+    page: changelog
+    text_hash: "b7a257dcab2f"
+    source_record: claims/sources/business-registration-date.yaml
+    confirmed: ""
+  - id: changelog-business-start
+    page: changelog
+    text_hash: "75fc85bcb8f9"
+    source_record: claims/sources/business-start.yaml
     confirmed: ""

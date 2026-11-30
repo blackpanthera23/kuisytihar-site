@@ -6,6 +6,7 @@
 claim_ids:
   - about-business-start
   - facts-business-start
+  - changelog-business-start
 document: >-
   about.html on main at b2ec0dd (the lede and the JSON-LD foundingDate) and
   facts.html on main at b2ec0dd (line 118 and the JSON-LD foundingDate),
@@ -19,3 +20,5 @@ note: >-
   claims/facts.yaml. Not yet confirmed by Akmal in this rebuild; he confirms
   or rejects it at task 17.3. The about page's JSON-LD foundingDate in
   site.manifest.js uses this date, so a rejection removes it there too.
+  changelog-business-start (task 16.4) carries over the 30 December 2023
+  entry of changelog.html on main at b2ec0dd, which gives the same date.

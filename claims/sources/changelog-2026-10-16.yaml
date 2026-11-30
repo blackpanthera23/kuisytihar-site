@@ -1,0 +1,24 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+# One record per changelog date (task 16.4).
+claim_ids:
+  - changelog-business-email
+document: >-
+  Four commits on main dated 2026-10-16: 233b4d1 "CTA: guna emel bisnes
+  akmal@kuisytihar.com, bukan Gmail peribadi" (the business email on every
+  page), 7e703a3 "OG: tambah og-image 1200x630 (kertas + wordmark + tagline)
+  di semua page" (the share image), 738d151 (the two still photographs on the
+  home page, img/plate-*.webp) and 39fe74b "Changelog 16 Okt: emel bisnes,
+  share image, dua foto (dilabel AI)"; and the entry with this date in
+  changelog.html on main at b2ec0dd, which states that both photographs are
+  AI-generated with no people and no text
+date: "2026-10-16"
+confirmed_by: ""
+note: >-
+  Task 16.4 rewords the entry without the old personal email provider and
+  without the name of the image tool. The commit dates are 09:15 to 09:21
+  UTC, the same day in Malaysia time, and match the changelog date. Not yet
+  confirmed by Akmal in this rebuild; confirmation is task 17.3.

@@ -1,0 +1,19 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+# One record per changelog date (task 16.4).
+claim_ids:
+  - changelog-privacy-policy
+document: >-
+  Commit 170c5fa on main, dated 2026-10-13, subject "Publish privacy policy
+  at /privacy.html for Meta app review", which added privacy.html; and the
+  entry with this date in changelog.html on main at b2ec0dd
+date: "2026-10-13"
+confirmed_by: ""
+note: >-
+  Task 16.4 rewords the entry in plain English. The list of what the policy
+  covers follows the entry on main and Requirement 12.2. The commit date and
+  the changelog date are the same day. Not yet confirmed by Akmal in this
+  rebuild; confirmation is task 17.3.

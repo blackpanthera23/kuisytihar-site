@@ -6,6 +6,7 @@
 
 claim_ids:
   - facts-static-build
+  - changelog-static-build
 document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which list the static build date as a current source
 date: "2026-09-16"
 confirmed_by: ""
@@ -14,4 +15,7 @@ note: >-
   Neither file names the primary record behind this date. The first commit
   in this repository is dated 8 October 2026, so the git history does not
   support it on its own. Akmal names the record, by a neutral label, when
-  confirming.
+  confirming. changelog-static-build (task 16.4) uses this date; its
+  description, that the static site replaced the placeholder WordPress
+  install, comes only from the 16 September 2026 entry of changelog.html on
+  main at b2ec0dd.

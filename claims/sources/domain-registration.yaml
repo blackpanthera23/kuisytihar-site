@@ -6,6 +6,7 @@
 
 claim_ids:
   - facts-domain-registered
+  - changelog-domain-registered
 document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which cite the domain registrar record
 date: "2025-03-16"
 confirmed_by: ""
@@ -13,3 +14,6 @@ note: >-
   Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
   The date is the registration date as both files state it (16 March 2025).
   The registrar account and its record stay outside the repository.
+  changelog-domain-registered (task 16.4) uses this date; its statement that
+  the website has no history before it comes from the 16 March 2025 entry of
+  changelog.html on main at b2ec0dd, without that entry's DNS provider.

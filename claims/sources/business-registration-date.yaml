@@ -6,6 +6,7 @@
 claim_ids:
   - about-registered
   - facts-registered
+  - changelog-ssm-registered
 document: >-
   about.html on main at b2ec0dd (the lede) and facts.html on main at b2ec0dd
   (line 122), which state the day the business was registered with the
@@ -19,4 +20,6 @@ note: >-
   or rejects it at task 17.3. claims/sources/ssm-certificate.yaml keeps an
   empty date because README.md and CLAUDE.md do not give the certificate
   date; if Akmal confirms this date from the certificate, he can fill that
-  field with it too.
+  field with it too. changelog-ssm-registered (task 16.4) carries over the
+  2 January 2024 entry of changelog.html on main at b2ec0dd, which gives the
+  same date, without the year of the Act it named.

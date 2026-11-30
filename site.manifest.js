@@ -124,6 +124,27 @@ const FACTS_JSONLD = Object.freeze({
   }),
 });
 
+// Changelog JSON-LD (task 16.4): the WebPage and Organization types the page
+// had on `main`, holding only values the meta audit can source
+// (Requirements 9.8, 9.9). datePublished is the `date` of
+// claims/sources/changelog-2026-10-08.yaml (commit 1ef9d99, which first added
+// the page), unconfirmed until task 17.3. Left out: the page name and
+// description and the publisher name, which no fact in claims/facts.yaml
+// backs, and dateModified. main's dateModified (2026-10-18) is older than
+// main's last change to the page (b2ec0dd, 2026-10-27), and the rebuilt
+// page's own date is its release date, which task 28.1 sets.
+const CHANGELOG_JSONLD = Object.freeze({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `${SITE_ORIGIN}/changelog.html`,
+  inLanguage: 'en',
+  datePublished: '2026-10-08',
+  publisher: Object.freeze({
+    '@type': 'Organization',
+    url: `${SITE_ORIGIN}/`,
+  }),
+});
+
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
 // They stay out of the sitemap (Requirement 9.5).
 export const NOINDEX_PAGES = Object.freeze([
@@ -168,9 +189,9 @@ function record(fields) {
 //
 // jsonld: rendered by partials/head-meta.html. The home record carries
 // HOME_JSONLD (task 15.1), the consulting record CONSULTING_JSONLD (task
-// 15.2), the about record ABOUT_JSONLD (task 16.2) and the facts record
-// FACTS_JSONLD (task 16.3). changelog keeps its JSON-LD in the page source
-// until task 16.4 rebuilds it, so its record is null.
+// 15.2), the about record ABOUT_JSONLD (task 16.2), the facts record
+// FACTS_JSONLD (task 16.3) and the changelog record CHANGELOG_JSONLD (task
+// 16.4).
 export const pages = Object.freeze([
   record({
     id: 'home',
@@ -275,9 +296,10 @@ export const pages = Object.freeze([
     lang: 'en',
     group: 'verification',
     navLabel: 'Changelog',
-    title: 'Changelog | Kuisytihar Digital Hub',
+    title: 'Changelog: what changed and when | Kuisytihar Digital Hub',
     description:
-      'Dated changes to the Kuisytihar Digital Hub website, newest first, starting with the domain registration on 16 March 2025.',
+      'Dated changes to the Kuisytihar Digital Hub website, newest first, with the key dates of the business behind it: start, SSM registration and renewal.',
+    jsonld: CHANGELOG_JSONLD,
     inHeaderNav: false,
     inFooter: true,
     indexable: true,
