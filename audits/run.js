@@ -9,6 +9,13 @@
 //
 //   npm run audit              run every audit
 //   npm run audit -- <name>    run one audit by file name, e.g. sitemap
+//   npm run audit -- verification --release-date 2026-12-01
+//                              pass a value flag (VALUE_FLAGS) to the audits
+//
+// Value flags (VALUE_FLAGS) take the next argument or "=value" and reach every
+// audit as context.flags, e.g. { 'release-date': '2026-12-01' }. A value flag
+// without a value is an error (exit 2). Any other argument starting with "-"
+// is ignored.
 //
 // Exit codes:
 //   0  no violations
@@ -26,6 +33,7 @@
 //   context.siteOrigin   SITE_ORIGIN
 //   context.frozenPages  the outPaths of pages with frozen: true
 //   context.files        a Set of every file in dist/, as posix paths
+//   context.flags        the value flags given on the command line
 //   violation            { page, element, value, message }
 //   exempt               pages the audit deliberately skipped (strings or
 //                        { page, reason } objects)
@@ -44,6 +52,42 @@ import { pages as manifestPages, SITE_ORIGIN } from '../site.manifest.js';
 import { listFiles } from './lib/resolve.js';
 
 const EXIT = { OK: 0, VIOLATIONS: 1, ERROR: 2 };
+
+// Flags that take a value.
+export const VALUE_FLAGS = Object.freeze(['release-date']);
+
+// Splits argv into audit names, value flags and errors:
+// { names: [], flags: { name: value }, errors: [] }.
+export function parseArgs(argv = []) {
+  const names = [];
+  const flags = {};
+  const errors = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = String(argv[i]);
+    if (!arg.startsWith('-')) {
+      names.push(arg);
+      continue;
+    }
+    const match = /^--([^=]+)(?:=(.*))?$/.exec(arg);
+    if (!match || !VALUE_FLAGS.includes(match[1])) continue;
+    let value = match[2];
+    if (value === undefined) {
+      const next = argv[i + 1];
+      if (next === undefined || String(next).startsWith('-')) {
+        errors.push(`--${match[1]} needs a value`);
+        continue;
+      }
+      value = String(next);
+      i += 1;
+    }
+    if (value === '') {
+      errors.push(`--${match[1]} needs a value`);
+      continue;
+    }
+    flags[match[1]] = value;
+  }
+  return { names, flags, errors };
+}
 
 // Audit file names (without .js) directly in auditsDir, sorted, excluding the
 // runner, tests and config modules.
@@ -86,7 +130,11 @@ export async function main(argv = process.argv.slice(2), options = {}) {
   const log = options.log ?? console.log;
   const errorLog = options.error ?? console.error;
 
-  const requested = argv.filter((arg) => !arg.startsWith('-'));
+  const { names: requested, flags, errors: argErrors } = parseArgs(argv);
+  if (argErrors.length > 0) {
+    for (const message of argErrors) errorLog(`audit: ${message}.`);
+    return EXIT.ERROR;
+  }
 
   let available;
   try {
@@ -124,7 +172,7 @@ export async function main(argv = process.argv.slice(2), options = {}) {
   } catch {
     files = new Set();
   }
-  const context = { distDir, pages, siteOrigin, frozenPages, files };
+  const context = { distDir, pages, siteOrigin, frozenPages, files, flags };
 
   let totalViolations = 0;
   let crashed = false;

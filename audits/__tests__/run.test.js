@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
-import { discoverAuditNames, main } from '../run.js';
+import { discoverAuditNames, main, parseArgs } from '../run.js';
 
 // A passing audit returns no violations; a failing one returns a single
 // violation; a crashing one throws; a bad one returns the wrong shape.
@@ -16,6 +16,9 @@ const AUDITS = {
   boom: 'export function run() { throw new Error("kaboom"); }\n',
   bad: 'export function run() { return { nope: true }; }\n',
   norun: 'export const notRun = true;\n',
+  // Reports the release-date flag it receives in context.flags, if any.
+  flags:
+    'export function run(c) { const d = c.flags && c.flags["release-date"]; return { violations: d ? [{ page: "changelog.html", element: "flag", value: d, message: "seen" }] : [], exempt: [] }; }\n',
   // A subdirectory module and a test file must be ignored by discovery.
 };
 
@@ -121,5 +124,46 @@ describe('main exit codes', () => {
     const code = await main([], { auditsDir: dir, distDir: dir, pages: frozen, ...io });
     expect(code).toBe(0);
     expect(io.lines.join('\n')).toMatch(/Exempt: frozen pages[\s\S]*start-here\.html/);
+  });
+});
+
+describe('value flags (task 12.4)', () => {
+  let dir;
+  afterEach(() => {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+    dir = undefined;
+  });
+
+  const run = (argv) => {
+    const io = silent();
+    return main(argv, { auditsDir: dir, distDir: dir, pages: [], ...io }).then((code) => ({ code, output: io.lines.join('\n') }));
+  };
+
+  test('parseArgs separates audit names from --release-date in both spellings and ignores other flags', () => {
+    expect(parseArgs(['verification', '--release-date', '2026-12-01'])).toEqual({
+      names: ['verification'],
+      flags: { 'release-date': '2026-12-01' },
+      errors: [],
+    });
+    expect(parseArgs(['--release-date=2026-12-01', '--verbose', 'meta']).flags).toEqual({ 'release-date': '2026-12-01' });
+    expect(parseArgs(['--verbose', 'meta']).names).toEqual(['meta']);
+    expect(parseArgs(['--release-date']).errors).toEqual(['--release-date needs a value']);
+    expect(parseArgs(['--release-date', '--verbose']).errors).toEqual(['--release-date needs a value']);
+  });
+
+  test('main passes the flag value to the audit and does not treat it as an audit name', async () => {
+    dir = makeAuditsDir(['flags']);
+    const on = await run(['flags', '--release-date', '2026-12-01']);
+    expect(on.code).toBe(1);
+    expect(on.output).toMatch(/FAIL {2}changelog\.html flag "2026-12-01" {2}seen/);
+    const off = await run(['flags']);
+    expect(off.code).toBe(0);
+  });
+
+  test('main exits 2 when a value flag has no value', async () => {
+    dir = makeAuditsDir(['flags']);
+    const { code, output } = await run(['flags', '--release-date']);
+    expect(code).toBe(2);
+    expect(output).toMatch(/--release-date needs a value/);
   });
 });
