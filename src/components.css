@@ -315,6 +315,25 @@
     border-block: var(--hairline) solid var(--color-rule);
   }
 
+  /* Labelled facts on the portfolio page (task 16.1): each dt is a small label. */
+  :is(.portfolio-entry__facts, .portfolio-guide) dt {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  :is(.portfolio-entry__facts, .portfolio-guide) dd + dt {
+    margin-block-start: var(--space-3);
+  }
+
+  /* Inline SVG diagram (task 16.1): strokes and text use currentColor. */
+  .portfolio-entry__diagram svg {
+    inline-size: 100%;
+    max-inline-size: 36ch;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
   /* Steps: how a call proceeds, with the list's own numbers. */
   .steps {
     display: grid;

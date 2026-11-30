@@ -142,9 +142,10 @@ export const pages = Object.freeze([
     lang: 'ms',
     group: 'core',
     navLabel: 'Portfolio',
-    title: 'Contoh kerja sebenar | Kuisytihar Digital Hub',
+    title: 'Contoh kerja iklan Meta | Kuisytihar Digital Hub',
     description:
-      'Sistem dan kerja sebenar Kuisytihar Digital Hub: masalah asal, apa yang saya buat dan logik setiap keputusan. Tiada nama klien atau angka tanpa kebenaran.',
+      'Kerja iklan Meta yang saya jalankan untuk bisnes sebenar: masalah asal, kerja saya dan logik setiap keputusan. Tanpa nama pelanggan atau angka keputusan.',
+    // No JSON-LD: portfolio.html on main had none (task 16.1).
     inHeaderNav: true,
     inFooter: true,
     indexable: true,

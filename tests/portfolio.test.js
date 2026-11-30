@@ -1,11 +1,14 @@
 // Portfolio rendering (task 13.1): content data -> build/portfolio.js ->
 // partials/portfolio-entries.html, rendered through the real page context
 // and partials into a fixture page. Brand-like names here are made up.
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { parseHTML } from 'linkedom';
 import { pages } from '../site.manifest.js';
 import { loadPartials, pageContext, renderPage } from '../build/partials.js';
-import { adAccountTotal, loadPortfolio, portfolioContext, RESULT_ROW_CLASS } from '../build/portfolio.js';
+import { adAccountTotal, loadDiagram, loadPortfolio, portfolioContext, RESULT_ROW_CLASS } from '../build/portfolio.js';
 
 const FIXTURE = `<!doctype html>
 <html lang="{{page.lang}}">
@@ -112,6 +115,47 @@ describe('portfolio rendering', () => {
     expect(() => portfolioContext(data([noWindow]))).toThrow(/entry order 1: result figure needs window/);
     expect(() => portfolioContext(data([entry(1), entry(1)]))).toThrow(/order is used twice/);
     expect(() => portfolioContext(data([entry(1)], { orderNote: '' }))).toThrow(/orderNote/);
+  });
+
+  test('an SVG artifact under content/diagrams/ is inlined in a figure, with no img', () => {
+    const document = render(data([entry(1, { artifact: 'content/diagrams/portfolio-1.svg' }), entry(2)]));
+    const [withDiagram, without] = document.querySelectorAll('[data-portfolio-entry]');
+    const svg = withDiagram.querySelector('figure.portfolio-entry__diagram > svg');
+    expect(svg.getAttribute('role')).toBe('img');
+    expect(svg.getAttribute('aria-label').trim()).not.toBe('');
+    expect(withDiagram.querySelector('img')).toBeNull();
+    expect(without.querySelector('figure, img, svg')).toBeNull();
+  });
+
+  test('each entry and the order sentence carry a claim id', () => {
+    const document = render(data([entry(2), entry(1)]));
+    const ids = [...document.querySelectorAll('[data-portfolio-entry]')].map((node) => node.getAttribute('data-claim'));
+    expect(ids).toEqual(['portfolio-entry-1', 'portfolio-entry-2']);
+    expect(document.querySelector('[data-portfolio-order]').getAttribute('data-claim')).toBe('portfolio-order');
+  });
+
+  test('a diagram that breaks the rules fails the build, naming the entry', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kdh-diagram-'));
+    const write = (name, markup) => {
+      mkdirSync(join(dir, 'content/diagrams'), { recursive: true });
+      writeFileSync(join(dir, 'content/diagrams', name), markup);
+      return `content/diagrams/${name}`;
+    };
+    const ok = '<svg viewBox="0 0 10 10" role="img" aria-label="Rajah"><rect stroke="currentColor"/></svg>';
+    expect(loadDiagram(write('ok.svg', ok), 'entry order 1', dir)).toBe(ok);
+    const bad = [
+      ['hex.svg', '<svg role="img" aria-label="Rajah"><rect stroke="#ff0000"/></svg>', /hex colour/],
+      ['style.svg', '<svg role="img" aria-label="Rajah"><rect style="fill:red"/></svg>', /style attribute/],
+      ['norole.svg', '<svg aria-label="Rajah"><rect/></svg>', /role="img"/],
+      ['nolabel.svg', '<svg role="img" aria-label=" "><rect/></svg>', /aria-label/],
+      ['id.svg', '<svg role="img" aria-label="Rajah"><rect id="a"/></svg>', /an id/],
+    ];
+    for (const [name, markup, message] of bad) {
+      expect(() => loadDiagram(write(name, markup), 'entry order 3', dir)).toThrow(message);
+    }
+    expect(() => loadDiagram('content/diagrams/missing.svg', 'entry order 4', dir)).toThrow(/entry order 4: diagram .* cannot be read/);
+    expect(() => loadDiagram('img/plate.svg', 'entry order 5', dir)).toThrow(/entry order 5: diagram path/);
+    rmSync(dir, { recursive: true, force: true });
   });
 
   test('content/portfolio.yaml renders as anonymized entries with no tables', () => {

@@ -1,0 +1,32 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - portfolio-heading
+  - portfolio-intro
+  - portfolio-order
+  - portfolio-entry-1
+  - portfolio-entry-2
+  - portfolio-entry-3
+  - portfolio-entry-4
+  - portfolio-entry-5
+  - portfolio-entry-6
+  - portfolio-entry-7
+  - portfolio-entry-8
+  - portfolio-entry-9
+document: >-
+  content/portfolio.yaml and content/diagrams/ on branch site-revamp (task
+  16.1), which restate the nine projects, their order and the flows shown on
+  portfolio.html on main at b2ec0dd. That page cites the Meta Ads accounts
+  KDH ran, named here only as the private ad account records.
+date: ""
+confirmed_by: ""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  Every entry is an Anonymized_Entry with hasPermissionRecord false and is
+  still marked draft. The order claim says the list runs by ad spend per
+  client, largest first, as on the old page. The intro claim says no client
+  has given written permission, so no Permission_Record exists. The 90-day
+  window in entry 4 comes from the old page's wording for that project.

@@ -16,16 +16,37 @@
 //     window; one missing any of them fails the build
 //   - gains and losses get the same class; only data-direction and the text
 //     label differ, so losses are shown with the same prominence
+//   - an artifact path under content/diagrams/ ending in .svg is a diagram of
+//     the real system (task 16.1): its markup is read and passed as `diagram`,
+//     so the partial inlines it instead of rendering an <img>. The file must be
+//     one <svg> with role="img" and a non-empty aria-label, colour only through
+//     currentColor or CSS custom properties (no hex literal, no style
+//     attribute), and no script, event handler, link or id
 //
 // Problems in the data throw, so a bad entry fails the build with a message
 // that names the entry. The portfolio audit (audits/portfolio.js) checks the
 // same file independently.
 
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 
 export const PORTFOLIO_FILE = fileURLToPath(new URL('../content/portfolio.yaml', import.meta.url));
+
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+// Artifact paths that are inline SVG diagrams.
+export const DIAGRAM_PATH = /^content\/diagrams\/[a-z0-9-]+\.svg$/;
+
+// What a diagram file may not hold, with the reason the build gives.
+const DIAGRAM_FORBIDDEN = Object.freeze([
+  [/#[0-9a-f]{3,8}\b/i, 'a hex colour; use currentColor or a CSS custom property'],
+  [/\sstyle\s*=/i, 'a style attribute; style it from src/components.css'],
+  [/<script|\son[a-z]+\s*=/i, 'a script or an event handler'],
+  [/\s(?:xlink:)?href\s*=/i, 'a link'],
+  [/\sid\s*=/i, 'an id, which could repeat on the page'],
+]);
 
 export const DIRECTION_LABELS = Object.freeze({ gain: 'Untung', loss: 'Rugi' });
 
@@ -78,6 +99,26 @@ function figureRow(figure, where) {
   };
 }
 
+// The markup of one inline SVG diagram, checked; throws naming the entry.
+export function loadDiagram(path, where, root = REPO_ROOT) {
+  if (!DIAGRAM_PATH.test(path)) fail(where, `diagram path must match ${DIAGRAM_PATH}`);
+  let markup;
+  try {
+    markup = readFileSync(join(root, path), 'utf8').trim();
+  } catch {
+    fail(where, `diagram ${path} cannot be read`);
+  }
+  if (!markup.startsWith('<svg') || !markup.endsWith('</svg>') || markup.indexOf('<svg', 1) !== -1) {
+    fail(where, `diagram ${path} must be one <svg> element`);
+  }
+  if (!/^<svg[^>]*\srole="img"/.test(markup)) fail(where, `diagram ${path} needs role="img" on the <svg>`);
+  if (!/^<svg[^>]*\saria-label="[^"]*\S[^"]*"/.test(markup)) fail(where, `diagram ${path} needs a non-empty aria-label on the <svg>`);
+  for (const [pattern, reason] of DIAGRAM_FORBIDDEN) {
+    if (pattern.test(markup)) fail(where, `diagram ${path} holds ${reason}`);
+  }
+  return markup;
+}
+
 function entryContext(entry) {
   const where = `entry order ${entry?.order}`;
   if (!Number.isInteger(entry?.order) || entry.order < 1) fail(where, 'order must be a positive integer');
@@ -94,13 +135,16 @@ function entryContext(entry) {
   const permitted = entry.hasPermissionRecord === true;
   const figures = Array.isArray(entry.resultFigures) ? entry.resultFigures : [];
   const rows = permitted ? figures.map((figure) => figureRow(figure, where)) : [];
+  const artifact = entry.artifact ? text(entry.artifact) : null;
+  const isDiagram = artifact !== null && artifact.startsWith('content/diagrams/');
   return {
     order: entry.order,
     category: text(entry.category),
     context: text(entry.context),
     work: text(entry.work),
     decisionLogic: text(entry.decision_logic),
-    artifact: entry.artifact ? text(entry.artifact) : null,
+    artifact,
+    diagram: isDiagram ? loadDiagram(artifact, where) : null,
     adAccountCount: count ?? null,
     anonymized: !permitted,
     hasRows: rows.length > 0,

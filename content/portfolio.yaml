@@ -29,7 +29,12 @@
 #   work                 the work performed
 #   decision_logic       the decision logic applied
 #   artifact             path to a redacted screenshot or diagram, or null
-#                        until one exists (Requirement 10.2)
+#                        until one exists (Requirement 10.2). A path under
+#                        content/diagrams/ is an SVG diagram that the page
+#                        inlines (task 16.1). It draws only the flow the
+#                        entry text and the previous page state, with labels
+#                        taken from the entry. Entries whose text states no
+#                        flow keep null.
 #   adAccountCount       ad accounts run for this entry, or null when not
 #                        known; the page's one count is the sum of the
 #                        non-null values (Requirement 10.9)
@@ -63,7 +68,7 @@ entries:
       Setiap kempen dinamakan ikut format tetap, iaitu tarikh, produk dan
       strategi. Jadi setiap ujian boleh dikesan semula berbulan kemudian.
       Kreatif yang menang saya besarkan bajetnya secara berperingkat.
-    artifact: null
+    artifact: content/diagrams/portfolio-1.svg
     adAccountCount: 2
     hasPermissionRecord: false
     resultFigures: []
@@ -84,7 +89,7 @@ entries:
       Dalam setiap pelancaran, saya uji bajet di peringkat ad set (ABO) lawan
       bajet di peringkat kempen (CBO). Objektif bertukar antara jualan dan
       engagement ikut saiz audiens remarketing.
-    artifact: null
+    artifact: content/diagrams/portfolio-2.svg
     adAccountCount: 6
     hasPermissionRecord: false
     resultFigures: []
@@ -122,7 +127,7 @@ entries:
       Objektif bertukar antara conversion dan engagement ikut sejauh mana
       audiens sudah kenal acara itu. Kreatif jualan yang menang mendapat bajet
       lebih.
-    artifact: null
+    artifact: content/diagrams/portfolio-4.svg
     adAccountCount: 1
     hasPermissionRecord: false
     resultFigures: []
@@ -138,10 +143,9 @@ entries:
       dengan bajet diurus di peringkat kempen. Kreatif yang sama berjalan di
       Facebook dan Instagram.
     decision_logic: >-
-      Tiada jualan terus, jadi ukuran utama ialah lead dan mesej masuk, bukan
-      pulangan atas belanja iklan (ROAS). Bajet saya naikkan berperingkat
-      pada sudut engagement yang menang.
-    artifact: null
+      Tiada jualan terus, jadi ukuran utama ialah lead dan mesej yang masuk.
+      Bajet saya naikkan berperingkat pada sudut engagement yang menang.
+    artifact: content/diagrams/portfolio-5.svg
     adAccountCount: 3
     hasPermissionRecord: false
     resultFigures: []
@@ -175,7 +179,7 @@ entries:
     decision_logic: >-
       Saya ikut kitaran uji, baca, hentikan atau besarkan, pada bajet kecil,
       sebelum pelanggan menambah bajet.
-    artifact: null
+    artifact: content/diagrams/portfolio-7.svg
     adAccountCount: 3
     hasPermissionRecord: false
     resultFigures: []

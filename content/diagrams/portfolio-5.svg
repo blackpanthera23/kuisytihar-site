@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="portfolio-diagram" viewBox="0 0 320 206" role="img" aria-label="Rajah kempen: kempen engagement dengan kreatif yang sama di Facebook dan Instagram membawa orang ke senarai WhatsApp.">
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="60" y="12" width="200" height="40" rx="4"/>
+    <rect x="12" y="84" width="144" height="40" rx="4"/>
+    <rect x="164" y="84" width="144" height="40" rx="4"/>
+    <rect x="60" y="154" width="200" height="40" rx="4"/>
+    <path d="M160 52v10M84 62h152M84 62v20M79 76l5 6 5-6M236 62v20M231 76l5 6 5-6"/>
+    <path d="M84 124v10M236 124v10M84 134h152M160 134v18M155 146l5 6 5-6"/>
+  </g>
+  <g fill="currentColor" font-size="14" text-anchor="middle" dominant-baseline="central">
+    <text x="160" y="32">Kempen engagement</text>
+    <text x="84" y="104">Facebook</text>
+    <text x="236" y="104">Instagram</text>
+    <text x="160" y="174">Senarai WhatsApp</text>
+  </g>
+</svg>

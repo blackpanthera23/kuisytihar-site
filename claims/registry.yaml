@@ -26,7 +26,11 @@
 # The home-* entries are the Claims on index.html (task 15.1). Each hash is of
 # the whole data-claim element's visible text. They are unconfirmed for the
 # same reason until task 17.3. The consulting-* entries are the Claims on
-# consulting.html (task 15.2), hashed and unconfirmed the same way.
+# consulting.html (task 15.2), hashed and unconfirmed the same way. The
+# portfolio-* entries are the Claims on portfolio.html (task 16.1): the
+# heading, the intro, the order sentence and one per Portfolio_Entry, whose
+# text comes from content/portfolio.yaml. Editing an entry there changes its
+# hash, so update the entry here in the same commit.
 
 claims:
   - id: facts-ssm-certificate
@@ -172,4 +176,64 @@ claims:
     page: consulting
     text_hash: "72e911f3ccfd"
     source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: portfolio-heading
+    page: portfolio
+    text_hash: "f7812883dc34"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-intro
+    page: portfolio
+    text_hash: "8a9f5fe78bcc"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-order
+    page: portfolio
+    text_hash: "b33bacbd8c70"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-1
+    page: portfolio
+    text_hash: "4398ec59e659"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-2
+    page: portfolio
+    text_hash: "fea2c675aeee"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-3
+    page: portfolio
+    text_hash: "b535ad74bfe8"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-4
+    page: portfolio
+    text_hash: "21a67de209d6"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-5
+    page: portfolio
+    text_hash: "9034453b4a7e"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-6
+    page: portfolio
+    text_hash: "13799ce1fbbe"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-7
+    page: portfolio
+    text_hash: "0d1719f33b30"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-8
+    page: portfolio
+    text_hash: "5c7cef9ddcc8"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-9
+    page: portfolio
+    text_hash: "859bc021b071"
+    source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
