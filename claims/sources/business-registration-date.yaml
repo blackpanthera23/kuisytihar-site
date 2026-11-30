@@ -5,10 +5,11 @@
 # Public repository: the private document is named by a neutral label only.
 claim_ids:
   - about-registered
+  - facts-registered
 document: >-
-  about.html on main at b2ec0dd (the lede), which states the day the
-  business was registered with the Companies Commission of Malaysia. That
-  page names no record; the underlying document is taken to be the SSM
+  about.html on main at b2ec0dd (the lede) and facts.html on main at b2ec0dd
+  (line 122), which state the day the business was registered with the
+  Companies Commission of Malaysia. Neither page names a record; the underlying document is taken to be the SSM
   business registration certificate, named here by that neutral label
 date: "2024-01-02"
 confirmed_by: ""

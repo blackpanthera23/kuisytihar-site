@@ -5,9 +5,11 @@
 # Public repository: the private document is named by a neutral label only.
 claim_ids:
   - about-business-start
+  - facts-business-start
 document: >-
-  about.html on main at b2ec0dd (the lede and the JSON-LD foundingDate),
-  which states the day business operations started. That page names no
+  about.html on main at b2ec0dd (the lede and the JSON-LD foundingDate) and
+  facts.html on main at b2ec0dd (line 118 and the JSON-LD foundingDate),
+  which state the day business operations started. Neither page names a
   record; the underlying document is taken to be the SSM business
   registration certificate, named here by that neutral label
 date: "2023-12-30"

@@ -11,6 +11,10 @@ claim_ids:
   - about-not-claimed
   - about-portfolio-anonymized
   - about-corrections
+  - facts-solo
+  - facts-services
+  - facts-no-results
+  - facts-no-certifications
 document: >-
   CLAUDE.md on site-revamp since bfa46f8 (line 30, "The business"), which
   states that Akmal runs KDH alone, names its three services and says he is
@@ -25,7 +29,10 @@ document: >-
   no account manager sits between client and operator, says client claims
   would need permission and stored evidence, and offers dated corrections;
   content/portfolio.yaml at a9f8ce4, where every entry has
-  hasPermissionRecord false
+  hasPermissionRecord false; facts.html on main at b2ec0dd (lines 134, 166,
+  170 and 174), which says the owner is the single person who does the
+  work, names the three services and says the site claims no client
+  outcomes and no certifications
 date: ""
 confirmed_by: ""
 note: >-

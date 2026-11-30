@@ -1,211 +1,144 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{page.lang}}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kuisytihar Digital Hub Company Facts | Registration, Dates, Domain</title>
-  <meta name="description" content="Company facts for Kuisytihar Digital Hub: SSM registration 202403000557 (JM0997416-U), sole proprietorship in Kedah, business start 30 December 2023, domain registered 16 March 2025.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kuisytihar.com/facts.html">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="en_MY">
-  <meta property="og:url" content="https://kuisytihar.com/facts.html">
-  <meta property="og:title" content="Kuisytihar Digital Hub Company Facts">
-  <meta property="og:description" content="Registration number, entity type, start dates and domain details, listed plainly.">
-  <meta property="og:image" content="https://kuisytihar.com/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KUISYTIHAR. Diukur, bukan diagak. Lead gen untuk klinik dan dental.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://kuisytihar.com/og-image.jpg">
-  <meta name="theme-color" content="#f3eedf">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%23171912%22/><text x=%2214%22 y=%2244%22 font-size=%2238%22 fill=%22%23f3eedf%22>K</text></svg>">
-  <script type="module" src="/src/main.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Kuisytihar Digital Hub",
-    "alternateName": "KDH",
-    "url": "https://kuisytihar.com/",
-    "email": "akmal@kuisytihar.com",
-    "foundingDate": "2023-12-30",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "SSM Business Registration Number",
-      "value": "202403000557 (JM0997416-U)"
-    },
-    "legalName": "Kuisytihar Digital Hub",
-    "address": {
-      "@type": "PostalAddress",
-      "addressRegion": "Kedah",
-      "addressCountry": "MY"
-    },
-    "founder": {
-      "@type": "Person",
-      "name": "Muhammad Akmal Haziq bin Azhar"
-    },
-    "knowsAbout": [
-      "Paid lead generation",
-      "Threads account management",
-      "Growth audit and consultation"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "url": "https://kuisytihar.com/facts.html",
-    "name": "Kuisytihar Digital Hub Company Facts",
-    "datePublished": "2026-10-08",
-    "dateModified": "2026-10-08",
-    "inLanguage": "en"
-  }
-  </script>
+  {{> head-meta }}
+  <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Terus ke kandungan</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="index.html" aria-label="Kuisytihar, back to home">KUISYTIHAR<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-        <span>Menu</span>
-        <span class="menu-lines" aria-hidden="true"></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
-        <a href="index.html#servis">Servis</a>
-        <a href="index.html#proses">Proses</a>
-        <a href="index.html#kerja">Kerja</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="facts.html" aria-current="page">Facts</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="nav-cta" href="consulting.html">Tempah sesi 30 minit</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="doc-main">
-    <div class="section-head">
-      <span class="section-number">A2</span>
-      <p>COMPANY FACTS</p>
-    </div>
-
-    <h1 class="doc-title">Company facts.</h1>
-    <p class="doc-lede">Every value below comes from a document or a public record. Nothing here is estimated.</p>
-
-    <dl class="doc-facts">
-      <div class="doc-fact">
-        <dt>Business name</dt>
-        <dd>Kuisytihar Digital Hub</dd>
+  {{> header }}
+  <main id="main">
+    {{!--
+      Company facts page (task 16.3; Requirements 9.8, 11.1, 11.2, 11.3, 11.7,
+      11.8). English on purpose. One captioned table, th scope="col" column
+      headers and th scope="row" row headers, inside the .fact-table wrapper
+      (src/components.css), which scrolls on its own so the page never does.
+      Its JSON-LD is FACTS_JSONLD in site.manifest.js.
+      The five Requirement 11.2 facts sit in their own td, each holding exactly
+      the `value` from claims/facts.yaml: the register hashes the bare value
+      (task 12.1), and audits/verification.js (exact-fact, fact-form) checks
+      the text. Every other row is a fact from facts.html on `main`, with a
+      claim id of its own and the Source_Record the about page (task 16.2) or
+      an earlier task already uses, or a new Source_Record that cites the old
+      facts page (business-nature.yaml, facts-page.yaml). Every date and number
+      in <main> is in claims/facts.yaml or a Source_Record `date` field.
+      The website domain and the Business_Email rows are site constants, not
+      Claims. No Handlebars inside a data-claim element: the claim check
+      hashes the source and the build, so both must hold the same text.
+      The Primary_CTA is the header's a.header-cta[data-cta="primary"]
+      (partials/nav.html). This page adds no second CTA.
+    --}}
+    <section data-section="intro" data-layout="stack" data-first-view>
+      <h1>Kuisytihar Digital Hub company facts</h1>
+      <div class="prose">
+        <p>This page lists the registration details and key dates of Kuisytihar Digital Hub (KDH) and of this website in one table, so that a person or a crawler can check them.</p>
       </div>
-      <div class="doc-fact">
-        <dt>SSM registration</dt>
-        <dd>202403000557 (JM0997416-U)</dd>
+    </section>
+    <section data-section="facts" data-layout="stack">
+      <h2>Registration, dates and what the site claims</h2>
+      <div class="fact-table" tabindex="0" role="region" aria-label="Company facts table">
+        <table>
+          <caption>Company facts for Kuisytihar Digital Hub (KDH)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fact</th>
+              <th scope="col">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Business name</th>
+              <td data-claim="facts-business-name">Kuisytihar Digital Hub (KDH)</td>
+            </tr>
+            <tr>
+              <th scope="row">Entity type</th>
+              <td data-claim="facts-business-type">Sole proprietorship, registered with the Companies Commission of Malaysia (SSM)</td>
+            </tr>
+            <tr>
+              <th scope="row">SSM certificate</th>
+              <td data-claim="facts-ssm-certificate">202403000557 (JM0997416-U)</td>
+            </tr>
+            <tr>
+              <th scope="row">Registered nature of business</th>
+              <td data-claim="facts-business-nature">Advertising services</td>
+            </tr>
+            <tr>
+              <th scope="row">Registered state</th>
+              <td data-claim="facts-state">Kedah, Malaysia</td>
+            </tr>
+            <tr>
+              <th scope="row">Owner and operator</th>
+              <td data-claim="facts-owner">Muhammad Akmal Haziq bin Azhar</td>
+            </tr>
+            <tr>
+              <th scope="row">Staff</th>
+              <td data-claim="facts-solo">None. The owner does all the work himself.</td>
+            </tr>
+            <tr>
+              <th scope="row">Business operations started</th>
+              <td data-claim="facts-business-start">30 December 2023</td>
+            </tr>
+            <tr>
+              <th scope="row">Registered with SSM</th>
+              <td data-claim="facts-registered">2 January 2024</td>
+            </tr>
+            <tr>
+              <th scope="row">SSM renewal receipt</th>
+              <td data-claim="facts-ssm-renewal-receipt">25 September 2025</td>
+            </tr>
+            <tr>
+              <th scope="row">Website domain</th>
+              <td>kuisytihar.com</td>
+            </tr>
+            <tr>
+              <th scope="row">Domain registered</th>
+              <td data-claim="facts-domain-registered">16 March 2025</td>
+            </tr>
+            <tr>
+              <th scope="row">WordPress installed</th>
+              <td data-claim="facts-wordpress-installed">5 August 2026</td>
+            </tr>
+            <tr>
+              <th scope="row">Static build</th>
+              <td data-claim="facts-static-build">16 September 2026</td>
+            </tr>
+            <tr>
+              <th scope="row">Site stack</th>
+              <td data-claim="facts-site-stack">Hand-written HTML and CSS, bundled with Vite. No page builder, no tracking scripts and no third-party embeds.</td>
+            </tr>
+            <tr>
+              <th scope="row">Services</th>
+              <td data-claim="facts-services">Paid lead generation; Threads account management; growth audit and consultation</td>
+            </tr>
+            <tr>
+              <th scope="row">Business email</th>
+              <td><a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Review session</th>
+              <td data-claim="facts-review-session">Held on Google Meet. The <a href="consulting.html">review session page</a> explains it in Bahasa Melayu.</td>
+            </tr>
+            <tr>
+              <th scope="row">Client results published</th>
+              <td data-claim="facts-no-results">None. The site publishes no client lead counts, sales, conversion rates or return on ad spend.</td>
+            </tr>
+            <tr>
+              <th scope="row">Certifications claimed</th>
+              <td data-claim="facts-no-certifications">None. The site claims no certifications, awards or partner status.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="doc-fact">
-        <dt>Entity type</dt>
-        <dd>Sole proprietorship (pemilikan tunggal), registered under the Business Registration Act 1956</dd>
+    </section>
+    <section data-section="check" data-layout="split">
+      <div>
+        <h2>How to check these facts</h2>
       </div>
-      <div class="doc-fact">
-        <dt>Registered nature of business</dt>
-        <dd>Advertising services</dd>
+      <div class="prose">
+        <p data-claim="facts-how-to-verify">You can check the SSM certificate number against the business registration records of the Companies Commission of Malaysia, and the domain registration date against the public domain records for kuisytihar.com.</p>
+        <p>If a fact in this table is wrong, email <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>. The <a href="about.html">about page</a> explains who runs KDH, and the <a href="changelog.html">changelog</a> lists the dated changes to this site.</p>
       </div>
-      <div class="doc-fact">
-        <dt>Business operations started</dt>
-        <dd>30 December 2023</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Registered with SSM</dt>
-        <dd>2 January 2024</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Registration last renewed</dt>
-        <dd>25 September 2025</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Registered region</dt>
-        <dd>Kedah, Malaysia</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Operator and owner</dt>
-        <dd>Muhammad Akmal Haziq bin Azhar, the single person who does the work</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Business email</dt>
-        <dd><a href="mailto:akmal@kuisytihar.com">akmal@kuisytihar.com</a></dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Booking page</dt>
-        <dd><a href="https://kuisytihar.com/consulting">kuisytihar.com/consulting</a>, 30 minute appointments, Google Meet</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Website domain</dt>
-        <dd>kuisytihar.com</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Domain registered</dt>
-        <dd>16 March 2025</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Website first installed</dt>
-        <dd>5 August 2026, as a default WordPress installation</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Current static site built</dt>
-        <dd>16 September 2026</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Site stack</dt>
-        <dd>Hand-written HTML and CSS, bundled with Vite. No page builder, no tracking scripts, no third-party embeds.</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Services</dt>
-        <dd>Paid lead generation, Threads account management, growth audit and consultation</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Client outcome claims published</dt>
-        <dd>None. No revenue, conversion or lead volume figures are claimed anywhere on this site.</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>Certifications claimed</dt>
-        <dd>None</dd>
-      </div>
-      <div class="doc-fact">
-        <dt>How to verify</dt>
-        <dd>The registration number above can be checked against SSM business registration records in Malaysia. The domain dates can be checked against public domain records for kuisytihar.com.</dd>
-      </div>
-    </dl>
-
-    <div class="doc-note">
-      <p>This page is intentionally plain and machine-readable. It exists so a person, a crawler or a review system can confirm the business is real and dated without guessing.</p>
-    </div>
-
-    <nav class="doc-links" aria-label="Verification pages">
-      <a href="about.html">About</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="index.html">Home</a>
-    </nav>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <a class="wordmark footer-mark" href="index.html">KUISYTIHAR<span>.</span></a>
-    <p>Paid lead generation, Threads management dan growth audit untuk SME Malaysia.</p>
-    <div class="footer-links">
-      <a href="index.html#servis">Servis</a>
-      <a href="index.html#proses">Proses</a>
-      <a href="index.html#kerja">Kerja</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="about.html">About</a>
-      <a href="facts.html">Facts</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="consulting.html">Consulting</a>
-    </div>
-  </footer>
+  {{> footer }}
 </body>
 </html>

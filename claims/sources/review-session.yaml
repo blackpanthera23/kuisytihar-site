@@ -21,6 +21,7 @@ claim_ids:
   - consulting-booking-steps
   - consulting-no-slot
   - consulting-booking-privacy
+  - facts-review-session
 document: >-
   README.md on main at b2ec0dd (lines 77 to 90, "Booking"), which describes
   the booking calendar (its title, a 30 minute funnel review, Monday to
@@ -35,7 +36,9 @@ document: >-
   a slot, asking for another slot by email and who it suits; index.html on
   main at b2ec0dd (lines 366 to 390, the fit check); privacy.html on main at
   b2ec0dd (the "Booking appointments" section), which lists the booking form
-  fields and says Google processes the submission
+  fields and says Google processes the submission; facts.html on main at
+  b2ec0dd (line 142, "Booking page"), which links the booking page and says
+  the sessions run on Google Meet
 date: ""
 confirmed_by: ""
 note: >-

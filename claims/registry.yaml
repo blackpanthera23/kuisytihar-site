@@ -17,8 +17,8 @@
 # a Claim on a page changes this file too. `npm run claims:check -- --range
 # <base>..<head>` fails on any commit that does not.
 #
-# Status: the five entries below are the Requirement 11.2 facts that
-# facts.html will mark with data-claim when tasks 16.2 to 16.4 rebuild it.
+# Status: the five entries below are the Requirement 11.2 facts, which
+# facts.html marks with data-claim, one table cell each (task 16.3).
 # Their text hashes are of the fact value alone. None is confirmed yet:
 # `confirmed` stays empty until Akmal confirms each at task 17.3, so the
 # claim audit fails on them until then. That failure is expected.
@@ -34,7 +34,12 @@
 # the Claims on about.html (task 16.2), hashed and unconfirmed the same way.
 # about-owner, about-business-type, about-state, about-business-start and
 # about-registered are carried over from the about page on main; Akmal
-# confirms or rejects each at task 17.3.
+# confirms or rejects each at task 17.3. The other facts-* entries, at the
+# end, are the rest of the fact table on facts.html (task 16.3), each hashed
+# as its whole table cell (the how-to-verify claim as its paragraph). They
+# are the rows of the facts page on main, with the Source_Records the about
+# page already uses, plus business-nature.yaml and facts-page.yaml, which
+# cite that old page. Unconfirmed until task 17.3.
 
 claims:
   - id: facts-ssm-certificate
@@ -305,4 +310,74 @@ claims:
     page: about
     text_hash: "572e47809e51"
     source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: facts-business-name
+    page: facts
+    text_hash: "c3427db27da5"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: facts-business-type
+    page: facts
+    text_hash: "f6d708c2ba39"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: facts-business-nature
+    page: facts
+    text_hash: "4db3f5163927"
+    source_record: claims/sources/business-nature.yaml
+    confirmed: ""
+  - id: facts-state
+    page: facts
+    text_hash: "7c9a3cc2986c"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: facts-owner
+    page: facts
+    text_hash: "951c8502a6da"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: ""
+  - id: facts-solo
+    page: facts
+    text_hash: "465ca1174bbc"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: facts-business-start
+    page: facts
+    text_hash: "cb58fe5a0154"
+    source_record: claims/sources/business-start.yaml
+    confirmed: ""
+  - id: facts-registered
+    page: facts
+    text_hash: "4f497004915a"
+    source_record: claims/sources/business-registration-date.yaml
+    confirmed: ""
+  - id: facts-site-stack
+    page: facts
+    text_hash: "98a7f0ca440f"
+    source_record: claims/sources/facts-page.yaml
+    confirmed: ""
+  - id: facts-services
+    page: facts
+    text_hash: "2f75847126df"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: facts-review-session
+    page: facts
+    text_hash: "56a1b20b131a"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: facts-no-results
+    page: facts
+    text_hash: "2d45566bb1c2"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: facts-no-certifications
+    page: facts
+    text_hash: "c8e5520cc335"
+    source_record: claims/sources/about-page.yaml
+    confirmed: ""
+  - id: facts-how-to-verify
+    page: facts
+    text_hash: "d18e7255b621"
+    source_record: claims/sources/facts-page.yaml
     confirmed: ""

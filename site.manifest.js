@@ -96,6 +96,34 @@ const ABOUT_JSONLD = Object.freeze({
   }),
 });
 
+// Facts JSON-LD (task 16.3): the WebPage, Organization and PropertyValue
+// types the page had on `main`, in one block with the Organization as the
+// page's mainEntity, holding only values the meta audit can source
+// (Requirements 9.8, 9.9). foundingDate is the `date` of
+// claims/sources/business-start.yaml, unconfirmed until task 17.3. Left out
+// until a fact in claims/facts.yaml backs them: the page name, datePublished
+// and dateModified, the organization name, alternateName and legalName,
+// knowsAbout, the PostalAddress (Kedah, MY) and the founder Person (the
+// owner's name), so main's PostalAddress and Person types go too. propertyID
+// is the fact's label in claims/facts.yaml.
+const FACTS_JSONLD = Object.freeze({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `${SITE_ORIGIN}/facts.html`,
+  inLanguage: 'en',
+  mainEntity: Object.freeze({
+    '@type': 'Organization',
+    url: `${SITE_ORIGIN}/`,
+    email: BUSINESS_EMAIL,
+    foundingDate: '2023-12-30',
+    identifier: Object.freeze({
+      '@type': 'PropertyValue',
+      propertyID: 'SSM certificate',
+      value: '202403000557 (JM0997416-U)',
+    }),
+  }),
+});
+
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
 // They stay out of the sitemap (Requirement 9.5).
 export const NOINDEX_PAGES = Object.freeze([
@@ -140,9 +168,9 @@ function record(fields) {
 //
 // jsonld: rendered by partials/head-meta.html. The home record carries
 // HOME_JSONLD (task 15.1), the consulting record CONSULTING_JSONLD (task
-// 15.2) and the about record ABOUT_JSONLD (task 16.2). facts and changelog
-// keep their JSON-LD in the page source until tasks 16.3 and 16.4 rebuild
-// them, so their records are null.
+// 15.2), the about record ABOUT_JSONLD (task 16.2) and the facts record
+// FACTS_JSONLD (task 16.3). changelog keeps its JSON-LD in the page source
+// until task 16.4 rebuilds it, so its record is null.
 export const pages = Object.freeze([
   record({
     id: 'home',
@@ -228,9 +256,10 @@ export const pages = Object.freeze([
     lang: 'en',
     group: 'verification',
     navLabel: 'Facts',
-    title: 'Company facts | Kuisytihar Digital Hub',
+    title: 'Company facts and key dates | Kuisytihar Digital Hub',
     description:
-      'Registration and key dates for Kuisytihar Digital Hub: SSM certificate 202403000557 (JM0997416-U), the SSM renewal, the domain and the site build.',
+      'Kuisytihar Digital Hub in one table: SSM certificate 202403000557 (JM0997416-U), the owner, the registration and renewal dates, the domain and the site build.',
+    jsonld: FACTS_JSONLD,
     inHeaderNav: false,
     inFooter: true,
     indexable: true,

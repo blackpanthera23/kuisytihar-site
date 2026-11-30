@@ -7,19 +7,25 @@ claim_ids:
   - about-owner
   - about-business-type
   - about-state
+  - facts-business-name
+  - facts-business-type
+  - facts-state
+  - facts-owner
 document: >-
   about.html on main at b2ec0dd (the h1, the lede, line 98 and the JSON-LD
   founder and address), which states the owner's name, that KDH is a sole
   proprietorship registered with the Companies Commission of Malaysia, and
-  that it is registered in Kedah. That page names no record; the underlying
-  document is taken to be the SSM business registration certificate, named
-  here by that neutral label
+  that it is registered in Kedah; facts.html on main at b2ec0dd (lines 102,
+  110, 130 and 134), which states the business name and the same three
+  facts. Neither page names a record; the underlying document is taken to
+  be the SSM business registration certificate, named here by that neutral
+  label
 date: ""
 confirmed_by: ""
 note: >-
-  Carried over from the old about page in task 16.2. None of the three
-  facts is in claims/facts.yaml. Not yet confirmed by Akmal in this rebuild;
-  at task 17.3 he confirms or rejects each claim against the certificate,
-  and corrects the neutral label if the facts come from another record. A
-  rejected claim comes off about.html in the same commit that updates the
-  register.
+  Carried over from the old about page in task 16.2 and from the old facts
+  page in task 16.3. None of these facts is in claims/facts.yaml. Not yet
+  confirmed by Akmal in this rebuild; at task 17.3 he confirms or rejects
+  each claim against the certificate, and corrects the neutral label if the
+  facts come from another record. A rejected claim comes off about.html or
+  facts.html in the same commit that updates the register.
