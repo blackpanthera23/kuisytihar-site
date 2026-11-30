@@ -1,0 +1,51 @@
+<p class="portfolio-order" data-portfolio-order>{{portfolio.orderNote}}</p>
+{{#if portfolio.showAdAccountCount}}
+<p class="portfolio-count">Jumlah akaun iklan yang saya urus: <span data-ad-account-total>{{portfolio.adAccountCount}}</span></p>
+{{/if}}
+<ol class="portfolio-list">
+  {{#each portfolio.entries}}
+  <li class="portfolio-entry" data-portfolio-entry data-order="{{order}}" data-anonymized="{{#if anonymized}}true{{else}}false{{/if}}">
+    <h3 class="portfolio-entry__category">{{category}}</h3>
+    <dl class="portfolio-entry__facts">
+      <dt>Konteks</dt>
+      <dd>{{context}}</dd>
+      <dt>Kerja saya</dt>
+      <dd>{{work}}</dd>
+      <dt>Logik keputusan</dt>
+      <dd>{{decisionLogic}}</dd>
+    </dl>
+    {{#if artifact}}
+    <img class="portfolio-entry__artifact" src="{{artifact}}" alt="Rajah kerja: {{category}}" loading="lazy">
+    {{/if}}
+    {{#if hasRows}}
+    <details class="portfolio-entry__results">
+      <summary>Angka bersumber</summary>
+      <table aria-label="Angka bersumber: {{category}}">
+        <thead>
+          <tr>
+            <th scope="col">Ukuran</th>
+            <th scope="col">Nilai</th>
+            <th scope="col">Arah</th>
+            <th scope="col">Sistem sumber</th>
+            <th scope="col">Tarikh ekstrak</th>
+            <th scope="col">Tempoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each rows}}
+          <tr class="{{rowClass}}" data-result-figure data-direction="{{direction}}">
+            <th scope="row">{{label}}</th>
+            <td>{{value}}</td>
+            <td>{{directionLabel}}</td>
+            <td data-source-system>{{sourceSystem}}</td>
+            <td data-extracted><time datetime="{{extracted}}">{{extracted}}</time></td>
+            <td data-window>{{window}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </details>
+    {{/if}}
+  </li>
+  {{/each}}
+</ol>

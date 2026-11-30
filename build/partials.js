@@ -37,6 +37,10 @@ import {
   SITE_ORIGIN,
   pages as manifestPages,
 } from '../site.manifest.js';
+import { loadPortfolio, portfolioContext } from './portfolio.js';
+
+// The page whose context also carries `portfolio` (task 13.1).
+export const PORTFOLIO_PAGE_ID = 'portfolio';
 
 // No trailing slash: the plugin names a partial by its path relative to this
 // directory, and a trailing slash makes it use the full path instead.
@@ -75,7 +79,10 @@ function jsonForScript(value) {
   return JSON.stringify(value, null, 2).replace(/</g, '\\u003c');
 }
 
-// The Handlebars context for one page, built from its manifest record.
+// The Handlebars context for one page, built from its manifest record. The
+// portfolio page also gets `portfolio`, built from content/portfolio.yaml by
+// build/portfolio.js; other pages do not, so strict mode fails any other page
+// that reads it.
 export function pageContext(page, pages = manifestPages) {
   const labels = LABELS[page.lang];
   if (!labels) throw new Error(`partials: ${page.id}: no labels for lang "${page.lang}"`);
@@ -106,6 +113,7 @@ export function pageContext(page, pages = manifestPages) {
     footer: pages
       .filter((p) => p.inFooter)
       .map((p) => link(p, p.id === page.id && page.inHeaderNav !== true)),
+    ...(page.id === PORTFOLIO_PAGE_ID ? { portfolio: portfolioContext(loadPortfolio()) } : {}),
   };
 }
 
