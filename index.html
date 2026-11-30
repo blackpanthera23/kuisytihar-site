@@ -18,15 +18,17 @@
       at 390 and 1280 CSS px. The Primary_CTA is the header's
       a.header-cta[data-cta="primary"] (partials/nav.html), the one CTA per page;
       it sits outside the collapsible nav so the mobile menu never hides it.
+      Task 22.1: the hero is type only (the video was archived at task 3.2;
+      task 23.3 decides on a new one). Layout classes are in src/components.css.
     --}}
-    <section data-section="positioning" data-layout="stack" data-first-view>
+    <section class="hero" data-section="positioning" data-layout="stack" data-first-view>
       <h1 data-claim="home-positioning">Saya urus iklan berbayar, akaun Threads dan audit funnel untuk SME di Malaysia.</h1>
       <div class="prose">
-        <p data-claim="home-solo-operator">Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. Orang yang anda jumpa dalam sesi ialah orang yang buat kerja itu.</p>
+        <p class="lead" data-claim="home-solo-operator">Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. Orang yang anda jumpa dalam sesi ialah orang yang buat kerja itu.</p>
         <p data-claim="home-first-step">Langkah pertama ialah sesi semakan funnel selama 30 minit di Google Meet. Tekan butang Tempah sesi 30 minit, dan kalendar tempahan saya terus dibuka.</p>
       </div>
     </section>
-    <section id="servis" data-section="services" data-layout="split">
+    <section id="servis" class="split-sticky" data-section="services" data-layout="split">
       <div>
         <h2>Apa yang saya buat dalam setiap servis, dan apa yang anda sediakan</h2>
         <p>Kalau belum pasti servis mana yang kena, baca bahagian Untuk siapa pada setiap servis dahulu.</p>
@@ -107,7 +109,7 @@
       <div data-claim="home-selected-work">
         <h2>Contoh kerja iklan Meta yang saya jalankan, tanpa nama pelanggan</h2>
         <p class="prose">Contoh ini datang daripada senarai di halaman Portfolio. Nama pelanggan dan angka tidak dipaparkan, kerana belum ada kebenaran bertulis untuk menerbitkannya.</p>
-        <ul>
+        <ul class="work-list">
           <li>
             <h3>Kedai buku dan produk gaya hidup Islam online</h3>
             <p>Funnel iklan Meta dari peringkat kenal hingga membeli, dengan kempen khas untuk bulan Ramadan. Nama setiap kempen ikut format tetap, jadi ujian lama boleh dikesan semula.</p>
@@ -160,7 +162,7 @@
     </section>
     <section data-section="booking" data-layout="band">
       <h2>Butiran sesi semakan sebelum anda memilih slot</h2>
-      <dl data-claim="home-session-format">
+      <dl class="session-facts" data-claim="home-session-format">
         <dt>Tempoh</dt>
         <dd>30 minit</dd>
         <dt>Tempat</dt>
@@ -171,7 +173,7 @@
         <dd>9 pagi hingga 5 petang, waktu Malaysia (Asia/Kuala_Lumpur)</dd>
       </dl>
       <div class="prose">
-        <p>Pilih slot di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Pautan ini membuka kalendar yang sama dengan butang tempahan di header.</p>
+        <p class="next-step">Pilih slot di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Pautan ini membuka kalendar yang sama dengan butang tempahan di header.</p>
         <p>Ada soalan sebelum menempah? Emel saya di <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
       </div>
     </section>

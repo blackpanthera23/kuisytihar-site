@@ -20,10 +20,10 @@
       (partials/nav.html), which links straight to the Booking_URL. The page
       adds no second CTA; the booking section has one plain text link.
     --}}
-    <section data-section="intro" data-layout="stack" data-first-view>
+    <section class="hero" data-section="intro" data-layout="stack" data-first-view>
       <h1 data-claim="consulting-heading">Sesi semakan funnel 30 minit di Google Meet, terus dengan saya</h1>
       <div class="prose">
-        <p data-claim="consulting-intro">Saya Akmal. Dalam sesi ini, saya semak funnel yang sedang anda jalankan: offer, iklan, landing page dan cara lead disusuli.</p>
+        <p class="lead" data-claim="consulting-intro">Saya Akmal. Dalam sesi ini, saya semak funnel yang sedang anda jalankan: offer, iklan, landing page dan cara lead disusuli.</p>
         <p data-claim="consulting-first-step">Tekan Tempah sesi 30 minit di bahagian atas halaman ini. Kalendar tempahan Google saya terbuka, dan anda pilih slot yang masih kosong.</p>
       </div>
     </section>
@@ -31,7 +31,7 @@
       <div>
         <h2>Sesi berjalan pada hari bekerja, ikut waktu Malaysia</h2>
       </div>
-      <dl data-claim="consulting-session-format">
+      <dl class="session-facts" data-claim="consulting-session-format">
         <dt>Tempoh</dt>
         <dd>30 minit</dd>
         <dt>Hari</dt>
@@ -48,7 +48,7 @@
         <dd>4 jam sebelum slot bermula</dd>
       </dl>
     </section>
-    <section id="persediaan" data-section="prepare" data-layout="split">
+    <section id="persediaan" data-section="prepare" data-layout="stack">
       <div>
         <h2>Apa yang anda sediakan sebelum sesi</h2>
       </div>
@@ -87,6 +87,7 @@
     </section>
     <section id="tempah" data-section="booking" data-layout="band">
       <h2>Dari kalendar tempahan hingga pautan Google Meet</h2>
+      <p class="prose next-step">Mula di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Butang di bahagian atas halaman membuka kalendar yang sama.</p>
       <ol class="steps" data-claim="consulting-booking-steps">
         <li>Buka kalendar tempahan bertajuk Semak funnel · 30 minit. Halaman itu terbuka kepada umum, jadi anda tidak perlu log masuk.</li>
         <li>Pilih slot kosong, kemudian isi nama, emel dan ruang keterangan. Letak pautan dari senarai persediaan di ruang keterangan itu.</li>
@@ -95,7 +96,6 @@
         <li>Untuk tukar atau batal, guna pautan dalam emel pengesahan atau emel saya. Slot yang anda batalkan kembali kosong untuk orang lain.</li>
       </ol>
       <div class="prose">
-        <p>Mula di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Butang di bahagian atas halaman membuka kalendar yang sama.</p>
         <p><span data-claim="consulting-no-slot">Tiada slot yang sesuai dengan waktu anda? Emel saya waktu yang anda boleh, dan saya buka slot lain.</span> Alamatnya <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
         <p><span data-claim="consulting-booking-privacy">Google memproses butiran yang anda isi dalam borang tempahan.</span> Cara saya menggunakannya diterangkan dalam bahagian <span lang="en">Booking appointments</span> di <a href="privacy.html">polisi privasi</a>.</p>
       </div>
