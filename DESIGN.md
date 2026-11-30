@@ -39,7 +39,7 @@ The style audit (task 8.6) flags colour and length literals for palette, type, s
 ## Spacing scale
 
 - Based on a 4 px unit: 4, 8, 12, 16, 24, 32, 48, 64 and 96 px, named `--space-0` to `--space-9`.
-- Open point: the design lists ten names and nine values. Task 11.1 settles which name takes which value. Do not guess it here.
+- Resolved in task 11.1: the design lists ten names and nine values, so `--space-0` is `0` and `--space-1` to `--space-9` take the nine values in order (4 px for `--space-1` up to 96 px for `--space-9`). `src/tokens.css` writes them in rem (16 px = 1rem) and records the same resolution.
 
 ## Grid
 

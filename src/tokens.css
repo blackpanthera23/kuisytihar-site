@@ -1,0 +1,123 @@
+/*
+  Design tokens (task 11.1; Requirements 1.3, 2.9, 7.10; design.md "Design
+  tokens", DESIGN.md "Design tokens").
+
+  Every colour, length, type and spacing literal on the site lives in this
+  file. base.css and components.css use these values only through var(), so
+  the token lint in audits/styles.js passes on them.
+
+  PLACEHOLDER VALUES. The identity is not chosen yet (task 20, the
+  Direction-Selection Checkpoint). Until task 21.1 replaces the values, the
+  palette is an accessible greyscale plus one focus-ring colour, and the type
+  families are system stacks. No web fonts are loaded. The names stay fixed;
+  only the values change at the checkpoint.
+
+  The tokens are unlayered on purpose: they only define custom properties,
+  and a style tile (task 20) overrides them by loading its own token file
+  after this one.
+*/
+
+:root {
+  /* Colour. Measured WCAG ratios for these placeholder values:
+     ink on bg 17.40, ink on surface 15.55, muted on bg 7.00, muted on
+     surface 6.26, accent-ink on accent 14.16, rule on bg 4.54, rule on
+     surface 4.06, focus on bg 6.39, focus on surface 5.70. Task 21.2 writes
+     the real pairs to src/tokens.pairs.json. */
+  --color-bg: #ffffff;
+  --color-surface: #f2f2f2;
+  --color-ink: #1a1a1a;
+  --color-muted: #595959;
+  --color-accent: #2b2b2b;
+  --color-accent-ink: #ffffff;
+  --color-rule: #767676;
+  --color-focus: #0b57d0;
+
+  /* Type families: system stacks only (Requirements 1.11, 1.12). None of
+     the retired Declaration Sheet faces is listed. */
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* Type sizes: fluid clamp() steps between 360 and 1280 CSS px viewports.
+     Mobile: 16 px base, ratio 1.25. Desktop: 18 px base, ratio 1.333.
+     --fs-00 is one step below body (small print), --fs-01 is body, and
+     --fs-02 to --fs-07 climb one step each. The rem parts keep the sizes
+     responsive to the reader's text-size setting (Requirement 6.6). */
+  --fs-00: clamp(0.8rem, 0.7828rem + 0.0765vw, 0.844rem); /* 12.8 to 13.5 px */
+  --fs-01: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem); /* 16 to 18 px */
+  --fs-02: clamp(1.25rem, 1.1523rem + 0.4341vw, 1.4996rem); /* 20 to 24 px */
+  --fs-03: clamp(1.5625rem, 1.3917rem + 0.7591vw, 1.999rem); /* 25 to 32 px */
+  --fs-04: clamp(1.9531rem, 1.6747rem + 1.2375vw, 2.6647rem); /* 31.3 to 42.6 px */
+  --fs-05: clamp(2.4414rem, 2.0068rem + 1.9315vw, 3.552rem); /* 39.1 to 56.8 px */
+  --fs-06: clamp(3.0518rem, 2.3932rem + 2.9271vw, 4.7348rem); /* 48.8 to 75.8 px */
+  --fs-07: clamp(3.8147rem, 2.8377rem + 4.3423vw, 6.3115rem); /* 61 to 101 px */
+
+  /* Space: a 4 px unit. The design names ten tokens (--space-0 to
+     --space-9) and gives nine values (4, 8, 12, 16, 24, 32, 48, 64, 96 px).
+     Resolution (task 11.1): --space-0 is 0, and --space-1 to --space-9 take
+     the nine design values in order, so --space-N for N of 1 to 4 is N x 4 px
+     and every value stays on the 4 px scale. Values are in rem (16 px = 1rem)
+     so spacing follows the reader's text size. */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-5: 1.5rem; /* 24 px */
+  --space-6: 2rem; /* 32 px */
+  --space-7: 3rem; /* 48 px */
+  --space-8: 4rem; /* 64 px */
+  --space-9: 6rem; /* 96 px */
+
+  /* Measure: body line length (Requirement 2.9). */
+  --measure: 66ch;
+
+  /* Grid: 12 columns inside --content-max, with --page-x as the minimum
+     side padding. The gutter runs fluidly from 16 px (--space-4) at narrow
+     viewports to 32 px (--space-6) at wide ones. */
+  --page-x: clamp(20px, 5vw, 76px);
+  --content-max: 1200px;
+  --grid-cols: 12;
+  --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
+
+  /* Radius. */
+  --radius-0: 0;
+  --radius-1: 0.25rem;
+
+  /* Motion: hover, focus and menu state only (Requirement 7.11). Set to
+     0ms under reduced motion below, and base.css also switches off
+     transitions there (Requirement 7.10). */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout: the sticky header's height, also used as scroll-padding-top so
+     a focused or targeted element is not hidden under it (Requirement 7.3). */
+  --header-height: 4rem;
+
+  /* Supporting tokens (task 11.1), so base.css and components.css hold no
+     literals. Task 21.3 lists them in DESIGN.md with the rest. */
+  --lh-body: 1.6;
+  --lh-tight: 1.15;
+  --hairline: 1px; /* rules, borders and the visually-hidden box */
+  --focus-width: 3px; /* at least 2 CSS px (Requirement 7.3) */
+  --focus-offset: 2px;
+  --tap-min: 44px; /* tap targets of at least 44 by 44 CSS px (Requirement 6.4) */
+}
+
+/* Breakpoints, mobile first (Requirement 6.1). Custom properties cannot be
+   used in media queries, so components.css writes the four values directly:
+   min-width 480px, 768px, 1024px and 1280px. max-width queries are not used.
+
+   480px   footer links in two columns
+   768px   inline header nav, menu toggle hidden, two-column fit check,
+           label and text columns in service blocks
+   1024px  sticky header, split section layout (4 + 8 columns)
+   1280px  wider section padding */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

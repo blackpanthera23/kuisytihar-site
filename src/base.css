@@ -1,0 +1,219 @@
+/*
+  Reset and base element styles (task 11.1; Requirements 1.3, 6.1, 6.3,
+  7.3, 7.10, 7.11; design.md "Component styles and base").
+
+  Mobile first. Values come only from src/tokens.css through var(); the only
+  literals are 0, percentages, unitless numbers and keywords, so the token
+  lint in audits/styles.js passes. The layer order is declared once in
+  src/style.css: reset, base, components, utilities, responsive.
+*/
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  pre {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  /* The hidden attribute always wins over a component's display value. */
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Reduced motion (Requirement 7.10): no smooth scrolling, no transitions,
+     no animations. Important declarations in the first layer beat every
+     later layer, so nothing can switch motion back on. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: var(--lh-body);
+  }
+
+  /* Smooth anchor scrolling only when the reader has not asked for reduced
+     motion (Requirements 7.10, 7.11). */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: var(--fs-01);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: bold;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+
+  /* --fs-06 and --fs-07 are left for the hero display line (task 22). */
+  h1 {
+    font-size: var(--fs-05);
+  }
+
+  h2 {
+    font-size: var(--fs-04);
+  }
+
+  h3 {
+    font-size: var(--fs-03);
+  }
+
+  h4 {
+    font-size: var(--fs-02);
+  }
+
+  h5,
+  h6 {
+    font-size: var(--fs-01);
+  }
+
+  /* Body line length (Requirement 2.9, --measure). */
+  p,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption,
+  caption {
+    max-width: var(--measure);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: under;
+  }
+
+  a:hover {
+    text-decoration-thickness: calc(var(--hairline) * 2);
+  }
+
+  /* Focus (Requirement 7.3): every link, button, form control, summary and
+     focusable region gets a solid ring of at least 2 CSS px, offset from the
+     element so it sits on the page background. --color-focus measures 6.39
+     to 1 on --color-bg and 5.70 to 1 on --color-surface. */
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  /* A summary is a tap target (Requirement 6.4). */
+  summary {
+    min-height: var(--tap-min);
+    padding-block: var(--space-3);
+    font-weight: bold;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+  }
+
+  table {
+    width: 100%;
+  }
+
+  caption {
+    padding-block-end: var(--space-2);
+    font-weight: bold;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: bold;
+  }
+
+  thead th {
+    border-block-end-width: calc(var(--hairline) * 2);
+  }
+
+  hr {
+    margin-block: var(--space-6);
+    border: 0;
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+}
