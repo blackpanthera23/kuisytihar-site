@@ -47,6 +47,13 @@
 # cite the commits on main in claims/sources/changelog-YYYY-MM-DD.yaml; the
 # older ones reuse the Source_Records of the facts and about pages.
 # Unconfirmed until task 17.3.
+#
+# The privacy-* entries, at the end, are the Claims on privacy.html (task
+# 16.5): one per section's group of statements about how KDH handles data,
+# hashed as the whole element, plus the three contact details. Statements
+# holding the Business_Email stay outside data-claim. All cite
+# claims/sources/privacy-page.yaml (privacy.html on main at b2ec0dd).
+# Unconfirmed until task 17.3.
 
 claims:
   - id: facts-ssm-certificate
@@ -452,4 +459,94 @@ claims:
     page: changelog
     text_hash: "75fc85bcb8f9"
     source_record: claims/sources/business-start.yaml
+    confirmed: ""
+  - id: privacy-scope
+    page: privacy
+    text_hash: "54ae3baa2d56"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-coverage
+    page: privacy
+    text_hash: "806ffcaf9a4d"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-collect
+    page: privacy
+    text_hash: "fba5f76a896d"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-use
+    page: privacy
+    text_hash: "fc5addf65f63"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-automated
+    page: privacy
+    text_hash: "92aaa3e5a4a1"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-sharing
+    page: privacy
+    text_hash: "e880d5692899"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-retention
+    page: privacy
+    text_hash: "567ad7de8f4b"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-disconnect
+    page: privacy
+    text_hash: "64af49fe1379"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-deletion-timing
+    page: privacy
+    text_hash: "8b1d3bbad03e"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-deletion-scope
+    page: privacy
+    text_hash: "5050a055a487"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-security
+    page: privacy
+    text_hash: "bb4cef7fceab"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-children
+    page: privacy
+    text_hash: "e11b1c4cf5e7"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-booking
+    page: privacy
+    text_hash: "363be1d6d1c7"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-changes
+    page: privacy
+    text_hash: "dc2fdc2eb35e"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-contact-business
+    page: privacy
+    text_hash: "251f6efaf648"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-contact-ssm
+    page: privacy
+    text_hash: "db6b0ea8baae"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-contact-location
+    page: privacy
+    text_hash: "7c9a3cc2986c"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: ""
+  - id: privacy-meta-scope
+    page: privacy
+    text_hash: "b4122a128d41"
+    source_record: claims/sources/privacy-page.yaml
     confirmed: ""

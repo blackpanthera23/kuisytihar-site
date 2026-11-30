@@ -145,6 +145,34 @@ const CHANGELOG_JSONLD = Object.freeze({
   }),
 });
 
+// Privacy JSON-LD (task 16.5): the WebPage, Organization and PropertyValue
+// types the page had on `main`, holding only values the meta audit can source
+// (Requirements 9.8, 9.9). datePublished and dateModified are the `date` of
+// claims/sources/privacy-page.yaml, the "last updated" date the policy states
+// (13 October 2026), unconfirmed until task 17.3. propertyID is the fact's
+// label in claims/facts.yaml (main had "SSM Business Registration Number").
+// Left out until a fact in claims/facts.yaml backs them: the page name and
+// description, the publisher name and alternateName, and the PostalAddress
+// (Kedah, MY), so main's PostalAddress type goes too.
+const PRIVACY_JSONLD = Object.freeze({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `${SITE_ORIGIN}/privacy.html`,
+  inLanguage: 'en',
+  datePublished: '2026-10-13',
+  dateModified: '2026-10-13',
+  publisher: Object.freeze({
+    '@type': 'Organization',
+    url: `${SITE_ORIGIN}/`,
+    email: BUSINESS_EMAIL,
+    identifier: Object.freeze({
+      '@type': 'PropertyValue',
+      propertyID: 'SSM certificate',
+      value: '202403000557 (JM0997416-U)',
+    }),
+  }),
+});
+
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
 // They stay out of the sitemap (Requirement 9.5).
 export const NOINDEX_PAGES = Object.freeze([
@@ -190,8 +218,8 @@ function record(fields) {
 // jsonld: rendered by partials/head-meta.html. The home record carries
 // HOME_JSONLD (task 15.1), the consulting record CONSULTING_JSONLD (task
 // 15.2), the about record ABOUT_JSONLD (task 16.2), the facts record
-// FACTS_JSONLD (task 16.3) and the changelog record CHANGELOG_JSONLD (task
-// 16.4).
+// FACTS_JSONLD (task 16.3), the changelog record CHANGELOG_JSONLD (task
+// 16.4) and the privacy record PRIVACY_JSONLD (task 16.5).
 export const pages = Object.freeze([
   record({
     id: 'home',
@@ -317,9 +345,10 @@ export const pages = Object.freeze([
     lang: 'en',
     group: 'core',
     navLabel: 'Privacy',
-    title: 'Privacy Policy | Kuisytihar Digital Hub',
+    title: 'Meta apps privacy policy | Kuisytihar Digital Hub',
     description:
-      'How the Meta apps built by Kuisytihar Digital Hub handle data: what they collect, why, who it is shared with, how long it is kept and how to request deletion.',
+      'What data the Meta apps built by Kuisytihar Digital Hub collect, why, who it is shared with, how long it is kept, how to request deletion and how to reach KDH.',
+    jsonld: PRIVACY_JSONLD,
     inHeaderNav: false,
     inFooter: true,
     indexable: true,

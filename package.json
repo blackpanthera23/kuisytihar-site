@@ -10,6 +10,7 @@
     "generate": "node scripts/generate.mjs",
     "audit": "node audits/run.js",
     "claims:check": "node scripts/claims-check.mjs",
+    "privacy:diff": "node scripts/privacy-diff.mjs",
     "test": "vitest --run"
   },
   "devDependencies": {
