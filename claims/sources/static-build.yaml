@@ -1,0 +1,17 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+
+claim_ids:
+  - facts-static-build
+document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which list the static build date as a current source
+date: "2026-09-16"
+confirmed_by: ""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  Neither file names the primary record behind this date. The first commit
+  in this repository is dated 8 October 2026, so the git history does not
+  support it on its own. Akmal names the record, by a neutral label, when
+  confirming.

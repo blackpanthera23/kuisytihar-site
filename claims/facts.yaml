@@ -1,0 +1,73 @@
+# claims/facts.yaml
+#
+# The fixed sourced fact set for the Verification_Pages (Requirement 11.2),
+# each with its Source_Record, plus the site constants the JSON-LD carries.
+# audits/meta.js loads every string and number in this file and in the
+# Source_Records under claims/sources/ as the values JSON-LD may contain
+# (Requirement 9.9). audits/claims.js does not read this file.
+#
+# Rules (CONTENT-GUIDE.md, "The claim process"):
+#   - Each `value` is copied exactly from README.md on main at b2ec0dd and from
+#     CLAUDE.md on site-revamp (since bfa46f8). Never round or reword it.
+#   - `iso_date` is the same date as `value` in ISO 8601 form, for JSON-LD.
+#     It is not a separate fact.
+#   - `confirmed` is the ISO date Akmal confirms the fact. It stays empty
+#     until task 17.3; nothing in this rebuild has been confirmed yet.
+#   - This repository is public. Private documents are named by neutral
+#     labels only.
+
+facts:
+  - id: ssm-certificate
+    label: SSM certificate
+    value: "202403000557 (JM0997416-U)"
+    source_record: claims/sources/ssm-certificate.yaml
+    confirmed: ""
+
+  - id: ssm-renewal-receipt
+    label: SSM renewal receipt
+    value: "25 September 2025"
+    iso_date: "2025-09-25"
+    source_record: claims/sources/ssm-renewal-receipt.yaml
+    confirmed: ""
+
+  - id: domain-registered
+    label: Domain registered
+    value: "16 March 2025"
+    iso_date: "2025-03-16"
+    source_record: claims/sources/domain-registration.yaml
+    confirmed: ""
+
+  - id: wordpress-installed
+    label: WordPress installed
+    value: "5 August 2026"
+    iso_date: "2026-08-05"
+    source_record: claims/sources/wordpress-install.yaml
+    confirmed: ""
+
+  - id: static-build
+    label: Static build
+    value: "16 September 2026"
+    iso_date: "2026-09-16"
+    source_record: claims/sources/static-build.yaml
+    confirmed: ""
+
+# Site constants. These are NOT SSM facts and NOT Claims. They are the
+# structural values the JSON-LD carries (language codes, schema.org
+# vocabulary URLs, the Booking_URL, the Business_Email and the site origin),
+# listed here so the meta audit's JSON-LD fact check accepts them without a
+# second exclusion list in audits/meta.js. Change a value in its source first,
+# then here, in the same commit.
+site_constants:
+  source: site.manifest.js
+  values:
+    site_origin: "https://kuisytihar.com"
+    booking_url: "https://calendar.app.google/xdUFWLS56EgWv47c6"
+    business_email: "akmal@kuisytihar.com"
+    languages:
+      - "ms"
+      - "en"
+  schema_org:
+    source: schema.org vocabulary (enumeration URLs used in JSON-LD)
+    values:
+      - "http://schema.org/DesktopWebPlatform"
+      - "http://schema.org/MobileWebPlatform"

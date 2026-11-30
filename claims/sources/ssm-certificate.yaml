@@ -1,0 +1,16 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+
+claim_ids:
+  - facts-ssm-certificate
+document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which cite the SSM certificate
+date: ""
+confirmed_by: ""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  The date on the SSM certificate is not recorded in the repository, so the
+  date field is empty until Akmal reads it from the certificate. The
+  certificate itself stays outside the repository.

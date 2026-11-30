@@ -1,0 +1,55 @@
+# claims/registry.yaml: the claim register (Requirement 3.4; design.md,
+# "Claim register and Source_Record").
+#
+# One entry per Claim, matched by `id` to a data-claim="<id>" attribute in
+# the HTML:
+#   id             the data-claim value; unique across the site
+#   page           the PageRecord id in site.manifest.js
+#   text_hash      first 12 hex characters of the SHA-256 of the Claim's
+#                  visible text after normalizeSentence() (audits/copy.js);
+#                  audits/claims.js prints the hash it finds for each Claim;
+#                  always quoted, so an all-digit hash stays a string
+#   source_record  repository path of the Source_Record, outside dist/ and
+#                  public/ (Requirement 3.8)
+#   confirmed      ISO date Akmal confirmed the Claim (Requirement 3.4)
+#
+# Same-commit rule (Requirement 3.5): a commit that adds, removes or changes
+# a Claim on a page changes this file too. `npm run claims:check -- --range
+# <base>..<head>` fails on any commit that does not.
+#
+# Status: the five entries below are the Requirement 11.2 facts that
+# facts.html will mark with data-claim when tasks 16.2 to 16.4 rebuild it.
+# Their text hashes are of the fact value alone. None is confirmed yet:
+# `confirmed` stays empty until Akmal confirms each at task 17.3, so the
+# claim audit fails on them until then. That failure is expected.
+
+claims:
+  - id: facts-ssm-certificate
+    page: facts
+    text_hash: "db6b0ea8baae"
+    source_record: claims/sources/ssm-certificate.yaml
+    confirmed: ""
+
+  - id: facts-ssm-renewal-receipt
+    page: facts
+    text_hash: "f1005265722a"
+    source_record: claims/sources/ssm-renewal-receipt.yaml
+    confirmed: ""
+
+  - id: facts-domain-registered
+    page: facts
+    text_hash: "60b1c80c9cdc"
+    source_record: claims/sources/domain-registration.yaml
+    confirmed: ""
+
+  - id: facts-wordpress-installed
+    page: facts
+    text_hash: "c4740e2f7e17"
+    source_record: claims/sources/wordpress-install.yaml
+    confirmed: ""
+
+  - id: facts-static-build
+    page: facts
+    text_hash: "f81f69fe4ebd"
+    source_record: claims/sources/static-build.yaml
+    confirmed: ""
