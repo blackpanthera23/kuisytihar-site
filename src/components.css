@@ -9,8 +9,9 @@
 
   Markup contract for the page tasks:
     Skip link       a.skip-link, first in body, href="#main"
-    Header          header.site-header > a.wordmark, button.menu-toggle, nav.primary-nav
-    Nav             nav.primary-nav > ul.nav-list, a.nav-cta[data-cta="primary"]
+    Header          header.site-header > a.wordmark, a.header-cta[data-cta="primary"],
+                    button.menu-toggle, nav.primary-nav, in that order
+    Nav             nav.primary-nav > ul.nav-list
     Mobile menu     see "Mobile menu hook" below
     Footer          footer.site-footer > ul.footer-links, p.footer-contact
     Button          .button, and every [data-cta="primary"]
@@ -39,6 +40,9 @@
       while .site-header[data-menu-enhanced] contains
       .menu-toggle[aria-expanded="false"]. The toggle is a <button> inside
       .site-header and outside .primary-nav, with aria-controls="primary-nav".
+    - The Primary_CTA is outside .primary-nav, so the collapsed menu hides
+      only the nav list and the CTA stays in the first viewport
+      (Requirement 4.2).
     - From 768 px the toggle is hidden and the nav is always shown.
 */
 
@@ -64,12 +68,15 @@
   }
 
   /* Header. Content is centred in --content-max with at least --page-x of
-     side padding; the same padding rule is used by the footer and sections. */
+     side padding; the same padding rule is used by the footer and sections.
+     Below 768 px it is a grid: the wordmark has the first row to itself, the
+     Primary_CTA and the menu toggle share the second, and the nav takes a
+     full-width row under them. The three do not fit one row at 390 px, and
+     this keeps the CTA beside the toggle whether the menu is open or not. */
   .site-header {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-2) var(--space-4);
     min-height: var(--header-height);
     padding-block: var(--space-2);
@@ -80,6 +87,8 @@
 
   .wordmark {
     display: inline-flex;
+    grid-column: 1 / -1;
+    justify-self: start;
     align-items: center;
     min-height: var(--tap-min);
     color: var(--color-ink);
@@ -89,10 +98,14 @@
     text-decoration: none;
   }
 
-  /* Nav: on narrow viewports a full-width list under the wordmark row. */
+  .header-cta {
+    justify-self: start;
+  }
+
+  /* Nav: on narrow viewports a full-width list under the CTA row. */
   .primary-nav {
     display: flex;
-    flex-basis: 100%;
+    grid-column: 1 / -1;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3);
@@ -437,8 +450,20 @@
   }
 
   @media (min-width: 768px) {
-    /* The nav sits inline and the menu toggle is not needed. This layer
+    /* One row: the wordmark on the left, then the Primary_CTA and the nav on
+       the right, in DOM order. The menu toggle is not needed. This layer
        comes after components, so it overrides the collapsed state. */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--space-5);
+    }
+
+    .wordmark {
+      margin-inline-end: auto;
+    }
+
     .menu-toggle,
     .site-header[data-menu-enhanced] .menu-toggle {
       display: none;
@@ -447,7 +472,6 @@
     .primary-nav,
     .site-header[data-menu-enhanced] .primary-nav {
       display: flex;
-      flex-basis: auto;
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;

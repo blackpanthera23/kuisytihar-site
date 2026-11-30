@@ -74,6 +74,10 @@ describe('renderPage with a manifest record', () => {
     expect(ctas[0].textContent.trim()).toBe(PRIMARY_CTA_LABEL);
     expect(ctas[0].getAttribute('href')).toBe(BOOKING_URL);
     expect(ctas[0].getAttribute('rel')).toContain('noopener');
+    // Outside the collapsible nav so the mobile menu never hides it (Requirement 4.2).
+    expect(ctas[0].closest('header')).not.toBeNull();
+    expect(ctas[0].closest('nav')).toBeNull();
+    expect(ctas[0].hasAttribute('data-first-view')).toBe(true);
 
     const footerHrefs = hrefs(document.querySelectorAll('footer ul a'));
     expect(footerHrefs).toEqual(pages.filter((page) => page.inFooter).map((page) => page.outPath));

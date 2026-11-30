@@ -1,14 +1,17 @@
 {{!--
-  Header nav (task 9.1; Requirements 4.1, 4.4, 5.4): the manifest's
-  inHeaderNav pages in manifest order, aria-current="page" on the current
-  page's link, then the one Primary_CTA. A plain visible list; no menu button
-  here (task 11.2 adds it).
+  Header nav (tasks 9.1 and 15.1; Requirements 4.1, 4.2, 4.4, 5.4): the one
+  Primary_CTA, then the manifest's inHeaderNav pages in manifest order, with
+  aria-current="page" on the current page's link. The CTA sits before and
+  outside the nav element, so the mobile menu (src/main.js, which inserts its
+  toggle just before the nav) never hides it and it stays in the first
+  viewport at every width (data-first-view). DOM order matches the visual
+  order: CTA, menu toggle, nav.
 --}}
+<a class="header-cta" href="{{site.bookingUrl}}" rel="noopener" data-cta="primary" data-first-view>{{site.primaryCtaLabel}}</a>
 <nav class="primary-nav" id="primary-nav" aria-label="{{labels.nav}}">
   <ul class="nav-list">
     {{#each nav}}
     <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
     {{/each}}
   </ul>
-  <a class="nav-cta" href="{{site.bookingUrl}}" rel="noopener" data-cta="primary">{{site.primaryCtaLabel}}</a>
 </nav>
