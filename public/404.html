@@ -1084,6 +1084,24 @@
     padding-block-start: var(--space-6);
   }
 
+  /* Images (DESIGN.md "Images", owner exception of 2026-11-30, recorded in
+     acceptance/owner-decisions.md): four Magnific illustrations, decorative,
+     one in the hero and one per service block. Phones: hero text first, then
+     the image at content width. Services: a small fixed-ratio box above the
+     block. No shadow, gradient, blur or motion. */
+  .hero > img {
+    inline-size: 100%;
+  }
+  .service-row > img {
+    inline-size: 100%;
+    max-inline-size: calc(var(--space-9) * 2);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-block-end: var(--space-4);
+  }
+  .service-row + .service-row {
+    margin-block-start: var(--space-7);
+  }
   /* Lead line: the first paragraph under a page heading, one type step up,
      so the scan path is heading, lead, then detail. Rule: "Uniform Section
      Rhythm" (hierarchy, not one flat strip), antislop-ui/SKILL.md;
@@ -1332,6 +1350,17 @@
     [data-part] > :only-child {
       grid-column: 1 / -1;
     }
+    /* Service image beside its block, in the same label column as the parts
+       (1fr of 4). It lines up with the block text under the top rule. */
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .service-row > img {
+      margin-block: var(--space-5) 0;
+    }
 
     /* Task 22.2: the diagram frame gets its 16 px padding back. */
     .portfolio-entry__diagram {
@@ -1464,6 +1493,23 @@
        hero), antislop-ui/SKILL.md; "Editorial pacing", posthog.md section 5. */
     main > .hero[data-layout] {
       padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    }
+    /* Hero image beside the text in 5 of 12 columns. At 1280 px it is about
+       421 px wide and 238 px tall, shorter than the h1 plus lead, so it never
+       adds to the height that holds the h1 in the first viewport. */
+    .hero[data-layout] {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .hero[data-layout] > * {
+      grid-column: 1 / span 7;
+    }
+    .hero[data-layout] > img {
+      grid-column: 8 / -1;
+      grid-row: 1 / span 2;
+      margin-block-start: 0;
     }
 
     /* Task 22.2: the portfolio list takes the wider frame, so an entry with
