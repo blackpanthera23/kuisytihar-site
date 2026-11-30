@@ -19,6 +19,7 @@ import {
   relativeLuminance,
   RULES,
   run,
+  splitInlinedTokens,
   valueLiterals,
 } from '../styles.js';
 
@@ -100,6 +101,17 @@ describe('token lint', () => {
     expect(rulesOf(':root { --color-ink: #111; }')).toEqual([RULES.TOKEN_DEFINITION]);
     expect(rulesOf(':root { --color-ink: #111; } .a { padding: 8px }', { tokens: true })).toEqual([]);
     expect(rulesOf('.a { color: var(--color-ink); padding: var(--space-3) }')).toEqual([]);
+  });
+  test('an inline copy of src/tokens.css counts as the token source only when it is exact', () => {
+    const tokens = ':root {\n  --color-ink: #111;\n}\n';
+    const inline = `@layer base;\n/* src/tokens.css */\n${tokens.trimEnd()}\n/* src/base.css */\n.a { color: var(--color-ink) }\n`;
+    const split = splitInlinedTokens(inline, tokens);
+    expect(split.rest.split('\n').length).toBe(inline.split('\n').length);
+    expect(rulesOf(split.rest)).toEqual([]);
+    expect(rulesOf(split.tokens, { tokens: true })).toEqual([]);
+    expect(split.tokens.split('\n')[3]).toBe('  --color-ink: #111;');
+    expect(splitInlinedTokens(inline.replace('#111', '#222'), tokens)).toBeNull();
+    expect(splitInlinedTokens('.a { color: red }', tokens)).toBeNull();
   });
 });
 

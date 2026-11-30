@@ -24,7 +24,10 @@
 //     frozen start-here styles (FROZEN_STYLE_FILES) and the frozen pages are
 //     exempt and reported. Non-core pages that are not frozen (book/) are not
 //     Core_Pages and are reported as exempt. dist/assets/*.css is not read,
-//     because it is built from src/.
+//     because it is built from src/. The inline <style> of 404.html holds a
+//     copy of the site CSS (scripts/generate.mjs inlineCss(), task 17.1): its
+//     src/tokens.css part, when byte-identical to the file, is linted as the
+//     token source (splitInlinedTokens()); a stale copy gets every rule.
 //   - Token lint (Property 14). Outside src/tokens.css, a declaration value
 //     fails when it holds a hex colour, a colour function (rgb, rgba, hsl,
 //     hsla, hwb, lab, lch, oklab, oklch, color), a CSS named colour, or a
@@ -779,6 +782,39 @@ function listCssFiles(rootDir, dir = 'src') {
   return out.sort();
 }
 
+// The marker scripts/generate.mjs inlineCss() writes before the copy of
+// src/tokens.css in the inline <style> of 404.html (task 17.1).
+export const INLINED_TOKENS_MARKER = `/* ${TOKENS_FILE} */`;
+
+function tokensText(rootDir) {
+  const path = join(rootDir, TOKENS_FILE);
+  return existsSync(path) ? readFileSync(path, 'utf8') : null;
+}
+
+// Splits an inline <style> text into the inlined copy of src/tokens.css and
+// the rest. The part runs from INLINED_TOKENS_MARKER to the next "/* src/"
+// marker or the end, and counts as the token source only when it equals
+// tokensText byte for byte, trailing whitespace aside. A stale or edited copy
+// returns null, so every token rule applies to it. Both parts keep their line
+// numbers: the removed part becomes blank lines in rest, and tokens is
+// prefixed with the lines before it.
+export function splitInlinedTokens(text, tokensSource) {
+  if (typeof tokensSource !== 'string') return null;
+  const start = text.indexOf(INLINED_TOKENS_MARKER);
+  if (start === -1) return null;
+  const bodyStart = start + INLINED_TOKENS_MARKER.length + 1;
+  const next = text.indexOf('\n/* src/', bodyStart);
+  const end = next === -1 ? text.length : next;
+  const copy = text.slice(bodyStart, end);
+  if (copy.replace(/\s+$/, '') !== tokensSource.replace(/\s+$/, '')) return null;
+  const blank = (part) => part.replace(/[^\n]/g, '');
+  const before = text.slice(0, bodyStart);
+  return {
+    rest: before + blank(copy) + text.slice(end),
+    tokens: blank(before) + copy,
+  };
+}
+
 function loadApprovedOrigins(path) {
   if (!existsSync(path)) return { origins: [], problem: `${path} does not exist` };
   try {
@@ -866,7 +902,16 @@ export function run(context = {}) {
     const document = parseDocument(readFileSync(path, 'utf8'));
     violations.push(...htmlOriginFindings(document, { siteOrigin, approved }).map((item) => ({ page: page.outPath, ...item, rule: RULES.ORIGIN })));
     [...document.querySelectorAll('style')].forEach((node, i) => {
-      sources.push({ text: node.textContent ?? '', options: { page: page.outPath, kind: 'sheet', label: `<style>[${i}]` } });
+      const text = node.textContent ?? '';
+      const label = `<style>[${i}]`;
+      const split = splitInlinedTokens(text, tokensText(rootDir));
+      if (split === null) {
+        sources.push({ text, options: { page: page.outPath, kind: 'sheet', label } });
+        return;
+      }
+      exempt.push({ page: page.outPath, reason: `${label} holds an exact copy of ${TOKENS_FILE}; token rules skipped on that part, the other rules apply` });
+      sources.push({ text: split.rest, options: { page: page.outPath, kind: 'sheet', label } });
+      sources.push({ text: split.tokens, options: { page: page.outPath, kind: 'sheet', label, tokens: true } });
     });
     for (const node of document.querySelectorAll('[style]')) {
       const tag = (node.localName ?? '').toLowerCase();

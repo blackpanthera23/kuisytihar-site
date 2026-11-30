@@ -3,17 +3,958 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman tidak dijumpai | Kuisytihar Digital Hub</title>
+  <meta name="description" content="Halaman ini tiada di kuisytihar.com. Pergi ke laman utama, atau tempah sesi semakan 30 minit.">
   <meta name="robots" content="noindex">
-  <title>Halaman tak dijumpai | Kuisytihar</title>
+  <link rel="canonical" href="https://kuisytihar.com/404.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:url" content="https://kuisytihar.com/404.html">
+  <meta property="og:title" content="Halaman tidak dijumpai | Kuisytihar Digital Hub">
+  <meta property="og:description" content="Halaman ini tiada di kuisytihar.com. Pergi ke laman utama, atau tempah sesi semakan 30 minit.">
+  <meta property="og:image" content="https://kuisytihar.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kuisytihar.com/og-image.jpg">
   <style>
-    :root { color: #171912; background: #f3eedf; font-family: Arial, sans-serif; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
-    main { max-width: 680px; border-top: 1px solid #171912; padding-top: 24px; }
-    h1 { font: 700 clamp(3rem, 11vw, 7rem)/.92 Georgia, serif; margin: 0 0 24px; }
-    p { font-size: 1.1rem; line-height: 1.6; }
-    a { display: inline-flex; min-height: 44px; align-items: center; color: #f3eedf; background: #171912; padding: 12px 18px; margin-top: 16px; }
-    a:focus-visible { outline: 3px solid #116b43; outline-offset: 4px; }
+@layer reset, base, components, utilities, responsive;
+/* src/tokens.css */
+/*
+  Design tokens (task 11.1; Requirements 1.3, 2.9, 7.10; design.md "Design
+  tokens", DESIGN.md "Design tokens").
+
+  Every colour, length, type and spacing literal on the site lives in this
+  file. base.css and components.css use these values only through var(), so
+  the token lint in audits/styles.js passes on them.
+
+  PLACEHOLDER VALUES. The identity is not chosen yet (task 20, the
+  Direction-Selection Checkpoint). Until task 21.1 replaces the values, the
+  palette is an accessible greyscale plus one focus-ring colour, and the type
+  families are system stacks. No web fonts are loaded. The names stay fixed;
+  only the values change at the checkpoint.
+
+  The tokens are unlayered on purpose: they only define custom properties,
+  and a style tile (task 20) overrides them by loading its own token file
+  after this one.
+*/
+
+:root {
+  /* Colour. Measured WCAG ratios for these placeholder values:
+     ink on bg 17.40, ink on surface 15.55, muted on bg 7.00, muted on
+     surface 6.26, accent-ink on accent 14.16, rule on bg 4.54, rule on
+     surface 4.06, focus on bg 6.39, focus on surface 5.70. Task 21.2 writes
+     the real pairs to src/tokens.pairs.json. */
+  --color-bg: #ffffff;
+  --color-surface: #f2f2f2;
+  --color-ink: #1a1a1a;
+  --color-muted: #595959;
+  --color-accent: #2b2b2b;
+  --color-accent-ink: #ffffff;
+  --color-rule: #767676;
+  --color-focus: #0b57d0;
+
+  /* Type families: system stacks only (Requirements 1.11, 1.12). None of
+     the retired Declaration Sheet faces is listed. */
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* Type sizes: fluid clamp() steps between 360 and 1280 CSS px viewports.
+     Mobile: 16 px base, ratio 1.25. Desktop: 18 px base, ratio 1.333.
+     --fs-00 is one step below body (small print), --fs-01 is body, and
+     --fs-02 to --fs-07 climb one step each. The rem parts keep the sizes
+     responsive to the reader's text-size setting (Requirement 6.6). */
+  --fs-00: clamp(0.8rem, 0.7828rem + 0.0765vw, 0.844rem); /* 12.8 to 13.5 px */
+  --fs-01: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem); /* 16 to 18 px */
+  --fs-02: clamp(1.25rem, 1.1523rem + 0.4341vw, 1.4996rem); /* 20 to 24 px */
+  --fs-03: clamp(1.5625rem, 1.3917rem + 0.7591vw, 1.999rem); /* 25 to 32 px */
+  --fs-04: clamp(1.9531rem, 1.6747rem + 1.2375vw, 2.6647rem); /* 31.3 to 42.6 px */
+  --fs-05: clamp(2.4414rem, 2.0068rem + 1.9315vw, 3.552rem); /* 39.1 to 56.8 px */
+  --fs-06: clamp(3.0518rem, 2.3932rem + 2.9271vw, 4.7348rem); /* 48.8 to 75.8 px */
+  --fs-07: clamp(3.8147rem, 2.8377rem + 4.3423vw, 6.3115rem); /* 61 to 101 px */
+
+  /* Space: a 4 px unit. The design names ten tokens (--space-0 to
+     --space-9) and gives nine values (4, 8, 12, 16, 24, 32, 48, 64, 96 px).
+     Resolution (task 11.1): --space-0 is 0, and --space-1 to --space-9 take
+     the nine design values in order, so --space-N for N of 1 to 4 is N x 4 px
+     and every value stays on the 4 px scale. Values are in rem (16 px = 1rem)
+     so spacing follows the reader's text size. */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-5: 1.5rem; /* 24 px */
+  --space-6: 2rem; /* 32 px */
+  --space-7: 3rem; /* 48 px */
+  --space-8: 4rem; /* 64 px */
+  --space-9: 6rem; /* 96 px */
+
+  /* Measure: body line length (Requirement 2.9). */
+  --measure: 66ch;
+
+  /* Grid: 12 columns inside --content-max, with --page-x as the minimum
+     side padding. The gutter runs fluidly from 16 px (--space-4) at narrow
+     viewports to 32 px (--space-6) at wide ones. */
+  --page-x: clamp(20px, 5vw, 76px);
+  --content-max: 1200px;
+  --grid-cols: 12;
+  --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
+
+  /* Radius. */
+  --radius-0: 0;
+  --radius-1: 0.25rem;
+
+  /* Motion: hover, focus and menu state only (Requirement 7.11). Set to
+     0ms under reduced motion below, and base.css also switches off
+     transitions there (Requirement 7.10). */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout: the sticky header's height, also used as scroll-padding-top so
+     a focused or targeted element is not hidden under it (Requirement 7.3). */
+  --header-height: 4rem;
+
+  /* Supporting tokens (task 11.1), so base.css and components.css hold no
+     literals. Task 21.3 lists them in DESIGN.md with the rest. */
+  --lh-body: 1.6;
+  --lh-tight: 1.15;
+  --hairline: 1px; /* rules, borders and the visually-hidden box */
+  --focus-width: 3px; /* at least 2 CSS px (Requirement 7.3) */
+  --focus-offset: 2px;
+  --tap-min: 44px; /* tap targets of at least 44 by 44 CSS px (Requirement 6.4) */
+}
+
+/* Breakpoints, mobile first (Requirement 6.1). Custom properties cannot be
+   used in media queries, so components.css writes the four values directly:
+   min-width 480px, 768px, 1024px and 1280px. max-width queries are not used.
+
+   480px   footer links in two columns
+   768px   inline header nav, menu toggle hidden, two-column fit check,
+           label and text columns in service blocks
+   1024px  sticky header, split section layout (4 + 8 columns)
+   1280px  wider section padding */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
+/* src/base.css */
+/*
+  Reset and base element styles (task 11.1; Requirements 1.3, 6.1, 6.3,
+  7.3, 7.10, 7.11; design.md "Component styles and base").
+
+  Mobile first. Values come only from src/tokens.css through var(); the only
+  literals are 0, percentages, unitless numbers and keywords, so the token
+  lint in audits/styles.js passes. The layer order is declared once in
+  src/style.css: reset, base, components, utilities, responsive.
+*/
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  pre {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  /* The hidden attribute always wins over a component's display value. */
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Reduced motion (Requirement 7.10): no smooth scrolling, no transitions,
+     no animations. Important declarations in the first layer beat every
+     later layer, so nothing can switch motion back on. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: var(--lh-body);
+  }
+
+  /* Smooth anchor scrolling only when the reader has not asked for reduced
+     motion (Requirements 7.10, 7.11). */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: var(--fs-01);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: bold;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+
+  /* --fs-06 and --fs-07 are left for the hero display line (task 22). */
+  h1 {
+    font-size: var(--fs-05);
+  }
+
+  h2 {
+    font-size: var(--fs-04);
+  }
+
+  h3 {
+    font-size: var(--fs-03);
+  }
+
+  h4 {
+    font-size: var(--fs-02);
+  }
+
+  h5,
+  h6 {
+    font-size: var(--fs-01);
+  }
+
+  /* Body line length (Requirement 2.9, --measure). */
+  p,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption,
+  caption {
+    max-width: var(--measure);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: under;
+  }
+
+  a:hover {
+    text-decoration-thickness: calc(var(--hairline) * 2);
+  }
+
+  /* Focus (Requirement 7.3): every link, button, form control, summary and
+     focusable region gets a solid ring of at least 2 CSS px, offset from the
+     element so it sits on the page background. --color-focus measures 6.39
+     to 1 on --color-bg and 5.70 to 1 on --color-surface. */
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  /* A summary is a tap target (Requirement 6.4). */
+  summary {
+    min-height: var(--tap-min);
+    padding-block: var(--space-3);
+    font-weight: bold;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+  }
+
+  table {
+    width: 100%;
+  }
+
+  caption {
+    padding-block-end: var(--space-2);
+    font-weight: bold;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: bold;
+  }
+
+  thead th {
+    border-block-end-width: calc(var(--hairline) * 2);
+  }
+
+  hr {
+    margin-block: var(--space-6);
+    border: 0;
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+}
+/* src/components.css */
+/*
+  Component styles (task 11.1; Requirements 1.3, 6.1, 6.3, 6.4, 7.3, 7.10,
+  7.11, 7.12; DESIGN.md "Component inventory").
+
+  Mobile first: the base rules target narrow viewports, and the responsive
+  layer at the end adds wider layouts with min-width queries at 480, 768,
+  1024 and 1280 CSS px. Values come only from src/tokens.css through var().
+  Unitless numbers appear only as grid lines, spans, z-index and multipliers.
+
+  Markup contract for the page tasks:
+    Skip link       a.skip-link, first in body, href="#main"
+    Header          header.site-header > a.wordmark, a.header-cta[data-cta="primary"],
+                    button.menu-toggle, nav.primary-nav, in that order
+    Nav             nav.primary-nav > ul.nav-list
+    Mobile menu     see "Mobile menu hook" below
+    Footer          footer.site-footer > ul.footer-links, p.footer-contact
+    Button          .button, and every [data-cta="primary"]
+    Section layout  section[data-layout="stack" | "split" | "band"]; "split"
+                    puts the first child (the heading block) in 4 columns
+                    and every later child in the other 8 from 1024 px
+    Service block   [data-service] > [data-part="for" | "do" | "provide" |
+                    "receive" | "next"], each part a label element followed
+                    by its text, for example <h4>…</h4><p>…</p>
+    Portfolio entry article.portfolio-entry (figure, optional details)
+    Steps           ol.steps
+    Fit check       .fit-check with two children: suits you, does not suit you
+    Fact table      .fact-table wrapper (tabindex="0", role="region" and an
+                    aria-label in the markup) around the table
+    Code block      pre, which scrolls inside itself
+    Changelog       ol.changelog > li, each starting with a time element
+    Prose           .prose
+
+  Mobile menu hook (for task 11.2):
+    - Without JavaScript nothing is collapsed: .menu-toggle is hidden and the
+      nav is a visible list of links (Requirement 6.10).
+    - src/main.js sets data-menu-enhanced on .site-header once the toggle is
+      wired. Only then is .menu-toggle shown and the nav collapsed.
+    - The open state is read from the toggle's aria-expanded, so the CSS can
+      never disagree with it (Requirement 6.7): below 768 px the nav is hidden
+      while .site-header[data-menu-enhanced] contains
+      .menu-toggle[aria-expanded="false"]. The toggle is a <button> inside
+      .site-header and outside .primary-nav, with aria-controls="primary-nav".
+    - The Primary_CTA is outside .primary-nav, so the collapsed menu hides
+      only the nav list and the CTA stays in the first viewport
+      (Requirement 4.2).
+    - From 768 px the toggle is hidden and the nav is always shown.
+*/
+
+@layer components {
+  /* Skip link: hidden above the viewport until it takes focus. */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding-inline: var(--space-4);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: bold;
+    transform: translateY(calc(-100% - var(--space-4)));
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Header. Content is centred in --content-max with at least --page-x of
+     side padding; the same padding rule is used by the footer and sections.
+     Below 768 px it is a grid: the wordmark has the first row to itself, the
+     Primary_CTA and the menu toggle share the second, and the nav takes a
+     full-width row under them. The three do not fit one row at 390 px, and
+     this keeps the CTA beside the toggle whether the menu is open or not. */
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    min-height: var(--header-height);
+    padding-block: var(--space-2);
+    padding-inline: max(var(--page-x), (100% - var(--content-max)) / 2);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    background-color: var(--color-bg);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--fs-01);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .header-cta {
+    justify-self: start;
+  }
+
+  /* Nav: on narrow viewports a full-width list under the CTA row. */
+  .primary-nav {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list a,
+  .footer-links a,
+  .footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .nav-list a {
+    text-decoration: none;
+  }
+
+  .nav-list a:hover {
+    text-decoration-line: underline;
+  }
+
+  /* The current page is marked by weight and underline, not colour alone
+     (Requirement 7.12). */
+  [aria-current="page"] {
+    font-weight: bold;
+  }
+
+  .nav-list [aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-thickness: calc(var(--hairline) * 2);
+  }
+
+  /* Mobile menu (hook described in the header comment). */
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-header[data-menu-enhanced] .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    margin-inline-start: auto;
+    padding-inline: var(--space-3);
+    border: var(--hairline) solid var(--color-ink);
+    border-radius: var(--radius-1);
+    background-color: transparent;
+    color: var(--color-ink);
+    font-weight: bold;
+  }
+
+  .site-header[data-menu-enhanced] .menu-toggle[aria-expanded="true"] {
+    background-color: var(--color-surface);
+  }
+
+  .site-header[data-menu-enhanced]:has(.menu-toggle[aria-expanded="false"]) .primary-nav {
+    display: none;
+  }
+
+  /* Footer. */
+  .site-footer {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    padding-inline: max(var(--page-x), (100% - var(--content-max)) / 2);
+    border-block-start: var(--hairline) solid var(--color-rule);
+    background-color: var(--color-surface);
+  }
+
+  .footer-links {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+
+  /* Button, including the Primary_CTA. At least 44 by 44 CSS px. */
+  .button,
+  [data-cta="primary"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-5);
+    border: var(--hairline) solid var(--color-accent);
+    border-radius: var(--radius-1);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-body);
+    font-weight: bold;
+    line-height: var(--lh-tight);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-fast) var(--ease),
+      color var(--motion-fast) var(--ease);
+  }
+
+  .button:hover,
+  [data-cta="primary"]:hover {
+    background-color: var(--color-ink);
+    text-decoration-line: underline;
+  }
+
+  /* Section layout variants (Requirement 1.8). */
+  [data-layout] {
+    padding-block: var(--space-8);
+    padding-inline: max(var(--page-x), (100% - var(--content-max)) / 2);
+  }
+
+  [data-layout] > * + * {
+    margin-block-start: var(--space-5);
+  }
+
+  [data-layout="band"] {
+    background-color: var(--color-surface);
+  }
+
+  [data-layout="split"] {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-5);
+  }
+
+  [data-layout="split"] > * {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="split"] > * + * {
+    margin-block-start: 0;
+  }
+
+  /* Service block: the five parts, each a label then its text. */
+  [data-service] {
+    padding-block-start: var(--space-5);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  [data-service] + [data-service] {
+    margin-block-start: var(--space-7);
+  }
+
+  [data-service] > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  [data-part] {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  [data-part] > :first-child:not(:only-child) {
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  /* Portfolio entry. */
+  .portfolio-entry {
+    padding-block-start: var(--space-5);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .portfolio-entry + .portfolio-entry {
+    margin-block-start: var(--space-8);
+  }
+
+  .portfolio-entry > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  .portfolio-entry figure img {
+    border: var(--hairline) solid var(--color-rule);
+  }
+
+  .portfolio-entry figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+  }
+
+  .portfolio-entry details {
+    border-block: var(--hairline) solid var(--color-rule);
+  }
+
+  /* Labelled facts on the portfolio page (task 16.1): each dt is a small label. */
+  :is(.portfolio-entry__facts, .portfolio-guide) dt {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  :is(.portfolio-entry__facts, .portfolio-guide) dd + dt {
+    margin-block-start: var(--space-3);
+  }
+
+  /* Inline SVG diagram (task 16.1): strokes and text use currentColor. */
+  .portfolio-entry__diagram svg {
+    inline-size: 100%;
+    max-inline-size: 36ch;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  /* Steps: how a call proceeds, with the list's own numbers. */
+  .steps {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding-inline-start: var(--space-6);
+  }
+
+  .steps > li {
+    padding-inline-start: var(--space-2);
+  }
+
+  .steps > li::marker {
+    font-family: var(--font-display);
+    font-weight: bold;
+  }
+
+  /* Fit check: who the session suits and who it does not. The headings
+     carry the meaning, not colour (Requirement 7.12). */
+  .fit-check {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .fit-check > * {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .fit-check ul {
+    margin-block-start: var(--space-3);
+    padding-inline-start: var(--space-5);
+  }
+
+  .fit-check li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Fact table and code block: wider content scrolls inside its own box,
+     never the page (Requirement 6.3). */
+  .fact-table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .fact-table td {
+    overflow-wrap: normal;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: var(--space-4);
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-1);
+    background-color: var(--color-surface);
+    line-height: var(--lh-body);
+  }
+
+  pre code {
+    font-size: inherit;
+  }
+
+  /* Changelog: dated entries, newest first in the markup. */
+  .changelog {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .changelog > li {
+    padding-block: var(--space-5);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .changelog time {
+    display: block;
+    margin-block-end: var(--space-2);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+  }
+
+  /* Prose: long-form text capped at --measure. */
+  .prose {
+    max-width: var(--measure);
+  }
+
+  .prose > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  .prose > :is(h2, h3, h4) {
+    margin-block-start: var(--space-7);
+  }
+
+  .prose > :is(h2, h3, h4) + * {
+    margin-block-start: var(--space-3);
+  }
+
+  .prose :is(ul, ol) {
+    padding-inline-start: var(--space-5);
+  }
+
+  .prose li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  .prose blockquote {
+    padding-inline-start: var(--space-4);
+    border-inline-start: calc(var(--hairline) * 3) solid var(--color-rule);
+  }
+}
+
+@layer utilities {
+  /* Text for assistive technology only, such as "(opens in a new tab)". */
+  .visually-hidden:not(:focus):not(:active) {
+    position: absolute;
+    width: var(--hairline);
+    height: var(--hairline);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer responsive {
+  @media (min-width: 480px) {
+    .footer-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+  }
+
+  @media (min-width: 768px) {
+    /* One row: the wordmark on the left, then the Primary_CTA and the nav on
+       the right, in DOM order. The menu toggle is not needed. This layer
+       comes after components, so it overrides the collapsed state. */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--space-5);
+    }
+
+    .wordmark {
+      margin-inline-end: auto;
+    }
+
+    .menu-toggle,
+    .site-header[data-menu-enhanced] .menu-toggle {
+      display: none;
+    }
+
+    .primary-nav,
+    .site-header[data-menu-enhanced] .primary-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-5);
+      padding-block-end: 0;
+    }
+
+    .nav-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: var(--space-5);
+    }
+
+    .fit-check {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    [data-part] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: var(--gutter);
+    }
+
+    [data-part] > :only-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    /* The header is one compact row here, so it can stick. scroll-padding
+       keeps a focused or targeted element clear of it (Requirement 7.3). */
+    html {
+      scroll-padding-top: calc(var(--header-height) + var(--space-4));
+    }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    [data-layout="split"] > :first-child {
+      grid-column: 1 / span 4;
+    }
+
+    [data-layout="split"] > :not(:first-child) {
+      grid-column: 5 / -1;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    [data-layout] {
+      padding-block: var(--space-9);
+    }
+  }
+}
   </style>
 </head>
-<body><main><p>404 / SALAH FAIL</p><h1>Halaman ini tak ada.</h1><p>Pautan mungkin sudah berubah. Kembali ke halaman utama untuk lihat servis dan working systems Kuisytihar.</p><a href="/">Kembali ke kuisytihar.com</a></main></body>
+<body>
+  <a class="skip-link" href="#main">Terus ke kandungan</a>
+  <header class="site-header" data-partial="header">
+    <a class="wordmark" href="https://kuisytihar.com/" aria-label="Kuisytihar, kembali ke laman utama">KUISYTIHAR</a>
+    <a class="header-cta" href="https://calendar.app.google/xdUFWLS56EgWv47c6" rel="noopener" data-cta="primary" data-first-view>Tempah sesi 30 minit</a>
+    <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li><a href="https://kuisytihar.com/portfolio.html">Portfolio</a></li>
+        <li><a href="https://kuisytihar.com/consulting">Sesi semakan</a></li>
+        <li><a href="https://kuisytihar.com/about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section data-section="not-found" data-layout="stack" data-first-view>
+      <h1>Halaman ini tidak dijumpai</h1>
+      <div class="prose">
+        <p>Alamat yang anda buka tiada di kuisytihar.com. Mungkin pautan itu sudah lama, atau ada huruf yang tersalah taip.</p>
+        <p>Anda boleh mula semula dari laman utama, atau baca dulu apa yang berlaku dalam sesi semakan sebelum anda tempah.</p>
+        <ul>
+          <li><a href="https://kuisytihar.com/">Kembali ke laman utama</a></li>
+          <li><a href="https://kuisytihar.com/consulting">Baca tentang sesi semakan</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-partial="footer">
+    <ul class="footer-links">
+      <li><a href="https://kuisytihar.com/">Laman utama</a></li>
+      <li><a href="https://kuisytihar.com/portfolio.html">Portfolio</a></li>
+      <li><a href="https://kuisytihar.com/consulting">Sesi semakan</a></li>
+      <li><a href="https://kuisytihar.com/about.html">About</a></li>
+      <li><a href="https://kuisytihar.com/facts.html">Facts</a></li>
+      <li><a href="https://kuisytihar.com/changelog.html">Changelog</a></li>
+      <li><a href="https://kuisytihar.com/privacy.html">Privacy</a></li>
+    </ul>
+    <p class="footer-contact">
+      <a href="mailto:akmal@kuisytihar.com">akmal@kuisytihar.com</a>
+      <a href="https://calendar.app.google/xdUFWLS56EgWv47c6" rel="noopener">Kalendar tempahan</a>
+    </p>
+  </footer>
+</body>
 </html>
