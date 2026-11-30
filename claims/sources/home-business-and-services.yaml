@@ -1,0 +1,19 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - home-positioning
+  - home-solo-operator
+document: >-
+  CLAUDE.md on site-revamp since bfa46f8 (line 30, "The business"), which
+  states that Akmal runs KDH alone and names its three services; index.html
+  on main at b2ec0dd (meta description and hero), which names SME owners in
+  Malaysia as the audience
+date: ""
+confirmed_by: ""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  The home page gives the three service names in short Malay form in the
+  h1 and in full, with the English name, in the services section.

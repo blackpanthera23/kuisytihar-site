@@ -30,6 +30,7 @@ import {
   WARNING_RULES,
 } from '../claims.js';
 import { normalizeSentence, sha256Hex } from '../copy.js';
+import { pages as manifestPages } from '../../site.manifest.js';
 import { main as claimsCheck, parseArgs } from '../../scripts/claims-check.mjs';
 
 const REPO_ROOT = resolve(import.meta.dirname, '..', '..');
@@ -239,7 +240,8 @@ describe('the committed claims files', () => {
     const { entries, problems } = parseRegistry(readFileSync(join(REPO_ROOT, REGISTRY_FILE), 'utf8'));
     expect(problems).toEqual([]);
     const existingSources = new Set(entries.map((e) => e.source_record).filter((p) => readFileSync(join(REPO_ROOT, p), 'utf8') !== ''));
-    const rules = registerFindings(entries, { pageIds: new Set(['facts']), existingSources }).map((v) => v.rule);
+    const pageIds = new Set(manifestPages.map((page) => page.id));
+    const rules = registerFindings(entries, { pageIds, existingSources }).map((v) => v.rule);
     expect(new Set(rules)).toEqual(new Set([RULES.UNCONFIRMED]));
   });
 

@@ -22,6 +22,10 @@
 # Their text hashes are of the fact value alone. None is confirmed yet:
 # `confirmed` stays empty until Akmal confirms each at task 17.3, so the
 # claim audit fails on them until then. That failure is expected.
+#
+# The home-* entries are the Claims on index.html (task 15.1). Each hash is of
+# the whole data-claim element's visible text. They are unconfirmed for the
+# same reason until task 17.3.
 
 claims:
   - id: facts-ssm-certificate
@@ -52,4 +56,59 @@ claims:
     page: facts
     text_hash: "f81f69fe4ebd"
     source_record: claims/sources/static-build.yaml
+    confirmed: ""
+  - id: home-positioning
+    page: home
+    text_hash: "5b6d2d8276b1"
+    source_record: claims/sources/home-business-and-services.yaml
+    confirmed: ""
+  - id: home-solo-operator
+    page: home
+    text_hash: "c41c221327f2"
+    source_record: claims/sources/home-business-and-services.yaml
+    confirmed: ""
+  - id: home-first-step
+    page: home
+    text_hash: "905be7acd403"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: home-service-lead-gen
+    page: home
+    text_hash: "61eac6d2924a"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: ""
+  - id: home-service-threads
+    page: home
+    text_hash: "36248d195905"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: ""
+  - id: home-service-audit
+    page: home
+    text_hash: "418d5779e36c"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: ""
+  - id: home-selected-work
+    page: home
+    text_hash: "73095f71f42b"
+    source_record: claims/sources/home-selected-work.yaml
+    confirmed: ""
+  - id: home-session-steps
+    page: home
+    text_hash: "d610a85dbcb4"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: home-session-scope
+    page: home
+    text_hash: "38a12f268a51"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: home-fit-check
+    page: home
+    text_hash: "cf63ff46e18e"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: home-session-format
+    page: home
+    text_hash: "43e3ffe2cf0a"
+    source_record: claims/sources/review-session.yaml
     confirmed: ""

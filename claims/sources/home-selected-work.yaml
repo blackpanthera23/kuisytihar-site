@@ -1,0 +1,19 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - home-selected-work
+document: >-
+  content/portfolio.yaml at a9f8ce4 (entries 1, 2 and 5, each an
+  Anonymized_Entry with hasPermissionRecord false), which restates work
+  shown on portfolio.html on main at b2ec0dd
+date: ""
+confirmed_by: ""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  All three entries are still marked draft in content/portfolio.yaml. The
+  home page names only the business category and the work, with no client
+  name, ad account or figure, and states that no written permission exists
+  yet (no Permission_Record).

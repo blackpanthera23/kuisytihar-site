@@ -19,6 +19,34 @@ export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
 // design.md). Task 23.5 replaces it with an on-identity image.
 const INTERIM_OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 
+// Home JSON-LD (task 15.1): the Organization and ReserveAction types the home
+// page had on `main`, holding only values the meta audit can source from
+// claims/facts.yaml (Requirement 9.9). The values main had without a source
+// (name, alternateName, foundingDate, address, founder, knowsAbout, the
+// action and reservation names) are left out until a fact backs them.
+// propertyID is the fact's label in claims/facts.yaml.
+const HOME_JSONLD = Object.freeze({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  url: `${SITE_ORIGIN}/`,
+  email: BUSINESS_EMAIL,
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'SSM certificate',
+    value: '202403000557 (JM0997416-U)',
+  },
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: BOOKING_URL,
+      inLanguage: 'ms',
+      actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'],
+    },
+  },
+  sameAs: [`${SITE_ORIGIN}/about.html`, `${SITE_ORIGIN}/facts.html`],
+});
+
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
 // They stay out of the sitemap (Requirement 9.5).
 export const NOINDEX_PAGES = Object.freeze([
@@ -61,8 +89,9 @@ function record(fields) {
 // mirror the head they already have, because Requirement 13.3 keeps their
 // content unchanged and the partials never render them.
 //
-// jsonld: the Verification_Pages keep their JSON-LD in the page source until
-// tasks 16.2 to 16.4 rebuild them, so every record is null for now.
+// jsonld: rendered by partials/head-meta.html. The home record carries
+// HOME_JSONLD (task 15.1). The Verification_Pages keep their JSON-LD in the
+// page source until tasks 16.2 to 16.4 rebuild them, so their records are null.
 export const pages = Object.freeze([
   record({
     id: 'home',
@@ -72,9 +101,10 @@ export const pages = Object.freeze([
     lang: 'ms',
     group: 'core',
     navLabel: 'Laman utama',
-    title: 'Kuisytihar Digital Hub | Digital marketing untuk SME',
+    title: 'Iklan, Threads dan audit untuk SME | Kuisytihar Digital Hub',
     description:
-      'Saya Akmal. Saya urus paid lead generation, akaun Threads dan growth audit untuk SME Malaysia, seorang diri. Mula dengan sesi semakan 30 minit di Google Meet.',
+      'Saya Akmal. Saya jalankan Kuisytihar Digital Hub seorang diri: iklan berbayar, akaun Threads dan audit funnel untuk SME. Mula dengan sesi semakan 30 minit.',
+    jsonld: HOME_JSONLD,
     inHeaderNav: false, // the logo link already goes to index.html (Requirement 4.4)
     inFooter: true,
     indexable: true,
