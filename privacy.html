@@ -6,7 +6,7 @@
 </head>
 <body>
   {{> header }}
-  <main id="main">
+  <main id="main" class="document">
     {{!--
       Privacy policy (task 16.5; Requirements 2.6, 12.1 to 12.4). English on
       purpose. This is the Privacy Policy URL registered for Meta app review:
@@ -28,6 +28,11 @@
       Business_Email stay outside data-claim, because no Handlebars may sit
       inside a data-claim element (the claim check hashes the source and the
       build, so both must hold the same text).
+      Layout (task 22.3): one 66ch document column. The intro is stack, every
+      policy section is stack with its id equal to its data-section, and the
+      contact block is band. The nav.page-contents list links to those ids
+      with the section headings as link text; scripts/privacy-diff.mjs drops
+      <nav> from the statements, so the list adds none.
       The Primary_CTA is the header's a.header-cta[data-cta="primary"]
       (partials/nav.html). This page adds no second CTA.
     --}}
@@ -37,11 +42,26 @@
         <p>This policy covers the Meta apps and integrations built and operated by <strong>Kuisytihar Digital Hub</strong> (SSM registration 202403000557, JM0997416-U), a sole proprietorship in Kedah, Malaysia. It applies to apps that connect to Instagram and Threads through the official Meta APIs.</p>
         <p>It was last updated on <strong>13 October 2026</strong>. A dated note is added below whenever the policy changes.</p>
       </div>
+      <nav class="page-contents" aria-labelledby="page-contents-label">
+        <p id="page-contents-label" class="page-contents__label">On this page</p>
+        <ol>
+          <li><a href="#coverage">Who this policy covers</a></li>
+          <li><a href="#collect">What data we collect</a></li>
+          <li><a href="#use">How we use the data</a></li>
+          <li><a href="#automated">Automated processing and human review</a></li>
+          <li><a href="#sharing">Who we share data with</a></li>
+          <li><a href="#retention">How long we keep it</a></li>
+          <li><a href="#deletion">How to disconnect and how to request deletion</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#booking">Booking appointments</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
     </section>
-    <section data-section="coverage" data-layout="split">
-      <div>
-        <h2>Who this policy covers</h2>
-      </div>
+    <section id="coverage" data-section="coverage" data-layout="stack">
+      <h2>Who this policy covers</h2>
       <div class="prose" data-claim="privacy-coverage">
         <p>Two groups of people interact with our Meta apps:</p>
         <ul>
@@ -50,10 +70,8 @@
         </ul>
       </div>
     </section>
-    <section data-section="collect" data-layout="split">
-      <div>
-        <h2>What data we collect</h2>
-      </div>
+    <section id="collect" data-section="collect" data-layout="stack">
+      <h2>What data we collect</h2>
       <div class="prose" data-claim="privacy-collect">
         <p>We collect only what the Meta APIs deliver to us and what is needed to operate the integration:</p>
         <ul>
@@ -65,10 +83,8 @@
         <p>We do not collect passwords, we do not ask for login credentials for any platform, and we do not scrape Instagram or Threads. We do not collect payment card details, and we do not run advertising or behavioural tracking pixels on this website.</p>
       </div>
     </section>
-    <section data-section="use" data-layout="split">
-      <div>
-        <h2>How we use the data</h2>
-      </div>
+    <section id="use" data-section="use" data-layout="stack">
+      <h2>How we use the data</h2>
       <div class="prose" data-claim="privacy-use">
         <ul>
           <li>To authenticate an account holder and connect their Instagram or Threads account.</li>
@@ -79,18 +95,14 @@
         <p>We do not sell data. We do not use it to build advertising audiences, and we do not use it to train machine learning models.</p>
       </div>
     </section>
-    <section data-section="automated" data-layout="split">
-      <div>
-        <h2>Automated processing and human review</h2>
-      </div>
+    <section id="automated" data-section="automated" data-layout="stack">
+      <h2>Automated processing and human review</h2>
       <div class="prose" data-claim="privacy-automated">
         <p>Replies drafted by our system are reviewed and approved by a person before they are published, unless the account holder has explicitly enabled automatic sending for their own account. Decisions are made from the comment text and the configuration the account holder set. No automated decision made by our system affects anyone's access to a service, credit, employment, or any similar right.</p>
       </div>
     </section>
-    <section data-section="sharing" data-layout="split">
-      <div>
-        <h2>Who we share data with</h2>
-      </div>
+    <section id="sharing" data-section="sharing" data-layout="stack">
+      <h2>Who we share data with</h2>
       <div class="prose" data-claim="privacy-sharing">
         <p>Data is shared only with the service providers required to run the integration:</p>
         <ul>
@@ -101,10 +113,8 @@
         <p>We disclose data to anyone else only where the law requires it, or where it is necessary to protect the rights and safety of a person.</p>
       </div>
     </section>
-    <section data-section="retention" data-layout="split">
-      <div>
-        <h2>How long we keep it</h2>
-      </div>
+    <section id="retention" data-section="retention" data-layout="stack">
+      <h2>How long we keep it</h2>
       <div class="prose" data-claim="privacy-retention">
         <ul>
           <li><strong>Access tokens</strong>: kept while the account holder keeps the integration connected, and deleted when they disconnect it.</li>
@@ -113,10 +123,8 @@
         </ul>
       </div>
     </section>
-    <section data-section="deletion" data-layout="split">
-      <div>
-        <h2>How to disconnect and how to request deletion</h2>
-      </div>
+    <section id="deletion" data-section="deletion" data-layout="stack">
+      <h2>How to disconnect and how to request deletion</h2>
       <div class="prose">
         <p>You have two ways to remove your data:</p>
         <ul>
@@ -126,35 +134,27 @@
         <p data-claim="privacy-deletion-scope">When we delete data we remove the stored access token, the comment and reply records, and any webhook payloads tied to that account. Deletion is permanent. We will tell you if any specific item cannot be deleted and why.</p>
       </div>
     </section>
-    <section data-section="security" data-layout="split">
-      <div>
-        <h2>Security</h2>
-      </div>
+    <section id="security" data-section="security" data-layout="stack">
+      <h2>Security</h2>
       <div class="prose" data-claim="privacy-security">
         <p>Access tokens are encrypted at rest. Access to the production systems is limited to the operator of Kuisytihar Digital Hub. Traffic to and from Meta is over HTTPS. Webhook payloads are verified with an HMAC signature before they are processed, so a payload that does not come from Meta is rejected.</p>
         <p>No system is perfectly secure. If we become aware of a breach that affects your data, we will notify affected account holders and the relevant authorities as required by law.</p>
       </div>
     </section>
-    <section data-section="children" data-layout="split">
-      <div>
-        <h2>Children</h2>
-      </div>
+    <section id="children" data-section="children" data-layout="stack">
+      <h2>Children</h2>
       <div class="prose" data-claim="privacy-children">
         <p>Our apps are business tools. They are not directed at children, and we do not knowingly collect data from anyone under 13, or under the minimum age required by the platform in their country.</p>
       </div>
     </section>
-    <section data-section="booking" data-layout="split">
-      <div>
-        <h2>Booking appointments</h2>
-      </div>
+    <section id="booking" data-section="booking" data-layout="stack">
+      <h2>Booking appointments</h2>
       <div class="prose" data-claim="privacy-booking">
         <p>The booking buttons on this website open a Google Calendar appointment schedule operated by Kuisytihar Digital Hub. The form asks for your first name, last name, email address and anything you choose to type into the description field. Google processes that submission on our behalf and sends both sides a calendar invitation. Google's handling of the data is governed by the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. We use the details only to run the booked call and to keep a record of it. To cancel or delete a booking, use the link in the confirmation email or email us at the address below.</p>
       </div>
     </section>
-    <section data-section="changes" data-layout="split">
-      <div>
-        <h2>Changes to this policy</h2>
-      </div>
+    <section id="changes" data-section="changes" data-layout="stack">
+      <h2>Changes to this policy</h2>
       <div class="prose" data-claim="privacy-changes">
         <p>When this policy changes, the new version is published at this URL with a new date, and a dated entry is added to the <a href="changelog.html">changelog</a>. Continuing to use an app after a change means you accept the updated policy.</p>
       </div>

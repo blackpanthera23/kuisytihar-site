@@ -40,6 +40,9 @@
     Code block      pre, which scrolls inside itself
     Changelog       ol.changelog > li, each starting with a time element
     Prose           .prose
+    Document page   main.document (about, facts, changelog, privacy; task 22.3)
+    Contents list   nav.page-contents > p.page-contents__label, ol > li > a
+                    to a section id on the same page (privacy.html)
 
   Mobile menu hook (for task 11.2):
     - Without JavaScript nothing is collapsed: .menu-toggle is hidden and the
@@ -732,6 +735,91 @@
   .next-step a:hover {
     text-decoration-thickness: calc(var(--hairline) * 3);
   }
+
+  /* Task 22.3 (about, facts, changelog, privacy: main.document). */
+
+  /* Two stack sections in a row share one padding instead of two, so a
+     long document does not scroll through a double gap before every short
+     section; the warm rule still marks each break. Rule: "Huge Empty
+     Padding", antislop-layoutmobile/SKILL.md. */
+  .document > [data-layout="stack"] + [data-layout="stack"] {
+    padding-block-start: 0;
+  }
+
+  /* Fact table: each row header is a small bold label with a fixed share of
+     the width, so the label column stays one clear column and the value
+     reads beside it on a 360 px screen. A wider value (or 200 percent text)
+     scrolls inside .fact-table, never the page. Rule: "Horizontal Scroll
+     Leak", antislop-layoutmobile/SKILL.md; "Copy-Paste Feature Cards" (a
+     ruled list, not boxes), antislop-ui/SKILL.md. Muted on canvas 6.93 to 1. */
+  .fact-table th[scope="row"] {
+    inline-size: 40%;
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+  }
+
+  /* The table's focus ring is drawn inside the scroll box, as in the
+     portfolio details. Rule: "Weak or Invisible Focus Indicator",
+     antislop-human/SKILL.md. */
+  .fact-table:focus-visible {
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+
+  /* Changelog: the date is bold, tabular and set apart from the entry text
+     by position and weight, not colour alone; the entry heading is one step
+     under the section heading. Rule: "Uniform Section Rhythm" (hierarchy),
+     antislop-ui/SKILL.md; "Color-Only Feedback", antislop-human/SKILL.md. */
+  .changelog {
+    border-block-end: var(--hairline) solid var(--color-rule);
+  }
+
+  .changelog time {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .changelog h3 {
+    font-size: var(--fs-02);
+  }
+
+  .changelog > li > p {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Privacy contents list: one 44 px row per section link with a hairline
+     between rows, numbered by the list. Rule: "Under-Sized Targets" and
+     "Targets Too Close", antislop-layoutmobile/SKILL.md; "Dead Navigation"
+     (every link reaches a real section id), antislop-ui/SKILL.md. */
+  .page-contents {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .page-contents__label {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  .page-contents ol {
+    margin-block: var(--space-2) 0;
+    padding-inline-start: var(--space-5);
+  }
+
+  .page-contents li + li {
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .page-contents li::marker {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+  }
+
+  .page-contents a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
 }
 
 @layer utilities {
@@ -853,6 +941,42 @@
 
     .work-list > li > * + * {
       margin-block-start: 0;
+    }
+
+    /* Task 22.3: row headers take less of the wider table. */
+    .fact-table th[scope="row"] {
+      inline-size: 30%;
+    }
+
+    /* Task 22.3: the changelog date gets its own column, like the session
+       facts, so the dates read down the left edge as a dated index. Rule:
+       "Two-State Layout" (a real middle state), antislop-layoutmobile/
+       SKILL.md; "Uniform Section Rhythm", antislop-ui/SKILL.md. */
+    .changelog > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: var(--gutter);
+    }
+
+    .changelog > li > time {
+      grid-row: 1 / span 2;
+      margin-block-end: 0;
+    }
+
+    .changelog > li > :not(time) {
+      grid-column: 2;
+    }
+
+    /* Task 22.3: the twelve contents links in two columns, so the list
+       stays short above the first section. */
+    .page-contents ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    .page-contents li:nth-child(2) {
+      border-block-start: 0;
     }
   }
 
