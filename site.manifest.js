@@ -19,6 +19,19 @@ export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
 // design.md). Task 23.5 replaces it with an on-identity image.
 const INTERIM_OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 
+// The JSON-LD potentialAction shared by the home and consulting pages. Its
+// target is BOOKING_URL, so a Booking_URL change reaches every potentialAction
+// in the same release (Requirements 13.8, 13.9).
+const BOOKING_ACTION = Object.freeze({
+  '@type': 'ReserveAction',
+  target: Object.freeze({
+    '@type': 'EntryPoint',
+    urlTemplate: BOOKING_URL,
+    inLanguage: 'ms',
+    actionPlatform: Object.freeze(['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']),
+  }),
+});
+
 // Home JSON-LD (task 15.1): the Organization and ReserveAction types the home
 // page had on `main`, holding only values the meta audit can source from
 // claims/facts.yaml (Requirement 9.9). The values main had without a source
@@ -35,16 +48,24 @@ const HOME_JSONLD = Object.freeze({
     propertyID: 'SSM certificate',
     value: '202403000557 (JM0997416-U)',
   },
-  potentialAction: {
-    '@type': 'ReserveAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: BOOKING_URL,
-      inLanguage: 'ms',
-      actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'],
-    },
-  },
+  potentialAction: BOOKING_ACTION,
   sameAs: [`${SITE_ORIGIN}/about.html`, `${SITE_ORIGIN}/facts.html`],
+});
+
+// Consulting JSON-LD (task 15.2): the WebPage, Organization and ReserveAction
+// types the page had on `main`, holding only values the meta audit can source
+// (Requirement 9.9). Left out until a fact backs them: the page name and
+// description, dateModified, the publisher name and the action name.
+const CONSULTING_JSONLD = Object.freeze({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `${SITE_ORIGIN}/consulting`,
+  inLanguage: 'ms',
+  publisher: Object.freeze({
+    '@type': 'Organization',
+    url: `${SITE_ORIGIN}/`,
+  }),
+  potentialAction: BOOKING_ACTION,
 });
 
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
@@ -90,7 +111,8 @@ function record(fields) {
 // content unchanged and the partials never render them.
 //
 // jsonld: rendered by partials/head-meta.html. The home record carries
-// HOME_JSONLD (task 15.1). The Verification_Pages keep their JSON-LD in the
+// HOME_JSONLD (task 15.1) and the consulting record CONSULTING_JSONLD (task
+// 15.2). The Verification_Pages keep their JSON-LD in the
 // page source until tasks 16.2 to 16.4 rebuild them, so their records are null.
 export const pages = Object.freeze([
   record({
@@ -138,9 +160,10 @@ export const pages = Object.freeze([
     lang: 'ms',
     group: 'core',
     navLabel: 'Sesi semakan',
-    title: 'Sesi semakan funnel 30 minit | Kuisytihar Digital Hub',
+    title: 'Semak funnel anda dalam 30 minit | Kuisytihar Digital Hub',
     description:
-      'Sesi 30 minit di Google Meet, Isnin hingga Jumaat, 9 pagi hingga 5 petang waktu Malaysia. Lihat apa perlu disediakan, apa anda dapat dan apa yang tak diliputi.',
+      'Sesi 30 minit di Google Meet, Isnin hingga Jumaat, 09:00 hingga 17:00 waktu Malaysia. Apa anda sediakan, apa anda dapat dan apa yang tidak termasuk.',
+    jsonld: CONSULTING_JSONLD,
     inHeaderNav: true,
     inFooter: true,
     indexable: true,

@@ -25,7 +25,8 @@
 #
 # The home-* entries are the Claims on index.html (task 15.1). Each hash is of
 # the whole data-claim element's visible text. They are unconfirmed for the
-# same reason until task 17.3.
+# same reason until task 17.3. The consulting-* entries are the Claims on
+# consulting.html (task 15.2), hashed and unconfirmed the same way.
 
 claims:
   - id: facts-ssm-certificate
@@ -110,5 +111,65 @@ claims:
   - id: home-session-format
     page: home
     text_hash: "43e3ffe2cf0a"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-heading
+    page: consulting
+    text_hash: "2fdd552b395f"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-intro
+    page: consulting
+    text_hash: "994597ea76e4"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-first-step
+    page: consulting
+    text_hash: "1ad7bbfcc2d1"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-session-format
+    page: consulting
+    text_hash: "93aa614ffb62"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-prepare
+    page: consulting
+    text_hash: "a4e3c66a6f8e"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-prepare-fallback
+    page: consulting
+    text_hash: "1309cbc2d169"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-agenda
+    page: consulting
+    text_hash: "4219e1841a03"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-deliverable
+    page: consulting
+    text_hash: "fa67c0dfb68a"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-scope
+    page: consulting
+    text_hash: "ef7b628b6bc3"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-booking-steps
+    page: consulting
+    text_hash: "2145ddd3266d"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-no-slot
+    page: consulting
+    text_hash: "ca6288dfca3b"
+    source_record: claims/sources/review-session.yaml
+    confirmed: ""
+  - id: consulting-booking-privacy
+    page: consulting
+    text_hash: "72e911f3ccfd"
     source_record: claims/sources/review-session.yaml
     confirmed: ""
