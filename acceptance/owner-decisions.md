@@ -97,3 +97,12 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Consequence for task 10.2:** take the Keep branch. Make `start-here.html` self-contained by snapshotting what it uses from the legacy `src/style.css` and `src/main.js` into `src/legacy/`; its `<body>` stays byte-identical to `main`. Do not retire it or take it out of the build.
 - **Consequence for task 10.4:** keep `oauth-callback.html` unchanged. Task 10.4 allows changing `href="/privacy.html"` (line 45) to `href="privacy.html"` only if Akmal confirmed the page is in use. He chose "unchanged" and did not confirm use, so the agent's reading is that the file stays byte-identical, line 45 included. It stays outside the partials.
 - **Action taken:** this entry only. No page, the manifest or the build was edited.
+## 2026-11-30: task 14.1, first push of `site-revamp`
+- **Task:** 14.1 Add the audits to the deploy workflow and add a pull-request workflow (Requirements 3.6, 5.8, 13.6, 14.1, 15.2, 16.4). The task says to ask the owner before the first `git push -u origin site-revamp`.
+- **What was asked:** approval for the first push of the `site-revamp` branch to `origin` (`blackpanthera23/kuisytihar-site`).
+- **Akmal's answer, verbatim:** "Push now"
+- **Text of the option he chose:** "Kiro runs git push -u origin site-revamp after committing the workflows, and CI starts running on the branch."
+- **Decision:** push `site-revamp` with upstream tracking after the commit that adds `.github/workflows/checks.yml` and the audit steps in `.github/workflows/deploy-pages.yml`. No force push.
+- **Why the push does not publish:** `deploy-pages.yml` runs only on a push to `main` and on `workflow_dispatch`, and task 14.1 leaves that trigger unchanged. A push to `site-revamp` runs `checks.yml` only, which has `contents: read` and no deploy step.
+- **Expected CI result:** `build-and-audit` fails until the rebuilt pages replace the old ones, because the old pages violate the audits. No audit is weakened to make it pass.
+- **Still open (design.md, Open Decision 3):** blocking a commit from reaching `main` needs a branch protection rule or ruleset on `main` that requires a pull request and the `claim-register-check` status check. This push does not change any GitHub setting.

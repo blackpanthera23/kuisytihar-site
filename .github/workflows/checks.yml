@@ -1,0 +1,76 @@
+name: Checks
+
+# Runs the tests, the build with its audits, and the Claim_Register_Check on
+# pull requests into main and on pushes to site-revamp. It never deploys.
+# design.md, "Claim gate and the GitHub setting the owner must change":
+# blocking a push to main also needs a branch protection rule or ruleset on
+# main that requires these checks.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [site-revamp]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run generate -- --check
+      - run: npm run audit
+
+  claim-register-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the claim register over the pushed or pull-request commits
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            range="${PR_BASE_SHA}..${PR_HEAD_SHA}"
+          elif [[ "$PUSH_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            # First push of a new branch (before is all zeros), or a before
+            # commit this clone does not have: check everything not on main.
+            range="origin/main..HEAD"
+          else
+            range="${PUSH_BEFORE}..${PUSH_SHA}"
+          fi
+          echo "Claim_Register_Check range: ${range}"
+          npm run claims:check -- --range "$range"
