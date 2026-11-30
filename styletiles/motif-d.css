@@ -1,0 +1,261 @@
+/*
+  Motif for tile D, "Satah" (planes). Unlayered, so it overrides the layered
+  src/components.css without editing src/. Tokens only. Mobile first,
+  min-width queries only. Principles from https://decocode.cz/ (see
+  tokens-d.css); nothing copied.
+  1. Planes: each section is a full-width plane. Paper, ink (night) and one
+     lime band. A plane re-points the paper token names at its own tokens,
+     so every component keeps using var(--color-...).
+  2. Inline labels: "01 / Servis" in monospace above each heading.
+  3. Display headings on short lines; rows with hairlines instead of cards.
+  4. Motion: the last block only, three effects, all inside
+     prefers-reduced-motion: no-preference.
+*/
+/* Planes */
+.plane {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+.plane-surface {
+  background-color: var(--color-surface);
+}
+.plane-night {
+  --color-bg: var(--color-night);
+  --color-surface: var(--color-night);
+  --color-ink: var(--color-night-text);
+  --color-muted: var(--color-night-muted);
+  --color-rule: var(--color-night-rule);
+  --color-focus: var(--color-night-focus);
+  --color-warm: var(--color-night-warm);
+  --color-accent: var(--color-night-text);
+  --color-accent-ink: var(--color-night);
+}
+.plane-lime {
+  --color-bg: var(--color-lime);
+  --color-surface: var(--color-lime);
+  --color-ink: var(--color-lime-text);
+  --color-muted: var(--color-lime-muted);
+  --color-rule: var(--color-lime-rule);
+  --color-focus: var(--color-lime-focus);
+  --color-warm: var(--color-lime-warm);
+  --color-accent: var(--color-lime-text);
+  --color-accent-ink: var(--color-lime);
+}
+/* Tile label: monospace, hairline below. */
+.tile-label {
+  font-family: var(--font-mono);
+}
+/* Inline section label, above the heading. */
+.plane-label {
+  max-inline-size: none;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-00);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-layout] > .plane-label + h2 {
+  margin-block-start: var(--space-3);
+}
+/* Headings: large, tight, left aligned, no section rule from components. */
+main > section > h2,
+main > section > div:first-child > h2 {
+  padding-block-start: 0;
+  border-block-start: 0;
+  max-inline-size: 22ch;
+  font-size: var(--fs-04);
+  letter-spacing: -0.02em;
+}
+.display {
+  display: block;
+  max-inline-size: none;
+  font-size: var(--fs-07);
+  letter-spacing: -0.03em;
+}
+.display > span {
+  display: block;
+}
+/* Hairline at the top of each plane's content, drawn under the label. */
+.plane-label::after {
+  content: "";
+  display: block;
+  margin-block-start: var(--space-3);
+  border-block-start: var(--hairline) solid var(--color-rule);
+}
+/* Mono meta text: part labels, row meta, table heads, steps. */
+[data-part] > h4:first-child,
+.row-meta,
+.fact-table th,
+.fact-table caption,
+.portfolio-entry__facts dt,
+.portfolio-entry__label,
+.specimen-swatches li,
+.specimen-type .note {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+[data-part] > h4:first-child {
+  letter-spacing: 0.02em;
+}
+/* Service rows: label left, text right, hairline between rows. */
+@media (min-width: 768px) {
+  [data-part] {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+  .portfolio-entry__text {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+  .portfolio-entry__text > * {
+    grid-column: 2;
+  }
+  .portfolio-entry__text > .row-meta {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+}
+/* Work row: category line, headline, discipline line, the real diagram. */
+.portfolio-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.row-meta {
+  max-inline-size: none;
+  color: var(--color-muted);
+  font-size: var(--fs-00);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.portfolio-entry__category {
+  font-size: var(--fs-05);
+  letter-spacing: -0.02em;
+}
+.portfolio-entry__facts dt {
+  color: var(--color-warm);
+  font-size: var(--fs-00);
+}
+.portfolio-entry__diagram {
+  inline-size: auto;
+  max-inline-size: 100%;
+  padding: var(--space-5) 0 0;
+  border: 0;
+  border-block-start: var(--hairline) solid var(--color-rule);
+  background-color: transparent;
+}
+.portfolio-entry__diagram svg {
+  max-inline-size: 28rem;
+}
+/* Process: four steps, each a short label then the real sentence. */
+.steps {
+  padding-inline-start: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps > li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) 0 0;
+  border-block-start: var(--hairline) solid var(--color-rule);
+  counter-increment: step;
+}
+.steps > li::before {
+  content: counter(step, decimal-leading-zero) " / Langkah";
+  color: var(--color-warm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-00);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* Fact table: rules only, mono heads. */
+.fact-table th,
+.fact-table td {
+  border-inline: 0;
+}
+/* Specimen: swatches are flat squares; extra tokens get their own swatch. */
+.swatch[data-token="night"] { background-color: var(--color-night); }
+.swatch[data-token="night-muted"] { background-color: var(--color-night-muted); }
+.swatch[data-token="night-warm"] { background-color: var(--color-night-warm); }
+.swatch[data-token="lime"] { background-color: var(--color-lime); }
+.swatch[data-token="warm"] { background-color: var(--color-warm); }
+.specimen-type .display {
+  font-size: var(--fs-06);
+  text-wrap: balance;
+}
+.specimen-type .mono {
+  font-family: var(--font-mono);
+}
+@media (min-width: 768px) {
+  main > section {
+    padding-block: var(--space-9);
+  }
+  main > section > h2,
+  main > section > div:first-child > h2 {
+    font-size: var(--fs-05);
+  }
+}
+/*
+  Motion. Three effects, CSS only, each under 600 ms, none on scroll, none
+  on hover. Everything above is the finished, fully visible state. If
+  animations are unsupported or the reader asks for reduced motion, nothing
+  below applies and the page is static. src/base.css also cancels all
+  animation under reduce.
+  1. Read in: a display line fades up by a short distance.
+  2. Rule draws in: the hairline under each plane label wipes in.
+  3. Drift: the plane label slides in from the left by one rem.
+  They run once on page load. They are not tied to scrolling.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes read-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rule-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes label-drift {
+    from {
+      transform: translateX(-1rem);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .display > span {
+    animation: read-in var(--motion-enter) var(--ease) both;
+  }
+  .display > span:nth-child(2) { animation-delay: 40ms; }
+  .display > span:nth-child(3) { animation-delay: 80ms; }
+  .display > span:nth-child(4) { animation-delay: 120ms; }
+  .display > span:nth-child(5) { animation-delay: 160ms; }
+  .display > span:nth-child(6) { animation-delay: 200ms; }
+  .plane-label::after {
+    animation: rule-draw var(--motion-enter) var(--ease) both;
+  }
+  .plane-label {
+    animation: label-drift var(--motion-enter) var(--ease) both;
+  }
+}

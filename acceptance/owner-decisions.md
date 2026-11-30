@@ -153,3 +153,10 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
   - `service-audit-480.webp`, `service-audit-800.webp`: growth audit block in `#servis`.
 - **Rules kept:** all four are decorative (`alt=""`), sit outside every `data-claim` element, and show no people, text, numbers, screens or logos. No claim text changed and no claim added.
 - **Action taken:** images converted, placed and styled (`src/components.css`). No browser was opened and no Magnific tool was called in this step.
+
+## 2026-11-30, style tile D from DECO CODE principles
+- **Reference:** Akmal picked DECO CODE (https://decocode.cz/, a one-person design and engineering studio) from https://www.awwwards.com/websites/portfolio/. Only its principles are used: alternating full-width ink and paper planes, one lime band used once, huge display headlines on short lines, monospace labels, square corners, hairline rules, no cards, no shadows, restrained motion. No markup, text, logo or exact layout is copied.
+- **Question and answer:** Akmal answered "Build tile D [Allow inline "01 / ..." section labels, Allow a little motion (reduced-motion safe), Keep the brick accent instead of orange]".
+- **Read as:** (1) build tile D in `styletiles/` only; (2) inline labels such as "01 / Servis" above headings are allowed, and they are not the retired margin section numbers in `DESIGN.md`; (3) a little motion is allowed, and it is off under `prefers-reduced-motion: reduce`; (4) the accent stays brick `#a3401a`, not DECO's orange.
+- **Files:** `styletiles/tile-d.html`, `styletiles/tokens-d.css`, `styletiles/motif-d.css`, `styletiles/contrast-d.md`, and two font files listed in `styletiles/fonts/SOURCES.md`.
+- **Not decided:** tile D is not the site identity. Tile B stays the identity until Akmal picks. If he picks D, adopting it on the real site needs a change to the style audit's motion rule (`audits/styles.js`) and to `DESIGN.md` (palette, fonts, motif, the retired list wording on section labels). That work waits for his pick.

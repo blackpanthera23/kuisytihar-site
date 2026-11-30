@@ -1,8 +1,8 @@
-// Contrast tables for the style tiles (task 20.2).
+// Contrast tables for the style tiles (task 20.2; tile D added later).
 //
-// Reads the colour tokens from styletiles/tokens-{a,b,c}.css, measures each
+// Reads the colour tokens from styletiles/tokens-{a,b,c,d}.css, measures each
 // foreground and background pair with contrastRatio from audits/styles.js
-// (the style audit's own function), and writes styletiles/contrast-{a,b,c}.md.
+// (the style audit's own function), and writes styletiles/contrast-{a,b,c,d}.md.
 // Exits 1 if any pair is below its threshold.
 //
 // Run: node styletiles/contrast.mjs
@@ -46,9 +46,36 @@ const EXTRA = {
     { name: 'Other buttons: canvas text on ink', fg: 'bg', bg: 'ink', use: 'body' },
     { name: 'Border on surface', fg: 'rule', bg: 'surface', use: 'ui' },
   ],
+  d: [
+    // Paper plane (the REQUIRED rows are the paper plane) and the paper surface.
+    { name: 'Muted text on paper surface', fg: 'muted', bg: 'surface', use: 'body' },
+    { name: 'Brick label on paper', fg: 'warm', bg: 'bg', use: 'body' },
+    { name: 'Brick label on paper surface', fg: 'warm', bg: 'surface', use: 'body' },
+    { name: 'Focus ring on paper surface', fg: 'focus', bg: 'surface', use: 'focus' },
+    { name: 'Rule on paper surface', fg: 'rule', bg: 'surface', use: 'ui' },
+    { name: 'Button text on hover (ink), paper', fg: 'accent-ink', bg: 'ink', use: 'body' },
+    // Ink plane (.plane-night).
+    { name: 'Ink plane: text', fg: 'night-text', bg: 'night', use: 'body' },
+    { name: 'Ink plane: muted text', fg: 'night-muted', bg: 'night', use: 'body' },
+    { name: 'Ink plane: link (inherits text)', fg: 'night-text', bg: 'night', use: 'body' },
+    { name: 'Ink plane: brick tint labels', fg: 'night-warm', bg: 'night', use: 'body' },
+    { name: 'Ink plane: button text on button', fg: 'night', bg: 'night-text', use: 'body' },
+    { name: 'Ink plane: focus ring', fg: 'night-focus', bg: 'night', use: 'focus' },
+    { name: 'Ink plane: rules', fg: 'night-rule', bg: 'night', use: 'ui' },
+    // Lime band (.plane-lime), used once.
+    { name: 'Lime band: text', fg: 'lime-text', bg: 'lime', use: 'body' },
+    { name: 'Lime band: muted text', fg: 'lime-muted', bg: 'lime', use: 'body' },
+    { name: 'Lime band: link (inherits text)', fg: 'lime-text', bg: 'lime', use: 'body' },
+    { name: 'Lime band: brick labels', fg: 'lime-warm', bg: 'lime', use: 'body' },
+    { name: 'Lime band: button text on button', fg: 'lime', bg: 'lime-text', use: 'body' },
+    { name: 'Lime band: focus ring', fg: 'lime-focus', bg: 'lime', use: 'focus' },
+    { name: 'Lime band: rules', fg: 'lime-rule', bg: 'lime', use: 'ui' },
+    { name: 'Display headline on paper (large text)', fg: 'ink', bg: 'bg', use: 'large' },
+    { name: 'Display headline on ink plane (large text)', fg: 'night-text', bg: 'night', use: 'large' },
+  ],
 };
 
-const TITLES = { a: 'Sistem yang nampak', b: 'Majalah kerja', c: 'Papan tanda' };
+const TITLES = { a: 'Sistem yang nampak', b: 'Majalah kerja', c: 'Papan tanda', d: 'Satah' };
 
 // Map of colour token name (without --color-) to its #hex value.
 export function colourTokens(css) {
@@ -90,7 +117,7 @@ function table(tile, tokens) {
 }
 
 let total = 0;
-for (const tile of ['a', 'b', 'c']) {
+for (const tile of ['a', 'b', 'c', 'd']) {
   const tokens = colourTokens(readFileSync(resolve(here, `tokens-${tile}.css`), 'utf8'));
   const { md, failures, lowest } = table(tile, tokens);
   writeFileSync(resolve(here, `contrast-${tile}.md`), md);
