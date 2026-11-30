@@ -1,147 +1,117 @@
+// Site script (task 11.2; Requirements 6.7, 6.8, 6.9, 6.10, 7.10, 16.5;
+// design.md "Site script"). The only shared script, and every part of it is
+// progressive enhancement: without it the nav is a visible list of links and
+// anchors jump natively.
+//
+// Choices stated here:
+//   - The menu enhances only header.site-header > nav.primary-nav (the
+//     partials' markup). components.css collapses only .primary-nav, so a
+//     toggle anywhere else would be a dead control.
+//   - The toggle label is "Menu": the same word in BM and English, and
+//     build/partials.js LABELS has no menu entry.
+//   - Focus stays on the toggle when the menu opens (disclosure pattern): the
+//     nav follows the toggle in DOM order, so Tab moves into it.
+//   - A click outside the menu does not close it; the design asks only for
+//     Escape and link activation.
+//   - Crossing the 768 px breakpoint (where CSS hides the toggle) resets the
+//     menu to closed.
+//   - The hero-video loader is not here; task 23.3 adds it only if the owner
+//     keeps a video.
 import './style.css';
 
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#site-nav');
-const navLinks = [...nav.querySelectorAll('a')];
+const MENU_LABEL = 'Menu';
+const WIDE = '(min-width: 768px)';
+const MOTION_OK = '(prefers-reduced-motion: no-preference)';
 
-function closeMenu({ returnFocus = false } = {}) {
-  nav.classList.remove('is-open');
+// Insert the mobile-menu toggle before nav.primary-nav and wire it. Returns
+// the toggle, or null when there is nothing to enhance or it is already done.
+export function enhanceMenu(root = document) {
+  const header = root.querySelector('.site-header');
+  const nav = header?.querySelector('nav.primary-nav');
+  if (!nav || header.hasAttribute('data-menu-enhanced')) return null;
+  const doc = header.ownerDocument;
+
+  if (!nav.id) nav.id = 'primary-nav';
+  const toggle = doc.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'menu-toggle';
+  toggle.dataset.action = 'menu-toggle';
   toggle.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('menu-open');
-  if (returnFocus) toggle.focus();
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.textContent = MENU_LABEL;
+  nav.before(toggle);
+
+  // aria-expanded is the only state; the CSS reads it, so they cannot disagree.
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open) => toggle.setAttribute('aria-expanded', String(open));
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  doc.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    toggle.focus();
+  });
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) setOpen(false);
+  });
+  doc.defaultView?.matchMedia?.(WIDE).addEventListener?.('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+
+  header.setAttribute('data-menu-enhanced', '');
+  return toggle;
 }
 
-function openMenu() {
-  nav.classList.add('is-open');
-  toggle.setAttribute('aria-expanded', 'true');
-  document.body.classList.add('menu-open');
-  navLinks[0]?.focus();
-}
-
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') === 'true';
-  open ? closeMenu() : openMenu();
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-    closeMenu({ returnFocus: true });
-  }
-});
-
-navLinks.forEach((link) => {
-  link.addEventListener('click', () => closeMenu());
-});
-
-const heroVideo = document.querySelector('.hero-video');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-if (heroVideo && !reduceMotion.matches) {
-  const play = () => heroVideo.play().catch(() => {});
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      entry.isIntersecting ? play() : heroVideo.pause();
-    }, { threshold: 0.25 }).observe(heroVideo);
-  } else {
-    play();
+function decodeId(hash) {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return '';
   }
 }
 
-const sectionLinks = navLinks.filter((link) => link.hash);
-const sections = sectionLinks
-  .map((link) => document.querySelector(link.hash))
-  .filter(Boolean);
+const anchorRoots = new WeakSet();
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      sectionLinks.forEach((link) => {
-        const active = link.hash === `#${entry.target.id}`;
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  sections.forEach((section) => observer.observe(section));
+// Same-page #fragment links: scroll smoothly only when the reader has not
+// asked for reduced motion, then move focus to the target so keyboard users
+// land there. Links to other pages, new tabs and modified clicks are left to
+// the browser.
+export function enhanceAnchors(root = document) {
+  if (anchorRoots.has(root)) return;
+  anchorRoots.add(root);
+
+  root.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download')) return;
+    if (link.target && link.target !== '_self') return;
+
+    const doc = link.ownerDocument;
+    const win = doc.defaultView;
+    const here = win.location;
+    const url = new URL(link.href);
+    if (url.origin !== here.origin || url.pathname !== here.pathname || url.search !== here.search) return;
+    const id = decodeId(url.hash);
+    const target = id && doc.getElementById(id);
+    if (!target) return;
+
+    event.preventDefault();
+    const smooth = win.matchMedia?.(MOTION_OK).matches === true;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    if (here.hash !== url.hash) win.history.pushState(null, '', url.hash);
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
 }
 
-// Leak map: hover/focus a node to spotlight its matching annotation card.
-// Keyboard: Tab reaches each node (role=button, tabindex=0); Enter/Space
-// toggles persistent spotlight (Escape clears). Pure state, no scroll anim.
-const leakNodes = document.querySelectorAll('.leak-node[data-node]');
-const leakNotes = document.querySelectorAll('.leak-note[data-note]');
-
-function setLeakActive(name) {
-  leakNodes.forEach((node) => node.classList.toggle('is-active', node.dataset.node === name));
-  leakNotes.forEach((note) => note.classList.toggle('is-active', note.dataset.note === name));
+function init() {
+  enhanceMenu();
+  enhanceAnchors();
 }
 
-let leakPinned = null;
-leakNodes.forEach((node) => {
-  const name = node.dataset.node;
-  node.addEventListener('pointerenter', () => { if (!leakPinned) setLeakActive(name); });
-  node.addEventListener('pointerleave', () => { if (!leakPinned) setLeakActive(null); });
-  node.addEventListener('focus', () => { if (!leakPinned) setLeakActive(name); });
-  node.addEventListener('blur', () => { if (!leakPinned) setLeakActive(null); });
-  node.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      leakPinned = leakPinned === name ? null : name;
-      setLeakActive(leakPinned);
-    } else if (event.key === 'Escape' && leakPinned) {
-      leakPinned = null;
-      setLeakActive(null);
-    }
-  });
-  node.addEventListener('click', () => {
-    leakPinned = leakPinned === name ? null : name;
-    setLeakActive(leakPinned);
-  });
-});
-
-// Lightbox: clone the referenced node into the dialog so the original
-// SVG keeps its event listeners. Closes on backdrop click, Escape, or
-// the explicit close button (form method=dialog).
-const lightbox = document.querySelector('#lightbox');
-const lightboxStage = document.querySelector('#lightbox-stage');
-const lightboxTitle = document.querySelector('#lightbox-title');
-
-function openLightbox(sourceId, label) {
-  if (!lightbox || !lightboxStage) return;
-  const source = document.getElementById(sourceId);
-  if (!source) return;
-  // The copy is a static enlargement: strip duplicate IDs and the node
-  // button semantics so the dialog exposes no dead controls.
-  const copy = source.cloneNode(true);
-  copy.removeAttribute('id');
-  copy.removeAttribute('aria-labelledby');
-  copy.setAttribute('aria-label', source.querySelector('title')?.textContent || '');
-  copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-  copy.querySelectorAll('[tabindex], [role="button"]').forEach((el) => {
-    el.removeAttribute('tabindex');
-    el.removeAttribute('role');
-    el.removeAttribute('aria-describedby');
-  });
-  lightboxStage.replaceChildren(copy);
-  if (lightboxTitle && label) lightboxTitle.textContent = label;
-  if (typeof lightbox.showModal === 'function') lightbox.showModal();
-  else lightbox.setAttribute('open', '');
-}
-
-document.querySelectorAll('[data-zoom]').forEach((button) => {
-  button.addEventListener('click', () => {
-    openLightbox(button.dataset.zoom, button.getAttribute('aria-label') || 'Zoom');
-  });
-});
-
-if (lightbox) {
-  lightbox.addEventListener('click', (event) => {
-    const rect = lightbox.getBoundingClientRect();
-    const inside =
-      event.clientX >= rect.left && event.clientX <= rect.right &&
-      event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!inside) lightbox.close();
-  });
-  lightbox.addEventListener('close', () => { if (lightboxStage) lightboxStage.replaceChildren(); });
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+} else {
+  init();
 }
