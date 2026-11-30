@@ -1,16 +1,16 @@
-# Kuisytihar Design Brief (interim)
+# Kuisytihar Design Brief
 
-Status: the visual identity is direction B "Majalah kerja", picked by Akmal on 2026-11-30 at task 20.3 (tile `styletiles/tile-b.html` with `styletiles/tokens-b.css` and `styletiles/motif-b.css`). See "Chosen identity" below. Do not take a palette, type pairing or motif from tiles A or C, from `variants/` or from older notes. Task 21.3 completes this file as the Design_Brief, with the references, the palette as named hex values, the type stacks, the motif and the contrast table.
+Status: complete (task 21.3). The visual identity is direction B "Majalah kerja", picked by Akmal on 2026-11-30 at task 20.3. The site styles carry it since task 21.1. Do not take a palette, type pairing or motif from tiles A or C, from `variants/` or from older notes.
 
-This file holds the rules that apply whatever identity is chosen. They come from `.kiro/specs/site-revamp/design.md` and `requirements.md`. If this file and the spec disagree, the spec wins.
+This file is the Design_Brief. Every value below is read from `src/tokens.css`. If this file and `src/tokens.css` disagree, `src/tokens.css` is the value in use and this file must be fixed. The rules come from `.kiro/specs/site-revamp/design.md` and `requirements.md`. If this file and the spec disagree, the spec wins.
 
-## How the identity will be chosen (task 20)
+## How the identity was chosen (task 20)
 
-1. Akmal supplies at least three visual references, each with a one-line note on what to take from it, plus likes, dislikes and any palette or font preference (Requirement 1.2). They are recorded in this file.
-2. Two or three style tiles are built in `styletiles/`, outside the build inputs. Each applies a candidate palette, type pairing and motif through its own token file to the same components (header, a service block, a portfolio entry, a button, a fact table) at 390 and 1280 CSS pixels, and ships its own contrast table.
-3. Akmal picks one tile or rejects all with notes. The pick is recorded here and in `acceptance/owner-decisions.md`. Only then is the identity rolled across the pages.
+1. Akmal named the references, each with a note on what to take from it (Requirement 1.2). They are recorded below.
+2. Three style tiles were built in `styletiles/`, outside the build inputs. Each applied a candidate palette, type pairing and motif through its own token file to the same components (header, a service block, a portfolio entry, a button, a fact table) at 390 and 1280 CSS pixels, and shipped its own contrast table.
+3. Akmal picked tile B. The pick is recorded below and in `acceptance/owner-decisions.md`.
 
-The new identity must differ from the retired Declaration Sheet in palette, type pairing, layout system and motif (Requirement 1.1). The archived `variants/` experiments are inputs to that conversation, not pre-approved choices.
+The identity differs from the retired Declaration Sheet in palette, type pairing, layout system and motif (Requirement 1.1). See "Retired, do not restore".
 
 ### Direction-Selection Checkpoint: references for task 20.2 (recorded 2026-11-30, task 20.1)
 
@@ -51,55 +51,138 @@ Akmal picked tile B, verbatim: "B: Majalah kerja" (option text: "Sage background
 - Fonts: IBM Plex Sans 400 and 700, SIL OFL 1.1, self-hosted from `styletiles/fonts/` (two files; see `styletiles/fonts/SOURCES.md`).
 - Motif: one centred column of 66ch, with a 3 px warm rule above each section heading.
 - Departures from the PostHog reference, made at task 20.2: rules darkened to #7c7f74 (3.53:1), because PostHog's #bfc1b7 measured 1.58:1 on the canvas; muted text moved to the cool slate #4f5058, away from the retired #55584E.
-- Task 21 moves these values into `src/tokens.css` and the site styles; task 21.3 completes this file as the full Design_Brief.
+- Task 21.1 moved these values into `src/tokens.css` and the site styles. The fonts now live in `public/fonts/`.
 
 ## Design tokens
 
-All palette, type, spacing, grid, radius and motion values are CSS custom properties in `src/tokens.css` (task 11.1). Every page uses only these values, through `var(...)` (Requirement 1.3). Until task 21.1 the values are neutral placeholders: an accessible greyscale and system font stacks.
+All palette, type, spacing, grid, radius and motion values are CSS custom properties in `src/tokens.css`. Every page uses only these values, through `var(...)` (Requirement 1.3). The style audit (task 8.6) flags colour and length literals anywhere outside `src/tokens.css`.
 
-| Group | Token names |
-|---|---|
-| Colour | `--color-bg`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-accent`, `--color-accent-ink`, `--color-rule`, `--color-focus` |
-| Type families | `--font-display`, `--font-body`, `--font-mono`, each a stack with fallbacks |
-| Type sizes | `--fs-00` to `--fs-07` |
-| Space | `--space-0` to `--space-9` |
-| Measure | `--measure` |
-| Grid | `--page-x`, `--content-max`, `--grid-cols`, `--gutter` |
-| Radius | `--radius-0`, `--radius-1` |
-| Motion | `--motion-fast`, `--motion-base`, `--ease` |
-| Layout | `--header-height` |
+### Palette
 
-The style audit (task 8.6) flags colour and length literals for palette, type, spacing or grid anywhere outside `src/tokens.css`.
+| Token | Hex | Name | Role |
+|---|---|---|---|
+| `--color-bg` | #eeefe9 | Sage canvas | Page background (PostHog canvas) |
+| `--color-surface` | #e2e4db | Band sage | Band sections, footer, code blocks, diagram frames |
+| `--color-ink` | #1e1f23 | Near-black ink | Text, headings, links, diagram lines, menu toggle border |
+| `--color-muted` | #4f5058 | Cool slate | Captions, dates, fact labels |
+| `--color-accent` | #1e1f23 | Button black | Button fill and edge, including the Primary_CTA and the skip link |
+| `--color-accent-ink` | #eeefe9 | Button text | Text on buttons |
+| `--color-rule` | #7c7f74 | Rule grey | Hairline rules and borders |
+| `--color-focus` | #a3401a | Brick | Focus ring |
+| `--color-warm` | #a3401a | Brick | The motif: section heading rules and service part labels. It never animates. |
+
+### Type families
+
+- `--font-display` and `--font-body`: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
+- `--font-mono`: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace.
+- Web fonts: two self-hosted files, the limit (Requirements 1.11 and 1.12). They are `public/fonts/ibm-plex-sans-latin-400-normal.woff2` (weight 400) and `public/fonts/ibm-plex-sans-latin-700-normal.woff2` (weight 700). Both declare `font-display: swap`. The licence is SIL OFL 1.1 (`public/fonts/LICENSE-ibm-plex-sans.txt`); sources and SHA-256 are in `public/fonts/SOURCES.md`.
+- No remote font service unless Akmal approves it and `CLAUDE.md` records the approval.
+
+### Supporting tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--lh-body` | 1.65 | Body line height |
+| `--lh-tight` | 1.2 | Headings and buttons |
+| `--hairline` | 1px | Rules, borders; the motif rule is 3 times this |
+| `--focus-width` | 3px | Focus ring width (at least 2 px, Requirement 7.3) |
+| `--focus-offset` | 2px | Gap between element and ring |
+| `--tap-min` | 44px | Minimum tap target (Requirement 6.4) |
+| `--radius-0` | 0 | Square corners |
+| `--radius-1` | 2px | Buttons, menu toggle, code blocks |
+| `--header-height` | 4rem | Sticky header height and `scroll-padding-top` |
 
 ## Type scale
 
-- `--fs-00` to `--fs-07` are fluid `clamp()` steps. The ratio is about 1.25 on mobile, rising to about 1.333 on desktop.
-- Body line length is capped by `--measure: 66ch`.
-- Web fonts: system stacks only, or at most two self-hosted font files in total. Each `@font-face` declares `font-display: swap`, and each font's licence must allow self-hosting (Requirements 1.11 and 1.12). No remote font service unless Akmal approves it and `CLAUDE.md` records the approval.
+Fluid `clamp()` steps between 360 and 1280 CSS pixel viewports. Mobile: 16 px base, ratio 1.25. Desktop: 18 px base, ratio 1.333.
+
+| Token | Size (360 to 1280 px) | Use |
+|---|---|---|
+| `--fs-00` | 12.8 to 13.5 px | Small print, captions, part labels, code |
+| `--fs-01` | 16 to 18 px | Body, wordmark, h4 below 768 px, h5, h6 |
+| `--fs-02` | 20 to 24 px | h3 below 768 px, h4 from 768 px |
+| `--fs-03` | 25 to 32 px | h2 below 768 px, h3 from 768 px, split side heading from 1024 px |
+| `--fs-04` | 31.3 to 42.6 px | h1 below 768 px, h2 from 768 px |
+| `--fs-05` | 39.1 to 56.8 px | h1 from 768 px |
+| `--fs-06` | 48.8 to 75.8 px | Kept for the hero display line (task 22) |
+| `--fs-07` | 61 to 101 px | Kept for the hero display line (task 22) |
+
+- Headings use `--font-display` at bold weight, `--lh-tight` and `text-wrap: balance`. Paragraphs use `text-wrap: pretty`.
+- Body line length is capped by `--measure: 66ch` on `p`, `li`, `dt`, `dd`, `blockquote`, `figcaption`, `caption` and `.prose`.
 
 ## Spacing scale
 
-- Based on a 4 px unit: 4, 8, 12, 16, 24, 32, 48, 64 and 96 px, named `--space-0` to `--space-9`.
-- Resolved in task 11.1: the design lists ten names and nine values, so `--space-0` is `0` and `--space-1` to `--space-9` take the nine values in order (4 px for `--space-1` up to 96 px for `--space-9`). `src/tokens.css` writes them in rem (16 px = 1rem) and records the same resolution.
+A 4 px unit, written in rem (16 px = 1rem) so spacing follows the reader's text size.
+
+| Token | Value |
+|---|---|
+| `--space-0` | 0 |
+| `--space-1` | 0.25rem (4 px) |
+| `--space-2` | 0.5rem (8 px) |
+| `--space-3` | 0.75rem (12 px) |
+| `--space-4` | 1rem (16 px) |
+| `--space-5` | 1.5rem (24 px) |
+| `--space-6` | 2rem (32 px) |
+| `--space-7` | 3rem (48 px) |
+| `--space-8` | 4rem (64 px) |
+| `--space-9` | 6rem (96 px) |
+
+Resolution (task 11.1): the design names ten tokens and gives nine values, so `--space-0` is 0 and `--space-1` to `--space-9` take the nine values in order.
 
 ## Grid
 
-- `--page-x: clamp(20px, 5vw, 76px)` for the horizontal page padding.
-- `--content-max: 1200px`.
-- `--grid-cols: 12`, with `--gutter` between columns. Task 11.1 sets the gutter value.
+- `--page-x: clamp(20px, 5vw, 48px)`: the minimum side padding.
+- `--content-max: 44rem`: one editorial column. The content width is the reading width.
+- `--grid-cols: 12`, used by split sections.
+- `--gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6))`: 16 px at narrow viewports to 32 px at wide ones.
+- Header, footer and split sections from 1024 px use a wider frame of 1.5 times `--content-max`. The multiplier is the only number outside the tokens.
 - Mobile-first: base styles target narrow viewports, and wider layouts are added through `min-width` media queries (Requirement 6.1).
+
+## Motif
+
+- One centred reading column: `--content-max` 44rem, with body text capped at `--measure` 66ch.
+- A 3 px warm rule (`--color-warm` #a3401a) above every section heading, like a magazine section break, with `--space-3` between rule and heading.
+- Split layout from 1024 px: the heading block hangs in a side column of 4 of 12 columns, and the content keeps the reading width in the other 8. Below 1024 px a split section is one column.
+- Band sections: `--color-surface` with a hairline rule at both edges, because the surface is one step from the canvas.
+- Service parts read as rows of a definition list (warm label, then text, a hairline between rows), not as boxed cards.
+- Fact tables use editorial rules only, with no boxed cells. Corners are square or 2 px. No shadows.
 
 ## Breakpoints
 
-- `min-width` only: 480, 768, 1024 and 1280 CSS pixels. The style audit flags `max-width` media queries.
+- `min-width` only: 480, 768, 1024 and 1280 CSS pixels. The style audit flags `max-width` media queries. Custom properties cannot be used in media queries, so `src/components.css` writes these four values directly.
+  - 480 px: footer links in two columns.
+  - 768 px: inline header nav, menu toggle hidden, two-column fit check, label and text columns in service blocks, section padding 64 px, headings one step larger.
+  - 1024 px: sticky header with `scroll-padding-top`, split section layout (4 + 8 columns).
+  - 1280 px: section padding 96 px.
+- Below 768 px, section padding is 48 px.
 - Test widths: 360, 390, 768, 1024 and 1280 CSS pixels. Each page shows zero page-level horizontal overflow at every one (Requirement 6.2).
 - A table or code block wider than its container scrolls inside its own container.
 - Below 768 CSS pixels, every tap target is at least 44 by 44 CSS pixels.
 
 ## CSS structure
 
-- `src/tokens.css`, `src/base.css` and `src/components.css`. `src/style.css` becomes the entry that imports the three, so no file is deleted (task 11.1).
-- Cascade layers: `@layer reset, base, components, utilities, responsive`.
+- `src/tokens.css`, `src/base.css` and `src/components.css`. `src/style.css` is the entry that imports the three (task 11.1).
+- Cascade layers: `@layer reset, base, components, utilities, responsive`. The tokens are unlayered, so a style tile can override them by loading its own token file after this one.
+
+## UI/UX rules applied at task 21.1
+
+Each rule is named in a comment in `src/base.css` or `src/components.css`. Skill paths are relative to `/Users/akmal/.hermes/skills/creative/`; `posthog.md` is `popular-web-designs/templates/posthog.md`. Library paths are relative to `/Users/akmal/.hermes/references/`.
+
+| Rule | Where applied | Reference |
+|---|---|---|
+| Desktop-Sized Everything; Fixed Pixel Type | Headings one step smaller below 768 px | `antislop-layoutmobile/SKILL.md`; posthog.md section 8 |
+| Readability: line length, line-height | `text-wrap: pretty` on paragraphs; 24 px between prose paragraphs | `design/06-apps-mobile-patterns.md` item 7; posthog.md section 3 |
+| Weak or Invisible Focus Indicator | Brick focus ring at 5.49 and 4.95 to 1; inset ring in the portfolio scroll box | `antislop-human/SKILL.md` |
+| Nav That Stays Desktop | Wider header frame so links do not wrap from 1024 px | `antislop-layoutmobile/SKILL.md` |
+| Under-Sized Targets; Targets Too Close | Full-width 44 px nav rows with hairlines; gaps between footer links | `antislop-layoutmobile/SKILL.md`; `design/06-apps-mobile-patterns.md` |
+| 4-Column Template Footer | One list of links in the footer | `antislop-ui/SKILL.md` |
+| Huge Empty Padding; Two-State Layout | Section padding in three states: 48, 64, 96 px | `antislop-layoutmobile/SKILL.md`; posthog.md section 8 |
+| Uniform Spacing | 16 px heading to content, 32 px between blocks | `antislop-ui/SKILL.md` |
+| Section dividers; Surface color shifts; Non-Text Contrast | Band sections get a hairline at both edges | posthog.md section 6; `antislop-human/SKILL.md` |
+| Copy-Paste Feature Cards | Service parts as definition rows, not cards | `antislop-ui/SKILL.md`; tell #6 in `kdh/vibe-coded-tells.md` |
+| Excessive Accent Color | Warm accent only on section rules and part labels | `antislop-ui/SKILL.md` |
+| Horizontal Scroll Leak | Portfolio results table scrolls inside its details box | `antislop-layoutmobile/SKILL.md` |
+| Uniform Section Rhythm; Monotonous Template Layout | Split layout from 1024 px | `antislop-ui/SKILL.md`; posthog.md section 5 |
 
 ## Component inventory
 
@@ -136,10 +219,12 @@ Page templates (design.md, Components and Interfaces):
 
 ## Motion rules
 
-- Motion on the Core_Pages is limited to hover, focus, menu state, anchor navigation and one optional authored hero motion piece (Requirement 7.11). Anything else is banned, including scroll reveals, parallax and animated counters.
-- `@keyframes` and `animation` appear only on the one element marked as the hero motion piece. The style audit flags them anywhere else.
-- Durations and easing come from `--motion-fast`, `--motion-base` and `--ease`.
-- Under `prefers-reduced-motion: reduce`: no smooth scrolling, no transitions, no animations, and a static poster in place of any video (Requirement 7.10).
+- No animation. `src/tokens.css`, `src/base.css` and `src/components.css` hold no `@keyframes`. Their only `animation` declaration is the reduced-motion off-switch in `src/base.css`, which sets it to `none`. No hero motion piece is named (`HERO_MOTION_SELECTORS` in `audits/styles.js` is empty), so the style audit allows no element to animate.
+- The frozen start-here styles (`src/start-here.css` and the snapshot in `src/legacy/`) belong to the Utility_Page `start-here.html`. The style audit exempts them, and this brief does not cover them.
+- Motion on the Core_Pages is limited to hover, focus, menu state and anchor navigation (Requirement 7.11). Scroll reveals, parallax, animated counters, scale hovers and animated arrows are banned.
+- The one transition: buttons and the Primary_CTA change background and text colour on hover over `--motion-fast` (120ms) with `--ease` (`cubic-bezier(0.2, 0, 0, 1)`). The hover also adds an underline, so the state does not rely on colour. `--motion-base` (200ms) is defined but unused.
+- Smooth anchor scrolling applies only under `prefers-reduced-motion: no-preference`.
+- Under `prefers-reduced-motion: reduce` (Requirement 7.10): `--motion-fast` and `--motion-base` become 0ms, and the reset layer sets `animation: none`, `transition: none` and `scroll-behavior: auto` with `!important`, so no later layer can switch motion back on. Any video shows only its static poster.
 - A hero video exists only if Akmal keeps or replaces one (tasks 3.2 and 23.3). It shows real KDH material, loads only after the first viewport has rendered, has a poster of 150 KB or less, has no autoplay audio, and shows only the poster under reduced motion or a data-saver preference (Requirements 8.6 and 8.7).
 
 ## Accessibility rules (WCAG 2.2 AA)
@@ -198,18 +283,20 @@ Lowest ratio: 3.18:1 (Rules and borders on surface).
 
 ## Banned: AI_Slop_Patterns
 
-Each pattern below is banned on the site (Requirement 1.4). The visible-in-review test is what Akmal checks by eye on the home page at 1280 and 390 CSS pixels and on every Core_Page screenshot, recording absent or present for each pattern in the Acceptance_Checklist (Requirement 1.10, task 26.2). The lint column names what the style audit catches automatically (task 8.6). A clean lint does not replace the eye test.
+Each pattern below is banned on the site (Requirement 1.4). The visible-in-review test is what Akmal checks by eye on the home page at 1280 and 390 CSS pixels and on every Core_Page screenshot, recording absent or present for each pattern in the Acceptance_Checklist (Requirement 1.10, task 26.2). The lint column names what the style audit catches automatically (task 8.6). A clean lint does not replace the eye test. The tells column gives the matching numbers in `/Users/akmal/.hermes/references/kdh/vibe-coded-tells.md`.
 
-| Pattern | Visible-in-review test: it fails if | Lint |
-|---|---|---|
-| Gradient wash | any background area blends two or more colours instead of showing one flat token colour | `linear-gradient`, `radial-gradient` and `conic-gradient` backgrounds |
-| Glow or blur effect, including blurred orbs | any element has a soft halo or a coloured shadow spreading past its edge, or a blurred shape sits behind content | `filter: blur`, glow `box-shadow` |
-| Glassmorphism | any translucent panel shows blurred content through it | `backdrop-filter` |
-| Bento grid | any section is a grid of tiles in mixed sizes, each boxing a separate feature, number or claim | eye test only |
-| Row of identical icon cards | three or more cards repeat the same shape with the same icon, heading and short-text pattern | eye test only |
-| Stock imagery | Akmal cannot name the real KDH work or system an image or video shows, or it is a stock photo or a picture of an invented person, client or result | eye test only |
-| Template hero section | with the logo covered, the first viewport could belong to any other agency, or it does not state who KDH is for, what KDH does and the Primary_CTA | eye test only |
-| Filler copy | a sentence can be removed without changing what the visitor learns, or pasted onto another business's site unchanged, or a section heading is a bare label that states no point | eye test; the content audit checks sentence length and headings (task 6.4) |
+| Pattern | Visible-in-review test: it fails if | Lint | Tells |
+|---|---|---|---|
+| Gradient wash | any background area blends two or more colours instead of showing one flat token colour | `linear-gradient`, `radial-gradient` and `conic-gradient` backgrounds | #1 |
+| Glow or blur effect, including blurred orbs | any element has a soft halo or a coloured shadow spreading past its edge, or a blurred shape sits behind content | `filter: blur`, glow `box-shadow` | #5, #22 |
+| Glassmorphism | any translucent panel shows blurred content through it | `backdrop-filter` | #8 |
+| Bento grid | any section is a grid of tiles in mixed sizes, each boxing a separate feature, number or claim | eye test only | #13 |
+| Row of identical icon cards | three or more cards repeat the same shape with the same icon, heading and short-text pattern | eye test only | #2, #6, #24 |
+| Stock imagery | Akmal cannot name the real KDH work or system an image or video shows, or it is a stock photo or a picture of an invented person, client or result | eye test only | #12, #18 |
+| Template hero section | with the logo covered, the first viewport could belong to any other agency, or it does not state who KDH is for, what KDH does and the Primary_CTA | eye test only | #18, #25 |
+| Filler copy | a sentence can be removed without changing what the visitor learns, or pasted onto another business's site unchanged, or a section heading is a bare label that states no point | eye test; the content audit checks sentence length and headings (task 6.4) | #7, #9, #15 |
+
+Tile B also avoids these tells by its tokens: #3 (the canvas is sage, not pure white), #10 (IBM Plex Sans, not Inter, Geist or Space Grotesk), #19 (corners of 0 or 2 px), #28 (hover changes colour and underline only), #29 and #30 (no neon or pastel; the brick accent is measured in "Contrast").
 
 ## Retired, do not restore
 
