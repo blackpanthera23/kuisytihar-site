@@ -119,3 +119,13 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
   - Checklist for every tile: `kdh/vibe-coded-tells.md` and the AI_Slop_Pattern table in `DESIGN.md`.
 - **Decision:** task 20.2 builds three style tiles, one per direction. The take, avoid and risk notes for each are in `DESIGN.md` under "Direction-Selection Checkpoint: references for task 20.2".
 - **Action taken:** this entry and the `DESIGN.md` section only. No tile, CSS or page was edited, and no browser was opened.
+## 2026-11-30: task 20.3, style tile pick
+- **Task:** 20.3 [OWNER] Pick one style tile (Requirements 1.1, 1.2).
+- **What was asked:** Akmal viewed the three tiles (`styletiles/tile-a.html`, `styletiles/tile-b.html`, `styletiles/tile-c.html`) in his own browser and was asked to pick one, or reject all with notes. No browser was opened by the agent.
+- **Akmal's answer, verbatim:** "B: Majalah kerja"
+- **Text of the option he chose:** "Sage background, IBM Plex Sans, brick accent, a single readable column"
+- **Decision:** direction B is the visual identity: `styletiles/tile-b.html` with `styletiles/tokens-b.css` and `styletiles/motif-b.css`. He asked for no changes. The palette, fonts and motif are recorded in `DESIGN.md` under "Chosen identity".
+- **Asset decisions now due (not decided here):**
+  - `img/plate-meja-1200.webp`, `img/plate-meja-2400.webp`, `img/plate-sampul-1200.webp`, `img/plate-sampul-2400.webp`: marked "Decide at task 20" at task 3.2. Still pending; Akmal will be asked at task 23.5 whether to keep, replace or archive them.
+  - `public/og-image.jpg`: marked "Keep for now, replace once the look is chosen" at task 3.2. The look is now chosen, so task 23.2 applies.
+- **Action taken:** this entry and the `DESIGN.md` note only. No CSS, token file or page was edited. Tasks from 21 onward may start once 20.3 is checked.

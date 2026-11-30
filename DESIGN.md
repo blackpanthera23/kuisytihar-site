@@ -1,6 +1,6 @@
 # Kuisytihar Design Brief (interim)
 
-Status: the visual identity is pending the Direction-Selection Checkpoint (task 20). No palette, type pairing or motif has been chosen. Do not pick one, and do not take one from `variants/` or from older notes. Task 21.3 completes this file as the Design_Brief, with the references, the palette as named hex values, the type stacks, the motif and the contrast table.
+Status: the visual identity is direction B "Majalah kerja", picked by Akmal on 2026-11-30 at task 20.3 (tile `styletiles/tile-b.html` with `styletiles/tokens-b.css` and `styletiles/motif-b.css`). See "Chosen identity" below. Do not take a palette, type pairing or motif from tiles A or C, from `variants/` or from older notes. Task 21.3 completes this file as the Design_Brief, with the references, the palette as named hex values, the type stacks, the motif and the contrast table.
 
 This file holds the rules that apply whatever identity is chosen. They come from `.kiro/specs/site-revamp/design.md` and `requirements.md`. If this file and the spec disagree, the spec wins.
 
@@ -44,6 +44,14 @@ Library paths are relative to `/Users/akmal/.hermes/references/`. Template paths
 - `kdh/21-sites-vibe-coder.md`: a gallery index, not a taste choice.
 - `design/08-inspiration-galleries.md`: a gallery index; the note says a gallery is not Akmal's taste until he picks examples.
 - `design/tiktok-mega-sale-splash.md`: a promo-specific style.
+
+### Chosen identity (recorded 2026-11-30, task 20.3)
+Akmal picked tile B, verbatim: "B: Majalah kerja" (option text: "Sage background, IBM Plex Sans, brick accent, a single readable column"). He asked for no changes. The decision is in `acceptance/owner-decisions.md` (2026-11-30, task 20.3).
+- Palette, from `styletiles/tokens-b.css`: `--color-bg` #eeefe9 (sage canvas), `--color-surface` #e2e4db (band surface), `--color-ink` #1e1f23 (text and headings), `--color-muted` #4f5058 (cool slate labels and captions), `--color-accent` #1e1f23 (buttons), `--color-accent-ink` #eeefe9 (text on buttons), `--color-rule` #7c7f74 (rules), `--color-focus` #a3401a (focus ring), `--color-warm` #a3401a (brick accent for section rules and service labels; never animates). Ratios are in `styletiles/contrast-b.md`.
+- Fonts: IBM Plex Sans 400 and 700, SIL OFL 1.1, self-hosted from `styletiles/fonts/` (two files; see `styletiles/fonts/SOURCES.md`).
+- Motif: one centred column of 66ch, with a 3 px warm rule above each section heading.
+- Departures from the PostHog reference, made at task 20.2: rules darkened to #7c7f74 (3.53:1), because PostHog's #bfc1b7 measured 1.58:1 on the canvas; muted text moved to the cool slate #4f5058, away from the retired #55584E.
+- Task 21 moves these values into `src/tokens.css` and the site styles; task 21.3 completes this file as the full Design_Brief.
 
 ## Design tokens
 
