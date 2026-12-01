@@ -157,6 +157,12 @@ const IDENTIFIER = /(?<![\w-])[a-z]+(?![\w-])/gi;
 const GRADIENT = /(?:linear|radial|conic)-gradient\(/i;
 const MAX_WIDTH_QUERY = /\bmax-(?:device-)?width\b|\bwidth\s*<|>\s*=?\s*width\b/i;
 const REDUCED_MOTION = /prefers-reduced-motion\s*:\s*reduce/i;
+// Motion approved by Akmal on 2026-12-01 (style D, "Allow a little motion
+// (reduced-motion safe)"): @keyframes and animation are allowed only inside
+// @media (prefers-reduced-motion: no-preference), so a reader who asks for
+// reduced motion never gets any.
+const MOTION_OK = /prefers-reduced-motion\s*:\s*no-preference/i;
+const inMotionOk = (node) => (node.atRules ?? []).some((at) => at.name === 'media' && MOTION_OK.test(at.prelude));
 const ANIMATION_PROP = /^(?:-webkit-)?animation(?:-[a-z-]+)?$/;
 const KEYFRAMES = /^(?:-webkit-|-moz-)?keyframes$/;
 
@@ -587,13 +593,14 @@ export function motionFindings(flat, describe, { heroSelectors = HERO_MOTION_SEL
   const out = [];
   const allowed = heroKeyframes(flat, heroSelectors, heroSource);
   for (const at of flat.atRules) {
-    if (!KEYFRAMES.test(at.name) || allowed.has(at.prelude)) continue;
+    if (!KEYFRAMES.test(at.name) || allowed.has(at.prelude) || inMotionOk(at)) continue;
     out.push({ element: describe(at), value: at.prelude, message: '@keyframes outside the hero motion piece' });
   }
   for (const decl of flat.decls) {
     if (!ANIMATION_PROP.test(decl.prop)) continue;
     if (/^(?:-webkit-)?animation(?:-name)?$/.test(decl.prop) && decl.value.toLowerCase() === 'none') continue;
     if (decl.atRules.some((at) => at.name === 'media' && REDUCED_MOTION.test(at.prelude))) continue;
+    if (inMotionOk(decl)) continue;
     if (heroSource || isHeroSelector(decl.selector, heroSelectors)) continue;
     out.push({ element: describe(decl), value: decl.value, message: `${decl.prop} outside the hero motion piece` });
   }

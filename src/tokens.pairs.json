@@ -1,28 +1,277 @@
 {
   "comment": "Every foreground and background colour pair in use on the Core_Pages (task 21.2; Requirements 7.1, 7.2, 7.12). Read by audits/styles.js and scripts/contrast-table.mjs. fg and bg must equal the token values in src/tokens.css; npm run contrast:table fails when they drift. use: body 4.5, large 3, ui 3, focus 3.",
   "pairs": [
-    { "name": "Body text on canvas", "fg": "#1e1f23", "bg": "#eeefe9", "use": "body", "fgToken": "--color-ink", "bgToken": "--color-bg" },
-    { "name": "Headings on canvas", "fg": "#1e1f23", "bg": "#eeefe9", "use": "large", "fgToken": "--color-ink", "bgToken": "--color-bg" },
-    { "name": "Links and wordmark on canvas (inherit ink)", "fg": "#1e1f23", "bg": "#eeefe9", "use": "body", "fgToken": "--color-ink", "bgToken": "--color-bg" },
-    { "name": "Text, links and headings on surface (bands, footer, pre, diagram)", "fg": "#1e1f23", "bg": "#e2e4db", "use": "body", "fgToken": "--color-ink", "bgToken": "--color-surface" },
-    { "name": "Muted captions, dates and summaries on canvas", "fg": "#4f5058", "bg": "#eeefe9", "use": "body", "fgToken": "--color-muted", "bgToken": "--color-bg" },
-    { "name": "Muted captions, dates and summaries on surface", "fg": "#4f5058", "bg": "#e2e4db", "use": "body", "fgToken": "--color-muted", "bgToken": "--color-surface" },
-    { "name": "Button and skip-link text on button", "fg": "#eeefe9", "bg": "#1e1f23", "use": "body", "fgToken": "--color-accent-ink", "bgToken": "--color-accent" },
-    { "name": "Button text on hover (ink fill)", "fg": "#eeefe9", "bg": "#1e1f23", "use": "body", "fgToken": "--color-accent-ink", "bgToken": "--color-ink" },
-    { "name": "Button fill and edge on canvas", "fg": "#1e1f23", "bg": "#eeefe9", "use": "ui", "fgToken": "--color-accent", "bgToken": "--color-bg" },
-    { "name": "Button fill and edge on surface", "fg": "#1e1f23", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-accent", "bgToken": "--color-surface" },
-    { "name": "Menu toggle border on canvas", "fg": "#1e1f23", "bg": "#eeefe9", "use": "ui", "fgToken": "--color-ink", "bgToken": "--color-bg" },
-    { "name": "Menu toggle border, open (surface fill)", "fg": "#1e1f23", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-ink", "bgToken": "--color-surface" },
-    { "name": "Diagram lines on surface", "fg": "#1e1f23", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-ink", "bgToken": "--color-surface" },
-    { "name": "Diagram main-flow connectors on surface (warm)", "fg": "#a3401a", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-warm", "bgToken": "--color-surface" },
-    { "name": "Diagram secondary box on surface (rule, dashed)", "fg": "#7c7f74", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-rule", "bgToken": "--color-surface" },
-    { "name": "Focus ring on canvas", "fg": "#a3401a", "bg": "#eeefe9", "use": "focus", "fgToken": "--color-focus", "bgToken": "--color-bg" },
-    { "name": "Focus ring on surface", "fg": "#a3401a", "bg": "#e2e4db", "use": "focus", "fgToken": "--color-focus", "bgToken": "--color-surface" },
-    { "name": "Rules and borders on canvas", "fg": "#7c7f74", "bg": "#eeefe9", "use": "ui", "fgToken": "--color-rule", "bgToken": "--color-bg" },
-    { "name": "Rules and borders on surface", "fg": "#7c7f74", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-rule", "bgToken": "--color-surface" },
-    { "name": "Warm section rule on canvas", "fg": "#a3401a", "bg": "#eeefe9", "use": "ui", "fgToken": "--color-warm", "bgToken": "--color-bg" },
-    { "name": "Warm section rule on surface", "fg": "#a3401a", "bg": "#e2e4db", "use": "ui", "fgToken": "--color-warm", "bgToken": "--color-surface" },
-    { "name": "Warm service labels on canvas", "fg": "#a3401a", "bg": "#eeefe9", "use": "body", "fgToken": "--color-warm", "bgToken": "--color-bg" },
-    { "name": "Warm service labels on surface", "fg": "#a3401a", "bg": "#e2e4db", "use": "body", "fgToken": "--color-warm", "bgToken": "--color-surface" }
+    {
+      "name": "Body text on canvas",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "body",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Headings on canvas",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "large",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Links and wordmark on canvas (inherit ink)",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "body",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Text, links and headings on surface (bands, footer, pre, diagram)",
+      "fg": "#0e1015",
+      "bg": "#f1f1ef",
+      "use": "body",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Muted captions, dates and summaries on canvas",
+      "fg": "#52545b",
+      "bg": "#fcfcfc",
+      "use": "body",
+      "fgToken": "--color-muted",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Muted captions, dates and summaries on surface",
+      "fg": "#52545b",
+      "bg": "#f1f1ef",
+      "use": "body",
+      "fgToken": "--color-muted",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Button and skip-link text on button",
+      "fg": "#fcfcfc",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-accent-ink",
+      "bgToken": "--color-accent"
+    },
+    {
+      "name": "Button text on hover (ink fill)",
+      "fg": "#fcfcfc",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-accent-ink",
+      "bgToken": "--color-ink"
+    },
+    {
+      "name": "Button fill and edge on canvas",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "ui",
+      "fgToken": "--color-accent",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Button fill and edge on surface",
+      "fg": "#0e1015",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-accent",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Menu toggle border on canvas",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "ui",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Menu toggle border, open (surface fill)",
+      "fg": "#0e1015",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Diagram lines on surface",
+      "fg": "#0e1015",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Diagram main-flow connectors on surface (warm)",
+      "fg": "#a3401a",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-warm",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Diagram secondary box on surface (rule, dashed)",
+      "fg": "#7d8086",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-rule",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Focus ring on canvas",
+      "fg": "#a3401a",
+      "bg": "#fcfcfc",
+      "use": "focus",
+      "fgToken": "--color-focus",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Focus ring on surface",
+      "fg": "#a3401a",
+      "bg": "#f1f1ef",
+      "use": "focus",
+      "fgToken": "--color-focus",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Rules and borders on canvas",
+      "fg": "#7d8086",
+      "bg": "#fcfcfc",
+      "use": "ui",
+      "fgToken": "--color-rule",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Rules and borders on surface",
+      "fg": "#7d8086",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-rule",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Warm section rule on canvas",
+      "fg": "#a3401a",
+      "bg": "#fcfcfc",
+      "use": "ui",
+      "fgToken": "--color-warm",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Warm section rule on surface",
+      "fg": "#a3401a",
+      "bg": "#f1f1ef",
+      "use": "ui",
+      "fgToken": "--color-warm",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Warm service labels on canvas",
+      "fg": "#a3401a",
+      "bg": "#fcfcfc",
+      "use": "body",
+      "fgToken": "--color-warm",
+      "bgToken": "--color-bg"
+    },
+    {
+      "name": "Warm service labels on surface",
+      "fg": "#a3401a",
+      "bg": "#f1f1ef",
+      "use": "body",
+      "fgToken": "--color-warm",
+      "bgToken": "--color-surface"
+    },
+    {
+      "name": "Night plane: text",
+      "fg": "#fcfcfc",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-night-text",
+      "bgToken": "--color-night"
+    },
+    {
+      "name": "Night plane: muted text and labels",
+      "fg": "#a9abb3",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-night-muted",
+      "bgToken": "--color-night"
+    },
+    {
+      "name": "Night plane: brick tint labels",
+      "fg": "#e8845c",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-night-warm",
+      "bgToken": "--color-night"
+    },
+    {
+      "name": "Night plane: focus ring",
+      "fg": "#e8845c",
+      "bg": "#0e1015",
+      "use": "focus",
+      "fgToken": "--color-night-focus",
+      "bgToken": "--color-night"
+    },
+    {
+      "name": "Night plane: rules",
+      "fg": "#6f7280",
+      "bg": "#0e1015",
+      "use": "ui",
+      "fgToken": "--color-night-rule",
+      "bgToken": "--color-night"
+    },
+    {
+      "name": "Night plane: button text on light button",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "body",
+      "fgToken": "--color-night",
+      "bgToken": "--color-night-text"
+    },
+    {
+      "name": "Lime band: text",
+      "fg": "#0e1015",
+      "bg": "#d9f84a",
+      "use": "body",
+      "fgToken": "--color-lime-text",
+      "bgToken": "--color-lime"
+    },
+    {
+      "name": "Lime band: muted text and labels",
+      "fg": "#4a4d3a",
+      "bg": "#d9f84a",
+      "use": "body",
+      "fgToken": "--color-lime-muted",
+      "bgToken": "--color-lime"
+    },
+    {
+      "name": "Lime band: brick labels",
+      "fg": "#a3401a",
+      "bg": "#d9f84a",
+      "use": "body",
+      "fgToken": "--color-lime-warm",
+      "bgToken": "--color-lime"
+    },
+    {
+      "name": "Lime band: focus and rules",
+      "fg": "#0e1015",
+      "bg": "#d9f84a",
+      "use": "focus",
+      "fgToken": "--color-lime-focus",
+      "bgToken": "--color-lime"
+    },
+    {
+      "name": "Lime band: button text on dark button",
+      "fg": "#d9f84a",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-lime",
+      "bgToken": "--color-lime-text"
+    }
   ]
 }

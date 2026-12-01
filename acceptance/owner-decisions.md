@@ -173,3 +173,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Files:** `content/portfolio.yaml`, `public/img/portfolio/walid-home-*.webp` (crops of the top of two prototype renders), `index.html` (`#kerja`), `audits/portfolio.js` (header and exemption). No browser was opened and no Magnific tool was called.
 - **Wording changes:** the portfolio intro, the order sentence and the page description were reworded so they no longer say that no client is named (rows flagged in `acceptance/claims-review.md`). The home `home-selected-work` text was not changed, so its "tanpa nama pelanggan" heading now sits under the named case and needs Akmal's decision.
 - **Open:** who agreed, the date and the evidence.
+
+## 2026-12-01: style D rolled out to the site
+
+- **Akmal's words:** "ok use d", after viewing the local preview.
+- **Decision:** tile D "Satah" replaces tile B on every templated page. Values copied from `styletiles/tokens-d.css` into `src/tokens.css`; planes, section labels, display headline and motion in the new `src/identity.css` (utilities layer).
+- **Fonts:** IBM Plex Sans variable and IBM Plex Mono 400, copied to `public/fonts/` from `styletiles/fonts/` (OFL; sources in `styletiles/fonts/SOURCES.md`).
+- **Audit change:** `audits/styles.js` now allows `@keyframes` and `animation` only inside `@media (prefers-reduced-motion: no-preference)`, per the approval "Allow a little motion (reduced-motion safe)".
+- **Markup:** `data-label` (and one `data-plane="lime"` on the home process section) added to sections; no claim text changed. Privacy keeps no labels.
