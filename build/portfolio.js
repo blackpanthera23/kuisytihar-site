@@ -23,11 +23,17 @@
 //     currentColor or CSS custom properties (no hex literal, no style
 //     attribute), and no script, event handler, link or id
 //
+//   - an entry may carry raster `images` (screenshots): each needs alt, width,
+//     height, sizes and a srcset of { path, w } WebP files under
+//     public/img/portfolio/. The context holds the ready srcset string and
+//     the largest file as src. Optional per entry: id (anchor), client, status
+//     and before_launch (a list of strings).
+//
 // Problems in the data throw, so a bad entry fails the build with a message
 // that names the entry. The portfolio audit (audits/portfolio.js) checks the
 // same file independently.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
@@ -48,6 +54,8 @@ const DIAGRAM_FORBIDDEN = Object.freeze([
   [/\sid\s*=/i, 'an id, which could repeat on the page'],
 ]);
 
+// Raster image paths, relative to the site root (files live in public/).
+export const IMAGE_PATH = /^img\/portfolio\/[a-z0-9-]+\.webp$/;
 export const DIRECTION_LABELS = Object.freeze({ gain: 'Untung', loss: 'Rugi' });
 
 // One class for every result row: a loss looks exactly like a gain.
@@ -119,6 +127,32 @@ export function loadDiagram(path, where, root = REPO_ROOT) {
   return markup;
 }
 
+// Raster images of one entry, checked; throws naming the entry.
+export function imageContext(images, where, root = REPO_ROOT) {
+  if (images === null || images === undefined) return [];
+  if (!Array.isArray(images)) fail(where, 'images must be a list');
+  return images.map((image, index) => {
+    const at = `${where} image ${index + 1}`;
+    for (const field of ['alt', 'sizes']) if (text(image?.[field]) === '') fail(at, `${field} must be a non-empty string`);
+    for (const field of ['width', 'height']) if (!Number.isInteger(image?.[field]) || image[field] < 1) fail(at, `${field} must be a positive integer`);
+    if (!Array.isArray(image.srcset) || image.srcset.length === 0) fail(at, 'srcset must be a non-empty list');
+    const files = image.srcset.map((item) => {
+      if (!IMAGE_PATH.test(text(item?.path))) fail(at, `srcset path must match ${IMAGE_PATH}`);
+      if (!Number.isInteger(item.w) || item.w < 1) fail(at, 'srcset w must be a positive integer');
+      if (!existsSync(join(root, 'public', item.path))) fail(at, `${item.path} does not exist under public/`);
+      return { path: item.path, w: item.w };
+    });
+    const largest = files.reduce((a, b) => (b.w > a.w ? b : a));
+    return {
+      alt: text(image.alt),
+      sizes: text(image.sizes),
+      width: image.width,
+      height: image.height,
+      src: largest.path,
+      srcset: files.map((file) => `${file.path} ${file.w}w`).join(', '),
+    };
+  });
+}
 function entryContext(entry) {
   const where = `entry order ${entry?.order}`;
   if (!Number.isInteger(entry?.order) || entry.order < 1) fail(where, 'order must be a positive integer');
@@ -137,8 +171,16 @@ function entryContext(entry) {
   const rows = permitted ? figures.map((figure) => figureRow(figure, where)) : [];
   const artifact = entry.artifact ? text(entry.artifact) : null;
   const isDiagram = artifact !== null && artifact.startsWith('content/diagrams/');
+  const before = entry.before_launch ?? [];
+  if (!Array.isArray(before) || before.some((item) => text(item) === '')) fail(where, 'before_launch must be a list of non-empty strings');
+  if (entry.id !== undefined && !/^[a-z0-9-]+$/.test(text(entry.id))) fail(where, 'id must be lower case letters, digits and hyphens');
   return {
     order: entry.order,
+    id: entry.id ? text(entry.id) : null,
+    client: text(entry.client) || null,
+    status: text(entry.status) || null,
+    beforeLaunch: before.map(text),
+    images: imageContext(entry.images, where),
     category: text(entry.category),
     context: text(entry.context),
     work: text(entry.work),

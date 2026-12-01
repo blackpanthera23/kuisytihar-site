@@ -16,6 +16,11 @@
   A raster artifact (none exists yet) must be WebP or AVIF with width,
   height and srcset (DESIGN.md "Images"); this <img> branch has no source
   for those yet.
+  Raster screenshots come from an entry's `images` (build/portfolio.js
+  imageContext()): WebP, width, height, srcset with w descriptors, sizes,
+  lazy and async. An entry with an id gets that id as its anchor, a client
+  name and a status label render only when the entry has them, and a
+  before_launch list renders as a third fact.
 --}}
 <p class="portfolio-order" data-portfolio-order data-claim="portfolio-order">{{portfolio.orderNote}}</p>
 {{#if portfolio.showAdAccountCount}}
@@ -23,9 +28,12 @@
 {{/if}}
 <ol class="portfolio-list">
   {{#each portfolio.entries}}
-  <li class="portfolio-entry{{#if artifact}} portfolio-entry--media{{/if}}" data-portfolio-entry data-order="{{order}}" data-anonymized="{{#if anonymized}}true{{else}}false{{/if}}" data-claim="portfolio-entry-{{order}}">
+  <li{{#if id}} id="{{id}}"{{/if}} class="portfolio-entry{{#if artifact}} portfolio-entry--media{{/if}}{{#if images.length}} portfolio-entry--shots{{/if}}" data-portfolio-entry data-order="{{order}}" data-anonymized="{{#if anonymized}}true{{else}}false{{/if}}" data-claim="portfolio-entry-{{order}}">
     <div class="portfolio-entry__text">
-      <h3 class="portfolio-entry__category">{{category}}</h3>
+      <h3 class="portfolio-entry__category">{{#if client}}{{client}}: {{/if}}{{category}}</h3>
+      {{#if status}}
+      <p class="portfolio-entry__status">{{status}}</p>
+      {{/if}}
       <p class="portfolio-entry__context"><span class="portfolio-entry__label">Konteks</span> {{context}}</p>
       <dl class="portfolio-entry__facts">
         <div>
@@ -36,8 +44,30 @@
           <dt>Logik keputusan</dt>
           <dd>{{decisionLogic}}</dd>
         </div>
+        {{#if beforeLaunch.length}}
+        <div>
+          <dt>Apa berlaku sebelum go-live</dt>
+          <dd>
+            <ul class="portfolio-entry__list">
+              {{#each beforeLaunch}}
+              <li>{{this}}</li>
+              {{/each}}
+            </ul>
+          </dd>
+        </div>
+        {{/if}}
       </dl>
     </div>
+    {{#if images.length}}
+    <figure class="portfolio-entry__shots">
+      <div class="portfolio-entry__shot-row">
+        {{#each images}}
+        <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}" loading="lazy" decoding="async">
+        {{/each}}
+      </div>
+      <figcaption>Tangkapan skrin prototaip.</figcaption>
+    </figure>
+    {{/if}}
     {{#if diagram}}
     <figure class="portfolio-entry__diagram">
       {{{diagram}}}

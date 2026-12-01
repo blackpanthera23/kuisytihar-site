@@ -1,0 +1,26 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private documents are named by neutral labels only.
+claim_ids:
+  - portfolio-entry-1
+  - home-walid-case
+document: >-
+  Three files in the private project folder of the clinic website prototype,
+  named here by neutral label: the project README (the four-page list, the
+  WordPress Kadence and Gutenberg handover package, the note that two pages
+  are not built until the client supplies data), the QA report (the build,
+  accessibility and medical-content checks, and the note that the prototype
+  needs clinical review before indexing), and the UI/UX research file of
+  2026-09-27 (the research and decision log). The two screenshots on the page
+  are crops of the top of the prototype home page, rendered from that folder.
+date: "2026-09-27"
+confirmed_by: ""
+note: >-
+  Not confirmed by Akmal yet; the register keeps confirmed empty. Naming the
+  clinic rests on Akmal's answer "yes" on 2026-12-01 (acceptance/owner-decisions.md);
+  who agreed and when were not stated, so the Permission_Record in
+  acceptance/permission-records/poliklinik-walid.yaml has open fields. The
+  prototype is not live. The entry makes no review, rating, branch count,
+  medical, credential or result claim, and no registration number appears.

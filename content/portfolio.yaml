@@ -8,9 +8,9 @@
 # portfolio audit (npm run audit -- portfolio) checks this file, comments
 # included, against audits/config/third-party-denylist.sha256.
 #
-# Status: every entry is an Anonymized_Entry (Open Decision 4). No
-# Permission_Record exists yet, so hasPermissionRecord is false and
-# resultFigures is empty on every entry. Each entry describes work shown on
+# Status: every entry except order 1 is an Anonymized_Entry (Open Decision
+# 4). Order 1 names its client under a Permission_Record (its
+# permission_record field). resultFigures is empty on every entry. Each entry describes work shown on
 # the previous portfolio.html (kept in git history on main), in new words.
 # draft: true marks wording Akmal has not confirmed (tasks 16.1 and 17.3).
 #
@@ -39,6 +39,14 @@
 #                        known; the page's one count is the sum of the
 #                        non-null values (Requirement 10.9)
 #   hasPermissionRecord  false means the entry renders as an Anonymized_Entry
+#   id                   optional stable anchor id (lower case, hyphens)
+#   client, status      optional; the client name and a status label, only
+#                        with a Permission_Record
+#   before_launch        optional list of what happens before go-live
+#   permission_record    repo path of the Permission_Record; with
+#                        hasPermissionRecord: true it is required
+#   images               optional raster screenshots: alt, width, height,
+#                        sizes, srcset (path, w); WebP under public/img/
 #   resultFigures        empty unless a Permission_Record and a Source_Record
 #                        exist. ResultFigure fields: label, value,
 #                        source_system, extracted (yyyy-mm-dd), window,
@@ -50,11 +58,56 @@
 # and 44, which match neither the lists nor each other, so the count stays
 # hidden (showAdAccountCount: false) until Akmal confirms a sourced total.
 
-orderNote: Senarai ini disusun ikut jumlah belanja iklan yang saya urus bagi setiap pelanggan, yang terbesar dahulu.
+orderNote: Kes laman web klinik ditunjukkan dahulu. Selebihnya disusun ikut jumlah belanja iklan yang saya urus bagi setiap pelanggan, yang terbesar dahulu.
 showAdAccountCount: false
 
 entries:
   - order: 1
+    id: poliklinik-walid
+    draft: true
+    client: Poliklinik Walid
+    category: Laman web kumpulan klinik
+    status: Prototaip, belum live
+    context: >-
+      Kumpulan klinik ini mahu laman web baharu yang mudah dibaca di telefon.
+      Laman itu masih prototaip dan belum live.
+    work: >-
+      Saya bina prototaip 4 halaman dalam Bahasa Melayu, bermula dari paparan
+      telefon. Setiap servis ada pautan WhatsApp sendiri. Saya sediakan pakej
+      serahan untuk WordPress dengan Kadence. Saya tulis kajian dan log
+      keputusan UI/UX, dan saya jalankan semakan QA.
+    decision_logic: >-
+      Penilaian dahulu, sebelum apa-apa tawaran. Tiada dakwaan ditulis sebelum
+      semakan perubatan. Halaman cawangan menunggu data yang sudah disahkan.
+    before_launch:
+      - Semakan perubatan.
+      - Pemilik privasi ditetapkan.
+      - Data cawangan disahkan.
+      - Kelulusan go-live.
+    artifact: null
+    adAccountCount: null
+    hasPermissionRecord: true
+    permission_record: acceptance/permission-records/poliklinik-walid.yaml
+    resultFigures: []
+    images:
+      - alt: >-
+          Tangkapan skrin prototaip pada skrin lebar: pengepala, notis
+          kecemasan, gambar bangunan klinik dan tajuk utama laman utama.
+        width: 1440
+        height: 780
+        sizes: "(min-width: 1024px) 576px, 100vw"
+        srcset:
+          - { path: img/portfolio/walid-home-desktop-720.webp, w: 720 }
+          - { path: img/portfolio/walid-home-desktop-1440.webp, w: 1440 }
+      - alt: >-
+          Tangkapan skrin prototaip pada telefon: pengepala, notis kecemasan,
+          gambar bangunan klinik dan tajuk utama laman utama.
+        width: 390
+        height: 876
+        sizes: "240px"
+        srcset:
+          - { path: img/portfolio/walid-home-mobile-390.webp, w: 390 }
+  - order: 2
     draft: true
     category: Kedai online buku dan produk gaya hidup Islam
     context: >-
@@ -75,7 +128,7 @@ entries:
 
   # The previous page lists 6 account IDs for this entry and, in another
   # sentence, says 3 accounts. 6 is used here; confirm at task 17.3.
-  - order: 2
+  - order: 3
     draft: true
     category: Latihan HR dan e-book untuk perniagaan kecil
     context: >-
@@ -94,7 +147,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 3
+  - order: 4
     draft: true
     category: Kedai online suplemen kesihatan
     context: >-
@@ -112,7 +165,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 4
+  - order: 5
     draft: true
     category: Persidangan pemasaran, jualan tiket dan lead
     context: >-
@@ -132,7 +185,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 5
+  - order: 6
     draft: true
     category: Jenama peribadi pengamal perubatan
     context: >-
@@ -150,7 +203,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 6
+  - order: 7
     draft: true
     category: Kedai online serum kecantikan
     context: >-
@@ -167,7 +220,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 7
+  - order: 8
     draft: true
     category: Jenama suplemen kesihatan
     context: >-
@@ -184,7 +237,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 8
+  - order: 9
     draft: true
     category: Kafe dan ruang acara tempatan
     context: >-
@@ -201,7 +254,7 @@ entries:
     hasPermissionRecord: false
     resultFigures: []
 
-  - order: 9
+  - order: 10
     draft: true
     category: Kedai online kecil milik jenama peribadi
     context: >-

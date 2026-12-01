@@ -160,7 +160,7 @@ describe('portfolio rendering', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  test('content/portfolio.yaml renders as anonymized entries with no tables', () => {
+  test('content/portfolio.yaml renders anonymized entries, except one with a Permission_Record, and no tables', () => {
     const real = loadPortfolio();
     const context = pageContext(portfolioPage, pages);
     expect(context.portfolio.adAccountCount).toBe(adAccountTotal(real.entries).total);
@@ -168,7 +168,10 @@ describe('portfolio rendering', () => {
     const nodes = [...document.querySelectorAll('[data-portfolio-entry]')];
     expect(nodes).toHaveLength(real.entries.length);
     expect(orders(document)).toEqual([...real.entries].map((e) => String(e.order)).sort((a, b) => a - b));
-    for (const node of nodes) expect(node.getAttribute('data-anonymized')).toBe('true');
+    for (const node of nodes) {
+      const permitted = real.entries.find((e) => String(e.order) === node.getAttribute('data-order')).hasPermissionRecord === true;
+      expect(node.getAttribute('data-anonymized')).toBe(permitted ? 'false' : 'true');
+    }
     expect(document.querySelector('[data-portfolio-entry] table, [data-portfolio-entry] details')).toBeNull();
   });
 });

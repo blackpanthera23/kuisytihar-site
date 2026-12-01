@@ -160,3 +160,16 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Read as:** (1) build tile D in `styletiles/` only; (2) inline labels such as "01 / Servis" above headings are allowed, and they are not the retired margin section numbers in `DESIGN.md`; (3) a little motion is allowed, and it is off under `prefers-reduced-motion: reduce`; (4) the accent stays brick `#a3401a`, not DECO's orange.
 - **Files:** `styletiles/tile-d.html`, `styletiles/tokens-d.css`, `styletiles/motif-d.css`, `styletiles/contrast-d.md`, and two font files listed in `styletiles/fonts/SOURCES.md`.
 - **Not decided:** tile D is not the site identity. Tile B stays the identity until Akmal picks. If he picks D, adopting it on the real site needs a change to the style audit's motion rule (`audits/styles.js`) and to `DESIGN.md` (palette, fonts, motif, the retired list wording on section labels). That work waits for his pick.
+## 2026-12-01: Poliklinik Walid as a named case study
+- **Questions asked and Akmal's answers, verbatim:**
+  - "Has Dr Walid or the clinic agreed to be named on kuisytihar.com?": "yes"
+  - Screenshots of the prototype: "done"
+  - Status label on the entry: "just do it" (read as: use "Prototaip, belum live")
+  - Implementation plan: "ok"
+- **Who agreed:** not stated. **Date of the agreement:** not stated. **Channel and evidence:** not stated.
+- **Read as:** the clinic group may be named as "Poliklinik Walid" on `portfolio.html` (entry id `poliklinik-walid`) and on the home page, labelled "Prototaip, belum live". No reviews, ratings, branch count, medical claim, doctor credential, result or registration number is published.
+- **Permission_Record:** `acceptance/permission-records/poliklinik-walid.yaml`, with `granted_by`, `granted_on`, `channel` and `evidence_file` open. The portfolio audit exempts the name only inside that entry.
+- **Source_Record:** `claims/sources/poliklinik-walid-case.yaml`, `confirmed` empty.
+- **Files:** `content/portfolio.yaml`, `public/img/portfolio/walid-home-*.webp` (crops of the top of two prototype renders), `index.html` (`#kerja`), `audits/portfolio.js` (header and exemption). No browser was opened and no Magnific tool was called.
+- **Wording changes:** the portfolio intro, the order sentence and the page description were reworded so they no longer say that no client is named (rows flagged in `acceptance/claims-review.md`). The home `home-selected-work` text was not changed, so its "tanpa nama pelanggan" heading now sits under the named case and needs Akmal's decision.
+- **Open:** who agreed, the date and the evidence.

@@ -11,9 +11,9 @@
       Portfolio (task 16.1; Requirement 10; design.md "PortfolioEntry").
       The entries come from content/portfolio.yaml through build/portfolio.js
       and partials/portfolio-entries.html; no entry text is written here.
-      Every entry is an Anonymized_Entry: no client name, ad account, result
-      figure or ad account count until a Permission_Record or a sourced total
-      exists. The old page and its third-party data stay in git history only.
+      Every entry except order 1 is an Anonymized_Entry: no client name, ad
+      account, result figure or ad account count until a Permission_Record or
+      a sourced total exists. Order 1 names its client under a Permission_Record. The old page and its third-party data stay in git history only.
       Every Claim carries data-claim and has an entry in claims/registry.yaml.
       No Handlebars inside a data-claim element on this page; the entry and
       order claims sit in the partial, which explains how they are hashed.
@@ -23,7 +23,7 @@
     <section data-section="intro" data-layout="stack" data-first-view>
       <h1 data-claim="portfolio-heading">Kerja iklan Meta yang saya jalankan untuk bisnes sebenar</h1>
       <div class="prose">
-        <p data-claim="portfolio-intro">Setiap contoh di bawah ialah kerja yang saya jalankan untuk seorang pelanggan. Nama pelanggan, akaun iklan dan angka keputusan tidak dipaparkan. Belum ada pelanggan yang memberi kebenaran bertulis untuk menerbitkannya.</p>
+        <p data-claim="portfolio-intro">Setiap contoh di bawah ialah kerja yang saya jalankan untuk seorang pelanggan. Contoh pertama menamakan kliniknya, dan laman web itu belum live. Bagi contoh lain, nama pelanggan, akaun iklan dan angka keputusan tidak dipaparkan, kerana belum ada kebenaran bertulis untuk menerbitkannya.</p>
         <p>Halaman ini menunjukkan cara saya berfikir. Anda boleh lihat masalah asal, kerja yang saya buat dan sebab setiap keputusan.</p>
       </div>
     </section>
@@ -33,7 +33,7 @@
       </div>
       <dl class="prose portfolio-guide">
         <dt>Kategori</dt>
-        <dd>Jenis bisnes, tanpa nama jenama.</dd>
+        <dd>Jenis bisnes. Contoh pertama sahaja yang menamakan pelanggan.</dd>
         <dt>Konteks</dt>
         <dd>Masalah atau keadaan bisnes itu sebelum saya mula.</dd>
         <dt>Kerja saya</dt>

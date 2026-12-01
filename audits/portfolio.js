@@ -17,9 +17,8 @@
 //                           included. The denylist holds Third_Party_
 //                           Identifiers (brands, ad account IDs, personal
 //                           names) and internal tooling names (10.3, 10.5).
-//                           No Permission_Record exists yet, so no term is
-//                           allowed; how a Permission_Record names what it
-//                           covers is an open point (CONTENT-GUIDE.md).
+//                           A term is exempt only inside the one entry whose
+//                           Permission_Record names it (see below).
 //   figure-without-records  a result figure on an entry without a
 //                           Permission_Record, or whose source_record is
 //                           missing, misplaced or not a file; a rendered
@@ -44,6 +43,16 @@
 //   missing-page            dist/portfolio.html does not exist
 // Warning (printed, never fails the run):
 //   draft-entry             an entry still marked draft: true
+//
+// Permission_Record (first one: Poliklinik Walid): an entry holds
+// hasPermissionRecord: true plus `id` and `permission_record`, the repo path
+// of a YAML file with `entry_id` (the entry's id) and `terms` (a list of
+// plain-text names). Every normalised word run (1 to MAX_TERM_WORDS) of
+// each term is exempt from the denylist, only in that entry: its lines in
+// content/portfolio.yaml and its [data-portfolio-entry] node on the built
+// page. The same term elsewhere on the page, in the title or in the meta
+// tags still fails. A missing or mismatched record is a schema violation.
+// The record file sits outside dist/ and public/ and is not scanned.
 //
 // Choices the spec leaves open, stated here:
 //   - Terms are normalised with normalizeSentence() from audits/copy.js (NFKC,
@@ -299,7 +308,7 @@ export function textFindings(units, hashes, page) {
 const TOP_FIELDS = Object.freeze(['orderNote', 'showAdAccountCount', 'entries']);
 const ENTRY_FIELDS = Object.freeze([
   'order', 'draft', 'category', 'context', 'work', 'decision_logic', 'artifact', 'adAccountCount',
-  'hasPermissionRecord', 'resultFigures',
+  'hasPermissionRecord', 'resultFigures', 'id', 'client', 'status', 'before_launch', 'permission_record', 'images',
 ]);
 const ENTRY_TEXT = Object.freeze(['category', 'context', 'work', 'decision_logic']);
 const FIGURE_FIELDS = Object.freeze(['label', 'value', 'source_system', 'extracted', 'window', 'direction', 'source_record']);
@@ -527,6 +536,36 @@ export function loadDenylist(text) {
   return { hashes: parsed.hashes, violations };
 }
 
+// The exempt denylist hashes of one Permission_Record file. Returns
+// { hashes, problems } with problems as schema violations.
+export function permissionExemption(entry, recordText) {
+  const element = `entry order ${entry.order}`;
+  const problem = (message) => ({ page: YAML_PAGE, element, value: String(entry.permission_record ?? ''), message, rule: RULES.SCHEMA });
+  if (recordText === null) return { hashes: new Set(), problems: [problem('permission_record file does not exist')] };
+  let record;
+  try {
+    record = parseYaml(recordText);
+  } catch {
+    return { hashes: new Set(), problems: [problem('permission_record cannot be parsed')] };
+  }
+  if (!isMapping(record) || !isText(entry.id) || record.entry_id !== entry.id) {
+    return { hashes: new Set(), problems: [problem('permission_record entry_id does not match the entry id')] };
+  }
+  const terms = Array.isArray(record.terms) ? record.terms.filter(isText) : [];
+  if (terms.length === 0) return { hashes: new Set(), problems: [problem('permission_record names no terms')] };
+  return { hashes: new Set(terms.flatMap((term) => termCandidates(term)).map(sha256Hex)), problems: [] };
+}
+// Splits yaml lines by entry: [{ order, units }] where order is the entry the
+// line belongs to, or null before the first entry.
+function yamlLinesByEntry(yamlText) {
+  let order = null;
+  return lineUnits(yamlText).map((unit) => {
+    const start = /^ {2}- order:\s*(\d+)/.exec(unit.text);
+    if (start) order = Number(start[1]);
+    return { order, unit };
+  });
+}
+const without = (hashes, exempt) => new Set([...hashes].filter((hash) => !exempt.has(hash)));
 // Context, passed by the audit runner (task 6.1); every field has a default:
 //   distDir      path to the built site, default "dist"
 //   pages        PageRecord[], default the pages in site.manifest.js
@@ -549,6 +588,7 @@ export function run(context = {}) {
 
   const yamlText = readIfExists(join(repoRoot, PORTFOLIO_FILE));
   let data = null;
+  const permitted = new Map(); // entry order -> exempt hashes
   if (yamlText === null) {
     violations.push({ page: YAML_PAGE, element: 'file', value: '', message: 'content/portfolio.yaml is missing', rule: RULES.SCHEMA });
   } else {
@@ -558,7 +598,19 @@ export function run(context = {}) {
     if (parsed.problems.length === 0) {
       violations.push(...entryFindings(data, { sourceExists: (path) => isFile(join(repoRoot, path)) }));
     }
-    violations.push(...textFindings(lineUnits(yamlText), denylist.hashes, YAML_PAGE));
+    for (const entry of entriesOf(data).filter(isMapping)) {
+      if (entry.hasPermissionRecord !== true || permitted.has(entry.order)) continue;
+      const found = isText(entry.permission_record) ? permissionExemption(entry, readIfExists(join(repoRoot, entry.permission_record))) : null;
+      if (found === null) violations.push({ page: YAML_PAGE, element: `entry order ${entry.order}`, value: '', message: 'hasPermissionRecord is true but permission_record is missing', rule: RULES.SCHEMA });
+      else {
+        violations.push(...found.problems);
+        if (found.problems.length === 0) permitted.set(entry.order, found.hashes);
+      }
+    }
+    for (const { order, unit } of yamlLinesByEntry(yamlText)) {
+      const hashes = permitted.has(order) ? without(denylist.hashes, permitted.get(order)) : denylist.hashes;
+      violations.push(...textFindings([unit], hashes, YAML_PAGE));
+    }
   }
 
   const portfolioPage = pages.find((page) => page.id === PORTFOLIO_PAGE_ID);
@@ -575,7 +627,18 @@ export function run(context = {}) {
     if (html === null) {
       violations.push({ page: portfolioPage.outPath, element: 'file', value: '', message: `${path} does not exist`, rule: RULES.MISSING_PAGE });
     } else {
-      violations.push(...textFindings(pageTextUnits(html), denylist.hashes, portfolioPage.outPath));
+      let rest = html;
+      if (permitted.size > 0) {
+        const document = parseDocument(html);
+        for (const node of [...document.querySelectorAll('[data-portfolio-entry]')]) {
+          const exempt = permitted.get(Number(node.getAttribute('data-order')));
+          if (!exempt) continue;
+          violations.push(...textFindings(pageTextUnits(wrapBody(node.outerHTML)), without(denylist.hashes, exempt), portfolioPage.outPath));
+          node.remove();
+        }
+        rest = document.toString();
+      }
+      violations.push(...textFindings(pageTextUnits(rest), denylist.hashes, portfolioPage.outPath));
       violations.push(...pageFindings(html, data, { page: portfolioPage.outPath }));
     }
   } else {

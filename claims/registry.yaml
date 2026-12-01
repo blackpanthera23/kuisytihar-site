@@ -115,6 +115,11 @@ claims:
     text_hash: "418d5779e36c"
     source_record: claims/sources/home-service-scope.yaml
     confirmed: ""
+  - id: home-walid-case
+    page: home
+    text_hash: "df924b01883d"
+    source_record: claims/sources/poliklinik-walid-case.yaml
+    confirmed: ""
   - id: home-selected-work
     page: home
     text_hash: "73095f71f42b"
@@ -207,55 +212,60 @@ claims:
     confirmed: ""
   - id: portfolio-intro
     page: portfolio
-    text_hash: "8a9f5fe78bcc"
+    text_hash: "dec5ad88dc17"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-order
     page: portfolio
-    text_hash: "b33bacbd8c70"
+    text_hash: "3a0ea6fda5da"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-1
     page: portfolio
-    text_hash: "4398ec59e659"
-    source_record: claims/sources/portfolio-entries.yaml
+    text_hash: "41bc1e410631"
+    source_record: claims/sources/poliklinik-walid-case.yaml
     confirmed: ""
   - id: portfolio-entry-2
     page: portfolio
-    text_hash: "fea2c675aeee"
+    text_hash: "4398ec59e659"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-3
     page: portfolio
-    text_hash: "b535ad74bfe8"
+    text_hash: "fea2c675aeee"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-4
     page: portfolio
-    text_hash: "21a67de209d6"
+    text_hash: "b535ad74bfe8"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-5
     page: portfolio
-    text_hash: "9034453b4a7e"
+    text_hash: "21a67de209d6"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-6
     page: portfolio
-    text_hash: "13799ce1fbbe"
+    text_hash: "9034453b4a7e"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-7
     page: portfolio
-    text_hash: "0d1719f33b30"
+    text_hash: "13799ce1fbbe"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-8
     page: portfolio
-    text_hash: "5c7cef9ddcc8"
+    text_hash: "0d1719f33b30"
     source_record: claims/sources/portfolio-entries.yaml
     confirmed: ""
   - id: portfolio-entry-9
+    page: portfolio
+    text_hash: "5c7cef9ddcc8"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: ""
+  - id: portfolio-entry-10
     page: portfolio
     text_hash: "859bc021b071"
     source_record: claims/sources/portfolio-entries.yaml
