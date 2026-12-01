@@ -75,7 +75,7 @@ Flag values: `inferred` (the agent read it into the old pages, nobody stated it)
 
 | Claim | Page text | Source_Record | Flag | Answer |
 |---|---|---|---|---|
-| about-owner | My name is Muhammad Akmal Haziq bin Azhar, and Kuisytihar Digital Hub (KDH) is my business. | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: owner name |  |
+| about-owner | My name is Akmal, and Kuisytihar Digital Hub (KDH) is my business. | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: owner name |  |
 | about-solo | KDH has no staff. I plan the strategy, run the campaigns, write the copy and prepare the reports myself. When you email KDH or book a review session, you deal with me, with no account manager in betw… | about-page.yaml: CLAUDE.md, README.md, CONTENT-GUIDE.md; old about and facts pages (main b2ec0dd) | **old page**: work list and "no account manager" from old about page |  |
 | about-business-type | KDH is a sole proprietorship registered with the Companies Commission of Malaysia (SSM). | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: sole proprietorship |  |
 | about-state | The business is registered in Kedah, Malaysia. | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: Kedah |  |
@@ -96,7 +96,7 @@ Flag values: `inferred` (the agent read it into the old pages, nobody stated it)
 | facts-business-type | Sole proprietorship, registered with the Companies Commission of Malaysia (SSM) | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: sole proprietorship |  |
 | facts-business-nature | Advertising services | business-nature.yaml: old facts page (main b2ec0dd); taken to be the SSM certificate | **old page**: nature of business |  |
 | facts-state | Kedah, Malaysia | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: Kedah |  |
-| facts-owner | Muhammad Akmal Haziq bin Azhar | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: owner name |  |
+| facts-owner | Akmal (full name removed at owner request, 2026-12-01) | business-registration-details.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: owner name |  |
 | facts-business-start | 30 December 2023 | business-start.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: 30 December 2023 |  |
 | facts-registered | 2 January 2024 | business-registration-date.yaml: old about and facts pages; taken to be the SSM certificate | **old page**: 2 January 2024 |  |
 | facts-how-to-verify | You can check the SSM certificate number against the business registration records of the Companies Commission of Malaysia, and the domain registration date against the public domain records for kuis… | facts-page.yaml: old facts page; README.md, package.json, CLAUDE.md, approved-origins.json | **old page**: old facts page |  |

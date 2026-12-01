@@ -181,3 +181,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Fonts:** IBM Plex Sans variable and IBM Plex Mono 400, copied to `public/fonts/` from `styletiles/fonts/` (OFL; sources in `styletiles/fonts/SOURCES.md`).
 - **Audit change:** `audits/styles.js` now allows `@keyframes` and `animation` only inside `@media (prefers-reduced-motion: no-preference)`, per the approval "Allow a little motion (reduced-motion safe)".
 - **Markup:** `data-label` (and one `data-plane="lime"` on the home process section) added to sections; no claim text changed. Privacy keeps no labels.
+
+## 2026-12-01: task 17.3, claims confirmed and release approved
+
+- **Akmal's words:** "push to kuisytihar.com", then "remove my full name eberything go".
+- **Full name:** removed from `about.html` (about-owner now "My name is Akmal, and Kuisytihar Digital Hub (KDH) is my business.") and `facts.html` (facts-owner now "Akmal"); hashes updated. Also removed from `acceptance/claims-review.md`.
+- **Every other claim:** confirmed as written on 2026-12-01 (100 entries in `claims/registry.yaml`; `confirmed_by` filled in every Source_Record). This includes the reused CTA label "Tempah sesi 30 minit", the Walid case and the draft portfolio entries.
+- **YouTube Hype guide (task 24.1):** goes live with the release, in its current styling ("everything go").
+- **Favicon and theme-color (task 23.1):** `public/favicon.svg` (ink square, paper K, brick bar) and `theme-color #0e1015` in `partials/head-meta.html`.

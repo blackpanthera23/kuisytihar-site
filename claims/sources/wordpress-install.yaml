@@ -9,7 +9,7 @@ claim_ids:
   - changelog-wordpress-installed
 document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which list the WordPress install date as a current source
 date: "2026-08-05"
-confirmed_by: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
 note: >-
   Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
   Neither file names the primary record behind this date (for example a

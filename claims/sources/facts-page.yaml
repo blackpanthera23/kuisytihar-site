@@ -16,7 +16,7 @@ document: >-
   approval and lists none approved; audits/config/approved-origins.json on
   site-revamp, which lists no approved origin
 date: ""
-confirmed_by: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
 note: >-
   Carried over from the old facts page in task 16.3; neither fact is in
   claims/facts.yaml. Not yet confirmed by Akmal in this rebuild;

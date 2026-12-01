@@ -109,6 +109,7 @@ export function pageContext(page, pages = manifestPages) {
     },
     labels,
     homeHref: hrefFor(page, home),
+    faviconHref: hrefFor(page, { outPath: 'favicon.svg', url: '/favicon.svg' }),
     nav: pages.filter((p) => p.inHeaderNav).map((p) => link(p, p.id === page.id)),
     footer: pages
       .filter((p) => p.inFooter)
