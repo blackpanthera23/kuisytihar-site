@@ -1,0 +1,32 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - portfolio-heading
+  - portfolio-intro
+  - portfolio-order
+  - portfolio-entry-2
+  - portfolio-entry-3
+  - portfolio-entry-4
+  - portfolio-entry-5
+  - portfolio-entry-6
+  - portfolio-entry-7
+  - portfolio-entry-8
+  - portfolio-entry-9
+  - portfolio-entry-10
+document: >-
+  content/portfolio.yaml and content/diagrams/ on branch site-revamp (task
+  16.1), which restate nine projects (entries 2 to 10; entry 1 is the named case in poliklinik-walid-case.yaml), their order and the flows shown on
+  portfolio.html on main at b2ec0dd. That page cites the Meta Ads accounts
+  KDH ran, named here only as the private ad account records.
+date: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  Entries 2 to 10 are Anonymized_Entries with hasPermissionRecord false and
+  are still marked draft. The order claim says the clinic case comes first and the rest run by ad
+  spend per client, largest first, as on the old page. The intro claim says the first example names its clinic and the others have
+  no written permission, so they have no Permission_Record. The 90-day
+  window in entry 5 comes from the old page's wording for that project.

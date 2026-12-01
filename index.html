@@ -1,439 +1,202 @@
 <!doctype html>
-<html lang="ms">
+<html lang="{{page.lang}}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kuisytihar Digital Hub | Digital Marketing Malaysia</title>
-  <meta name="description" content="Paid lead generation, Threads management dan growth audit untuk SME Malaysia, diurus terus oleh seorang operator.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kuisytihar.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ms_MY">
-  <meta property="og:url" content="https://kuisytihar.com/">
-  <meta property="og:title" content="Kuisytihar Digital Hub">
-  <meta property="og:description" content="Sistem pemasaran untuk SME yang perlukan lead, content dan keputusan yang lebih jelas.">
-  <meta property="og:image" content="https://kuisytihar.com/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KUISYTIHAR. Diukur, bukan diagak. Lead gen untuk klinik dan dental.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://kuisytihar.com/og-image.jpg">
-  <meta name="theme-color" content="#f3eedf">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%23171912%22/><text x=%2214%22 y=%2244%22 font-size=%2238%22 fill=%22%23f3eedf%22>K</text></svg>">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Kuisytihar Digital Hub",
-    "alternateName": "KDH",
-    "url": "https://kuisytihar.com/",
-    "email": "akmal@kuisytihar.com",
-    "potentialAction": {
-      "@type": "ReserveAction",
-      "name": "Tempah sesi 30 minit",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://calendar.app.google/xdUFWLS56EgWv47c6",
-        "inLanguage": "ms",
-        "actionPlatform": [
-          "http://schema.org/DesktopWebPlatform",
-          "http://schema.org/MobileWebPlatform"
-        ]
-      },
-      "result": {
-        "@type": "Reservation",
-        "name": "Sesi semakan funnel 30 minit"
-      }
-    },
-    "foundingDate": "2023-12-30",
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "SSM Business Registration Number",
-      "value": "202403000557 (JM0997416-U)"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressRegion": "Kedah",
-      "addressCountry": "MY"
-    },
-    "founder": {
-      "@type": "Person",
-      "name": "Muhammad Akmal Haziq bin Azhar"
-    },
-    "knowsAbout": [
-      "Paid lead generation",
-      "Threads account management",
-      "Growth audit and consultation"
-    ],
-    "sameAs": [
-      "https://kuisytihar.com/about.html",
-      "https://kuisytihar.com/facts.html"
-    ]
-  }
-  </script>
-  <script type="module" src="/src/main.js"></script>
+  {{> head-meta }}
+  <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Terus ke kandungan</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="Kuisytihar, kembali ke atas">KUISYTIHAR<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-        <span>Menu</span>
-        <span class="menu-lines" aria-hidden="true"></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
-        <a href="#servis">Servis</a>
-        <a href="#proses">Proses</a>
-        <a href="#kerja">Kerja</a>
-        <a href="#rajah">Rajah</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="facts.html">Facts</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="nav-cta" href="consulting.html">Tempah sesi 30 minit</a>
-      </nav>
-    </div>
-  </header>
-
+  {{> header }}
   <main id="main">
-    <section id="top" class="hero page-section">
-      <div class="section-index" aria-hidden="true">RUJUKAN KERJA: KDH / 00</div>
-      <div class="hero-copy">
-        <p class="eyebrow">Kuisytihar Digital Hub · Malaysia</p>
-        <h1>Dari iklan sampai lead bertindak.</h1>
-        <p class="hero-lede">Saya susun offer, campaign, content dan follow-up untuk SME yang tak mahu lead hilang di tengah jalan.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="consulting.html">Tempah sesi 30 minit</a>
-          <a class="text-link" href="#proses">Lihat cara kerja</a>
+    {{!--
+      Home (task 15.1; design.md "Landing template"). Sections in the order the
+      content audit checks: positioning, services, work, process, fit, booking.
+      Keep the ids servis, kerja and proses: start-here.html links to them.
+      Every Claim carries data-claim and has an entry in claims/registry.yaml.
+      No Handlebars inside a data-claim element: the claim check hashes the
+      source and the build, so both must hold the same text.
+      data-first-view marks the content that must show in the first viewport
+      at 390 and 1280 CSS px. The Primary_CTA is the header's
+      a.header-cta[data-cta="primary"] (partials/nav.html), the one CTA per page;
+      it sits outside the collapsible nav so the mobile menu never hides it.
+      Task 22.1: the hero is type only (the video was archived at task 3.2;
+      task 23.3 decides on a new one). Layout classes are in src/components.css.
+    --}}
+    <section class="hero" data-section="positioning" data-layout="stack" data-first-view>
+      <h1 data-claim="home-positioning">Saya urus iklan berbayar, akaun Threads dan audit funnel untuk SME di Malaysia.</h1>
+      <div class="prose">
+        <p class="lead" data-claim="home-solo-operator">Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. Orang yang anda jumpa dalam sesi ialah orang yang buat kerja itu.</p>
+        <p data-claim="home-first-step">Langkah pertama ialah sesi semakan funnel selama 30 minit di Google Meet. Tekan butang Tempah sesi 30 minit, dan kalendar tempahan saya terus dibuka.</p>
+      </div>
+      <img src="img/hero-path-1280.webp" srcset="img/hero-path-800.webp 800w, img/hero-path-1280.webp 1280w, img/hero-path-1920.webp 1920w" sizes="(min-width: 1024px) 40vw, 100vw" width="1920" height="1086" alt="" data-above-fold fetchpriority="high" decoding="async">
+    </section>
+    <section id="servis" class="split-sticky" data-section="services" data-layout="split" data-label="Servis">
+      <div>
+        <h2>Apa yang saya buat dalam setiap servis, dan apa yang anda sediakan</h2>
+        <p>Kalau belum pasti servis mana yang kena, baca bahagian Untuk siapa pada setiap servis dahulu.</p>
+      </div>
+      <div>
+        <div class="service-row">
+          <img src="img/service-leadgen-480.webp" srcset="img/service-leadgen-480.webp 480w, img/service-leadgen-800.webp 800w" sizes="(min-width: 768px) 25vw, 192px" width="800" height="600" alt="" loading="lazy" decoding="async">
+          <article data-service="paid-lead-generation" data-claim="home-service-lead-gen">
+            <h3>Iklan berbayar untuk lead <span lang="en">(Paid Lead Generation)</span></h3>
+            <div data-part="for">
+              <h4>Untuk siapa</h4>
+              <p>Bisnes yang dapat pelanggan melalui booking, panggilan atau WhatsApp, dan kedai online yang mahu jualan daripada iklan.</p>
+            </div>
+            <div data-part="do">
+              <h4>Apa saya buat</h4>
+              <p>Saya rancang dan jalankan kempen iklan Meta atau Google. Saya mula daripada offer anda dan cara lead disusuli, kemudian baru bina iklannya.</p>
+            </div>
+            <div data-part="provide">
+              <h4>Apa anda sediakan</h4>
+              <p>Akses kepada akaun iklan anda, butiran produk dan offer, dan orang yang menjawab lead yang masuk.</p>
+            </div>
+            <div data-part="receive">
+              <h4>Apa anda terima</h4>
+              <p>Struktur kempen dan audience, sudut kreatif dan ad copy, serta laluan dari landing page ke orang yang menjawab lead. Setiap minggu, saya putuskan kempen mana yang dihentikan, dikekalkan atau diuji.</p>
+            </div>
+            <div data-part="next">
+              <h4>Langkah seterusnya</h4>
+              <p>Bawa pautan iklan atau landing page yang sedang berjalan ke sesi semakan 30 minit. Kita semak pautan itu bersama.</p>
+            </div>
+          </article>
+        </div>
+        <div class="service-row">
+          <img src="img/service-threads-480.webp" srcset="img/service-threads-480.webp 480w, img/service-threads-800.webp 800w" sizes="(min-width: 768px) 25vw, 192px" width="800" height="600" alt="" loading="lazy" decoding="async">
+          <article data-service="threads-account-management" data-claim="home-service-threads">
+            <h3>Pengurusan akaun Threads <span lang="en">(Threads Account Management)</span></h3>
+            <div data-part="for">
+              <h4>Untuk siapa</h4>
+              <p>Founder dan pemilik bisnes yang mahu membina audience di Threads dengan suara mereka sendiri.</p>
+            </div>
+            <div data-part="do">
+              <h4>Apa saya buat</h4>
+              <p>Saya cari sudut content, tulis post dan balas komen di akaun Threads anda, ikut jadual yang tetap.</p>
+            </div>
+            <div data-part="provide">
+              <h4>Apa anda sediakan</h4>
+              <p>Akses kepada akaun Threads anda, topik yang anda mahu dikenali, dan semakan fakta sebelum post diterbitkan.</p>
+            </div>
+            <div data-part="receive">
+              <h4>Apa anda terima</h4>
+              <p>Panduan suara dan topik yang bertulis, jadual post, rutin membalas komen, dan semakan supaya topik lama tidak berulang.</p>
+            </div>
+            <div data-part="next">
+              <h4>Langkah seterusnya</h4>
+              <p>Bawa pautan akaun Threads anda ke sesi semakan 30 minit. Kita lihat post yang sudah ada sebelum bincang rutin baru.</p>
+            </div>
+          </article>
+        </div>
+        <div class="service-row">
+          <img src="img/service-audit-480.webp" srcset="img/service-audit-480.webp 480w, img/service-audit-800.webp 800w" sizes="(min-width: 768px) 25vw, 192px" width="800" height="600" alt="" loading="lazy" decoding="async">
+          <article data-service="growth-audit-consultation" data-claim="home-service-audit">
+            <h3>Audit dan konsultasi pertumbuhan <span lang="en">(Growth Audit &amp; Consultation)</span></h3>
+            <div data-part="for">
+              <h4>Untuk siapa</h4>
+              <p>Bisnes yang sudah berbelanja untuk marketing tetapi belum pasti bahagian mana yang patut dibaiki dulu.</p>
+            </div>
+            <div data-part="do">
+              <h4>Apa saya buat</h4>
+              <p>Saya bedah funnel anda untuk cari di mana perhatian, lead atau duit mula terlepas.</p>
+            </div>
+            <div data-part="provide">
+              <h4>Apa anda sediakan</h4>
+              <p>Pautan iklan, landing page dan borang anda, offer utama, dan apa yang sudah dicuba setakat ini.</p>
+            </div>
+            <div data-part="receive">
+              <h4>Apa anda terima</h4>
+              <p>Semakan funnel dan offer, diagnosis iklan dan content, corak yang dipakai pesaing, dan senarai keutamaan yang boleh anda buat.</p>
+            </div>
+            <div data-part="next">
+              <h4>Langkah seterusnya</h4>
+              <p>Mula dengan sesi semakan 30 minit. Dalam sesi itu, kita tentukan sama ada funnel anda perlukan audit penuh.</p>
+            </div>
+          </article>
         </div>
       </div>
-      <aside class="hero-note" aria-label="Cara Kuisytihar beroperasi">
-        <span class="reg-mark top-left" aria-hidden="true"></span>
-        <p class="note-label">Catatan operator</p>
-        <p>Anda bercakap terus dengan orang yang audit funnel, tulis kempen dan baca datanya. Tiada lapisan account manager.</p>
-        <div class="availability-stamp">SOLO OPERATED<br>CAPACITY LIMITED</div>
-      </aside>
     </section>
-
-    <figure class="plate page-section">
-      <img src="img/plate-meja-1200.webp" srcset="img/plate-meja-1200.webp 1200w, img/plate-meja-2400.webp 2400w" sizes="100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Meja kerja dari atas: helaian kertas bergaris, pen, cop getah dan dakwat hijau.">
-      <figcaption>Meja operator · Setiap kerja bermula dengan rancangan bertulis</figcaption>
-    </figure>
-
-    <section class="hero-film page-section" aria-label="Laluan lead dari iklan sampai booking">
-      <figure>
-        <video class="hero-video" src="hero-lead-path.mp4" poster="hero-lead-path-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-describedby="hero-film-caption"></video>
-        <figcaption id="hero-film-caption">Laluan lead: iklan, klik, WhatsApp, follow-up, booking. Kebocoran ditampal dulu.</figcaption>
-      </figure>
-    </section>
-
-    <section class="position page-section" aria-labelledby="position-title">
-      <div class="section-head">
-        <span class="section-number">01</span>
-        <p>POSITION</p>
-      </div>
-      <div class="position-grid">
-        <h2 id="position-title">Satu operator.<br>Satu sistem.<br>Tiada kerja hilang dalam queue.</h2>
-        <div class="position-copy">
-          <p>Kuisytihar ialah digital marketing practice yang kecil dengan cara kerja yang ketat. Saya run paid ads, bina content system, audit funnel dan terangkan keputusan dalam bahasa yang pemilik bisnes boleh guna.</p>
-          <p>Kalau masalahnya bukan ads, saya tak akan jual ads. Kalau offer belum cukup jelas, itu yang kita betulkan dulu.</p>
-          <p class="annotation">Biasanya kebocoran berlaku selepas lead masuk, bukan pada iklan sahaja.</p>
+    <section id="kerja" data-section="work" data-layout="band" data-label="Kerja">
+      <article class="work-case">
+        <div data-claim="home-walid-case">
+          <h2>Kes laman web klinik: Poliklinik Walid</h2>
+          <p class="work-case__status">Prototaip, belum live</p>
+          <p class="prose">Saya bina prototaip laman web 4 halaman dalam Bahasa Melayu untuk kumpulan klinik ini, bermula dari paparan telefon. Laman itu belum live.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="servis" class="services page-section" aria-labelledby="services-title">
-      <div class="section-head">
-        <span class="section-number">02</span>
-        <p>SERVICES</p>
-      </div>
-      <div class="service-intro">
-        <h2 id="services-title">Tiga cara saya masuk dan baiki aliran pemasaran.</h2>
-        <p>Pilih berdasarkan masalah sebenar, bukan berdasarkan platform yang sedang popular.</p>
-      </div>
-
-      <article class="service service-featured">
-        <div class="service-meta"><span>01</span><span>Acquisition</span></div>
-        <div>
-          <h3>Paid Lead Generation</h3>
-          <p>Meta atau Google campaign yang bermula dengan offer dan follow-up, bukan dengan butang boost.</p>
-        </div>
-        <ul>
-          <li>Struktur campaign dan audience</li>
-          <li>Creative angle dan ad copy</li>
-          <li>Landing page serta lead handoff</li>
-          <li>Weekly decision: cut, keep atau test</li>
-        </ul>
-        <p class="fit"><strong>Sesuai untuk:</strong> klinik dan servis yang bergantung pada booking, call atau WhatsApp.</p>
+        <img class="work-case__shot" src="img/portfolio/walid-home-desktop-1440.webp" srcset="img/portfolio/walid-home-desktop-720.webp 720w, img/portfolio/walid-home-desktop-1440.webp 1440w" sizes="(min-width: 1024px) 576px, 100vw" width="1440" height="625" alt="Tangkapan skrin prototaip pada skrin lebar: pengepala, notis kecemasan, gambar bangunan klinik dan tajuk utama laman utama." loading="lazy" decoding="async">
+        <p class="prose"><a href="portfolio.html#poliklinik-walid">Lihat kajian kes</a></p>
       </article>
-
-      <div class="service-pair">
-        <article class="service">
-          <div class="service-meta"><span>02</span><span>Attention</span></div>
-          <h3>Threads Account Management</h3>
-          <p>Content angle, writing, replies dan tracking yang dibina sebagai rutin, bukan post bila ada mood.</p>
-          <ul>
-            <li>Voice dan topic playbook</li>
-            <li>Content cadence</li>
-            <li>Engagement workflow</li>
-            <li>Novelty check supaya tidak recycle</li>
-          </ul>
-          <p class="fit"><strong>Sesuai untuk:</strong> founder dan brand yang mahu bina audience dengan suara sendiri.</p>
-        </article>
-
-        <article class="service service-dark">
-          <div class="service-meta"><span>03</span><span>Diagnosis</span></div>
-          <h3>Growth Audit & Consultation</h3>
-          <p>Teardown untuk kenal pasti di mana attention, lead atau duit mula bocor.</p>
-          <ul>
-            <li>Funnel dan offer review</li>
-            <li>Ads dan content diagnosis</li>
-            <li>Competitor pattern analysis</li>
-            <li>Priority plan yang boleh dibuat</li>
-          </ul>
-          <p class="fit"><strong>Sesuai untuk:</strong> bisnes yang sudah buat marketing tetapi tak pasti apa patut dibaiki dahulu.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="proses" class="process page-section" aria-labelledby="process-title">
-      <div class="section-head">
-        <span class="section-number">03</span>
-        <p>PROCESS</p>
-      </div>
-      <div class="process-layout">
-        <div class="process-sticky">
-          <h2 id="process-title">Tengok dulu.<br>Susun betul.<br>Baru jalan.</h2>
-          <p>Setiap engagement bermula dengan diagnosis. Ini mengelakkan anda membayar untuk lebih banyak traffic kepada funnel yang masih bocor.</p>
-        </div>
-        <ol class="process-list">
+      <div data-claim="home-selected-work">
+        <h2>Contoh kerja iklan Meta yang saya jalankan, tanpa nama pelanggan</h2>
+        <p class="prose">Contoh ini datang daripada senarai di halaman Portfolio. Nama pelanggan dan angka tidak dipaparkan, kerana belum ada kebenaran bertulis untuk menerbitkannya.</p>
+        <ul class="work-list">
           <li>
-            <span class="step-number">01</span>
-            <div><h3>Context dulu</h3><p>Anda tunjuk offer, funnel, data dan apa yang sudah dicuba. Saya tentukan sama ada isu sebenar berada pada traffic, message, offer atau follow-up.</p></div>
+            <h3>Kedai buku dan produk gaya hidup Islam online</h3>
+            <p>Funnel iklan Meta dari peringkat kenal hingga membeli, dengan kempen khas untuk bulan Ramadan. Nama setiap kempen ikut format tetap, jadi ujian lama boleh dikesan semula.</p>
           </li>
           <li>
-            <span class="step-number">02</span>
-            <div><h3>Rancangan bertulis</h3><p>Skop, urutan kerja, dependencies dan bentuk reporting diputuskan sebelum production bermula.</p></div>
+            <h3>Latihan HR dan e-book untuk perniagaan kecil</h3>
+            <p>Funnel e-book berharga rendah yang membawa pembeli ke webinar dan konsultasi. Setiap pelancaran membandingkan bajet di peringkat ad set dengan bajet di peringkat kempen.</p>
           </li>
           <li>
-            <span class="step-number">03</span>
-            <div><h3>Bina dan lancar</h3><p>Campaign, content atau audit dibina dengan source facts, QC gate dan tracking yang dipersetujui.</p></div>
+            <h3>Jenama peribadi pengamal perubatan</h3>
+            <p>Kempen engagement yang membawa orang ke senarai WhatsApp. Laman webnya tiada checkout, jadi ukurannya mesej dan lead yang masuk.</p>
           </li>
-          <li>
-            <span class="step-number">04</span>
-            <div><h3>Baca, cut, improve</h3><p>Kita tengok apa yang berlaku pada lead dan tindakan sebenar. Benda yang tak membantu dihentikan. Benda yang menunjukkan signal baik diuji lagi.</p></div>
-          </li>
-        </ol>
+        </ul>
       </div>
+      <p class="prose"><a href="portfolio.html">Halaman Portfolio</a> menerangkan konteks, kerja dan logik keputusan bagi setiap contoh.</p>
     </section>
-
-    <section id="kerja" class="work page-section" aria-labelledby="work-title">
-      <div class="section-head">
-        <span class="section-number">04</span>
-        <p>SELECTED SYSTEMS</p>
+    <section id="proses" data-section="process" data-layout="split" data-label="Proses" data-plane="lime">
+      <div>
+        <h2>Apa yang berlaku selepas anda memilih slot</h2>
       </div>
-      <div class="work-header">
-        <h2 id="work-title">Portfolio kecil, tetapi kerja di belakangnya nyata.</h2>
-        <p>Ini ialah working systems dan playbook yang telah dibina. Ia bukan dakwaan hasil client atau logo yang dipinjam untuk nampak besar.</p>
-      </div>
-      <div class="work-list">
-        <article class="work-item">
-          <p class="work-code">KDH / 001</p>
-          <div><h3>Patient acquisition system</h3><p>Offer stack, landing flow, Meta Ads, WhatsApp follow-up, review system dan missed-call recovery untuk konteks klinik serta dental.</p></div>
-          <p class="work-type">Funnel · Lead Gen</p>
-        </article>
-        <article class="work-item">
-          <p class="work-code">KDH / 002</p>
-          <div><h3>Threads content operating system</h3><p>Voice playbook, emotion map, topic ledger dan novelty check untuk mengurangkan post yang berulang.</p></div>
-          <p class="work-type">Content · Community</p>
-        </article>
-        <article class="work-item">
-          <p class="work-code">KDH / 003</p>
-          <div><h3>Competitor funnel teardown</h3><p>Kaedah memecahkan hook, offer ladder, CTA, survey, VSL dan follow-up menjadi playbook yang boleh dilaksanakan.</p></div>
-          <p class="work-type">Research · Strategy</p>
-        </article>
-        <article class="work-item">
-          <p class="work-code">KDH / 004</p>
-          <div><h3>Meta Ads decision loop</h3><p>Struktur audit dan keputusan mingguan untuk membezakan signal, noise dan kerja yang patut dihentikan.</p></div>
-          <p class="work-type">Paid Media · Operations</p>
-        </article>
-      </div>
+      <ol class="steps" data-claim="home-session-steps">
+        <li>Anda pilih satu slot kosong di kalendar tempahan Google saya.</li>
+        <li>Sebaik sahaja tempahan dibuat, Google Calendar menjana pautan Google Meet untuk slot itu.</li>
+        <li>Kita bercakap selama 30 minit di Google Meet. Anda tunjuk funnel yang sedang berjalan, dan kita semak bersama dari iklan atau post hingga lead masuk.</li>
+        <li>Sebelum sesi tamat, kita senaraikan bahagian funnel yang anda boleh baiki sendiri dan bahagian yang perlukan bantuan saya.</li>
+      </ol>
+      <p class="prose" data-claim="home-session-scope">Sesi ini semakan, bukan kerja servis itu sendiri. Ia tidak termasuk menjalankan kempen, menulis post Threads atau audit penuh. Kalau isu anda perlukan lebih daripada 30 minit, kita atur sesi lain.</p>
     </section>
-
-    <section id="rajah" class="leak-map page-section" aria-labelledby="leak-title">
-      <div class="section-head">
-        <span class="section-number">05</span>
-        <p>LEAK MAP</p>
-      </div>
-      <div class="leak-header">
-        <h2 id="leak-title">Rajah: di mana lead biasanya hilang.</h2>
-        <p>Lima titik di sepanjang laluan lead. Hover, tap atau tab setiap titik untuk baca di mana lead biasa terlepas dan apa yang patut disemak dahulu.</p>
-      </div>
-
-      <figure class="leak-figure">
-        <figcaption class="leak-caption-top">
-          <span>Rajah 05/A</span>
-          <button class="leak-zoom" type="button" data-zoom="leak-diagram" aria-label="Buka rajah dalam saiz besar">Zoom ↗</button>
-        </figcaption>
-
-        <svg id="leak-diagram" class="leak-svg" viewBox="0 0 960 300" role="img" aria-labelledby="leak-svg-title leak-svg-desc" preserveAspectRatio="xMidYMid meet">
-          <title id="leak-svg-title">Laluan lead: iklan, klik, WhatsApp, follow-up, booking dengan titik kebocoran bertanda.</title>
-          <desc id="leak-svg-desc">Lima nod disusun melintang disambung oleh garis halus. Setiap nod boleh difokus untuk baca anotasi tentang sebab kebocoran dan tindakan pembetulan.</desc>
-
-          <defs>
-            <marker id="leak-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-            </marker>
-          </defs>
-
-          <g class="leak-grid" aria-hidden="true">
-            <line x1="40" y1="60" x2="920" y2="60"/>
-            <line x1="40" y1="290" x2="920" y2="290"/>
-            <text x="40" y="50" class="leak-axis">LALUAN LEAD</text>
-            <text x="920" y="50" class="leak-axis" text-anchor="end">TITIK SEMAKAN AUDIT</text>
-          </g>
-
-          <g class="leak-flow" aria-hidden="true">
-            <line x1="128" y1="200" x2="256" y2="200" marker-end="url(#leak-arrow)"/>
-            <line x1="320" y1="200" x2="448" y2="200" marker-end="url(#leak-arrow)"/>
-            <line x1="512" y1="200" x2="640" y2="200" marker-end="url(#leak-arrow)"/>
-            <line x1="704" y1="200" x2="832" y2="200" marker-end="url(#leak-arrow)"/>
-          </g>
-
-          <g class="leak-nodes">
-            <g class="leak-node" data-node="iklan" tabindex="0" role="button" aria-describedby="leak-note-iklan">
-              <circle cx="96" cy="200" r="32"/>
-              <text x="96" y="205" class="leak-num" text-anchor="middle">01</text>
-              <text x="96" y="260" class="leak-label" text-anchor="middle">Iklan</text>
-            </g>
-            <g class="leak-node" data-node="klik" tabindex="0" role="button" aria-describedby="leak-note-klik">
-              <circle cx="288" cy="200" r="32"/>
-              <text x="288" y="205" class="leak-num" text-anchor="middle">02</text>
-              <text x="288" y="260" class="leak-label" text-anchor="middle">Klik</text>
-            </g>
-            <g class="leak-node" data-node="wa" tabindex="0" role="button" aria-describedby="leak-note-wa">
-              <circle cx="480" cy="200" r="32"/>
-              <text x="480" y="205" class="leak-num" text-anchor="middle">03</text>
-              <text x="480" y="260" class="leak-label" text-anchor="middle">WhatsApp</text>
-            </g>
-            <g class="leak-node" data-node="fu" tabindex="0" role="button" aria-describedby="leak-note-fu">
-              <circle cx="672" cy="200" r="32"/>
-              <text x="672" y="205" class="leak-num" text-anchor="middle">04</text>
-              <text x="672" y="260" class="leak-label" text-anchor="middle">Follow-up</text>
-            </g>
-            <g class="leak-node leak-node-end" data-node="booking" tabindex="0" role="button" aria-describedby="leak-note-booking">
-              <circle cx="864" cy="200" r="32"/>
-              <text x="864" y="205" class="leak-num" text-anchor="middle">05</text>
-              <text x="864" y="260" class="leak-label" text-anchor="middle">Booking</text>
-            </g>
-          </g>
-        </svg>
-
-        <div class="leak-notes" role="list">
-          <article class="leak-note" id="leak-note-iklan" role="listitem" data-note="iklan">
-            <p class="leak-note-tag">01 · Iklan</p>
-            <p><strong>Bocor bila:</strong> hook mengikut template bulan ini, bukan masalah pelanggan sebenar.</p>
-            <p class="leak-note-fix">Tulis semula hook dari transkrip WhatsApp lead sendiri, bukan copywriting swipe file.</p>
-          </article>
-          <article class="leak-note" id="leak-note-klik" role="listitem" data-note="klik">
-            <p class="leak-note-tag">02 · Klik</p>
-            <p><strong>Bocor bila:</strong> landing tak terus jawab janji yang dibuat dalam iklan.</p>
-            <p class="leak-note-fix">Padankan tajuk landing dengan hook iklan; letak CTA WhatsApp di atas lipatan.</p>
-          </article>
-          <article class="leak-note" id="leak-note-wa" role="listitem" data-note="wa">
-            <p class="leak-note-tag">03 · WhatsApp</p>
-            <p><strong>Bocor bila:</strong> jawab lambat atau salin-tampal template yang nampak bot.</p>
-            <p class="leak-note-fix">Opener spesifik merujuk iklan. Satu soalan kualifikasi sebelum pitch servis.</p>
-          </article>
-          <article class="leak-note" id="leak-note-fu" role="listitem" data-note="fu">
-            <p class="leak-note-tag">04 · Follow-up</p>
-            <p><strong>Bocor bila:</strong> satu follow-up, kemudian senyap. Lead yang belum bersedia hilang begitu sahaja.</p>
-            <p class="leak-note-fix">Jadual 3 ketuk (hari 1, 3, 7) dengan konteks baru setiap kali, bukan "masih berminat?".</p>
-          </article>
-          <article class="leak-note" id="leak-note-booking" role="listitem" data-note="booking">
-            <p class="leak-note-tag">05 · Booking</p>
-            <p><strong>Bocor bila:</strong> appointment confirmed tapi tiada reminder sebelum tarikh.</p>
-            <p class="leak-note-fix">Satu reminder 24 jam dan satu pagi hari booking. Rekod cancel reason supaya iklan boleh dibetulkan.</p>
-          </article>
-        </div>
-      </figure>
-    </section>
-
-
-    <section class="fit-check page-section" aria-labelledby="fit-title">
-      <div class="section-head section-head-light">
-        <span class="section-number">06</span>
-        <p>FIT CHECK</p>
-      </div>
-      <h2 id="fit-title">Kita patut bekerja bersama kalau...</h2>
-      <div class="fit-grid">
+    <section data-section="fit" data-layout="stack" data-label="Kesesuaian">
+      <h2>Sesi ini sesuai kalau anda sudah ada sesuatu untuk disemak</h2>
+      <div class="fit-check" data-claim="home-fit-check">
         <div>
-          <h3>Sesuai</h3>
+          <h3>Sesuai kalau</h3>
           <ul>
-            <li>Anda mahu tahu kenapa sesuatu dibuat, bukan sekadar menerima report.</li>
-            <li>Anda sanggup baiki offer dan follow-up, bukan menekan ads seorang diri.</li>
-            <li>Anda mahu bercakap terus dengan orang yang buat kerja.</li>
+            <li>Funnel anda sudah berjalan, walaupun masih kecil.</li>
+            <li>Anda mahu bercakap terus dengan orang yang akan buat kerja itu.</li>
+            <li>Anda mahu tahu sebab di sebalik setiap keputusan, bukan laporan sahaja.</li>
           </ul>
         </div>
         <div>
-          <h3>Tidak sesuai</h3>
+          <h3>Belum sesuai kalau</h3>
           <ul>
-            <li>Anda mahu keputusan dijamin sebelum data atau offer dilihat.</li>
-            <li>Anda mahu volume content tanpa source facts dan review.</li>
-            <li>Anda perlukan agency besar dengan banyak account manager.</li>
+            <li>Anda belum ada produk atau offer untuk dijual.</li>
+            <li>Anda mahu hasil dijamin sebelum saya melihat funnel anda.</li>
+            <li>Anda perlukan beberapa orang menguruskan akaun anda pada masa yang sama.</li>
           </ul>
         </div>
       </div>
+      <p class="prose">Kalau kebanyakan perkara dalam senarai pertama kena dengan anda, langkah seterusnya ialah memilih slot di kalendar tempahan.</p>
     </section>
-
-    <section id="contact" class="contact page-section" aria-labelledby="contact-title">
-      <div class="section-head">
-        <span class="section-number">07</span>
-        <p>NEXT MOVE</p>
+    <section data-section="booking" data-layout="band" data-label="Tempah">
+      <h2>Butiran sesi semakan sebelum anda memilih slot</h2>
+      <dl class="session-facts" data-claim="home-session-format">
+        <dt>Tempoh</dt>
+        <dd>30 minit</dd>
+        <dt>Tempat</dt>
+        <dd>Google Meet</dd>
+        <dt>Hari</dt>
+        <dd>Isnin hingga Jumaat</dd>
+        <dt>Waktu</dt>
+        <dd>9 pagi hingga 5 petang, waktu Malaysia (Asia/Kuala_Lumpur)</dd>
+      </dl>
+      <div class="prose">
+        <p class="next-step">Pilih slot di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Pautan ini membuka kalendar yang sama dengan butang tempahan di header.</p>
+        <p>Ada soalan sebelum menempah? Emel saya di <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
       </div>
-      <div class="contact-layout">
-        <h2 id="contact-title">Ada funnel yang rasa tak kena?</h2>
-        <div>
-          <p>Pilih slot yang sesuai. Sesi 30 minit, Google Meet, dan anda boleh tulis nama bisnes serta pautan funnel dalam borang tempahan supaya saya baca konteks dahulu.</p>
-          <a class="button button-primary" href="consulting.html">Tempah sesi 30 minit</a>
-          <p class="contact-meta">Atau email <a href="mailto:akmal@kuisytihar.com?subject=Kuisytihar%20-%20Semak%20funnel%20saya&body=Nama%20bisnes%3A%0AOffer%20utama%3A%0AApa%20yang%20tak%20jalan%20sekarang%3A">akmal@kuisytihar.com</a></p>
-        </div>
-      </div>
-      <figure class="plate plate-contact">
-        <img src="img/plate-sampul-1200.webp" srcset="img/plate-sampul-1200.webp 1200w, img/plate-sampul-2400.webp 2400w" sizes="100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Sampul surat kertas dengan cop hijau dan pen di atas meja kayu.">
-        <figcaption>KDH / 06 · Konteks dibaca dahulu</figcaption>
-      </figure>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <a class="wordmark footer-mark" href="#top">KUISYTIHAR<span>.</span></a>
-    <p>Paid lead generation, Threads management dan growth audit untuk SME Malaysia.</p>
-    <div class="footer-links">
-      <a href="#servis">Servis</a>
-      <a href="#proses">Proses</a>
-      <a href="#kerja">Kerja</a>
-      <a href="#rajah">Rajah</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="blog/youtube-hype/">Panduan YouTube Hype</a>
-      <a href="about.html">About</a>
-      <a href="facts.html">Facts</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="consulting.html">Consulting</a>
-      <a href="mailto:akmal@kuisytihar.com">Email</a>
-    </div>
-  </footer>
-
-  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
-    <form method="dialog" class="lightbox-chrome">
-      <p id="lightbox-title" class="lightbox-title">Rajah kebocoran · zoom</p>
-      <button class="lightbox-close" value="close" aria-label="Tutup">Tutup ✕</button>
-    </form>
-    <div class="lightbox-stage" id="lightbox-stage"></div>
-  </dialog>
+  {{> footer }}
 </body>
 </html>

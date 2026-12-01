@@ -1,0 +1,41 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - privacy-scope
+  - privacy-coverage
+  - privacy-collect
+  - privacy-use
+  - privacy-automated
+  - privacy-sharing
+  - privacy-retention
+  - privacy-disconnect
+  - privacy-deletion-timing
+  - privacy-deletion-scope
+  - privacy-security
+  - privacy-children
+  - privacy-booking
+  - privacy-changes
+  - privacy-contact-business
+  - privacy-contact-ssm
+  - privacy-contact-location
+  - privacy-meta-scope
+document: >-
+  privacy.html on main at b2ec0dd (committed 2026-10-27), the public Privacy
+  Policy registered for Meta app review, which states each of these
+  statements about the Meta apps' data handling, the booking form and the
+  contact details; acceptance/privacy-baseline.md lists them as P01 to P68.
+  The page says it was last updated on 13 October 2026, and commit 170c5fa
+  on main (2026-10-13) first published it
+date: "2026-10-13"
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Carried over from the old privacy page in task 16.5 with the wording
+  unchanged; the only edits are 12 em dashes made colons. None of these
+  statements is in claims/facts.yaml except the SSM certificate number, whose
+  own record is ssm-certificate.yaml. Not yet confirmed by Akmal in this
+  rebuild; confirmation is task 17.3, and task 16.6 reviews the diff against
+  main. A change to how the Meta apps handle data changes these claims, the
+  register and this page in the same commit.

@@ -1,0 +1,198 @@
+/*
+  Design tokens (task 11.1; Requirements 1.3, 2.9, 7.10; design.md "Design
+  tokens", DESIGN.md "Design tokens").
+
+  Every colour, length, type and spacing literal on the site lives in this
+  file. base.css and components.css use these values only through var(), so
+  the token lint in audits/styles.js passes on them.
+
+  VALUES: style tile D, "Satah" (planes), picked by Akmal on 2026-12-01
+  ("ok use d"), replacing tile B. Values come from styletiles/tokens-d.css.
+  Reference: https://decocode.cz/ (principles only). Earlier note:
+  style tile B, "Majalah kerja", was picked by Akmal at task 20.3
+  (DESIGN.md "Chosen identity"). Task 21.1 copied every value from
+  styletiles/tokens-b.css; the token names are unchanged. --color-warm is
+  the one name tile B added (the brick accent of the motif). References:
+  popular-web-designs/templates/posthog.md and design/03-logo-identity.md.
+
+  The tokens are unlayered on purpose: they only define custom properties
+  and the two @font-face rules, and a style tile (task 20) overrides them by
+  loading its own token file after this one.
+*/
+/* Web fonts (Requirements 1.11, 1.12, 8.5): two files, self-hosted under
+   public/fonts/ (SIL OFL 1.1; sources in public/fonts/SOURCES.md and
+   styletiles/fonts/SOURCES.md): IBM Plex Sans variable (weights 100 to 700)
+   and IBM Plex Mono 400. font-display: swap. Root-relative URLs: Vite
+   rewrites them for built pages, and public/404.html resolves them against
+   the domain root. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+:root {
+  /* Colour, from styletiles/tokens-b.css. Measured WCAG ratios
+     (styletiles/contrast-b.md): ink on bg 14.24, ink on surface 12.82,
+     muted on bg 6.93, muted on surface 6.24, accent-ink on accent 14.24,
+     rule on bg 3.53, focus and warm on bg 5.49, focus on surface 4.95.
+     Task 21.2 writes the full pair list to src/tokens.pairs.json. */
+  --color-bg: #fcfcfc; /* paper plane */
+  --color-surface: #f1f1ef; /* paper surface */
+  --color-ink: #0e1015; /* ink text on paper */
+  --color-muted: #52545b; /* labels and meta on paper */
+  --color-accent: #0e1015; /* buttons on paper */
+  --color-accent-ink: #fcfcfc; /* text on buttons on paper */
+  --color-rule: #7d8086; /* hairlines on paper */
+  --color-focus: #a3401a; /* focus ring on paper, brick */
+  --color-warm: #a3401a; /* brick accent on paper: labels */
+  /* Ink plane (night): src/identity.css re-points the paper names at these
+     inside a night plane. Brick fails on ink, so a lighter tint is used. */
+  --color-night: #0e1015;
+  --color-night-text: #fcfcfc;
+  --color-night-muted: #a9abb3;
+  --color-night-rule: #6f7280;
+  --color-night-warm: #e8845c;
+  --color-night-focus: #e8845c;
+  /* Lime band, used once per page at most. */
+  --color-lime: #d9f84a;
+  --color-lime-text: #0e1015;
+  --color-lime-muted: #4a4d3a;
+  --color-lime-rule: #0e1015;
+  --color-lime-warm: #a3401a;
+  --color-lime-focus: #0e1015;
+
+  /* Type families: IBM Plex Sans (above), then system stacks (Requirements
+     1.11, 1.12). None of the retired Declaration Sheet faces is listed. */
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* Type sizes: fluid clamp() steps between 360 and 1280 CSS px viewports.
+     Mobile: 16 px base, ratio 1.25. Desktop: 18 px base, ratio 1.333.
+     --fs-00 is one step below body (small print), --fs-01 is body, and
+     --fs-02 to --fs-07 climb one step each. The rem parts keep the sizes
+     responsive to the reader's text-size setting (Requirement 6.6). */
+  --fs-00: clamp(0.8rem, 0.7828rem + 0.0765vw, 0.844rem); /* 12.8 to 13.5 px */
+  --fs-01: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem); /* 16 to 18 px */
+  --fs-02: clamp(1.25rem, 1.1523rem + 0.4341vw, 1.4996rem); /* 20 to 24 px */
+  --fs-03: clamp(1.5625rem, 1.3917rem + 0.7591vw, 1.999rem); /* 25 to 32 px */
+  --fs-04: clamp(1.9531rem, 1.6747rem + 1.2375vw, 2.6647rem); /* 31.3 to 42.6 px */
+  --fs-05: clamp(2.4414rem, 2.0068rem + 1.9315vw, 3.552rem); /* 39.1 to 56.8 px */
+  --fs-06: clamp(2.5rem, 1.2rem + 4.6vw, 5rem); /* 40 to 80 px, tile D */
+  --fs-07: clamp(2.125rem, 1rem + 5.4vw, 6.5rem); /* display headline, tile D */
+
+  /* Space: a 4 px unit. The design names ten tokens (--space-0 to
+     --space-9) and gives nine values (4, 8, 12, 16, 24, 32, 48, 64, 96 px).
+     Resolution (task 11.1): --space-0 is 0, and --space-1 to --space-9 take
+     the nine design values in order, so --space-N for N of 1 to 4 is N x 4 px
+     and every value stays on the 4 px scale. Values are in rem (16 px = 1rem)
+     so spacing follows the reader's text size. */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-5: 1.5rem; /* 24 px */
+  --space-6: 2rem; /* 32 px */
+  --space-7: 3rem; /* 48 px */
+  --space-8: 4rem; /* 64 px */
+  --space-9: 6rem; /* 96 px */
+
+  /* Measure: body line length (Requirement 2.9). */
+  --measure: 66ch;
+
+  /* Grid: 12 columns inside --content-max, with --page-x as the minimum
+     side padding. The gutter runs fluidly from 16 px (--space-4) at narrow
+     viewports to 32 px (--space-6) at wide ones. */
+  --page-x: clamp(20px, 5vw, 48px);
+  --content-max: 64rem; /* tile D: a wide frame; paragraphs stay at --measure */
+  --grid-cols: 12;
+  --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
+
+  /* Radius: near-square corners. */
+  --radius-0: 0;
+  --radius-1: 0; /* tile D: square corners */
+
+  /* Motion: hover, focus and menu state only (Requirement 7.11). Set to
+     0ms under reduced motion below, and base.css also switches off
+     transitions there (Requirement 7.10). */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout: the sticky header's height, also used as scroll-padding-top so
+     a focused or targeted element is not hidden under it (Requirement 7.3). */
+  --header-height: 4rem;
+
+  /* Supporting tokens (task 11.1), so base.css and components.css hold no
+     literals. Task 21.3 lists them in DESIGN.md with the rest. */
+  --lh-body: 1.65;
+  --lh-tight: 1.05;
+  --hairline: 1px; /* rules, borders and the visually-hidden box */
+  --focus-width: 3px; /* at least 2 CSS px (Requirement 7.3) */
+  --focus-offset: 2px;
+  --tap-min: 44px; /* tap targets of at least 44 by 44 CSS px (Requirement 6.4) */
+  /* Style D supporting tokens (src/identity.css). */
+  --tracking-label: 0.04em; /* mono labels */
+  --tracking-display: -0.03em; /* display headline */
+  --tracking-heading: -0.02em; /* section headings */
+  --row-label: 14rem; /* label column of service and work rows */
+  --heading-measure: 22ch;
+  --motion-enter: 360ms; /* the entrance effects, off under reduced motion */
+  --motion-rise: 0.4em;
+  --motion-drift: 1rem;
+}
+
+/* Planes (style D): inside a night plane or the lime band the paper token
+   names point at that plane's values, so every component keeps using
+   var(--color-...). Selectors match src/identity.css. */
+[data-layout="band"],
+[data-plane="night"],
+.site-footer {
+  --color-bg: var(--color-night);
+  --color-surface: var(--color-night);
+  --color-ink: var(--color-night-text);
+  --color-muted: var(--color-night-muted);
+  --color-rule: var(--color-night-rule);
+  --color-focus: var(--color-night-focus);
+  --color-warm: var(--color-night-warm);
+  --color-accent: var(--color-night-text);
+  --color-accent-ink: var(--color-night);
+}
+[data-plane="lime"] {
+  --color-bg: var(--color-lime);
+  --color-surface: var(--color-lime);
+  --color-ink: var(--color-lime-text);
+  --color-muted: var(--color-lime-muted);
+  --color-rule: var(--color-lime-rule);
+  --color-focus: var(--color-lime-focus);
+  --color-warm: var(--color-lime-warm);
+  --color-accent: var(--color-lime-text);
+  --color-accent-ink: var(--color-lime);
+}
+/* Breakpoints, mobile first (Requirement 6.1). Custom properties cannot be
+   used in media queries, so components.css writes the four values directly:
+   min-width 480px, 768px, 1024px and 1280px. max-width queries are not used.
+
+   480px   footer links in two columns
+   768px   inline header nav, menu toggle hidden, two-column fit check,
+           label and text columns in service blocks
+   1024px  sticky header, split section layout (4 + 8 columns)
+   1280px  wider section padding */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-enter: 0ms;
+  }
+}

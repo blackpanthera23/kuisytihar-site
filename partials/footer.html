@@ -1,0 +1,18 @@
+{{!--
+  Shared footer (task 9.1; Requirement 4.5): a link to every inFooter page in
+  manifest order, the Business_Email and a plain link to the Booking_URL. A
+  footer link carries aria-current="page" only when the current page is not
+  in the header nav, so each page marks its own link once. data-partial="footer"
+  marks the shared footer for the navigation audit (audits/nav.js, task 9.2).
+--}}
+<footer class="site-footer" data-partial="footer">
+  <ul class="footer-links">
+    {{#each footer}}
+    <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
+    {{/each}}
+  </ul>
+  <p class="footer-contact">
+    <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>
+    <a href="{{site.bookingUrl}}" rel="noopener">{{labels.bookingLink}}</a>
+  </p>
+</footer>

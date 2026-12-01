@@ -1,46 +1,92 @@
-# Kuisytihar Content and Portfolio Guide
+# Kuisytihar Content Guide (interim)
 
-## What the site may claim now
+Status: interim guide for the `site-revamp` rebuild. Task 25.3 finalizes it. The source of truth is `.kiro/specs/site-revamp/`, mainly Requirements 2, 3 and 10. If this file and the spec disagree, the spec wins.
 
-- Kuisytihar is solo-operated.
-- Services: Paid Lead Generation, Threads Account Management, Growth Audit & Consultation.
-- Working systems exist for clinic/dental acquisition, Threads content operations, competitor funnel teardown and Meta Ads decisions.
-- Akmal is the direct operator and point of contact.
+This guide covers the voice, the banned words, the claim process and how to add a Portfolio_Entry. Design rules are in `DESIGN.md`. Working rules are in `CLAUDE.md`.
 
-## What the site must not claim without evidence
+## Languages
 
-- Client counts, ROI, ROAS, conversion uplift or lead volume.
-- Meta/Google partner status or certifications.
-- Testimonials, customer logos or named case studies without permission.
-- Prices, guarantees or availability counts that Akmal has not confirmed.
+- BM: `index.html`, `portfolio.html`, `consulting.html` and `404.html`. English on these pages is limited to established marketing terms.
+- English: `about.html`, `facts.html`, `changelog.html` and `privacy.html`. They stay English on purpose. Do not translate them.
+- A block in the other language that is longer than one sentence carries its own `lang` attribute.
 
-## How to add a portfolio item
+## Voice
 
-Every item needs:
+- First-person singular: "saya" for the operator, everywhere. Never "aku" or "kau", and never a mix of registers.
+- Solo operation. Akmal runs KDH alone, and the copy says so. Do not imply a team: no "kami", "pasukan", "we" or "our team". The copy audit flags these for review.
+- `privacy.html` keeps the first-person plural "we" of the Meta-reviewed policy, approved by Akmal at task 16.6; every other page uses "saya" / "I".
+- Short, specific sentences. The average sentence on a BM page is 20 words or fewer. Body line length stays near 66 characters, set by `--measure` in `DESIGN.md`.
+- Natural BM-English code-switching for familiar marketing terms, the way Malaysian SME owners talk. Do not force formal BM.
+- Say what happens next at each decision point. Wherever the visitor can act (the Primary_CTA, the fit check, the booking page), one sentence tells them what happens after they act.
+- Every service description states five things: who the service is for, what saya do, what the visitor provides, what the visitor receives, and what happens next. In the HTML these are the `data-part` values `for`, `do`, `provide`, `receive` and `next`.
+- Spell out every abbreviation or internal shorthand at its first use on each page, or explain it in plain words. For example, write "Kuisytihar Digital Hub (KDH)" before using "KDH" alone.
+- No Filler_Copy. Cut any sentence that can be removed without changing what the visitor learns, or that could be pasted onto another business's site unchanged. Each section heading states a specific point.
+- No comparative or superlative statements about other operators. The copy audit flags "terbaik", "paling", "nombor satu", "best" and "#1" for review.
+- One call to action: the Primary_CTA, labelled "Tempah sesi 30 minit" on every page. The only other contact link is the Business_Email, `akmal@kuisytihar.com`.
+- Link names make sense out of context. "klik sini", "baca lagi", "click here" and "read more" are never a whole link name.
 
-1. A real context or business category.
-2. The problem as supplied by the client/source.
-3. The artifact or work performed.
-4. A screenshot or diagram with sensitive details redacted.
-5. A result only when the client permits it and the source is stored.
-6. A source note in the repo, not visible secrets.
+## Banned in visible copy
 
-If item 5 is unavailable, show the work and decision logic. Do not imply an outcome.
+- The em dash (U+2014). Use a full stop, a comma or a colon instead.
+- These words and phrases, in any letter case and next to any punctuation: seamless, cutting-edge, revolutionary, unlock, elevate, empower, game-changing, solusi, synergy, one-stop.
+- Placeholder text: "lorem", "TODO", "coming soon", "xxx". Ship the real sentence or leave the element out.
+- "aku" and "kau" on BM pages.
 
-## Copy voice
+The copy audit (task 6.2) prints three counts: em dashes, banned words and placeholders. All three must be zero.
 
-- First-person singular: saya, not kami.
-- Natural BM-English code-switching for familiar marketing terms.
-- Short, specific sentences.
-- Explain what happens next.
-- No corporate ceremony or inflated promises.
+## Reused sentences
 
-## Claude prompt for future iterations
+- No sentence from the old `index.html`, `portfolio.html` or `consulting.html` stays on the site unless Akmal approves that sentence in writing (Requirement 2.1). The approval goes in `acceptance/owner-decisions.md`, and the sentence is listed in `audits/config/approved-legacy-sentences.txt` (task 6.2).
+- Open point, not decided: brand v1 in Akmal's knowledge base stays locked for Threads posts, video and the sentence bank until 2027-01-16 (task 2.1 decision). Whether the site may reuse sentence-bank lines such as "Diukur, bukan diagak." has not been decided. If a draft would use one, ask Akmal first and record his answer in `acceptance/owner-decisions.md`.
 
-```text
-Read DESIGN.md, RESEARCH.md, CONTENT-GUIDE.md and CLAUDE.md first.
-Preserve the Declaration Sheet identity and ENERGY 2 / RHYTHM 3 / MOTION 1.
-Do not add claims, portfolio outcomes, prices, client names, testimonials or visual assets unless they exist in CONTENT-GUIDE.md or are supplied by Akmal.
-Before coding, state the surface and the single user decision this revision supports.
-After coding, build the site, capture desktop and mobile screenshots, run an anti-slop visual audit, fix compositional issues, then record click-through evidence for every interactive element.
-```
+## What the site must not claim
+
+- No invented testimonial, customer logo, client count, price, guarantee, availability count, certification, partner status, award or Result_Figure (Requirement 3.2).
+- No Claim without a Source_Record. If a Claim has no Source_Record, leave it out.
+
+## The claim process
+
+A Claim is any statement of fact on a page about KDH, its services, its history, its clients or its results. Every Claim goes through these steps. Task 12.1 creates the files and the check named below.
+
+1. Get the source. Akmal confirms the Claim and where it comes from.
+2. Write a Source_Record under `claims/sources/`: the claim ids, the source document or system, the date, who confirmed it (Akmal), and a note. Source_Records live outside `dist/` and `public/`, and nothing from them reaches the build output.
+3. Mark the Claim in the HTML with `data-claim="<id>"` on the element that carries it.
+4. Add an entry to the register, `claims/registry.yaml`: the id, the page, a hash of the Claim's visible text, the Source_Record path, and the date Akmal confirmed it.
+5. Commit the page change and the register change together. This is the same-commit rule: when a Claim is added to or changed on a page, the register is updated in the same commit. `npm run claims:check -- --range <base>..<head>` fails, naming the Claim, on any commit that changes a Claim's text or a page's set of claim ids without changing the register. Once the ruleset on `main` is enabled (task 28.2), that check blocks the merge.
+6. Akmal confirms each Claim before release (task 17.3). Rejected or unconfirmed Claims come off the pages in the same commit that updates the register.
+
+Also:
+
+- The claim audit warns on digits, currency, percentages and dates outside a `data-claim` element, so a stray number gets reviewed.
+- JSON-LD carries only facts that appear on the Verification_Pages or in a Source_Record.
+- The Requirement 11.2 facts (the SSM and date facts listed in `CLAUDE.md`) live in `claims/facts.yaml` with their Source_Records. They are stated exactly, never rounded.
+
+### The repository is public
+
+The repository `blackpanthera23/kuisytihar-site` is public, so anything committed is published. A Source_Record names a private source by a neutral label, never by its real name, and never holds a Third_Party_Identifier, an account ID or a token. Keep the private evidence itself outside the repository.
+
+A Third_Party_Identifier is a client or brand name, a Meta ad account ID, a campaign name containing a brand, or a personal name that is not Akmal.
+
+Do not copy brand names, account IDs or personal names from the old `portfolio.html` into any new file, tests and config included. The audits that need those terms store only SHA-256 hashes (`audits/config/legacy-sentence-hashes.txt` in task 6.2 and `audits/config/third-party-denylist.sha256` in task 13.1).
+
+Open point, not decided: a Permission_Record is a Source_Record in which a brand or account owner confirms that KDH may publish a named result or Third_Party_Identifier. How a Permission_Record identifies the brand it covers while following the public-repository rule is not settled. Ask Akmal before writing the first one.
+
+## Adding a Portfolio_Entry
+
+Entries live in `content/portfolio.yaml` and render on `portfolio.html` (task 13.1). By default every entry is an Anonymized_Entry: a business category and the work performed, with no Third_Party_Identifier and no Result_Figure (Open Decision 4).
+
+1. Check that it is real. The entry describes a real internal KDH system or real work KDH performed. Nothing invented, and no outcome implied.
+2. Fill the fields: `order`; `category` (a business category, no brand name); `context` (the problem or context); `work` (the work performed); `decision_logic` (the decision logic applied); `artifact` (a diagram of the real system, or a screenshot Akmal has redacted); `adAccountCount`.
+3. Run the Permission_Record check. Is there a Permission_Record for this entry?
+   - No: set `hasPermissionRecord: false` and `resultFigures: []`. The entry renders as an Anonymized_Entry, with no Third_Party_Identifier and no Result_Figure.
+   - Yes: set `hasPermissionRecord: true`. The entry may publish only what the Permission_Record covers.
+4. Add a Result_Figure only when both a Permission_Record and a Source_Record exist for it. Show its source system, extraction date and time window next to it (`source_system`, `extracted`, `window`). Show losses with the same prominence as gains (`direction`).
+5. Never publish a Meta ad account ID, a token, an API response body or the name of internal tooling, with or without a Permission_Record.
+6. Never publish a headline total that blends Result_Figures from entries without a Permission_Record.
+7. If the page shows an ad account count, it shows one count, equal to the sum of `adAccountCount` across all entries, anonymized or not. Show it only when Akmal confirms a sourced total.
+8. If the entry has no rows to show, it gets no table and no `details` control.
+9. The page states the order of the list.
+10. Register every Claim in the entry through the claim process above, in the same commit.
+11. Before committing, run `npm run build` and the portfolio audit (`npm run audit -- portfolio`, once tasks 6.1 and 13.1 exist).
+
+The old `portfolio.html` and its third-party data stay in git history only, never in the new build output (Requirement 10.13).

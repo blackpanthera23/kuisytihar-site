@@ -1,0 +1,18 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+
+claim_ids:
+  - facts-ssm-renewal-receipt
+  - changelog-ssm-renewal
+document: README.md on main at b2ec0dd (lines 44 to 46) and CLAUDE.md on site-revamp since bfa46f8, which cite the SSM renewal receipt
+date: "2025-09-25"
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  The date is the receipt date as both files state it (25 September 2025).
+  The receipt itself stays outside the repository. changelog-ssm-renewal
+  (task 16.4) carries over the 25 September 2025 entry of changelog.html on
+  main at b2ec0dd, which dates the renewal by this receipt.

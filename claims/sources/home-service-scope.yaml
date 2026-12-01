@@ -1,0 +1,26 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - home-service-lead-gen
+  - home-service-threads
+  - home-service-audit
+document: >-
+  CLAUDE.md on site-revamp since bfa46f8 (line 30), which names the three
+  services; index.html on main at b2ec0dd (lines 148 to 200, the services
+  section), which lists what each service covers and who it suits;
+  content/portfolio.yaml at a9f8ce4, which describes the Meta campaign work;
+  consulting.html on main at b2ec0dd (the preparation list), which lists what
+  a visitor brings to a review
+date: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  Each service block is rewritten in new words from those files. Two parts
+  are inferred, not stated: the account access a client provides for the
+  paid ads and Threads services, and the fact review a Threads client does
+  before a post goes out. The weekly stop, keep or test decision and the
+  mention of Google campaigns come from the old home page only; the
+  portfolio shows Meta work alone. Akmal confirms or corrects each part.

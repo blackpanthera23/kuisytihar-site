@@ -1,0 +1,50 @@
+/*
+  Motif for tile B, "Majalah kerja" (task 20.2): an editorial page. Each
+  section opens with a heavy warm rule above its heading, like a magazine
+  section break; the service part labels take the same warm colour. Nothing
+  here animates or changes on hover. Tokens only. Unlayered, so it overrides
+  the layered components without editing src/. Mobile first, min-width
+  queries only.
+*/
+
+/* Section break: a 3 px warm rule above every section heading. */
+main > section > h2,
+main > section > div:first-child > h2 {
+  padding-block-start: var(--space-3);
+  border-block-start: calc(var(--hairline) * 3) solid var(--color-warm);
+}
+
+/* Service part labels: warm, bold, small. 5.49 to 1 on the canvas. */
+[data-part] > h4:first-child {
+  color: var(--color-warm);
+  letter-spacing: 0.02em;
+}
+
+/* The split section reads as one column in this tile. */
+[data-layout="split"] > * {
+  grid-column: 1 / -1;
+}
+
+/* The diagram stays in ink, framed by a hairline. */
+.portfolio-entry__diagram {
+  padding: var(--space-4);
+  border: var(--hairline) solid var(--color-rule);
+  background-color: var(--color-surface);
+}
+
+.portfolio-entry__diagram svg {
+  max-inline-size: 100%;
+}
+
+/* Fact table: editorial rules only, no boxed cells. */
+.fact-table th,
+.fact-table td {
+  border-inline: 0;
+}
+
+@media (min-width: 768px) {
+  /* Wider section breaks on larger screens. */
+  main > section {
+    padding-block: var(--space-9);
+  }
+}

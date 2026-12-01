@@ -1,0 +1,22 @@
+# Permission_Record (audits/portfolio.js header, "Permission_Record").
+# The portfolio audit reads entry_id and terms: each term, and every word run
+# inside it, is exempt from the third-party denylist only inside the
+# portfolio entry whose id is entry_id (content/portfolio.yaml). Nothing else
+# on the site is exempt. Open fields stay empty until Akmal fills them.
+entry_id: poliklinik-walid
+terms:
+  - Poliklinik Walid
+subject: Poliklinik Walid, a clinic group, shown as a named case study of a website prototype that is not live.
+permission_text: >-
+  Akmal answered "yes" to "Has Dr Walid or the clinic agreed to be named on
+  kuisytihar.com?" on 2026-12-01. See acceptance/owner-decisions.md.
+granted_by: ""
+granted_on: ""
+channel: ""
+evidence_file: ""
+covers: Name of the clinic group and screenshots of the prototype home page top section. No results, ratings, branch count, registration number or doctor names.
+confirmed_by: ""
+note: >-
+  Who agreed, when and in what channel were not stated. Akmal fills granted_by,
+  granted_on, channel and evidence_file, and confirmed_by, before the
+  case study is treated as confirmed.

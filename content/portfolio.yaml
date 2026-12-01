@@ -1,0 +1,271 @@
+# Portfolio entries for portfolio.html (task 13.1; Requirement 10;
+# design.md "PortfolioEntry"; CONTENT-GUIDE.md "Adding a Portfolio_Entry").
+# build/portfolio.js turns this file into the Handlebars context and
+# partials/portfolio-entries.html renders it.
+#
+# The repository is public. Nothing here may name a client, brand, product,
+# person or ad account, or hold an account ID, a token or API output. The
+# portfolio audit (npm run audit -- portfolio) checks this file, comments
+# included, against audits/config/third-party-denylist.sha256.
+#
+# Status: every entry except order 1 is an Anonymized_Entry (Open Decision
+# 4). Order 1 names its client under a Permission_Record (its
+# permission_record field). resultFigures is empty on every entry. Each entry describes work shown on
+# the previous portfolio.html (kept in git history on main), in new words.
+# draft: true marks wording Akmal has not confirmed (tasks 16.1 and 17.3).
+#
+# Top-level fields:
+#   orderNote            the sentence that states the order of the list
+#                        (Requirement 10.11)
+#   showAdAccountCount   true only once Akmal confirms a sourced total
+#                        (CONTENT-GUIDE.md, step 7)
+#   entries              the PortfolioEntry list
+#
+# Fields per entry (design.md PortfolioEntry):
+#   order                position in the list, 1 first; unique
+#   draft                true until Akmal confirms the wording
+#   category             business category, no brand name
+#   context              the problem or context
+#   work                 the work performed
+#   decision_logic       the decision logic applied
+#   artifact             path to a redacted screenshot or diagram, or null
+#                        until one exists (Requirement 10.2). A path under
+#                        content/diagrams/ is an SVG diagram that the page
+#                        inlines (task 16.1). It draws only the flow the
+#                        entry text and the previous page state, with labels
+#                        taken from the entry. Entries whose text states no
+#                        flow keep null.
+#   adAccountCount       ad accounts run for this entry, or null when not
+#                        known; the page's one count is the sum of the
+#                        non-null values (Requirement 10.9)
+#   hasPermissionRecord  false means the entry renders as an Anonymized_Entry
+#   id                   optional stable anchor id (lower case, hyphens)
+#   client, status      optional; the client name and a status label, only
+#                        with a Permission_Record
+#   before_launch        optional list of what happens before go-live
+#   permission_record    repo path of the Permission_Record; with
+#                        hasPermissionRecord: true it is required
+#   images               optional raster screenshots: alt, width, height,
+#                        sizes, srcset (path, w); WebP under public/img/
+#   resultFigures        empty unless a Permission_Record and a Source_Record
+#                        exist. ResultFigure fields: label, value,
+#                        source_system, extracted (yyyy-mm-dd), window,
+#                        direction (gain or loss), source_record (repo path
+#                        of the Source_Record, outside dist/ and public/)
+#
+# Ad account counts: one per entry, counted from the account ID lists on the
+# previous page. They sum to 22. The previous page also stated totals of 25
+# and 44, which match neither the lists nor each other, so the count stays
+# hidden (showAdAccountCount: false) until Akmal confirms a sourced total.
+
+orderNote: Kes laman web klinik ditunjukkan dahulu. Selebihnya disusun ikut jumlah belanja iklan yang saya urus bagi setiap pelanggan, yang terbesar dahulu.
+showAdAccountCount: false
+
+entries:
+  - order: 1
+    id: poliklinik-walid
+    draft: true
+    client: Poliklinik Walid
+    category: Laman web kumpulan klinik
+    status: Prototaip, belum live
+    context: >-
+      Kumpulan klinik ini mahu laman web baharu yang mudah dibaca di telefon.
+      Laman itu masih prototaip dan belum live.
+    work: >-
+      Saya bina prototaip 4 halaman dalam Bahasa Melayu, bermula dari paparan
+      telefon. Setiap servis ada pautan WhatsApp sendiri. Saya sediakan pakej
+      serahan untuk WordPress dengan Kadence. Saya tulis kajian dan log
+      keputusan UI/UX, dan saya jalankan semakan QA.
+    decision_logic: >-
+      Penilaian dahulu, sebelum apa-apa tawaran. Tiada dakwaan ditulis sebelum
+      semakan perubatan. Halaman cawangan menunggu data yang sudah disahkan.
+    before_launch:
+      - Semakan perubatan.
+      - Pemilik privasi ditetapkan.
+      - Data cawangan disahkan.
+      - Kelulusan go-live.
+    artifact: null
+    adAccountCount: null
+    hasPermissionRecord: true
+    permission_record: acceptance/permission-records/poliklinik-walid.yaml
+    resultFigures: []
+    images:
+      - alt: >-
+          Tangkapan skrin prototaip pada skrin lebar: pengepala, notis
+          kecemasan, gambar bangunan klinik dan tajuk utama laman utama.
+        width: 1440
+        height: 625
+        sizes: "(min-width: 1024px) 576px, 100vw"
+        srcset:
+          - { path: img/portfolio/walid-home-desktop-720.webp, w: 720 }
+          - { path: img/portfolio/walid-home-desktop-1440.webp, w: 1440 }
+      - alt: >-
+          Tangkapan skrin prototaip pada telefon: pengepala, notis kecemasan,
+          gambar bangunan klinik dan tajuk utama laman utama.
+        width: 390
+        height: 876
+        sizes: "240px"
+        srcset:
+          - { path: img/portfolio/walid-home-mobile-390.webp, w: 390 }
+  - order: 2
+    draft: true
+    category: Kedai online buku dan produk gaya hidup Islam
+    context: >-
+      Kedai ini menjual buku dan produk gaya hidup Islam secara online.
+      Jualan naik turun ikut musim, terutama bulan Ramadan.
+    work: >-
+      Saya bina funnel iklan Meta dari peringkat kenal, menimbang hingga
+      membeli, berserta retargeting. Saya jalankan kempen jualan dengan bidaan
+      kos terendah dan Advantage+ Shopping, serta kempen khas Ramadan.
+    decision_logic: >-
+      Setiap kempen dinamakan ikut format tetap, iaitu tarikh, produk dan
+      strategi. Jadi setiap ujian boleh dikesan semula berbulan kemudian.
+      Kreatif yang menang saya besarkan bajetnya secara berperingkat.
+    artifact: content/diagrams/portfolio-1.svg
+    adAccountCount: 2
+    hasPermissionRecord: false
+    resultFigures: []
+
+  # The previous page lists 6 account IDs for this entry and, in another
+  # sentence, says 3 accounts. 6 is used here; confirm at task 17.3.
+  - order: 3
+    draft: true
+    category: Latihan HR dan e-book untuk perniagaan kecil
+    context: >-
+      Syarikat ini menjual latihan HR dan e-book kepada pemilik perniagaan
+      kecil. Setiap judul e-book baru perlukan pelancaran sendiri.
+    work: >-
+      Saya jalankan funnel produk maklumat. E-book berharga rendah di depan,
+      kemudian webinar dan khidmat konsultasi. Format pelancaran yang sama
+      saya ulang untuk setiap judul baru.
+    decision_logic: >-
+      Dalam setiap pelancaran, saya uji bajet di peringkat ad set (ABO) lawan
+      bajet di peringkat kempen (CBO). Objektif bertukar antara jualan dan
+      engagement ikut saiz audiens remarketing.
+    artifact: content/diagrams/portfolio-2.svg
+    adAccountCount: 6
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 4
+    draft: true
+    category: Kedai online suplemen kesihatan
+    context: >-
+      Kedai ini menjual beberapa suplemen kesihatan secara online. Setiap
+      produk ada tawaran harga sendiri.
+    work: >-
+      Saya jalankan kempen jualan yang menukar kreatif ikut produk dan
+      tawaran. Saya juga bekerjasama dengan pereka kreatif luar untuk variasi
+      ujian.
+    decision_logic: >-
+      Kod produk dan tawaran ada dalam nama setiap kempen. Jadi saya boleh
+      asingkan sama ada tawaran atau kreatif yang membawa jualan.
+    artifact: null
+    adAccountCount: 1
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 5
+    draft: true
+    category: Persidangan pemasaran, jualan tiket dan lead
+    context: >-
+      Penganjur ini menjual tiket persidangan pemasaran dan mengumpul lead,
+      untuk audiens Malaysia dan luar negara.
+    work: >-
+      Dalam satu pecutan 90 hari, saya jalankan kempen jualan tiket dan
+      kempen lead pada akaun iklan yang sama. Dua sudut iklan berjalan
+      serentak, satu untuk audiens antarabangsa dan satu untuk audiens
+      Malaysia.
+    decision_logic: >-
+      Objektif bertukar antara conversion dan engagement ikut sejauh mana
+      audiens sudah kenal acara itu. Kreatif jualan yang menang mendapat bajet
+      lebih.
+    artifact: content/diagrams/portfolio-4.svg
+    adAccountCount: 1
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 6
+    draft: true
+    category: Jenama peribadi pengamal perubatan
+    context: >-
+      Seorang pengamal perubatan membina jenama peribadi dan mengumpul lead
+      melalui WhatsApp. Laman webnya tiada checkout terus.
+    work: >-
+      Saya jalankan kempen engagement yang membawa orang ke senarai WhatsApp,
+      dengan bajet diurus di peringkat kempen. Kreatif yang sama berjalan di
+      Facebook dan Instagram.
+    decision_logic: >-
+      Tiada jualan terus, jadi ukuran utama ialah lead dan mesej yang masuk.
+      Bajet saya naikkan berperingkat pada sudut engagement yang menang.
+    artifact: content/diagrams/portfolio-5.svg
+    adAccountCount: 3
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 7
+    draft: true
+    category: Kedai online serum kecantikan
+    context: >-
+      Kedai ini menjual serum kecantikan secara online dan mahu menguji
+      kempen Advantage+ Shopping.
+    work: >-
+      Saya sediakan kempen Advantage+ Shopping dan uji iklan daripada post
+      sedia ada. Objektifnya jualan, dengan ulangan ikut produk.
+    decision_logic: >-
+      Saya pilih aliran Advantage+ Shopping untuk ujian ini, bukan bidaan
+      manual sahaja. Setiap ulangan kempen fokus pada satu produk.
+    artifact: null
+    adAccountCount: 2
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 8
+    draft: true
+    category: Jenama suplemen kesihatan
+    context: >-
+      Bahagian pemasaran jenama ini mahu menghidupkan semula akaun iklan yang
+      lama tidak aktif.
+    work: >-
+      Saya jalankan kempen ujian conversion laman web dengan bajet kecil untuk
+      akaun itu.
+    decision_logic: >-
+      Saya ikut kitaran uji, baca, hentikan atau besarkan, pada bajet kecil,
+      sebelum pelanggan menambah bajet.
+    artifact: content/diagrams/portfolio-7.svg
+    adAccountCount: 3
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 9
+    draft: true
+    category: Kafe dan ruang acara tempatan
+    context: >-
+      Perniagaan makanan dan ruang acara tempatan ini mahu lebih ramai orang
+      tahu tentang bufet Ramadan dan tempahan ruang.
+    work: >-
+      Saya jalankan kempen engagement dan awareness tempatan dengan bajet
+      kecil.
+    decision_logic: >-
+      Matlamatnya orang tahu dan datang membuat tempahan, bukan jualan online.
+      Jadi saya pilih objektif engagement.
+    artifact: null
+    adAccountCount: 3
+    hasPermissionRecord: false
+    resultFigures: []
+
+  - order: 10
+    draft: true
+    category: Kedai online kecil milik jenama peribadi
+    context: >-
+      Pemilik jenama peribadi ini mahu menguji jualan produk secara online
+      sebelum melabur lebih.
+    work: >-
+      Saya jalankan kempen jualan perintis yang singkat dengan bajet kecil.
+    decision_logic: >-
+      Kempen perintis menguji sama ada produk ini boleh dijual melalui iklan
+      Meta sebelum bajet dinaikkan.
+    artifact: null
+    adAccountCount: 1
+    hasPermissionRecord: false
+    resultFigures: []

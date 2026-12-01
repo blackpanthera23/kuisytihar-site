@@ -1,0 +1,109 @@
+{{!--
+  Portfolio entries (task 13.1; task 16.1 added data-claim and the diagram).
+  Each entry is one Claim, data-claim="portfolio-entry-<order>", and the
+  order sentence is the Claim portfolio-order; claims/registry.yaml holds
+  their text hashes. The text comes from content/portfolio.yaml, so a wording
+  change there changes the hash: the claim audit (npm run audit -- claims)
+  then fails until the register is updated in the same commit. The commit
+  check reads only .html and .hbs files, so it sees a change to this partial
+  but not to the YAML.
+  A diagram is the SVG file named by the entry's artifact, inlined with
+  triple braces. build/portfolio.js loadDiagram() checks the file first.
+  Task 22.2 changed only markup: the text block is wrapped so an entry with
+  an artifact (modifier portfolio-entry--media) can put its figure beside
+  the text from 1024 px, and the context is a line under the heading. The
+  visible text and its order are unchanged, so the claim hashes still match.
+  A raster artifact (none exists yet) must be WebP or AVIF with width,
+  height and srcset (DESIGN.md "Images"); this <img> branch has no source
+  for those yet.
+  Raster screenshots come from an entry's `images` (build/portfolio.js
+  imageContext()): WebP, width, height, srcset with w descriptors, sizes,
+  lazy and async. An entry with an id gets that id as its anchor, a client
+  name and a status label render only when the entry has them, and a
+  before_launch list renders as a third fact.
+--}}
+<p class="portfolio-order" data-portfolio-order data-claim="portfolio-order">{{portfolio.orderNote}}</p>
+{{#if portfolio.showAdAccountCount}}
+<p class="portfolio-count">Jumlah akaun iklan yang saya urus: <span data-ad-account-total>{{portfolio.adAccountCount}}</span></p>
+{{/if}}
+<ol class="portfolio-list">
+  {{#each portfolio.entries}}
+  <li{{#if id}} id="{{id}}"{{/if}} class="portfolio-entry{{#if artifact}} portfolio-entry--media{{/if}}{{#if images.length}} portfolio-entry--shots{{/if}}" data-portfolio-entry data-order="{{order}}" data-anonymized="{{#if anonymized}}true{{else}}false{{/if}}" data-claim="portfolio-entry-{{order}}">
+    <div class="portfolio-entry__text">
+      <h3 class="portfolio-entry__category">{{#if client}}{{client}}: {{/if}}{{category}}</h3>
+      {{#if status}}
+      <p class="portfolio-entry__status">{{status}}</p>
+      {{/if}}
+      <p class="portfolio-entry__context"><span class="portfolio-entry__label">Konteks</span> {{context}}</p>
+      <dl class="portfolio-entry__facts">
+        <div>
+          <dt>Kerja saya</dt>
+          <dd>{{work}}</dd>
+        </div>
+        <div>
+          <dt>Logik keputusan</dt>
+          <dd>{{decisionLogic}}</dd>
+        </div>
+        {{#if beforeLaunch.length}}
+        <div>
+          <dt>Apa berlaku sebelum go-live</dt>
+          <dd>
+            <ul class="portfolio-entry__list">
+              {{#each beforeLaunch}}
+              <li>{{this}}</li>
+              {{/each}}
+            </ul>
+          </dd>
+        </div>
+        {{/if}}
+      </dl>
+    </div>
+    {{#if images.length}}
+    <figure class="portfolio-entry__shots">
+      <div class="portfolio-entry__shot-row">
+        {{#each images}}
+        <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}" loading="lazy" decoding="async">
+        {{/each}}
+      </div>
+      <figcaption>Tangkapan skrin prototaip.</figcaption>
+    </figure>
+    {{/if}}
+    {{#if diagram}}
+    <figure class="portfolio-entry__diagram">
+      {{{diagram}}}
+    </figure>
+    {{else if artifact}}
+    <img class="portfolio-entry__artifact" src="{{artifact}}" alt="Rajah kerja: {{category}}" loading="lazy">
+    {{/if}}
+    {{#if hasRows}}
+    <details class="portfolio-entry__results">
+      <summary>Angka bersumber</summary>
+      <table aria-label="Angka bersumber: {{category}}">
+        <thead>
+          <tr>
+            <th scope="col">Ukuran</th>
+            <th scope="col">Nilai</th>
+            <th scope="col">Arah</th>
+            <th scope="col">Sistem sumber</th>
+            <th scope="col">Tarikh ekstrak</th>
+            <th scope="col">Tempoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each rows}}
+          <tr class="{{rowClass}}" data-result-figure data-direction="{{direction}}">
+            <th scope="row">{{label}}</th>
+            <td>{{value}}</td>
+            <td>{{directionLabel}}</td>
+            <td data-source-system>{{sourceSystem}}</td>
+            <td data-extracted><time datetime="{{extracted}}">{{extracted}}</time></td>
+            <td data-window>{{window}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </details>
+    {{/if}}
+  </li>
+  {{/each}}
+</ol>

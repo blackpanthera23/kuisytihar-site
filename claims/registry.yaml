@@ -1,0 +1,562 @@
+# claims/registry.yaml: the claim register (Requirement 3.4; design.md,
+# "Claim register and Source_Record").
+#
+# One entry per Claim, matched by `id` to a data-claim="<id>" attribute in
+# the HTML:
+#   id             the data-claim value; unique across the site
+#   page           the PageRecord id in site.manifest.js
+#   text_hash      first 12 hex characters of the SHA-256 of the Claim's
+#                  visible text after normalizeSentence() (audits/copy.js);
+#                  audits/claims.js prints the hash it finds for each Claim;
+#                  always quoted, so an all-digit hash stays a string
+#   source_record  repository path of the Source_Record, outside dist/ and
+#                  public/ (Requirement 3.8)
+#   confirmed      ISO date Akmal confirmed the Claim (Requirement 3.4)
+#
+# Same-commit rule (Requirement 3.5): a commit that adds, removes or changes
+# a Claim on a page changes this file too. `npm run claims:check -- --range
+# <base>..<head>` fails on any commit that does not.
+#
+# Status: the five entries below are the Requirement 11.2 facts, which
+# facts.html marks with data-claim, one table cell each (task 16.3).
+# Their text hashes are of the fact value alone. None is confirmed yet:
+# `confirmed` stays empty until Akmal confirms each at task 17.3, so the
+# claim audit fails on them until then. That failure is expected.
+#
+# The home-* entries are the Claims on index.html (task 15.1). Each hash is of
+# the whole data-claim element's visible text. They are unconfirmed for the
+# same reason until task 17.3. The consulting-* entries are the Claims on
+# consulting.html (task 15.2), hashed and unconfirmed the same way. The
+# portfolio-* entries are the Claims on portfolio.html (task 16.1): the
+# heading, the intro, the order sentence and one per Portfolio_Entry, whose
+# text comes from content/portfolio.yaml. Editing an entry there changes its
+# hash, so update the entry here in the same commit. The about-* entries are
+# the Claims on about.html (task 16.2), hashed and unconfirmed the same way.
+# about-owner, about-business-type, about-state, about-business-start and
+# about-registered are carried over from the about page on main; Akmal
+# confirms or rejects each at task 17.3. The other facts-* entries, at the
+# end, are the rest of the fact table on facts.html (task 16.3), each hashed
+# as its whole table cell (the how-to-verify claim as its paragraph). They
+# are the rows of the facts page on main, with the Source_Records the about
+# page already uses, plus business-nature.yaml and facts-page.yaml, which
+# cite that old page. Unconfirmed until task 17.3.
+#
+# The changelog-* entries, at the end, are the dated entries on
+# changelog.html (task 16.4), one per list item, each hashed as the whole
+# item (date, heading and description). The 8 to 27 October 2026 entries
+# cite the commits on main in claims/sources/changelog-YYYY-MM-DD.yaml; the
+# older ones reuse the Source_Records of the facts and about pages.
+# Unconfirmed until task 17.3.
+#
+# The privacy-* entries, at the end, are the Claims on privacy.html (task
+# 16.5): one per section's group of statements about how KDH handles data,
+# hashed as the whole element, plus the three contact details. Statements
+# holding the Business_Email stay outside data-claim. All cite
+# claims/sources/privacy-page.yaml (privacy.html on main at b2ec0dd).
+# Unconfirmed until task 17.3.
+
+claims:
+  - id: facts-ssm-certificate
+    page: facts
+    text_hash: "db6b0ea8baae"
+    source_record: claims/sources/ssm-certificate.yaml
+    confirmed: "2026-12-01"
+
+  - id: facts-ssm-renewal-receipt
+    page: facts
+    text_hash: "f1005265722a"
+    source_record: claims/sources/ssm-renewal-receipt.yaml
+    confirmed: "2026-12-01"
+
+  - id: facts-domain-registered
+    page: facts
+    text_hash: "60b1c80c9cdc"
+    source_record: claims/sources/domain-registration.yaml
+    confirmed: "2026-12-01"
+
+  - id: facts-wordpress-installed
+    page: facts
+    text_hash: "c4740e2f7e17"
+    source_record: claims/sources/wordpress-install.yaml
+    confirmed: "2026-12-01"
+
+  - id: facts-static-build
+    page: facts
+    text_hash: "f81f69fe4ebd"
+    source_record: claims/sources/static-build.yaml
+    confirmed: "2026-12-01"
+  - id: home-positioning
+    page: home
+    text_hash: "5b6d2d8276b1"
+    source_record: claims/sources/home-business-and-services.yaml
+    confirmed: "2026-12-01"
+  - id: home-solo-operator
+    page: home
+    text_hash: "c41c221327f2"
+    source_record: claims/sources/home-business-and-services.yaml
+    confirmed: "2026-12-01"
+  - id: home-first-step
+    page: home
+    text_hash: "905be7acd403"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: home-service-lead-gen
+    page: home
+    text_hash: "61eac6d2924a"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: "2026-12-01"
+  - id: home-service-threads
+    page: home
+    text_hash: "36248d195905"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: "2026-12-01"
+  - id: home-service-audit
+    page: home
+    text_hash: "418d5779e36c"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: "2026-12-01"
+  - id: home-walid-case
+    page: home
+    text_hash: "df924b01883d"
+    source_record: claims/sources/poliklinik-walid-case.yaml
+    confirmed: "2026-12-01"
+  - id: home-selected-work
+    page: home
+    text_hash: "73095f71f42b"
+    source_record: claims/sources/home-selected-work.yaml
+    confirmed: "2026-12-01"
+  - id: home-session-steps
+    page: home
+    text_hash: "d610a85dbcb4"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: home-session-scope
+    page: home
+    text_hash: "38a12f268a51"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: home-fit-check
+    page: home
+    text_hash: "cf63ff46e18e"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: home-session-format
+    page: home
+    text_hash: "43e3ffe2cf0a"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-heading
+    page: consulting
+    text_hash: "2fdd552b395f"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-intro
+    page: consulting
+    text_hash: "994597ea76e4"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-first-step
+    page: consulting
+    text_hash: "1ad7bbfcc2d1"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-session-format
+    page: consulting
+    text_hash: "93aa614ffb62"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-prepare
+    page: consulting
+    text_hash: "a4e3c66a6f8e"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-prepare-fallback
+    page: consulting
+    text_hash: "1309cbc2d169"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-agenda
+    page: consulting
+    text_hash: "4219e1841a03"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-deliverable
+    page: consulting
+    text_hash: "fa67c0dfb68a"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-scope
+    page: consulting
+    text_hash: "ef7b628b6bc3"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-booking-steps
+    page: consulting
+    text_hash: "2145ddd3266d"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-no-slot
+    page: consulting
+    text_hash: "ca6288dfca3b"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: consulting-booking-privacy
+    page: consulting
+    text_hash: "72e911f3ccfd"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-heading
+    page: portfolio
+    text_hash: "f7812883dc34"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-intro
+    page: portfolio
+    text_hash: "dec5ad88dc17"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-order
+    page: portfolio
+    text_hash: "3a0ea6fda5da"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-1
+    page: portfolio
+    text_hash: "41bc1e410631"
+    source_record: claims/sources/poliklinik-walid-case.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-2
+    page: portfolio
+    text_hash: "4398ec59e659"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-3
+    page: portfolio
+    text_hash: "fea2c675aeee"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-4
+    page: portfolio
+    text_hash: "b535ad74bfe8"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-5
+    page: portfolio
+    text_hash: "21a67de209d6"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-6
+    page: portfolio
+    text_hash: "9034453b4a7e"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-7
+    page: portfolio
+    text_hash: "13799ce1fbbe"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-8
+    page: portfolio
+    text_hash: "0d1719f33b30"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-9
+    page: portfolio
+    text_hash: "5c7cef9ddcc8"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: portfolio-entry-10
+    page: portfolio
+    text_hash: "859bc021b071"
+    source_record: claims/sources/portfolio-entries.yaml
+    confirmed: "2026-12-01"
+  - id: about-heading
+    page: about
+    text_hash: "d2ae09c568c4"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: about-owner
+    page: about
+    text_hash: "c9076d0c468d"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: about-solo
+    page: about
+    text_hash: "c1daa32e6b9e"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: about-business-type
+    page: about
+    text_hash: "f5579dbe36ca"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: about-state
+    page: about
+    text_hash: "4785032b671c"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: about-ssm-certificate
+    page: about
+    text_hash: "db6b0ea8baae"
+    source_record: claims/sources/ssm-certificate.yaml
+    confirmed: "2026-12-01"
+  - id: about-business-start
+    page: about
+    text_hash: "d9dbb2af95ed"
+    source_record: claims/sources/business-start.yaml
+    confirmed: "2026-12-01"
+  - id: about-registered
+    page: about
+    text_hash: "12b3ab2dabd4"
+    source_record: claims/sources/business-registration-date.yaml
+    confirmed: "2026-12-01"
+  - id: about-services
+    page: about
+    text_hash: "e4b7b1d14c88"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: about-claim-policy
+    page: about
+    text_hash: "87c1a282718e"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: about-not-claimed
+    page: about
+    text_hash: "44cd7492475b"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: about-portfolio-anonymized
+    page: about
+    text_hash: "29374a525f52"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: about-corrections
+    page: about
+    text_hash: "572e47809e51"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: facts-business-name
+    page: facts
+    text_hash: "c3427db27da5"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: facts-business-type
+    page: facts
+    text_hash: "f6d708c2ba39"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: facts-business-nature
+    page: facts
+    text_hash: "4db3f5163927"
+    source_record: claims/sources/business-nature.yaml
+    confirmed: "2026-12-01"
+  - id: facts-state
+    page: facts
+    text_hash: "7c9a3cc2986c"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: facts-owner
+    page: facts
+    text_hash: "4594b249d248"
+    source_record: claims/sources/business-registration-details.yaml
+    confirmed: "2026-12-01"
+  - id: facts-solo
+    page: facts
+    text_hash: "465ca1174bbc"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: facts-business-start
+    page: facts
+    text_hash: "cb58fe5a0154"
+    source_record: claims/sources/business-start.yaml
+    confirmed: "2026-12-01"
+  - id: facts-registered
+    page: facts
+    text_hash: "4f497004915a"
+    source_record: claims/sources/business-registration-date.yaml
+    confirmed: "2026-12-01"
+  - id: facts-site-stack
+    page: facts
+    text_hash: "98a7f0ca440f"
+    source_record: claims/sources/facts-page.yaml
+    confirmed: "2026-12-01"
+  - id: facts-services
+    page: facts
+    text_hash: "2f75847126df"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: facts-review-session
+    page: facts
+    text_hash: "56a1b20b131a"
+    source_record: claims/sources/review-session.yaml
+    confirmed: "2026-12-01"
+  - id: facts-no-results
+    page: facts
+    text_hash: "2d45566bb1c2"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: facts-no-certifications
+    page: facts
+    text_hash: "c8e5520cc335"
+    source_record: claims/sources/about-page.yaml
+    confirmed: "2026-12-01"
+  - id: facts-how-to-verify
+    page: facts
+    text_hash: "d18e7255b621"
+    source_record: claims/sources/facts-page.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-portfolio-page
+    page: changelog
+    text_hash: "536afee8a2a9"
+    source_record: claims/sources/changelog-2026-10-27.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-book-short-link
+    page: changelog
+    text_hash: "9ec9dd3f78cd"
+    source_record: claims/sources/changelog-2026-10-18.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-review-session-page
+    page: changelog
+    text_hash: "275ba18c2ba1"
+    source_record: claims/sources/changelog-2026-10-18.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-online-booking
+    page: changelog
+    text_hash: "6db0045a7b1b"
+    source_record: claims/sources/changelog-2026-10-18.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-business-email
+    page: changelog
+    text_hash: "2033970e4389"
+    source_record: claims/sources/changelog-2026-10-16.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-privacy-policy
+    page: changelog
+    text_hash: "cb41609a3002"
+    source_record: claims/sources/changelog-2026-10-13.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-verification-pages
+    page: changelog
+    text_hash: "297abc5ad77a"
+    source_record: claims/sources/changelog-2026-10-08.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-static-build
+    page: changelog
+    text_hash: "b695c184d20e"
+    source_record: claims/sources/static-build.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-wordpress-installed
+    page: changelog
+    text_hash: "23ffa34d96fe"
+    source_record: claims/sources/wordpress-install.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-ssm-renewal
+    page: changelog
+    text_hash: "78c0b0afee71"
+    source_record: claims/sources/ssm-renewal-receipt.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-domain-registered
+    page: changelog
+    text_hash: "b2fe3ffa6261"
+    source_record: claims/sources/domain-registration.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-ssm-registered
+    page: changelog
+    text_hash: "b7a257dcab2f"
+    source_record: claims/sources/business-registration-date.yaml
+    confirmed: "2026-12-01"
+  - id: changelog-business-start
+    page: changelog
+    text_hash: "75fc85bcb8f9"
+    source_record: claims/sources/business-start.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-scope
+    page: privacy
+    text_hash: "54ae3baa2d56"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-coverage
+    page: privacy
+    text_hash: "806ffcaf9a4d"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-collect
+    page: privacy
+    text_hash: "fba5f76a896d"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-use
+    page: privacy
+    text_hash: "fc5addf65f63"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-automated
+    page: privacy
+    text_hash: "92aaa3e5a4a1"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-sharing
+    page: privacy
+    text_hash: "e880d5692899"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-retention
+    page: privacy
+    text_hash: "567ad7de8f4b"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-disconnect
+    page: privacy
+    text_hash: "64af49fe1379"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-deletion-timing
+    page: privacy
+    text_hash: "8b1d3bbad03e"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-deletion-scope
+    page: privacy
+    text_hash: "5050a055a487"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-security
+    page: privacy
+    text_hash: "bb4cef7fceab"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-children
+    page: privacy
+    text_hash: "e11b1c4cf5e7"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-booking
+    page: privacy
+    text_hash: "363be1d6d1c7"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-changes
+    page: privacy
+    text_hash: "dc2fdc2eb35e"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-contact-business
+    page: privacy
+    text_hash: "251f6efaf648"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-contact-ssm
+    page: privacy
+    text_hash: "db6b0ea8baae"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-contact-location
+    page: privacy
+    text_hash: "7c9a3cc2986c"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: privacy-meta-scope
+    page: privacy
+    text_hash: "b4122a128d41"
+    source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"

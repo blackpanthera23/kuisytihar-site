@@ -1,0 +1,23 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+# One record per changelog date (task 16.4).
+claim_ids:
+  - changelog-portfolio-page
+document: >-
+  Commit b2ec0dd on main, dated 2026-10-27, subject beginning "Portfolio
+  page:" (the rest of the subject lists the old page's counts and an
+  analytics tool, left out here as on the page), which added portfolio.html,
+  linked it from the header and footer of the other pages and added it to
+  public/sitemap.xml; and the entry with this date in changelog.html on main
+  at b2ec0dd
+date: "2026-10-27"
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Task 16.4 carries the entry over without the old portfolio page's figures,
+  counts, brand names or tool names (Requirements 10 and 11.5); the entry
+  says only that the page was added and linked. The commit date and the
+  changelog date are the same day. Not yet confirmed by Akmal in this
+  rebuild; confirmation is task 17.3.

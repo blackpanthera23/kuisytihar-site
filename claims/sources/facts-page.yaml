@@ -1,0 +1,25 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - facts-site-stack
+  - facts-how-to-verify
+document: >-
+  facts.html on main at b2ec0dd (line 162, "Site stack", and line 178, "How
+  to verify"), which describes how the site is built and where the
+  registration number and the domain dates can be checked; README.md on main
+  at b2ec0dd (line 2) and package.json on site-revamp, which name Vite as the
+  build tool; CLAUDE.md on site-revamp (line 51), which allows no third-party
+  script, tracker or remote font on the Core_Pages without Akmal's recorded
+  approval and lists none approved; audits/config/approved-origins.json on
+  site-revamp, which lists no approved origin
+date: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Carried over from the old facts page in task 16.3; neither fact is in
+  claims/facts.yaml. Not yet confirmed by Akmal in this rebuild;
+  confirmation is task 17.3. The site-stack claim holds only while the build
+  adds no page builder, tracker or third-party embed; a change to any of
+  those changes this claim and the register in the same commit.

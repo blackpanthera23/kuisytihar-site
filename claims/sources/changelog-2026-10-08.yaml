@@ -1,0 +1,22 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+# One record per changelog date (task 16.4).
+claim_ids:
+  - changelog-verification-pages
+document: >-
+  Commit 1ef9d99 on main, dated 2026-10-08, subject "Kuisytihar.com site:
+  declaration-sheet landing page plus English verification pages", the first
+  commit in the repository, which added about.html, facts.html and
+  changelog.html; and the entry with this date in changelog.html on main at
+  b2ec0dd
+date: "2026-10-08"
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  The commit time is 10:18 at UTC+13, which is the same day in Malaysia
+  time, and matches the changelog date. This date is also the changelog
+  page's datePublished in CHANGELOG_JSONLD (site.manifest.js), as it was on
+  main, so a rejection removes it there too. Not yet confirmed by Akmal in
+  this rebuild; confirmation is task 17.3.

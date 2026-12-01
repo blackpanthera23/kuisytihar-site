@@ -3,17 +3,1854 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman tidak dijumpai | Kuisytihar Digital Hub</title>
+  <meta name="description" content="Halaman ini tiada di kuisytihar.com. Pergi ke laman utama, atau tempah sesi semakan 30 minit.">
   <meta name="robots" content="noindex">
-  <title>Halaman tak dijumpai | Kuisytihar</title>
+  <link rel="canonical" href="https://kuisytihar.com/404.html">
+  <link rel="icon" href="https://kuisytihar.com/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0e1015">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:url" content="https://kuisytihar.com/404.html">
+  <meta property="og:title" content="Halaman tidak dijumpai | Kuisytihar Digital Hub">
+  <meta property="og:description" content="Halaman ini tiada di kuisytihar.com. Pergi ke laman utama, atau tempah sesi semakan 30 minit.">
+  <meta property="og:image" content="https://kuisytihar.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kuisytihar.com/og-image.jpg">
   <style>
-    :root { color: #171912; background: #f3eedf; font-family: Arial, sans-serif; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
-    main { max-width: 680px; border-top: 1px solid #171912; padding-top: 24px; }
-    h1 { font: 700 clamp(3rem, 11vw, 7rem)/.92 Georgia, serif; margin: 0 0 24px; }
-    p { font-size: 1.1rem; line-height: 1.6; }
-    a { display: inline-flex; min-height: 44px; align-items: center; color: #f3eedf; background: #171912; padding: 12px 18px; margin-top: 16px; }
-    a:focus-visible { outline: 3px solid #116b43; outline-offset: 4px; }
+@layer reset, base, components, utilities, responsive;
+/* src/tokens.css */
+/*
+  Design tokens (task 11.1; Requirements 1.3, 2.9, 7.10; design.md "Design
+  tokens", DESIGN.md "Design tokens").
+
+  Every colour, length, type and spacing literal on the site lives in this
+  file. base.css and components.css use these values only through var(), so
+  the token lint in audits/styles.js passes on them.
+
+  VALUES: style tile D, "Satah" (planes), picked by Akmal on 2026-12-01
+  ("ok use d"), replacing tile B. Values come from styletiles/tokens-d.css.
+  Reference: https://decocode.cz/ (principles only). Earlier note:
+  style tile B, "Majalah kerja", was picked by Akmal at task 20.3
+  (DESIGN.md "Chosen identity"). Task 21.1 copied every value from
+  styletiles/tokens-b.css; the token names are unchanged. --color-warm is
+  the one name tile B added (the brick accent of the motif). References:
+  popular-web-designs/templates/posthog.md and design/03-logo-identity.md.
+
+  The tokens are unlayered on purpose: they only define custom properties
+  and the two @font-face rules, and a style tile (task 20) overrides them by
+  loading its own token file after this one.
+*/
+/* Web fonts (Requirements 1.11, 1.12, 8.5): two files, self-hosted under
+   public/fonts/ (SIL OFL 1.1; sources in public/fonts/SOURCES.md and
+   styletiles/fonts/SOURCES.md): IBM Plex Sans variable (weights 100 to 700)
+   and IBM Plex Mono 400. font-display: swap. Root-relative URLs: Vite
+   rewrites them for built pages, and public/404.html resolves them against
+   the domain root. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+:root {
+  /* Colour, from styletiles/tokens-b.css. Measured WCAG ratios
+     (styletiles/contrast-b.md): ink on bg 14.24, ink on surface 12.82,
+     muted on bg 6.93, muted on surface 6.24, accent-ink on accent 14.24,
+     rule on bg 3.53, focus and warm on bg 5.49, focus on surface 4.95.
+     Task 21.2 writes the full pair list to src/tokens.pairs.json. */
+  --color-bg: #fcfcfc; /* paper plane */
+  --color-surface: #f1f1ef; /* paper surface */
+  --color-ink: #0e1015; /* ink text on paper */
+  --color-muted: #52545b; /* labels and meta on paper */
+  --color-accent: #0e1015; /* buttons on paper */
+  --color-accent-ink: #fcfcfc; /* text on buttons on paper */
+  --color-rule: #7d8086; /* hairlines on paper */
+  --color-focus: #a3401a; /* focus ring on paper, brick */
+  --color-warm: #a3401a; /* brick accent on paper: labels */
+  /* Ink plane (night): src/identity.css re-points the paper names at these
+     inside a night plane. Brick fails on ink, so a lighter tint is used. */
+  --color-night: #0e1015;
+  --color-night-text: #fcfcfc;
+  --color-night-muted: #a9abb3;
+  --color-night-rule: #6f7280;
+  --color-night-warm: #e8845c;
+  --color-night-focus: #e8845c;
+  /* Lime band, used once per page at most. */
+  --color-lime: #d9f84a;
+  --color-lime-text: #0e1015;
+  --color-lime-muted: #4a4d3a;
+  --color-lime-rule: #0e1015;
+  --color-lime-warm: #a3401a;
+  --color-lime-focus: #0e1015;
+
+  /* Type families: IBM Plex Sans (above), then system stacks (Requirements
+     1.11, 1.12). None of the retired Declaration Sheet faces is listed. */
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+  /* Type sizes: fluid clamp() steps between 360 and 1280 CSS px viewports.
+     Mobile: 16 px base, ratio 1.25. Desktop: 18 px base, ratio 1.333.
+     --fs-00 is one step below body (small print), --fs-01 is body, and
+     --fs-02 to --fs-07 climb one step each. The rem parts keep the sizes
+     responsive to the reader's text-size setting (Requirement 6.6). */
+  --fs-00: clamp(0.8rem, 0.7828rem + 0.0765vw, 0.844rem); /* 12.8 to 13.5 px */
+  --fs-01: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem); /* 16 to 18 px */
+  --fs-02: clamp(1.25rem, 1.1523rem + 0.4341vw, 1.4996rem); /* 20 to 24 px */
+  --fs-03: clamp(1.5625rem, 1.3917rem + 0.7591vw, 1.999rem); /* 25 to 32 px */
+  --fs-04: clamp(1.9531rem, 1.6747rem + 1.2375vw, 2.6647rem); /* 31.3 to 42.6 px */
+  --fs-05: clamp(2.4414rem, 2.0068rem + 1.9315vw, 3.552rem); /* 39.1 to 56.8 px */
+  --fs-06: clamp(2.5rem, 1.2rem + 4.6vw, 5rem); /* 40 to 80 px, tile D */
+  --fs-07: clamp(2.125rem, 1rem + 5.4vw, 6.5rem); /* display headline, tile D */
+
+  /* Space: a 4 px unit. The design names ten tokens (--space-0 to
+     --space-9) and gives nine values (4, 8, 12, 16, 24, 32, 48, 64, 96 px).
+     Resolution (task 11.1): --space-0 is 0, and --space-1 to --space-9 take
+     the nine design values in order, so --space-N for N of 1 to 4 is N x 4 px
+     and every value stays on the 4 px scale. Values are in rem (16 px = 1rem)
+     so spacing follows the reader's text size. */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-5: 1.5rem; /* 24 px */
+  --space-6: 2rem; /* 32 px */
+  --space-7: 3rem; /* 48 px */
+  --space-8: 4rem; /* 64 px */
+  --space-9: 6rem; /* 96 px */
+
+  /* Measure: body line length (Requirement 2.9). */
+  --measure: 66ch;
+
+  /* Grid: 12 columns inside --content-max, with --page-x as the minimum
+     side padding. The gutter runs fluidly from 16 px (--space-4) at narrow
+     viewports to 32 px (--space-6) at wide ones. */
+  --page-x: clamp(20px, 5vw, 48px);
+  --content-max: 64rem; /* tile D: a wide frame; paragraphs stay at --measure */
+  --grid-cols: 12;
+  --gutter: clamp(var(--space-4), 0.5rem + 2vw, var(--space-6));
+
+  /* Radius: near-square corners. */
+  --radius-0: 0;
+  --radius-1: 0; /* tile D: square corners */
+
+  /* Motion: hover, focus and menu state only (Requirement 7.11). Set to
+     0ms under reduced motion below, and base.css also switches off
+     transitions there (Requirement 7.10). */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout: the sticky header's height, also used as scroll-padding-top so
+     a focused or targeted element is not hidden under it (Requirement 7.3). */
+  --header-height: 4rem;
+
+  /* Supporting tokens (task 11.1), so base.css and components.css hold no
+     literals. Task 21.3 lists them in DESIGN.md with the rest. */
+  --lh-body: 1.65;
+  --lh-tight: 1.05;
+  --hairline: 1px; /* rules, borders and the visually-hidden box */
+  --focus-width: 3px; /* at least 2 CSS px (Requirement 7.3) */
+  --focus-offset: 2px;
+  --tap-min: 44px; /* tap targets of at least 44 by 44 CSS px (Requirement 6.4) */
+  /* Style D supporting tokens (src/identity.css). */
+  --tracking-label: 0.04em; /* mono labels */
+  --tracking-display: -0.03em; /* display headline */
+  --tracking-heading: -0.02em; /* section headings */
+  --row-label: 14rem; /* label column of service and work rows */
+  --heading-measure: 22ch;
+  --motion-enter: 360ms; /* the entrance effects, off under reduced motion */
+  --motion-rise: 0.4em;
+  --motion-drift: 1rem;
+}
+
+/* Planes (style D): inside a night plane or the lime band the paper token
+   names point at that plane's values, so every component keeps using
+   var(--color-...). Selectors match src/identity.css. */
+[data-layout="band"],
+[data-plane="night"],
+.site-footer {
+  --color-bg: var(--color-night);
+  --color-surface: var(--color-night);
+  --color-ink: var(--color-night-text);
+  --color-muted: var(--color-night-muted);
+  --color-rule: var(--color-night-rule);
+  --color-focus: var(--color-night-focus);
+  --color-warm: var(--color-night-warm);
+  --color-accent: var(--color-night-text);
+  --color-accent-ink: var(--color-night);
+}
+[data-plane="lime"] {
+  --color-bg: var(--color-lime);
+  --color-surface: var(--color-lime);
+  --color-ink: var(--color-lime-text);
+  --color-muted: var(--color-lime-muted);
+  --color-rule: var(--color-lime-rule);
+  --color-focus: var(--color-lime-focus);
+  --color-warm: var(--color-lime-warm);
+  --color-accent: var(--color-lime-text);
+  --color-accent-ink: var(--color-lime);
+}
+/* Breakpoints, mobile first (Requirement 6.1). Custom properties cannot be
+   used in media queries, so components.css writes the four values directly:
+   min-width 480px, 768px, 1024px and 1280px. max-width queries are not used.
+
+   480px   footer links in two columns
+   768px   inline header nav, menu toggle hidden, two-column fit check,
+           label and text columns in service blocks
+   1024px  sticky header, split section layout (4 + 8 columns)
+   1280px  wider section padding */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-enter: 0ms;
+  }
+}
+/* src/base.css */
+/*
+  Reset and base element styles (task 11.1; Requirements 1.3, 6.1, 6.3,
+  7.3, 7.10, 7.11; design.md "Component styles and base").
+
+  Mobile first. Values come only from src/tokens.css through var(); the only
+  literals are 0, percentages, unitless numbers and keywords, so the token
+  lint in audits/styles.js passes. The layer order is declared once in
+  src/style.css: reset, base, components, utilities, responsive.
+*/
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  pre {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  /* The hidden attribute always wins over a component's display value. */
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Reduced motion (Requirement 7.10): no smooth scrolling, no transitions,
+     no animations. Important declarations in the first layer beat every
+     later layer, so nothing can switch motion back on. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: var(--lh-body);
+  }
+
+  /* Smooth anchor scrolling only when the reader has not asked for reduced
+     motion (Requirements 7.10, 7.11). */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: var(--fs-01);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: bold;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+
+  /* Heading sizes, mobile first (task 21.1). Below 768 px each heading
+     takes one step smaller, so a long BM h1 does not fill the phone screen
+     and the first viewport still shows who KDH is for and what it does.
+     Rule: "Desktop-Sized Everything" and "Fixed Pixel Type", antislop-
+     layoutmobile/SKILL.md; "Display sizes reduce across breakpoints",
+     posthog.md section 8. The steps stay in this layer, so components can
+     still restyle a heading used as a label (service part labels).
+     --fs-06 and --fs-07 are left for the hero display line (task 22). */
+  h1 {
+    font-size: var(--fs-04);
+  }
+
+  h2 {
+    font-size: var(--fs-03);
+  }
+
+  h3 {
+    font-size: var(--fs-02);
+  }
+
+  h4 {
+    font-size: var(--fs-01);
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: var(--fs-05);
+    }
+
+    h2 {
+      font-size: var(--fs-04);
+    }
+
+    h3 {
+      font-size: var(--fs-03);
+    }
+
+    h4 {
+      font-size: var(--fs-02);
+    }
+  }
+
+  h5,
+  h6 {
+    font-size: var(--fs-01);
+  }
+
+  /* Paragraphs avoid a one-word last line where the browser supports it;
+     BM words are long, so an orphan is common at 390 px. Rule: "Readability:
+     line length, line-height", design/06-apps-mobile-patterns.md checklist
+     item 7. */
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Body line length (Requirement 2.9, --measure). */
+  p,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption,
+  caption {
+    max-width: var(--measure);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: under;
+  }
+
+  a:hover {
+    text-decoration-thickness: calc(var(--hairline) * 2);
+  }
+
+  /* Focus (Requirement 7.3): every link, button, form control, summary and
+     focusable region gets a solid ring of at least 2 CSS px, offset from the
+     element so it sits on the page background. --color-focus (brick
+     #a3401a) measures 5.49 to 1 on --color-bg and 4.95 to 1 on
+     --color-surface, above the 3 to 1 the rule "Weak or Invisible Focus
+     Indicator" asks for (antislop-human/SKILL.md). */
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  /* A summary is a tap target (Requirement 6.4). */
+  summary {
+    min-height: var(--tap-min);
+    padding-block: var(--space-3);
+    font-weight: bold;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+  }
+
+  table {
+    width: 100%;
+  }
+
+  caption {
+    padding-block-end: var(--space-2);
+    font-weight: bold;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: bold;
+  }
+
+  thead th {
+    border-block-end-width: calc(var(--hairline) * 2);
+  }
+
+  hr {
+    margin-block: var(--space-6);
+    border: 0;
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+}
+/* src/components.css */
+/*
+  Component styles (task 11.1; Requirements 1.3, 6.1, 6.3, 6.4, 7.3, 7.10,
+  7.11, 7.12; DESIGN.md "Component inventory").
+
+  Identity (task 21.1): style tile B, "Majalah kerja" (styletiles/motif-b.css,
+  DESIGN.md "Chosen identity"): one centred reading column (--content-max,
+  --measure 66ch) and a 3 px warm rule above each section heading. Header,
+  footer and split sections from 1024 px use a wider frame of 1.5 times
+  --content-max (the multiplier is the only new number). Each UI/UX rule
+  added at task 21.1 names its reference in a comment. References are in
+  /Users/akmal/.hermes/skills/creative/ (posthog.md is
+  popular-web-designs/templates/posthog.md) and /Users/akmal/.hermes/references/.
+
+  Mobile first: the base rules target narrow viewports, and the responsive
+  layer at the end adds wider layouts with min-width queries at 480, 768,
+  1024 and 1280 CSS px. Values come only from src/tokens.css through var().
+  Unitless numbers appear only as grid lines, spans, z-index and multipliers.
+
+  Markup contract for the page tasks:
+    Skip link       a.skip-link, first in body, href="#main"
+    Header          header.site-header > a.wordmark, a.header-cta[data-cta="primary"],
+                    button.menu-toggle, nav.primary-nav, in that order
+    Nav             nav.primary-nav > ul.nav-list
+    Mobile menu     see "Mobile menu hook" below
+    Footer          footer.site-footer > ul.footer-links, p.footer-contact
+    Button          .button, and every [data-cta="primary"]
+    Section layout  section[data-layout="stack" | "split" | "band"]; "split"
+                    puts the first child (the heading block) in 4 columns
+                    and every later child in the other 8 from 1024 px
+    Service block   [data-service] > [data-part="for" | "do" | "provide" |
+                    "receive" | "next"], each part a label element followed
+                    by its text, for example <h4>…</h4><p>…</p>
+    Portfolio entry li.portfolio-entry > .portfolio-entry__text, then an
+                    optional figure and details; portfolio-entry--media when
+                    the entry has an artifact (task 22.2)
+    Steps           ol.steps
+    Fit check       .fit-check with two children: suits you, does not suit you
+    Fact table      .fact-table wrapper (tabindex="0", role="region" and an
+                    aria-label in the markup) around the table
+    Code block      pre, which scrolls inside itself
+    Changelog       ol.changelog > li, each starting with a time element
+    Prose           .prose
+    Document page   main.document (about, facts, changelog, privacy; task 22.3)
+    Contents list   nav.page-contents > p.page-contents__label, ol > li > a
+                    to a section id on the same page (privacy.html)
+
+  Mobile menu hook (for task 11.2):
+    - Without JavaScript nothing is collapsed: .menu-toggle is hidden and the
+      nav is a visible list of links (Requirement 6.10).
+    - src/main.js sets data-menu-enhanced on .site-header once the toggle is
+      wired. Only then is .menu-toggle shown and the nav collapsed.
+    - The open state is read from the toggle's aria-expanded, so the CSS can
+      never disagree with it (Requirement 6.7): below 768 px the nav is hidden
+      while .site-header[data-menu-enhanced] contains
+      .menu-toggle[aria-expanded="false"]. The toggle is a <button> inside
+      .site-header and outside .primary-nav, with aria-controls="primary-nav".
+    - The Primary_CTA is outside .primary-nav, so the collapsed menu hides
+      only the nav list and the CTA stays in the first viewport
+      (Requirement 4.2).
+    - From 768 px the toggle is hidden and the nav is always shown.
+*/
+
+@layer components {
+  /* Skip link: hidden above the viewport until it takes focus. */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding-inline: var(--space-4);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: bold;
+    transform: translateY(calc(-100% - var(--space-4)));
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Header. Content is centred in --content-max with at least --page-x of
+     side padding; the same padding rule is used by the footer and sections.
+     Below 768 px it is a grid: the wordmark has the first row to itself, the
+     Primary_CTA and the menu toggle share the second, and the nav takes a
+     full-width row under them. The three do not fit one row at 390 px, and
+     this keeps the CTA beside the toggle whether the menu is open or not. */
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    min-height: var(--header-height);
+    padding-block: var(--space-2);
+    /* Wider frame than the reading column, so the wordmark, the CTA and the
+       three nav links fit one row from 1024 px instead of wrapping inside
+       44rem. Rule: "Nav That Stays Desktop" (links must not crowd or wrap),
+       antislop-layoutmobile/SKILL.md. */
+    padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    background-color: var(--color-bg);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--fs-01);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .header-cta {
+    justify-self: start;
+  }
+
+  /* Nav: on narrow viewports a full-width list under the CTA row. */
+  .primary-nav {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Below 768 px each nav link is a full-width row of at least 44 px with a
+     hairline between rows, so a thumb cannot hit two links at once. Rule:
+     "Under-Sized Targets" and "Targets Too Close", antislop-layoutmobile/
+     SKILL.md; "Touch target: min 44x44px", design/06-apps-mobile-patterns.md. */
+  .nav-list > li + li {
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .nav-list > li > a {
+    display: flex;
+  }
+
+  .nav-list a,
+  .footer-links a,
+  .footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .nav-list a {
+    text-decoration: none;
+  }
+
+  .nav-list a:hover {
+    text-decoration-line: underline;
+  }
+
+  /* The current page is marked by weight and underline, not colour alone
+     (Requirement 7.12). */
+  [aria-current="page"] {
+    font-weight: bold;
+  }
+
+  .nav-list [aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-thickness: calc(var(--hairline) * 2);
+  }
+
+  /* Mobile menu (hook described in the header comment). */
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-header[data-menu-enhanced] .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    margin-inline-start: auto;
+    padding-inline: var(--space-3);
+    border: var(--hairline) solid var(--color-ink);
+    border-radius: var(--radius-1);
+    background-color: transparent;
+    color: var(--color-ink);
+    font-weight: bold;
+  }
+
+  .site-header[data-menu-enhanced] .menu-toggle[aria-expanded="true"] {
+    background-color: var(--color-surface);
+  }
+
+  .site-header[data-menu-enhanced]:has(.menu-toggle[aria-expanded="false"]) .primary-nav {
+    display: none;
+  }
+
+  /* Footer. */
+  .site-footer {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    border-block-start: var(--hairline) solid var(--color-rule);
+    background-color: var(--color-surface);
+  }
+
+  /* Footer links: a small gap between the 44 px rows, and the same between
+     wrapped contact links. Rule: "Targets Too Close", antislop-layoutmobile/
+     SKILL.md. One list of links, not template columns: "4-Column Template
+     Footer", antislop-ui/SKILL.md. */
+  .footer-links {
+    display: grid;
+    row-gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  /* Button, including the Primary_CTA. At least 44 by 44 CSS px. */
+  .button,
+  [data-cta="primary"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-5);
+    border: var(--hairline) solid var(--color-accent);
+    border-radius: var(--radius-1);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-body);
+    font-weight: bold;
+    line-height: var(--lh-tight);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-fast) var(--ease),
+      color var(--motion-fast) var(--ease);
+  }
+
+  .button:hover,
+  [data-cta="primary"]:hover {
+    background-color: var(--color-ink);
+    text-decoration-line: underline;
+  }
+
+  /* Section layout variants (Requirement 1.8). Section padding has three
+     states: 48 px below 768, 64 px from 768, 96 px from 1280. Rule: "Huge
+     Empty Padding" and "Two-State Layout", antislop-layoutmobile/SKILL.md;
+     "Section spacing reduces proportionally", posthog.md section 8. */
+  [data-layout] {
+    padding-block: var(--space-7);
+    padding-inline: max(var(--page-x), (100% - var(--content-max)) / 2);
+  }
+
+  /* Spacing connects and separates: a heading sits close to what it
+     introduces (16 px), blocks inside a section sit further apart (32 px),
+     and sections are further apart again. Rule: "Uniform Spacing",
+     antislop-ui/SKILL.md. */
+  [data-layout] > * + * {
+    margin-block-start: var(--space-6);
+  }
+
+  [data-layout] > h2 + * {
+    margin-block-start: var(--space-4);
+  }
+
+  [data-layout] > div:first-child > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  /* Motif (tile B): a 3 px warm rule above every section heading, like a
+     magazine section break. Warm on canvas 5.49 to 1, on surface 4.95 to 1. */
+  main > section > h2,
+  main > section > div:first-child > h2 {
+    padding-block-start: var(--space-3);
+    border-block-start: calc(var(--hairline) * 3) solid var(--color-warm);
+  }
+
+  /* Band: the surface colour plus a hairline at both edges. The sage
+     surface is only one step from the canvas, so the rule marks where the
+     band starts and ends (rule on surface 3.18 to 1, on canvas 3.53 to 1).
+     Rule: "Level 1 (Border) ... section dividers" and "Surface color
+     shifts", posthog.md section 6; "Non-Text Contrast", antislop-human/
+     SKILL.md. */
+  [data-layout="band"] {
+    border-block: var(--hairline) solid var(--color-rule);
+    background-color: var(--color-surface);
+  }
+
+  [data-layout="split"] {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-5);
+  }
+
+  [data-layout="split"] > * {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="split"] > * + * {
+    margin-block-start: 0;
+  }
+
+  /* Service block: the five parts, each a label then its text. */
+  [data-service] {
+    padding-block-start: var(--space-5);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  [data-service] + [data-service] {
+    margin-block-start: var(--space-7);
+  }
+
+  [data-service] > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  /* The five parts read as rows of a definition list (label, then text,
+     a hairline between rows), not as five boxed cards. Rule: "Copy-Paste
+     Feature Cards" (not every feature needs a card; a list can be more
+     honest), antislop-ui/SKILL.md; tell #6 "3 feature cards in a row",
+     kdh/vibe-coded-tells.md. */
+  [data-part] {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  [data-part] + [data-part] {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  /* Motif (tile B): part labels in the warm accent, small and bold (5.49
+     to 1 on the canvas). The accent stays on rules and these labels only.
+     Rule: "Excessive Accent Color", antislop-ui/SKILL.md. */
+  [data-part] > :first-child:not(:only-child) {
+    color: var(--color-warm);
+    font-family: var(--font-body);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  /* Portfolio (task 22.2). The order sentence sits right under the list
+     heading in bold, so the reader knows why entry 1 comes first before
+     reading it. Rule: "Uniform Section Rhythm" (hierarchy, not one flat
+     strip), antislop-ui/SKILL.md. */
+  .portfolio-order {
+    max-width: var(--measure);
+    font-weight: bold;
+  }
+
+  /* The entries are a ruled editorial list with the ol's own numbers, not
+     nine identical boxed cards. Rule: "Copy-Paste Feature Cards",
+     antislop-ui/SKILL.md; tell #6 "3 feature cards in a row",
+     kdh/vibe-coded-tells.md. */
+  .portfolio-list {
+    margin-block-end: 0;
+    padding-inline-start: var(--space-5);
+  }
+
+  .portfolio-list > li::marker {
+    color: var(--color-muted);
+    font-family: var(--font-display);
+    font-weight: bold;
+  }
+
+  .portfolio-entry {
+    max-width: none;
+    padding-block-start: var(--space-5);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .portfolio-entry + .portfolio-entry {
+    margin-block-start: var(--space-7);
+  }
+
+  .portfolio-entry > * + *,
+  .portfolio-entry__text > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  .portfolio-entry__category {
+    font-size: var(--fs-02);
+  }
+
+  /* Context line: the problem before the work, at body size in ink, with
+     its label inline and muted. Rule: "Uniform Section Rhythm" (heading,
+     context, then detail), antislop-ui/SKILL.md; "Editorial pacing",
+     posthog.md section 5. */
+  .portfolio-entry__context {
+    max-width: var(--measure);
+  }
+
+  .portfolio-entry__label {
+    margin-inline-end: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  /* Work and decision logic: dt/dd rows with a hairline between them, like
+     the service parts. Rule: "Copy-Paste Feature Cards", antislop-ui/
+     SKILL.md; the fact-table motif in DESIGN.md (editorial rules only). */
+  .portfolio-entry__facts {
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  .portfolio-entry__facts > div + div {
+    margin-block-start: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .portfolio-entry figure img {
+    border: var(--hairline) solid var(--color-rule);
+  }
+
+  .portfolio-entry figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+  }
+
+  /* Named case study: a status label under the heading and a row of
+     raster screenshots in a hairline frame, square corners, no shadow.
+     Images keep their width and height attributes, so the box is reserved
+     before they load. Mobile first: the shots stack; from 1024 px the
+     desktop shot and the phone shot sit side by side. */
+  .portfolio-entry__status {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-0);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+  .portfolio-entry__list {
+    padding-inline-start: var(--space-4);
+  }
+  .portfolio-entry__shots {
+    margin-inline: 0;
+  }
+  .portfolio-entry__shot-row {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .portfolio-entry__shot-row img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-0);
+  }
+  .portfolio-entry__shot-row img:nth-child(2) {
+    max-inline-size: calc(var(--space-9) * 2.5);
+  }
+  /* The results table has four columns; on a 390 px screen it scrolls
+     inside its details box, never the page (Requirement 6.3). Rule:
+     "Horizontal Scroll Leak", antislop-layoutmobile/SKILL.md. */
+  .portfolio-entry details {
+    max-width: 100%;
+    overflow-x: auto;
+    border-block: var(--hairline) solid var(--color-rule);
+  }
+
+  /* The scroll box would clip a ring drawn outside the summary, so this one
+     is drawn inside it. Rule: "Weak or Invisible Focus Indicator",
+     antislop-human/SKILL.md. */
+  .portfolio-entry details > summary:focus-visible {
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+
+  /* Labelled facts on the portfolio page (task 16.1): each dt is a small label. */
+  :is(.portfolio-entry__facts, .portfolio-guide) dt {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  .portfolio-guide dd + dt {
+    margin-block-start: var(--space-3);
+  }
+
+  /* Motif (tile B): the diagram sits on the surface in a hairline frame
+     with square corners. Below 768 px the frame padding drops to 12 px so
+     the drawing keeps about 1:1 scale at 360 and 390 px. The drawing never
+     renders under 288 px (labels about 12.6 px); a narrower frame scrolls
+     inside itself, never the page. Rule: "Horizontal Scroll Leak",
+     antislop-layoutmobile/SKILL.md; "Illustrations With No Connection"
+     (each diagram is the entry's real flow), antislop-ui/SKILL.md. */
+  .portfolio-entry__diagram {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: 0;
+    padding: var(--space-3);
+    overflow-x: auto;
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-0);
+    background-color: var(--color-surface);
+  }
+
+  /* Inline SVG diagram: the SVG files carry currentColor and classes only
+     (build/portfolio.js loadDiagram()), and the colours come from here.
+     Boxes and labels in ink (12.82 to 1 on surface); the warm accent only
+     on the main flow connectors (4.95 to 1); a secondary box, such as the
+     retargeting loop, in the rule colour (3.18 to 1) and dashed, so it does
+     not rely on colour. Rule: "Excessive Accent Color", antislop-ui/
+     SKILL.md; "Non-Text Contrast", antislop-human/SKILL.md. */
+  .portfolio-entry__diagram svg {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: calc(var(--space-9) * 3);
+    max-inline-size: 36ch;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  .portfolio-diagram .diagram-box {
+    stroke: var(--color-ink);
+  }
+
+  .portfolio-diagram .diagram-flow {
+    stroke: var(--color-warm);
+  }
+
+  .portfolio-diagram .diagram-aside {
+    stroke: var(--color-rule);
+  }
+
+  .portfolio-diagram .diagram-label {
+    fill: var(--color-ink);
+  }
+
+  /* Steps: how a call proceeds, with the list's own numbers. */
+  .steps {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding-inline-start: var(--space-6);
+  }
+
+  .steps > li {
+    padding-inline-start: var(--space-2);
+  }
+
+  .steps > li::marker {
+    font-family: var(--font-display);
+    font-weight: bold;
+  }
+
+  /* Fit check: who the session suits and who it does not. The headings
+     carry the meaning, not colour (Requirement 7.12). */
+  .fit-check {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .fit-check > * {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .fit-check ul {
+    margin-block-start: var(--space-3);
+    padding-inline-start: var(--space-5);
+  }
+
+  .fit-check li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Fact table and code block: wider content scrolls inside its own box,
+     never the page (Requirement 6.3). */
+  .fact-table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .fact-table td {
+    overflow-wrap: normal;
+  }
+
+  /* Motif (tile B): editorial rules only, no boxed cells. */
+  .fact-table :is(th, td) {
+    border-inline: 0;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: var(--space-4);
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-1);
+    background-color: var(--color-surface);
+    line-height: var(--lh-body);
+  }
+
+  pre code {
+    font-size: inherit;
+  }
+
+  /* Changelog: dated entries, newest first in the markup. */
+  .changelog {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .changelog > li {
+    padding-block: var(--space-5);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .changelog time {
+    display: block;
+    margin-block-end: var(--space-2);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+  }
+
+  /* Prose: long-form text capped at --measure. */
+  .prose {
+    max-width: var(--measure);
+  }
+
+  /* 24 px between paragraphs, about one line of 18 px body at 1.65, so
+     long BM paragraphs read as separate blocks. Rule: "Readability: line
+     length, line-height", design/06-apps-mobile-patterns.md; "Generous body
+     line-heights", posthog.md section 3. */
+  .prose > * + * {
+    margin-block-start: var(--space-5);
+  }
+
+  .prose > :is(h2, h3, h4) {
+    margin-block-start: var(--space-7);
+  }
+
+  .prose > :is(h2, h3, h4) + * {
+    margin-block-start: var(--space-3);
+  }
+
+  .prose :is(ul, ol) {
+    padding-inline-start: var(--space-5);
+  }
+
+  .prose li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  .prose blockquote {
+    padding-inline-start: var(--space-4);
+    border-inline-start: calc(var(--hairline) * 3) solid var(--color-rule);
+  }
+
+  /* Task 22.1 (home and consulting). */
+
+  /* Hero, type only: less top padding than other sections, so the first
+     view is the headline and the lead, not an empty band above them. Rule:
+     "Huge Empty Padding" and "100vh Sections" (the hero sizes to its
+     content), antislop-layoutmobile/SKILL.md. */
+  main > .hero[data-layout] {
+    padding-block-start: var(--space-6);
+  }
+
+  /* Images (DESIGN.md "Images", owner exception of 2026-11-30, recorded in
+     acceptance/owner-decisions.md): four Magnific illustrations, decorative,
+     one in the hero and one per service block. Phones: hero text first, then
+     the image at content width. Services: a small fixed-ratio box above the
+     block. No shadow, gradient, blur or motion. */
+  .hero > img {
+    inline-size: 100%;
+  }
+  .service-row > img {
+    inline-size: 100%;
+    max-inline-size: calc(var(--space-9) * 2);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-block-end: var(--space-4);
+  }
+  .service-row + .service-row {
+    margin-block-start: var(--space-7);
+  }
+  /* Lead line: the first paragraph under a page heading, one type step up,
+     so the scan path is heading, lead, then detail. Rule: "Uniform Section
+     Rhythm" (hierarchy, not one flat strip), antislop-ui/SKILL.md;
+     "Editorial pacing", posthog.md section 5. */
+  .lead {
+    font-size: var(--fs-02);
+  }
+
+  /* Session facts (dl): each dt is a small muted label above its value,
+     with a hairline after each pair, so "Tempoh 30 minit" no longer reads
+     as two equal lines. Rule: "Copy-Paste Feature Cards" (a list can be
+     more honest than boxes), antislop-ui/SKILL.md; the fact-table motif in
+     DESIGN.md ("editorial rules only, no boxed cells"). */
+  .session-facts {
+    display: grid;
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .session-facts dt {
+    padding-block-start: var(--space-3);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  .session-facts dd {
+    padding-block-end: var(--space-3);
+    border-block-end: var(--hairline) solid var(--color-rule);
+  }
+
+  /* Selected work: three examples as ruled rows with no bullets, not three
+     identical cards. Rule: "Copy-Paste Feature Cards", antislop-ui/SKILL.md;
+     tell #6 "3 feature cards in a row", kdh/vibe-coded-tells.md. */
+  /* Named case on the home page: status label, one screenshot in a hairline
+     frame, square corners, no shadow. Same label style as the portfolio
+     entry status. */
+  .work-case {
+    max-width: none;
+    padding-block-end: var(--space-6);
+  }
+  .work-case > * + * {
+    margin-block-start: var(--space-4);
+  }
+  .work-case__status {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-0);
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+  .work-case__shot {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border: var(--hairline) solid var(--color-rule);
+    border-radius: var(--radius-0);
+  }
+  .work-list {
+    padding: 0;
+    margin-block-end: 0;
+    list-style: none;
+    border-block-end: var(--hairline) solid var(--color-rule);
+  }
+
+  .work-list > li {
+    padding-block: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .work-list > li > * + * {
+    margin-block-start: var(--space-2);
+  }
+
+  .work-list h3 {
+    font-size: var(--fs-02);
+  }
+
+  /* Steps: a hairline between numbered steps, so each step reads as its own
+     row of a real ordered list. Rule: "How It Works Always 3 Steps"
+     (present the process as it is; the list keeps its own numbers),
+     antislop-ui/SKILL.md. */
+  .steps > li + li {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  /* The booking section's next step: one size up and a heavier underline,
+     so the link to the calendar is the obvious next action without a
+     second button (one Primary_CTA per page, audits/booking.js). Rule:
+     "Uniform Section Rhythm" (hierarchy), antislop-ui/SKILL.md; "Color-Only
+     Feedback" (weight and underline, not colour), antislop-human/SKILL.md. */
+  .next-step {
+    font-size: var(--fs-02);
+    font-weight: bold;
+  }
+
+  .next-step a {
+    text-decoration-thickness: calc(var(--hairline) * 2);
+  }
+
+  .next-step a:hover {
+    text-decoration-thickness: calc(var(--hairline) * 3);
+  }
+
+  /* Task 22.3 (about, facts, changelog, privacy: main.document). */
+
+  /* Two stack sections in a row share one padding instead of two, so a
+     long document does not scroll through a double gap before every short
+     section; the warm rule still marks each break. Rule: "Huge Empty
+     Padding", antislop-layoutmobile/SKILL.md. */
+  .document > [data-layout="stack"] + [data-layout="stack"] {
+    padding-block-start: 0;
+  }
+
+  /* Fact table: each row header is a small bold label with a fixed share of
+     the width, so the label column stays one clear column and the value
+     reads beside it on a 360 px screen. A wider value (or 200 percent text)
+     scrolls inside .fact-table, never the page. Rule: "Horizontal Scroll
+     Leak", antislop-layoutmobile/SKILL.md; "Copy-Paste Feature Cards" (a
+     ruled list, not boxes), antislop-ui/SKILL.md. Muted on canvas 6.93 to 1. */
+  .fact-table th[scope="row"] {
+    inline-size: 40%;
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+  }
+
+  /* The table's focus ring is drawn inside the scroll box, as in the
+     portfolio details. Rule: "Weak or Invisible Focus Indicator",
+     antislop-human/SKILL.md. */
+  .fact-table:focus-visible {
+    outline-offset: calc(var(--focus-width) * -1);
+  }
+
+  /* Changelog: the date is bold, tabular and set apart from the entry text
+     by position and weight, not colour alone; the entry heading is one step
+     under the section heading. Rule: "Uniform Section Rhythm" (hierarchy),
+     antislop-ui/SKILL.md; "Color-Only Feedback", antislop-human/SKILL.md. */
+  .changelog {
+    border-block-end: var(--hairline) solid var(--color-rule);
+  }
+
+  .changelog time {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .changelog h3 {
+    font-size: var(--fs-02);
+  }
+
+  .changelog > li > p {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Privacy contents list: one 44 px row per section link with a hairline
+     between rows, numbered by the list. Rule: "Under-Sized Targets" and
+     "Targets Too Close", antislop-layoutmobile/SKILL.md; "Dead Navigation"
+     (every link reaches a real section id), antislop-ui/SKILL.md. */
+  .page-contents {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .page-contents__label {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+    font-weight: bold;
+  }
+
+  .page-contents ol {
+    margin-block: var(--space-2) 0;
+    padding-inline-start: var(--space-5);
+  }
+
+  .page-contents li + li {
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .page-contents li::marker {
+    color: var(--color-muted);
+    font-size: var(--fs-00);
+  }
+
+  .page-contents a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+}
+
+@layer utilities {
+  /* Text for assistive technology only, such as "(opens in a new tab)". */
+  .visually-hidden:not(:focus):not(:active) {
+    position: absolute;
+    width: var(--hairline);
+    height: var(--hairline);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer responsive {
+  @media (min-width: 480px) {
+    .footer-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+  }
+
+  @media (min-width: 768px) {
+    /* One row: the wordmark on the left, then the Primary_CTA and the nav on
+       the right, in DOM order. The menu toggle is not needed. This layer
+       comes after components, so it overrides the collapsed state. */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--space-4);
+    }
+
+    .wordmark {
+      margin-inline-end: auto;
+    }
+
+    .menu-toggle,
+    .site-header[data-menu-enhanced] .menu-toggle {
+      display: none;
+    }
+
+    .primary-nav,
+    .site-header[data-menu-enhanced] .primary-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      padding-block-end: 0;
+    }
+
+    /* Inline links: no row rules, a 16 px gap, so the row fits at 768. */
+    .nav-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: var(--space-4);
+    }
+
+    .nav-list > li + li {
+      border-block-start: 0;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+    }
+
+    [data-layout] {
+      padding-block: var(--space-8);
+    }
+
+    .fit-check {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    [data-part] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: var(--gutter);
+    }
+
+    [data-part] > :only-child {
+      grid-column: 1 / -1;
+    }
+    /* Service image beside its block, in the same label column as the parts
+       (1fr of 4). It lines up with the block text under the top rule. */
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .service-row > img {
+      margin-block: var(--space-5) 0;
+    }
+
+    /* Task 22.2: the diagram frame gets its 16 px padding back. */
+    .portfolio-entry__diagram {
+      padding: var(--space-4);
+    }
+
+    /* Task 22.1: hero top padding one step under the 64 px section
+       padding ("Huge Empty Padding", antislop-layoutmobile/SKILL.md). */
+    main > .hero[data-layout] {
+      padding-block-start: var(--space-7);
+    }
+
+    /* Session facts and work rows: label column and text column, like the
+       service parts ("Copy-Paste Feature Cards", antislop-ui/SKILL.md).
+       No column gap, so each row's hairline runs unbroken. */
+    .session-facts {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
+
+    .session-facts dt,
+    .session-facts dd {
+      padding-block: var(--space-3);
+      border-block-end: var(--hairline) solid var(--color-rule);
+    }
+
+    .session-facts dd {
+      padding-inline-start: var(--gutter);
+    }
+
+    .work-list > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: var(--gutter);
+    }
+
+    .work-list > li > * + * {
+      margin-block-start: 0;
+    }
+
+    /* Task 22.3: row headers take less of the wider table. */
+    .fact-table th[scope="row"] {
+      inline-size: 30%;
+    }
+
+    /* Task 22.3: the changelog date gets its own column, like the session
+       facts, so the dates read down the left edge as a dated index. Rule:
+       "Two-State Layout" (a real middle state), antislop-layoutmobile/
+       SKILL.md; "Uniform Section Rhythm", antislop-ui/SKILL.md. */
+    .changelog > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: var(--gutter);
+    }
+
+    .changelog > li > time {
+      grid-row: 1 / span 2;
+      margin-block-end: 0;
+    }
+
+    .changelog > li > :not(time) {
+      grid-column: 2;
+    }
+
+    /* Task 22.3: the twelve contents links in two columns, so the list
+       stays short above the first section. */
+    .page-contents ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    .page-contents li:nth-child(2) {
+      border-block-start: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .portfolio-entry__shot-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    /* The header is one compact row here, so it can stick. scroll-padding
+       keeps a focused or targeted element clear of it (Requirement 7.3). */
+    html {
+      scroll-padding-top: calc(var(--header-height) + var(--space-4));
+    }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    /* Split: the heading block hangs in a side column and the content
+       keeps the reading width in the other 8 columns (about 44rem at 1280
+       px), so split, stack and band sections no longer look like one long
+       list. Below 1024 px split stays one column, as in tile B. The side
+       heading takes one size step down to fit its narrower column. Rule:
+       "Uniform Section Rhythm" and "Monotonous Template Layout", antislop-
+       ui/SKILL.md; "Editorial pacing: varied layouts keeping the eye
+       moving", posthog.md section 5. */
+    [data-layout="split"] {
+      padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    }
+
+    [data-layout="split"] > :first-child {
+      grid-column: 1 / span 4;
+    }
+
+    [data-layout="split"] > :first-child h2 {
+      font-size: var(--fs-03);
+    }
+
+    [data-layout="split"] > :not(:first-child) {
+      grid-column: 5 / -1;
+    }
+
+    /* Task 22.1: the side heading stays in view while its long detail
+       scrolls past (the three services run to fifteen rows), so the point
+       of the section is never off screen. Sticky only here, where the side
+       column takes no reading width. Rule: "Editorial pacing" and
+       "asymmetric layouts", posthog.md section 5; scroll-padding above
+       keeps it under the sticky header. */
+    .split-sticky[data-layout="split"] > :first-child {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + var(--space-4));
+      align-self: start;
+    }
+
+    /* Task 22.1: the type-only hero takes the wider frame that the header
+       and split sections use, so the headline sets the page's left edge
+       and fits three lines; the lead keeps --measure. Rule: "Monotonous
+       Template Layout" (structure from the content, not a centred template
+       hero), antislop-ui/SKILL.md; "Editorial pacing", posthog.md section 5. */
+    main > .hero[data-layout] {
+      padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    }
+    /* Hero image beside the text in 5 of 12 columns. At 1280 px it is about
+       421 px wide and 238 px tall, shorter than the h1 plus lead, so it never
+       adds to the height that holds the h1 in the first viewport. */
+    .hero[data-layout] {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .hero[data-layout] > * {
+      grid-column: 1 / span 7;
+    }
+    .hero[data-layout] > img {
+      grid-column: 8 / -1;
+      grid-row: 1 / span 2;
+      margin-block-start: 0;
+    }
+
+    /* Task 22.2: the portfolio list takes the wider frame, so an entry with
+       a diagram puts the text in 7 of 12 columns and the diagram beside it
+       in the other 5. An entry without one keeps the text column and its
+       --measure cap, so no empty column is left. Rule: "Monotonous Template
+       Layout" (structure from the content), antislop-ui/SKILL.md;
+       "Editorial pacing" and "asymmetric layouts", posthog.md section 5. */
+    .portfolio-entries[data-layout] {
+      padding-inline: max(var(--page-x), (100% - var(--content-max) * 1.5) / 2);
+    }
+
+    .portfolio-entry--media {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+
+    .portfolio-entry--media > * {
+      grid-column: 1 / span 7;
+    }
+
+    .portfolio-entry--media > :is(figure, img) {
+      grid-column: 8 / -1;
+      grid-row: 1 / span 2;
+      justify-self: start;
+      margin-block-start: 0;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    [data-layout] {
+      padding-block: var(--space-9);
+    }
+
+    /* Task 22.1: hero top padding 64 px, against 96 px for other sections. */
+    main > .hero[data-layout] {
+      padding-block-start: var(--space-8);
+    }
+  }
+}
+/* src/identity.css */
+/*
+  Style D, "Satah" (planes), picked by Akmal on 2026-12-01 ("ok use d").
+  Principles from https://decocode.cz/ (DECO CODE), nothing copied:
+  full-width planes that alternate paper and ink, one lime band, a large
+  display headline, small monospace labels above headings, square corners,
+  hairlines instead of cards, and a little motion that is off under reduced
+  motion. Akmal kept the brick accent instead of DECO's orange and allowed
+  inline "01 / ..." labels (acceptance/owner-decisions.md).
+  This file sits in the utilities layer, so it overrides components.css
+  without editing it. Tokens only, min-width queries only.
+*/
+@layer utilities {
+  /* 1. Planes. src/tokens.css re-points the paper token names inside each
+     plane, so every component keeps using var(--color-...). */
+  body {
+    background-color: var(--color-bg);
+  }
+  [data-layout="band"],
+  [data-plane="night"],
+  .site-footer {
+    border-block: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+  [data-plane="lime"] {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+  .site-footer a {
+    color: var(--color-ink);
+  }
+
+  /* 2. Inline section label: "01 / Servis" in mono with a hairline under
+     it. The number comes from a counter, the word from data-label. */
+  main {
+    counter-reset: plane;
+  }
+  main > section[data-label] {
+    counter-increment: plane;
+  }
+  main > section[data-label]::before {
+    content: counter(plane, decimal-leading-zero) " / " attr(data-label);
+    display: block;
+    grid-column: 1 / -1;
+    padding-block-end: var(--space-3);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    margin-block-end: var(--space-5);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  /* 3. Headings: large and tight, no tile B warm rule above them. */
+  main > section > h2,
+  main > section > div:first-child > h2 {
+    padding-block-start: 0;
+    border-block-start: 0;
+    max-inline-size: var(--heading-measure);
+    font-size: var(--fs-04);
+    letter-spacing: var(--tracking-heading);
+  }
+  [data-first-view] h1 {
+    max-inline-size: none;
+    font-size: var(--fs-07);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+  }
+
+  /* 4. Mono meta text: part labels, table heads, portfolio labels. */
+  [data-part] > h4:first-child,
+  .fact-table th,
+  .fact-table caption,
+  .portfolio-entry__facts dt,
+  .portfolio-entry__label,
+  time {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: var(--tracking-label);
+  }
+  .portfolio-entry__facts dt {
+    color: var(--color-warm);
+  }
+
+  /* 5. Rows instead of boxes: the diagram and screenshot frames lose their
+     box and keep a hairline on top. */
+  .portfolio-entry__diagram {
+    border: 0;
+    border-block-start: var(--hairline) solid var(--color-rule);
+    background-color: transparent;
+  }
+  .steps > li {
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+  .fact-table th,
+  .fact-table td {
+    border-inline: 0;
+  }
+
+  @media (min-width: 768px) {
+    [data-part] {
+      grid-template-columns: var(--row-label) minmax(0, 1fr);
+      column-gap: var(--gutter);
+    }
+    main > section > h2,
+    main > section > div:first-child > h2 {
+      font-size: var(--fs-05);
+    }
+  }
+
+  /* 6. Motion (Akmal: "Allow a little motion (reduced-motion safe)").
+     Two effects, CSS only, under 600 ms, once on load, none on scroll or
+     hover. Everything above is the finished state; with reduced motion or
+     no animation support the page is static. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes read-in {
+      from {
+        opacity: 0;
+        transform: translateY(var(--motion-rise));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes label-drift {
+      from {
+        transform: translateX(calc(var(--motion-drift) * -1));
+      }
+      to {
+        transform: none;
+      }
+    }
+    [data-first-view] h1 {
+      animation: read-in var(--motion-enter) var(--ease) both;
+    }
+    main > section[data-label]::before {
+      animation: label-drift var(--motion-enter) var(--ease) both;
+    }
+  }
+}
   </style>
 </head>
-<body><main><p>404 / SALAH FAIL</p><h1>Halaman ini tak ada.</h1><p>Pautan mungkin sudah berubah. Kembali ke halaman utama untuk lihat servis dan working systems Kuisytihar.</p><a href="/">Kembali ke kuisytihar.com</a></main></body>
+<body>
+  <a class="skip-link" href="#main">Terus ke kandungan</a>
+  <header class="site-header" data-partial="header">
+    <a class="wordmark" href="https://kuisytihar.com/" aria-label="Kuisytihar, kembali ke laman utama">KUISYTIHAR</a>
+    <a class="header-cta" href="https://calendar.app.google/xdUFWLS56EgWv47c6" rel="noopener" data-cta="primary" data-first-view>Tempah sesi 30 minit</a>
+    <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li><a href="https://kuisytihar.com/portfolio.html">Portfolio</a></li>
+        <li><a href="https://kuisytihar.com/consulting">Sesi semakan</a></li>
+        <li><a href="https://kuisytihar.com/about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section data-section="not-found" data-layout="stack" data-first-view>
+      <h1>Halaman ini tidak dijumpai</h1>
+      <div class="prose">
+        <p>Alamat yang anda buka tiada di kuisytihar.com. Mungkin pautan itu sudah lama, atau ada huruf yang tersalah taip.</p>
+        <p>Anda boleh mula semula dari laman utama, atau baca dulu apa yang berlaku dalam sesi semakan sebelum anda tempah.</p>
+        <ul>
+          <li><a href="https://kuisytihar.com/">Kembali ke laman utama</a></li>
+          <li><a href="https://kuisytihar.com/consulting">Baca tentang sesi semakan</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-partial="footer">
+    <ul class="footer-links">
+      <li><a href="https://kuisytihar.com/">Laman utama</a></li>
+      <li><a href="https://kuisytihar.com/portfolio.html">Portfolio</a></li>
+      <li><a href="https://kuisytihar.com/consulting">Sesi semakan</a></li>
+      <li><a href="https://kuisytihar.com/about.html">About</a></li>
+      <li><a href="https://kuisytihar.com/facts.html">Facts</a></li>
+      <li><a href="https://kuisytihar.com/changelog.html">Changelog</a></li>
+      <li><a href="https://kuisytihar.com/privacy.html">Privacy</a></li>
+    </ul>
+    <p class="footer-contact">
+      <a href="mailto:akmal@kuisytihar.com">akmal@kuisytihar.com</a>
+      <a href="https://calendar.app.google/xdUFWLS56EgWv47c6" rel="noopener">Kalendar tempahan</a>
+    </p>
+  </footer>
+</body>
 </html>

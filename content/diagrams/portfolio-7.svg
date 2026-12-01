@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="portfolio-diagram" viewBox="0 0 320 196" role="img" aria-label="Rajah kitaran ujian pada bajet kecil: uji, baca, kemudian hentikan atau besarkan.">
+  <g class="diagram-box" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="60" y="12" width="200" height="40" rx="2"/>
+    <rect x="60" y="72" width="200" height="40" rx="2"/>
+    <rect x="12" y="144" width="144" height="40" rx="2"/>
+    <rect x="164" y="144" width="144" height="40" rx="2"/>
+  </g>
+  <g class="diagram-flow" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M160 52v18M155 64l5 6 5-6"/>
+    <path d="M160 112v10M84 122h152M84 122v20M79 136l5 6 5-6M236 122v20M231 136l5 6 5-6"/>
+  </g>
+  <g class="diagram-label" fill="currentColor" font-size="14" text-anchor="middle" dominant-baseline="central">
+    <text x="160" y="32">Uji</text>
+    <text x="160" y="92">Baca</text>
+    <text x="84" y="164">Hentikan</text>
+    <text x="236" y="164">Besarkan</text>
+  </g>
+</svg>

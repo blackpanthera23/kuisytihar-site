@@ -1,0 +1,41 @@
+{{!--
+  Shared <head> metadata for every templated page (task 9.1; design.md
+  "Build and shared-layout components"). Context: build/partials.js
+  pageContext(). Not here on purpose:
+  - <meta name="build-commit">: build/build-marker.js adds it after the build,
+    so it also reaches public/404.html, which never passes through partials.
+  - favicon and theme-color come from style D (task 23.1, 2026-12-01).
+--}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+{{#if page.description}}
+<meta name="description" content="{{page.description}}">
+{{/if}}
+{{#unless page.indexable}}
+<meta name="robots" content="noindex">
+{{/unless}}
+<link rel="canonical" href="{{page.canonical}}">
+<link rel="icon" href="{{faviconHref}}" type="image/svg+xml">
+<meta name="theme-color" content="#0e1015">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{page.ogLocale}}">
+<meta property="og:url" content="{{page.canonical}}">
+<meta property="og:title" content="{{page.title}}">
+{{#if page.description}}
+<meta property="og:description" content="{{page.description}}">
+{{/if}}
+{{#if page.ogImage}}
+<meta property="og:image" content="{{page.ogImage}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{page.ogImage}}">
+{{else}}
+<meta name="twitter:card" content="summary">
+{{/if}}
+{{#if page.jsonld}}
+<script type="application/ld+json">
+{{{page.jsonld}}}
+</script>
+{{/if}}

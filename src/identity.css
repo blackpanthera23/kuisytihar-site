@@ -1,0 +1,142 @@
+/*
+  Style D, "Satah" (planes), picked by Akmal on 2026-12-01 ("ok use d").
+  Principles from https://decocode.cz/ (DECO CODE), nothing copied:
+  full-width planes that alternate paper and ink, one lime band, a large
+  display headline, small monospace labels above headings, square corners,
+  hairlines instead of cards, and a little motion that is off under reduced
+  motion. Akmal kept the brick accent instead of DECO's orange and allowed
+  inline "01 / ..." labels (acceptance/owner-decisions.md).
+  This file sits in the utilities layer, so it overrides components.css
+  without editing it. Tokens only, min-width queries only.
+*/
+@layer utilities {
+  /* 1. Planes. src/tokens.css re-points the paper token names inside each
+     plane, so every component keeps using var(--color-...). */
+  body {
+    background-color: var(--color-bg);
+  }
+  [data-layout="band"],
+  [data-plane="night"],
+  .site-footer {
+    border-block: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+  [data-plane="lime"] {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+  .site-footer a {
+    color: var(--color-ink);
+  }
+
+  /* 2. Inline section label: "01 / Servis" in mono with a hairline under
+     it. The number comes from a counter, the word from data-label. */
+  main {
+    counter-reset: plane;
+  }
+  main > section[data-label] {
+    counter-increment: plane;
+  }
+  main > section[data-label]::before {
+    content: counter(plane, decimal-leading-zero) " / " attr(data-label);
+    display: block;
+    grid-column: 1 / -1;
+    padding-block-end: var(--space-3);
+    border-block-end: var(--hairline) solid var(--color-rule);
+    margin-block-end: var(--space-5);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  /* 3. Headings: large and tight, no tile B warm rule above them. */
+  main > section > h2,
+  main > section > div:first-child > h2 {
+    padding-block-start: 0;
+    border-block-start: 0;
+    max-inline-size: var(--heading-measure);
+    font-size: var(--fs-04);
+    letter-spacing: var(--tracking-heading);
+  }
+  [data-first-view] h1 {
+    max-inline-size: none;
+    font-size: var(--fs-07);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+  }
+
+  /* 4. Mono meta text: part labels, table heads, portfolio labels. */
+  [data-part] > h4:first-child,
+  .fact-table th,
+  .fact-table caption,
+  .portfolio-entry__facts dt,
+  .portfolio-entry__label,
+  time {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: var(--tracking-label);
+  }
+  .portfolio-entry__facts dt {
+    color: var(--color-warm);
+  }
+
+  /* 5. Rows instead of boxes: the diagram and screenshot frames lose their
+     box and keep a hairline on top. */
+  .portfolio-entry__diagram {
+    border: 0;
+    border-block-start: var(--hairline) solid var(--color-rule);
+    background-color: transparent;
+  }
+  .steps > li {
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+  .fact-table th,
+  .fact-table td {
+    border-inline: 0;
+  }
+
+  @media (min-width: 768px) {
+    [data-part] {
+      grid-template-columns: var(--row-label) minmax(0, 1fr);
+      column-gap: var(--gutter);
+    }
+    main > section > h2,
+    main > section > div:first-child > h2 {
+      font-size: var(--fs-05);
+    }
+  }
+
+  /* 6. Motion (Akmal: "Allow a little motion (reduced-motion safe)").
+     Two effects, CSS only, under 600 ms, once on load, none on scroll or
+     hover. Everything above is the finished state; with reduced motion or
+     no animation support the page is static. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes read-in {
+      from {
+        opacity: 0;
+        transform: translateY(var(--motion-rise));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes label-drift {
+      from {
+        transform: translateX(calc(var(--motion-drift) * -1));
+      }
+      to {
+        transform: none;
+      }
+    }
+    [data-first-view] h1 {
+      animation: read-in var(--motion-enter) var(--ease) both;
+    }
+    main > section[data-label]::before {
+      animation: label-drift var(--motion-enter) var(--ease) both;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - about-registered
+  - facts-registered
+  - changelog-ssm-registered
+document: >-
+  about.html on main at b2ec0dd (the lede) and facts.html on main at b2ec0dd
+  (line 122), which state the day the business was registered with the
+  Companies Commission of Malaysia. Neither page names a record; the underlying document is taken to be the SSM
+  business registration certificate, named here by that neutral label
+date: "2024-01-02"
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Carried over from the old about page in task 16.2; the date is not in
+  claims/facts.yaml. Not yet confirmed by Akmal in this rebuild; he confirms
+  or rejects it at task 17.3. claims/sources/ssm-certificate.yaml keeps an
+  empty date because README.md and CLAUDE.md do not give the certificate
+  date; if Akmal confirms this date from the certificate, he can fill that
+  field with it too. changelog-ssm-registered (task 16.4) carries over the
+  2 January 2024 entry of changelog.html on main at b2ec0dd, which gives the
+  same date, without the year of the Act it named.

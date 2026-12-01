@@ -1,0 +1,44 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - about-heading
+  - about-solo
+  - about-services
+  - about-claim-policy
+  - about-not-claimed
+  - about-portfolio-anonymized
+  - about-corrections
+  - facts-solo
+  - facts-services
+  - facts-no-results
+  - facts-no-certifications
+document: >-
+  CLAUDE.md on site-revamp since bfa46f8 (line 30, "The business"), which
+  states that Akmal runs KDH alone, names its three services and says he is
+  the only person who approves published claims; index.html on main at
+  b2ec0dd (meta description and footer), which names SME owners in Malaysia
+  as the audience; README.md on main at b2ec0dd (lines 92 to 94, "Content
+  integrity") and CONTENT-GUIDE.md on site-revamp ("What the site must not
+  claim" and "The claim process"), which list what the site does not claim
+  and require a Source_Record and Akmal's check for every Claim; about.html
+  on main at b2ec0dd (line 98, the "What this site does not claim" section
+  and the corrections note), which lists the work Akmal does himself, says
+  no account manager sits between client and operator, says client claims
+  would need permission and stored evidence, and offers dated corrections;
+  content/portfolio.yaml at a9f8ce4, where every entry has
+  hasPermissionRecord false; facts.html on main at b2ec0dd (lines 134, 166,
+  170 and 174), which says the owner is the single person who does the
+  work, names the three services and says the site claims no client
+  outcomes and no certifications
+date: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Not yet confirmed by Akmal in this rebuild; confirmation is task 17.3.
+  The about-solo claim (strategy, campaigns, copy and reports done by Akmal,
+  no account manager in between) and the about-corrections claim are carried
+  over from the old about page, which is a statement by the owner and cites
+  no record. The about-claim-policy claim describes the claim process, which
+  holds once Akmal has confirmed every Claim before release.

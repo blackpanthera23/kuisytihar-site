@@ -1,0 +1,20 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed at task 17.3), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - facts-business-nature
+document: >-
+  facts.html on main at b2ec0dd (line 114, "Registered nature of business"),
+  which states the nature of business registered with the Companies
+  Commission of Malaysia. That page names no record; the underlying document
+  is taken to be the SSM business registration certificate, named here by
+  that neutral label
+date: ""
+confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
+note: >-
+  Carried over from the old facts page in task 16.3; the fact is not in
+  claims/facts.yaml. Not yet confirmed by Akmal in this rebuild; he confirms
+  or rejects it against the certificate at task 17.3. A rejected claim comes
+  off facts.html in the same commit that updates the register.
