@@ -94,7 +94,7 @@ entries:
           Tangkapan skrin prototaip pada skrin lebar: pengepala, notis
           kecemasan, gambar bangunan klinik dan tajuk utama laman utama.
         width: 1440
-        height: 780
+        height: 625
         sizes: "(min-width: 1024px) 576px, 100vw"
         srcset:
           - { path: img/portfolio/walid-home-desktop-720.webp, w: 720 }
