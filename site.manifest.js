@@ -394,6 +394,26 @@ export const pages = Object.freeze([
     ogImage: null,
   }),
   record({
+    // Frozen: the YouTube Hype guide merged into main on 2026-11-29 (3a1eabe).
+    // Akmal: "everything go" (2026-12-01), so it ships as it is; moving it
+    // onto the partials is task 24.2. Indexable and in the sitemap, as on main.
+    id: 'youtube-hype',
+    file: 'blog/youtube-hype/index.html',
+    outPath: 'blog/youtube-hype/index.html',
+    url: '/blog/youtube-hype/',
+    lang: 'ms',
+    group: 'utility',
+    frozen: true,
+    title: 'YouTube Hype: Panduan untuk Brand Malaysia | Kuisytihar',
+    description: null,
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-11-29',
+    ogImage: null,
+  }),
+  record({
     // Frozen: content unchanged (Requirement 13.3); task 10.1 asks the owner
     // whether it stays.
     id: 'start-here',

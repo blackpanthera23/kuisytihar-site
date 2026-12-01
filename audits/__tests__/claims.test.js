@@ -236,13 +236,13 @@ describe('run', () => {
 });
 
 describe('the committed claims files', () => {
-  test('the register parses, its pages and Source_Records exist, and only the confirmations are pending', () => {
+  test('the register parses, its pages and Source_Records exist, and every claim is confirmed (task 17.3, 2026-12-01)', () => {
     const { entries, problems } = parseRegistry(readFileSync(join(REPO_ROOT, REGISTRY_FILE), 'utf8'));
     expect(problems).toEqual([]);
     const existingSources = new Set(entries.map((e) => e.source_record).filter((p) => readFileSync(join(REPO_ROOT, p), 'utf8') !== ''));
     const pageIds = new Set(manifestPages.map((page) => page.id));
     const rules = registerFindings(entries, { pageIds, existingSources }).map((v) => v.rule);
-    expect(new Set(rules)).toEqual(new Set([RULES.UNCONFIRMED]));
+    expect(new Set(rules)).toEqual(new Set());
   });
 
   test('every facts.yaml value appears verbatim in README.md and CLAUDE.md', () => {

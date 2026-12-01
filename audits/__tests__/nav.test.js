@@ -250,7 +250,7 @@ describe('run', () => {
     const lines = [];
     const { violations, exempt } = run({ distDir: writeSite(), pages, siteOrigin: SITE_ORIGIN, log: (line) => lines.push(line) });
     expect(violations).toEqual([]);
-    expect(exempt.map((entry) => entry.page).sort()).toEqual(['book/index.html', 'oauth-callback.html', 'start-here.html']);
+    expect(exempt.map((entry) => entry.page).sort()).toEqual(['blog/youtube-hype/index.html', 'book/index.html', 'oauth-callback.html', 'start-here.html']);
     expect(lines[0]).toContain('nav per rule: shared-layout 0');
   });
 
