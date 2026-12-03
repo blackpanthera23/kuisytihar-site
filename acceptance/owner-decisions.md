@@ -189,3 +189,10 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Every other claim:** confirmed as written on 2026-12-01 (100 entries in `claims/registry.yaml`; `confirmed_by` filled in every Source_Record). This includes the reused CTA label "Tempah sesi 30 minit", the Walid case and the draft portfolio entries.
 - **YouTube Hype guide (task 24.1):** goes live with the release, in its current styling ("everything go").
 - **Favicon and theme-color (task 23.1):** `public/favicon.svg` (ink square, paper K, brick bar) and `theme-color #0e1015` in `partials/head-meta.html`.
+
+## 2026-12-01: /bnm job-application portfolio page
+
+- **Akmal's words:** "okay just follow whats written and push to kuisytihar.com/bnm", for his brief "kuisytihar.com/bnm, Portfolio Content" (4 Dec 2026).
+- **Exceptions taken from the brief:** the full name "Akmal Haziq Azhar" and the LinkedIn URL appear on /bnm only; /bnm shows combined, unnamed client figures with period and source; four course certificates are listed. `facts.html` and `about.html` were updated so they stay true.
+- **Held back as the brief says:** HEBLUN totals; client names; result lines for case studies 1 and 3 (owner placeholders); the Download CV button and video samples (no current files supplied; the resume found on disk is dated Jul 2026).
+- **Visibility:** noindex, not in nav, footer or sitemap.

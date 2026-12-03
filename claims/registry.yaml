@@ -322,12 +322,12 @@ claims:
     confirmed: "2026-12-01"
   - id: about-not-claimed
     page: about
-    text_hash: "44cd7492475b"
+    text_hash: "c384d1d715f2"
     source_record: claims/sources/about-page.yaml
     confirmed: "2026-12-01"
   - id: about-portfolio-anonymized
     page: about
-    text_hash: "29374a525f52"
+    text_hash: "8e8f06c639b8"
     source_record: claims/sources/about-page.yaml
     confirmed: "2026-12-01"
   - id: about-corrections
@@ -392,12 +392,12 @@ claims:
     confirmed: "2026-12-01"
   - id: facts-no-results
     page: facts
-    text_hash: "2d45566bb1c2"
+    text_hash: "e633c4d03267"
     source_record: claims/sources/about-page.yaml
     confirmed: "2026-12-01"
   - id: facts-no-certifications
     page: facts
-    text_hash: "c8e5520cc335"
+    text_hash: "e20a8129849a"
     source_record: claims/sources/about-page.yaml
     confirmed: "2026-12-01"
   - id: facts-how-to-verify
@@ -559,4 +559,94 @@ claims:
     page: privacy
     text_hash: "b4122a128d41"
     source_record: claims/sources/privacy-page.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-headline
+    page: bnm
+    text_hash: "9507a1034e83"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-intro
+    page: bnm
+    text_hash: "dd9aa5576341"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-proof-lines
+    page: bnm
+    text_hash: "a768ea2a5103"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-numbers
+    page: bnm
+    text_hash: "4ebf713a7dca"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-tiktok-context
+    page: bnm
+    text_hash: "5a52aef13f5b"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-tiktok-funnel
+    page: bnm
+    text_hash: "cd0f6fead1d2"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-tiktok-table
+    page: bnm
+    text_hash: "f725c0581490"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-meta-table
+    page: bnm
+    text_hash: "8f7223e0eb32"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-threads-table
+    page: bnm
+    text_hash: "61e0a1d970bb"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-threads-notable
+    page: bnm
+    text_hash: "7f811800aeec"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-livestream
+    page: bnm
+    text_hash: "c4fdbf7f5ce3"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-case-1
+    page: bnm
+    text_hash: "e6aac5dbfa4b"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-case-2
+    page: bnm
+    text_hash: "3c08777928a9"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-case-3
+    page: bnm
+    text_hash: "3623b9998e47"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-case-4
+    page: bnm
+    text_hash: "228ee1da11d7"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-case-5
+    page: bnm
+    text_hash: "2a2dcd6af7ef"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-method
+    page: bnm
+    text_hash: "9319d0ec37ba"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
+    confirmed: "2026-12-01"
+  - id: bnm-certifications
+    page: bnm
+    text_hash: "a2f6ebbcfa19"
+    source_record: claims/sources/bnm-portfolio-brief.yaml
     confirmed: "2026-12-01"

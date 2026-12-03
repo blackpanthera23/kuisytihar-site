@@ -20,7 +20,7 @@ import {
 } from '../sitemap.js';
 
 const ORIGIN = SITE_ORIGIN;
-const NOINDEX = ['404.html', 'book/index.html', 'oauth-callback.html', 'start-here.html'];
+const NOINDEX = ['404.html', 'bnm/index.html', 'book/index.html', 'oauth-callback.html', 'start-here.html'];
 
 function sitemapXml(entries) {
   const urls = entries

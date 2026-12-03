@@ -1,0 +1,35 @@
+# Source_Record for the /bnm portfolio page (fields: see business-start.yaml).
+# Public repository: platforms are named, clients are not.
+claim_ids:
+  - bnm-headline
+  - bnm-intro
+  - bnm-proof-lines
+  - bnm-numbers
+  - bnm-tiktok-context
+  - bnm-tiktok-funnel
+  - bnm-tiktok-table
+  - bnm-meta-table
+  - bnm-threads-table
+  - bnm-threads-notable
+  - bnm-livestream
+  - bnm-case-1
+  - bnm-case-2
+  - bnm-case-3
+  - bnm-case-4
+  - bnm-case-5
+  - bnm-method
+  - bnm-certifications
+document: >-
+  Akmal's written brief "kuisytihar.com/bnm, Portfolio Content", dated
+  4 Dec 2026, pasted into the Kiro session on 2026-12-01. It cites the TikTok
+  for Business API and BlackTwist (Threads API) pulled on 3 Dec 2026, a Meta
+  Ads portfolio snapshot of 22 Oct 2026, a client tracker of 20 Oct 2026,
+  earlier analysis sessions, and Akmal's CV for the career facts and the four
+  certificates. Figures were not re-pulled by the agent.
+date: ""
+confirmed_by: "Akmal, 2026-12-01: \"okay just follow whats written and push to kuisytihar.com/bnm\""
+note: >-
+  HEBLUN is excluded from every TikTok total, as the brief says. Case
+  studies 1 and 3 carry no result line, because the brief leaves them as
+  owner placeholders. The Download CV button and the video samples are left
+  out until Akmal supplies the files.

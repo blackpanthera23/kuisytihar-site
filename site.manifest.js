@@ -180,6 +180,7 @@ export const NOINDEX_PAGES = Object.freeze([
   'book/index.html',
   'start-here.html',
   'oauth-callback.html',
+  'bnm/index.html',
 ]);
 
 // Core_Pages in requirements.md are the "core" group plus the "verification"
@@ -392,6 +393,27 @@ export const pages = Object.freeze([
     inSitemap: false,
     lastmod: null,
     ogImage: null,
+  }),
+  record({
+    // /bnm: job-application portfolio for BNM (Job ID 759), built from
+    // Akmal's brief of 4 Dec 2026 ("just follow whats written", 2026-12-01).
+    // noindex, not in nav, footer or sitemap: shared by link only.
+    id: 'bnm',
+    file: 'bnm/index.html',
+    outPath: 'bnm/index.html',
+    url: '/bnm/',
+    lang: 'en',
+    group: 'content',
+    title: 'Akmal Haziq Azhar: content portfolio for BNM | Kuisytihar',
+    description:
+      'Content, video and performance work for regulated brands in Malaysia, with every figure dated and sourced. Prepared for BNM House of Content, Job ID 759.',
+    jsonld: null,
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: INTERIM_OG_IMAGE,
   }),
   record({
     // Frozen: the YouTube Hype guide merged into main on 2026-11-29 (3a1eabe).
