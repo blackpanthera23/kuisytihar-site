@@ -4,4 +4,17 @@ Allow: /
 # /book/ is a short link that redirects to Google Calendar.
 Disallow: /book/
 
+# AI search and answer-engine crawlers: allowed to read and cite the site.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /book/
+
 Sitemap: https://kuisytihar.com/sitemap.xml

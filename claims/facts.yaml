@@ -71,3 +71,16 @@ site_constants:
     values:
       - "http://schema.org/DesktopWebPlatform"
       - "http://schema.org/MobileWebPlatform"
+  structured_data:
+    # Names, service titles and area used in the JSON-LD entity graph and in
+    # public/llms.txt. Each is copied verbatim from the visible copy: index.html
+    # (services, h1), about.html (owner, business name) and facts.html.
+    source: index.html, about.html and facts.html
+    values:
+      - "Kuisytihar Digital Hub"
+      - "KDH"
+      - "Akmal"
+      - "Malaysia"
+      - "Iklan berbayar untuk lead"
+      - "Pengurusan akaun Threads"
+      - "Audit dan konsultasi pertumbuhan"

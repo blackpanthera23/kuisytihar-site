@@ -1,7 +1,7 @@
-// Generates public/sitemap.xml and public/robots.txt from site.manifest.js
-// (Requirements 9.5, 9.6; design.md "Sitemap and robots consistency"), and
-// public/404.html from the shared partials (task 17.1; Requirements 4.10,
-// 9.7, 13.7, 16.2; see renderNotFound() below).
+// Generates public/sitemap.xml, public/robots.txt and public/llms.txt from
+// site.manifest.js (Requirements 9.5, 9.6; design.md "Sitemap and robots
+// consistency"), and public/404.html from the shared partials (task 17.1;
+// Requirements 4.10, 9.7, 13.7, 16.2; see renderNotFound() below).
 //
 //   npm run generate                  write the files that changed
 //   npm run generate -- --check       exit 1 if a file is stale or missing; never writes
@@ -16,7 +16,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { pages as manifestPages, SITE_ORIGIN, validateManifest } from '../site.manifest.js';
+import { BOOKING_URL, BUSINESS_EMAIL, pages as manifestPages, SITE_ORIGIN, validateManifest } from '../site.manifest.js';
 import { hrefFor, loadPartials, pageContext, renderPage } from '../build/partials.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -53,8 +53,24 @@ export function renderSitemap(pages, origin = SITE_ORIGIN) {
   return `${lines.join('\n')}\n`;
 }
 
+// AI search and answer-engine crawlers. Naming them explicitly lets the site
+// be read and cited by AI search (AEO/GEO) while every indexable page stays
+// allowed. RFC 9309: consecutive User-agent lines share the rules that follow.
+export const AI_SEARCH_AGENTS = Object.freeze([
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'PerplexityBot',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'Google-Extended',
+  'Applebot-Extended',
+]);
+
 // Allows crawling, disallows the /book/ short link (the manifest's "book"
-// page, Requirements 9.6 and 13.1) and names the sitemap.
+// page, Requirements 9.6 and 13.1), names the AI search crawlers and the
+// sitemap.
 export function renderRobots(pages, origin = SITE_ORIGIN) {
   const book = pages.find((page) => page.id === 'book');
   if (!book || typeof book.url !== 'string' || book.url === '') {
@@ -67,9 +83,71 @@ export function renderRobots(pages, origin = SITE_ORIGIN) {
     `# ${book.url} is a short link that redirects to Google Calendar.`,
     `Disallow: ${book.url}`,
     '',
+    '# AI search and answer-engine crawlers: allowed to read and cite the site.',
+    ...AI_SEARCH_AGENTS.map((agent) => `User-agent: ${agent}`),
+    'Allow: /',
+    `Disallow: ${book.url}`,
+    '',
     `Sitemap: ${origin}/sitemap.xml`,
   ];
   return `${lines.join('\n')}\n`;
+}
+
+// llms.txt (llmstxt.org): a compact Markdown map of the site for AI agents
+// and answer engines. Page entries come from the manifest so titles, URLs and
+// descriptions stay in one source; the service, session and fact lines mirror
+// index.html, consulting.html, about.html and facts.html.
+export function renderLlmsTxt(pages, origin = SITE_ORIGIN) {
+  const lines = [
+    '# Kuisytihar Digital Hub (KDH)',
+    '',
+    '> Kuisytihar Digital Hub is a one-person digital marketing business in Kedah, Malaysia, run by Akmal. It helps SME owners in Malaysia with paid lead generation, Threads account management, and growth audit and consultation. The site is written mainly in Bahasa Melayu, with verification pages in English.',
+    '',
+    `- Website: ${origin}/`,
+    `- Business email: ${BUSINESS_EMAIL}`,
+    `- Booking calendar (30-minute funnel review on Google Meet): ${BOOKING_URL}`,
+    '',
+    '## Services',
+    '',
+    '- Iklan berbayar untuk lead (Paid Lead Generation): Meta or Google ad campaigns planned from the offer and how leads are followed up, including campaign structure, audience, creative angles and ad copy.',
+    '- Pengurusan akaun Threads (Threads Account Management): content angles, posts and comment replies on the client Threads account, on a fixed schedule.',
+    '- Audit dan konsultasi pertumbuhan (Growth Audit and Consultation): funnel and offer review, ad and content diagnosis, competitor patterns and a priority list.',
+    '',
+    '## Review session',
+    '',
+    `- 30 minutes on Google Meet, Monday to Friday, 09:00 to 17:00 Asia/Kuala_Lumpur, in Bahasa Melayu and English. Book up to 60 days ahead with at least 4 hours notice: ${origin}/consulting`,
+    '- The session is a review of the funnel, not campaign or Threads work done for the client.',
+    '',
+    '## Pages',
+    '',
+  ];
+  for (const page of pages) {
+    if (page.indexable !== true) continue;
+    const url = `${origin}${page.url}`;
+    lines.push(page.description ? `- [${page.title}](${url}): ${page.description}` : `- [${page.title}](${url})`);
+  }
+  lines.push(
+    '',
+    '## Company facts',
+    '',
+    '- Business name: Kuisytihar Digital Hub (KDH)',
+    '- Entity type: sole proprietorship, registered with the Companies Commission of Malaysia (SSM)',
+    '- SSM certificate: 202403000557 (JM0997416-U)',
+    '- Registered state: Kedah, Malaysia',
+    '- Owner and operator: Akmal, with no staff',
+    '- Business operations started: 30 December 2023',
+    '- Registered with SSM: 2 January 2024',
+    '- Domain registered: 16 March 2025',
+    '- Static build: 16 September 2026',
+    `- Verification pages: ${origin}/about.html and ${origin}/facts.html`,
+    '',
+    '## Notes',
+    '',
+    '- This is a static site with no tracking scripts and no third-party embeds, as stated on the facts page.',
+    '- Portfolio work is shown without client names or result figures unless written permission exists; no client results are claimed.',
+    '',
+  );
+  return lines.join('\n');
 }
 
 // The stylesheet entry whose @layer order and @import list the 404 page
@@ -181,6 +259,7 @@ export function renderAll(pages, origin = SITE_ORIGIN) {
   return [
     { name: 'sitemap.xml', content: renderSitemap(pages, origin) },
     { name: 'robots.txt', content: renderRobots(pages, origin) },
+    { name: 'llms.txt', content: renderLlmsTxt(pages, origin) },
     { name: '404.html', content: renderNotFound(pages, { origin }) },
   ];
 }

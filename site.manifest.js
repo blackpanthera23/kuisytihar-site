@@ -32,146 +32,134 @@ const BOOKING_ACTION = Object.freeze({
   }),
 });
 
-// Home JSON-LD (task 15.1): the Organization and ReserveAction types the home
-// page had on `main`, holding only values the meta audit can source from
-// claims/facts.yaml (Requirement 9.9). The values main had without a source
-// (name, alternateName, foundingDate, address, founder, knowsAbout, the
-// action and reservation names) are left out until a fact backs them.
-// propertyID is the fact's label in claims/facts.yaml.
-const HOME_JSONLD = Object.freeze({
-  '@context': 'https://schema.org',
+// JSON-LD entity graph (SEO/AEO/GEO pass, 16 Dec 2026).
+//
+// Every page carries the same Organization and WebSite nodes, linked by @id,
+// so search engines and AI answer engines resolve one entity: Kuisytihar
+// Digital Hub (KDH), run by Akmal, offering three services. Every string and
+// number still has to appear in claims/facts.yaml or a Source_Record `date`
+// (meta audit, Requirement 9.9); the names and service titles below live in
+// the `structured_data` site constants, copied verbatim from index.html,
+// about.html and facts.html.
+const ORG_ID = `${SITE_ORIGIN}/#organization`;
+const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+const PERSON_ID = `${SITE_ORIGIN}/#akmal`;
+
+// Page URLs of the site that identify the business; the meta audit accepts
+// them under url, mainEntityOfPage and sameAs without a fact entry.
+const SITE_PAGE_URLS = Object.freeze([`${SITE_ORIGIN}/about.html`, `${SITE_ORIGIN}/facts.html`]);
+
+const ORGANIZATION_NODE = Object.freeze({
   '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'Kuisytihar Digital Hub',
+  alternateName: 'KDH',
   url: `${SITE_ORIGIN}/`,
   email: BUSINESS_EMAIL,
-  identifier: {
+  foundingDate: '2023-12-30',
+  founder: Object.freeze({
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: 'Akmal',
+    url: `${SITE_ORIGIN}/about.html`,
+  }),
+  areaServed: Object.freeze({ '@type': 'Country', name: 'Malaysia' }),
+  identifier: Object.freeze({
     '@type': 'PropertyValue',
     propertyID: 'SSM certificate',
     value: '202403000557 (JM0997416-U)',
-  },
+  }),
+  sameAs: SITE_PAGE_URLS,
   potentialAction: BOOKING_ACTION,
-  sameAs: [`${SITE_ORIGIN}/about.html`, `${SITE_ORIGIN}/facts.html`],
-});
-
-// Consulting JSON-LD (task 15.2): the WebPage, Organization and ReserveAction
-// types the page had on `main`, holding only values the meta audit can source
-// (Requirement 9.9). Left out until a fact backs them: the page name and
-// description, dateModified, the publisher name and the action name.
-const CONSULTING_JSONLD = Object.freeze({
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  url: `${SITE_ORIGIN}/consulting`,
-  inLanguage: 'ms',
-  publisher: Object.freeze({
-    '@type': 'Organization',
-    url: `${SITE_ORIGIN}/`,
-  }),
-  potentialAction: BOOKING_ACTION,
-});
-
-// About JSON-LD (task 16.2): the AboutPage, Organization and PropertyValue
-// types the page had on `main`, holding only values the meta audit can source
-// (Requirements 9.8, 9.9). foundingDate is the `date` of
-// claims/sources/business-start.yaml, carried over from the old about page
-// and unconfirmed until task 17.3. Left out until a fact in
-// claims/facts.yaml backs them: the page name, datePublished and
-// dateModified, the organization name and alternateName, knowsAbout, the
-// PostalAddress (Kedah, MY) and the founder Person (the owner's name). A
-// Source_Record sources only its `date` field, so those strings cannot be
-// sourced there.
-const ABOUT_JSONLD = Object.freeze({
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  url: `${SITE_ORIGIN}/about.html`,
-  inLanguage: 'en',
-  mainEntity: Object.freeze({
-    '@type': 'Organization',
-    url: `${SITE_ORIGIN}/`,
-    email: BUSINESS_EMAIL,
-    foundingDate: '2023-12-30',
-    identifier: Object.freeze({
-      '@type': 'PropertyValue',
-      propertyID: 'SSM certificate',
-      value: '202403000557 (JM0997416-U)',
-    }),
+  hasOfferCatalog: Object.freeze({
+    '@type': 'OfferCatalog',
+    itemListElement: Object.freeze([
+      Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Iklan berbayar untuk lead' }) }),
+      Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Pengurusan akaun Threads' }) }),
+      Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Audit dan konsultasi pertumbuhan' }) }),
+    ]),
   }),
 });
 
-// Facts JSON-LD (task 16.3): the WebPage, Organization and PropertyValue
-// types the page had on `main`, in one block with the Organization as the
-// page's mainEntity, holding only values the meta audit can source
-// (Requirements 9.8, 9.9). foundingDate is the `date` of
-// claims/sources/business-start.yaml, unconfirmed until task 17.3. Left out
-// until a fact in claims/facts.yaml backs them: the page name, datePublished
-// and dateModified, the organization name, alternateName and legalName,
-// knowsAbout, the PostalAddress (Kedah, MY) and the founder Person (the
-// owner's name), so main's PostalAddress and Person types go too. propertyID
-// is the fact's label in claims/facts.yaml.
-const FACTS_JSONLD = Object.freeze({
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  url: `${SITE_ORIGIN}/facts.html`,
-  inLanguage: 'en',
-  mainEntity: Object.freeze({
-    '@type': 'Organization',
-    url: `${SITE_ORIGIN}/`,
-    email: BUSINESS_EMAIL,
-    foundingDate: '2023-12-30',
-    identifier: Object.freeze({
-      '@type': 'PropertyValue',
-      propertyID: 'SSM certificate',
-      value: '202403000557 (JM0997416-U)',
-    }),
-  }),
+const WEBSITE_NODE = Object.freeze({
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  url: `${SITE_ORIGIN}/`,
+  name: 'Kuisytihar Digital Hub',
+  inLanguage: Object.freeze(['ms', 'en']),
+  publisher: Object.freeze({ '@id': ORG_ID }),
 });
 
-// Changelog JSON-LD (task 16.4): the WebPage and Organization types the page
-// had on `main`, holding only values the meta audit can source
-// (Requirements 9.8, 9.9). datePublished is the `date` of
-// claims/sources/changelog-2026-10-08.yaml (commit 1ef9d99, which first added
-// the page), unconfirmed until task 17.3. Left out: the page name and
-// description and the publisher name, which no fact in claims/facts.yaml
-// backs, and dateModified. main's dateModified (2026-10-18) is older than
-// main's last change to the page (b2ec0dd, 2026-10-27), and the rebuilt
-// page's own date is its release date, which task 28.1 sets.
-const CHANGELOG_JSONLD = Object.freeze({
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  url: `${SITE_ORIGIN}/changelog.html`,
-  inLanguage: 'en',
-  datePublished: '2026-10-08',
-  publisher: Object.freeze({
-    '@type': 'Organization',
-    url: `${SITE_ORIGIN}/`,
-  }),
-});
+function webPageNode({ url, lang, type = 'WebPage', extra = {} }) {
+  return Object.freeze({
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    inLanguage: lang,
+    isPartOf: Object.freeze({ '@id': WEBSITE_ID }),
+    about: Object.freeze({ '@id': ORG_ID }),
+    ...extra,
+  });
+}
 
-// Privacy JSON-LD (task 16.5): the WebPage, Organization and PropertyValue
-// types the page had on `main`, holding only values the meta audit can source
-// (Requirements 9.8, 9.9). datePublished and dateModified are the `date` of
-// claims/sources/privacy-page.yaml, the "last updated" date the policy states
-// (13 October 2026), unconfirmed until task 17.3. propertyID is the fact's
-// label in claims/facts.yaml (main had "SSM Business Registration Number").
-// Left out until a fact in claims/facts.yaml backs them: the page name and
-// description, the publisher name and alternateName, and the PostalAddress
-// (Kedah, MY), so main's PostalAddress type goes too.
-const PRIVACY_JSONLD = Object.freeze({
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  url: `${SITE_ORIGIN}/privacy.html`,
-  inLanguage: 'en',
-  datePublished: '2026-10-13',
-  dateModified: '2026-10-13',
-  publisher: Object.freeze({
-    '@type': 'Organization',
-    url: `${SITE_ORIGIN}/`,
-    email: BUSINESS_EMAIL,
-    identifier: Object.freeze({
-      '@type': 'PropertyValue',
-      propertyID: 'SSM certificate',
-      value: '202403000557 (JM0997416-U)',
-    }),
+function graph(pageNode) {
+  return Object.freeze({
+    '@context': 'https://schema.org',
+    '@graph': Object.freeze([ORGANIZATION_NODE, WEBSITE_NODE, pageNode]),
+  });
+}
+
+// Home JSON-LD: Organization, WebSite and WebPage in one @graph.
+const HOME_JSONLD = graph(
+  webPageNode({ url: `${SITE_ORIGIN}/`, lang: 'ms', extra: { potentialAction: BOOKING_ACTION } }),
+);
+
+// Consulting JSON-LD: WebPage with the booking action, in the same graph.
+const CONSULTING_JSONLD = graph(
+  webPageNode({
+    url: `${SITE_ORIGIN}/consulting`,
+    lang: 'ms',
+    extra: { publisher: Object.freeze({ '@id': ORG_ID }), potentialAction: BOOKING_ACTION },
   }),
-});
+);
+
+// About JSON-LD: AboutPage whose mainEntity is the Organization (with founder).
+const ABOUT_JSONLD = graph(
+  webPageNode({
+    url: `${SITE_ORIGIN}/about.html`,
+    lang: 'en',
+    type: 'AboutPage',
+    extra: { mainEntity: Object.freeze({ '@id': ORG_ID }) },
+  }),
+);
+
+// Facts JSON-LD: WebPage with the Organization as mainEntity.
+const FACTS_JSONLD = graph(
+  webPageNode({
+    url: `${SITE_ORIGIN}/facts.html`,
+    lang: 'en',
+    extra: { mainEntity: Object.freeze({ '@id': ORG_ID }) },
+  }),
+);
+
+// Changelog JSON-LD: WebPage with the sourced first-publication date.
+const CHANGELOG_JSONLD = graph(
+  webPageNode({ url: `${SITE_ORIGIN}/changelog.html`, lang: 'en', extra: { datePublished: '2026-10-08' } }),
+);
+
+// Privacy JSON-LD: WebPage with the sourced policy dates.
+const PRIVACY_JSONLD = graph(
+  webPageNode({
+    url: `${SITE_ORIGIN}/privacy.html`,
+    lang: 'en',
+    extra: { datePublished: '2026-10-13', dateModified: '2026-10-13' },
+  }),
+);
+
+// Portfolio JSON-LD: CollectionPage of anonymised Meta campaign work.
+const PORTFOLIO_JSONLD = graph(
+  webPageNode({ url: `${SITE_ORIGIN}/portfolio.html`, lang: 'ms', type: 'CollectionPage' }),
+);
 
 // Pages that carry a noindex robots meta tag (Requirement 9.7), by built path.
 // They stay out of the sitemap (Requirement 9.5).
@@ -253,7 +241,7 @@ export const pages = Object.freeze([
     title: 'Contoh kerja iklan Meta | Kuisytihar Digital Hub',
     description:
       'Kerja yang saya jalankan untuk bisnes sebenar, termasuk satu kes laman web klinik: masalah asal, kerja saya dan logik setiap keputusan. Tiada angka keputusan.',
-    // No JSON-LD: portfolio.html on main had none (task 16.1).
+    jsonld: PORTFOLIO_JSONLD,
     inHeaderNav: true,
     inFooter: true,
     indexable: true,
