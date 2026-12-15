@@ -89,7 +89,7 @@ describe('compareSitemap', () => {
     const entries = [{ ...home, lastmod: '2026-01-01' }, { loc: portfolio.loc }, ...rest, rest[0]];
     const violations = compareSitemap(parseSitemap(sitemapXml(entries)), pages);
     expect(violations.map((v) => v.element)).toEqual(['<lastmod>', '<lastmod>', '<loc>']);
-    expect(messages(violations)).toMatch(/lastmod 2026-01-01, the manifest says 2026-10-18/);
+    expect(messages(violations)).toMatch(new RegExp(`lastmod 2026-01-01, the manifest says ${home.lastmod}`));
     expect(messages(violations)).toMatch(/no <lastmod>/);
     expect(messages(violations)).toMatch(/listed more than once/);
   });
@@ -223,7 +223,8 @@ describe('run and the generator on a temporary directory', () => {
     expect(readFileSync(join(dir, 'robots.txt'), 'utf8')).toBe(renderRobots(pages));
     expect(generate(['--check', '--out-dir', dir])).toBe(0);
 
-    const staleSitemap = renderSitemap(pages).replace('2026-10-27', '2026-10-26');
+    const staleSitemap = renderSitemap(pages).replace(/<lastmod>[^<]+<\/lastmod>/, '<lastmod>2000-01-01</lastmod>');
+    expect(staleSitemap).not.toBe(renderSitemap(pages));
     writeFileSync(join(dir, 'sitemap.xml'), staleSitemap);
     expect(generate(['--check', '--out-dir', dir])).toBe(1);
     expect(readFileSync(join(dir, 'sitemap.xml'), 'utf8')).toBe(staleSitemap);
