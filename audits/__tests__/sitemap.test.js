@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
 import { pages, SITE_ORIGIN } from '../../site.manifest.js';
-import { main as generate, renderRobots, renderSitemap } from '../../scripts/generate.mjs';
+import { AI_SEARCH_AGENTS, main as generate, renderLlmsTxt, renderRobots, renderSitemap } from '../../scripts/generate.mjs';
 import {
   checkRobots,
   compareNoindex,
@@ -157,6 +157,30 @@ describe('checkRobots', () => {
     ]);
     const blocked = checkRobots(`User-agent: *\nDisallow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`, pages);
     expect(blocked).toHaveLength(pages.filter((page) => page.indexable).length);
+  });
+
+  test('names the AI search crawlers in one allowed group', () => {
+    const robots = parseRobots(renderRobots(pages));
+    const ai = robots.groups.find((group) => AI_SEARCH_AGENTS.every((agent) => group.agents.includes(agent.toLowerCase())));
+    expect(ai).toBeDefined();
+    expect(ai.agents).toHaveLength(AI_SEARCH_AGENTS.length);
+    expect(ai.rules).toEqual([{ type: 'allow', path: '/' }, { type: 'disallow', path: '/book/' }]);
+  });
+});
+
+describe('renderLlmsTxt', () => {
+  test('lists every indexable page and the booking route, and no noindex page', () => {
+    const text = renderLlmsTxt(pages);
+    expect(text.startsWith('# Kuisytihar Digital Hub (KDH)\n')).toBe(true);
+    for (const page of pages.filter((p) => p.indexable === true)) {
+      expect(text).toContain(`${SITE_ORIGIN}${page.url}`);
+    }
+    for (const page of pages.filter((p) => p.indexable === false)) {
+      expect(text).not.toContain(`${SITE_ORIGIN}${page.url}`);
+    }
+    expect(text).toContain('https://calendar.app.google/xdUFWLS56EgWv47c6');
+    expect(text).toContain('akmal@kuisytihar.com');
+    expect(text.endsWith('\n')).toBe(true);
   });
 });
 

@@ -1,0 +1,47 @@
+# Kuisytihar Digital Hub (KDH)
+
+> Kuisytihar Digital Hub is a one-person digital marketing business in Kedah, Malaysia, run by Akmal. It helps SME owners in Malaysia with paid lead generation, Threads account management, and growth audit and consultation. The site is written mainly in Bahasa Melayu, with verification pages in English.
+
+- Website: https://kuisytihar.com/
+- Business email: akmal@kuisytihar.com
+- Booking calendar (30-minute funnel review on Google Meet): https://calendar.app.google/xdUFWLS56EgWv47c6
+
+## Services
+
+- Iklan berbayar untuk lead (Paid Lead Generation): Meta or Google ad campaigns planned from the offer and how leads are followed up, including campaign structure, audience, creative angles and ad copy.
+- Pengurusan akaun Threads (Threads Account Management): content angles, posts and comment replies on the client Threads account, on a fixed schedule.
+- Audit dan konsultasi pertumbuhan (Growth Audit and Consultation): funnel and offer review, ad and content diagnosis, competitor patterns and a priority list.
+
+## Review session
+
+- 30 minutes on Google Meet, Monday to Friday, 09:00 to 17:00 Asia/Kuala_Lumpur, in Bahasa Melayu and English. Book up to 60 days ahead with at least 4 hours notice: https://kuisytihar.com/consulting
+- The session is a review of the funnel, not campaign or Threads work done for the client.
+
+## Pages
+
+- [Iklan, Threads dan audit untuk SME | Kuisytihar Digital Hub](https://kuisytihar.com/): Saya Akmal. Saya jalankan Kuisytihar Digital Hub seorang diri: iklan berbayar, akaun Threads dan audit funnel untuk SME. Mula dengan sesi semakan 30 minit.
+- [Contoh kerja iklan Meta | Kuisytihar Digital Hub](https://kuisytihar.com/portfolio.html): Kerja yang saya jalankan untuk bisnes sebenar, termasuk satu kes laman web klinik: masalah asal, kerja saya dan logik setiap keputusan. Tiada angka keputusan.
+- [Semak funnel anda dalam 30 minit | Kuisytihar Digital Hub](https://kuisytihar.com/consulting): Sesi 30 minit di Google Meet, Isnin hingga Jumaat, 09:00 hingga 17:00 waktu Malaysia. Apa anda sediakan, apa anda dapat dan apa yang tidak termasuk.
+- [About Akmal, who runs KDH alone | Kuisytihar Digital Hub](https://kuisytihar.com/about.html): Kuisytihar Digital Hub is run by one person, Akmal. What the business does, what this site does and does not claim, and the email to contact it.
+- [Company facts and key dates | Kuisytihar Digital Hub](https://kuisytihar.com/facts.html): Kuisytihar Digital Hub in one table: SSM certificate 202403000557 (JM0997416-U), the owner, the registration and renewal dates, the domain and the site build.
+- [Changelog: what changed and when | Kuisytihar Digital Hub](https://kuisytihar.com/changelog.html): Dated changes to the Kuisytihar Digital Hub website, newest first, with the key dates of the business behind it: start, SSM registration and renewal.
+- [Meta apps privacy policy | Kuisytihar Digital Hub](https://kuisytihar.com/privacy.html): What data the Meta apps built by Kuisytihar Digital Hub collect, why, who it is shared with, how long it is kept, how to request deletion and how to reach KDH.
+- [YouTube Hype: Panduan untuk Brand Malaysia | Kuisytihar](https://kuisytihar.com/blog/youtube-hype/)
+
+## Company facts
+
+- Business name: Kuisytihar Digital Hub (KDH)
+- Entity type: sole proprietorship, registered with the Companies Commission of Malaysia (SSM)
+- SSM certificate: 202403000557 (JM0997416-U)
+- Registered state: Kedah, Malaysia
+- Owner and operator: Akmal, with no staff
+- Business operations started: 30 December 2023
+- Registered with SSM: 2 January 2024
+- Domain registered: 16 March 2025
+- Static build: 16 September 2026
+- Verification pages: https://kuisytihar.com/about.html and https://kuisytihar.com/facts.html
+
+## Notes
+
+- This is a static site with no tracking scripts and no third-party embeds, as stated on the facts page.
+- Portfolio work is shown without client names or result figures unless written permission exists; no client results are claimed.
