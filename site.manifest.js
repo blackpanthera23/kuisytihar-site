@@ -209,8 +209,9 @@ function record(fields) {
 // One PageRecord per page on `main`. Array order is the order of the header
 // nav links and the footer links.
 //
-// lastmod: copied from public/sitemap.xml on `main`; null for pages that are
-// not in the sitemap.
+// lastmod: date of the last commit that changed the page's source file
+// (`git log -1 --format=%cs -- <file>`), refreshed 16 Dec 2026; null for pages
+// that are not in the sitemap.
 //
 // DRAFT titles and descriptions: tasks 15 to 17 finalise them. Frozen pages
 // mirror the head they already have, because Requirement 13.3 keeps their
@@ -238,7 +239,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-18',
+    lastmod: '2026-12-01',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -257,7 +258,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-27',
+    lastmod: '2026-12-01',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -276,7 +277,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-18',
+    lastmod: '2026-12-01',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -295,7 +296,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-18',
+    lastmod: '2026-12-04',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -314,7 +315,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-18',
+    lastmod: '2026-12-04',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -333,7 +334,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-18',
+    lastmod: '2026-12-01',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -354,7 +355,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-10-18',
+    lastmod: '2026-11-30',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
