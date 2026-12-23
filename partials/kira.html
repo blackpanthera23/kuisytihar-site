@@ -1,0 +1,123 @@
+{{!--
+  Kira lubang (home hero, after the hero image). The heading, the board, its
+  labels and the example seeds are plain HTML, so the picture is complete
+  without JavaScript. src/kira.js (loaded by src/main.js only when this block
+  is on the page) shows the form and the result, and moves the seeds.
+  Seed positions are container-query widths: slot (x, y) from
+  src/kira-slots.js, and the example split is MULA in src/kira-core.js.
+  tests/kira.test.js fails when these inline styles and those two files
+  disagree. Hole numbers come from a CSS counter, so no digit sits in the
+  text. Buttons carry data-action, the handler marker the links audit asks
+  for. No data-claim here: the block states nothing about results.
+--}}
+<div class="kira" id="kira" data-kira data-plane="lime">
+  <h2>Lead anda mati di lubang mana?</h2>
+  <p class="lead">Papan ini contoh. Biji merah bata ialah lead yang berhenti di lubang itu.</p>
+  <div class="kira-papan">
+    <img src="img/kira-papan-1280.webp" srcset="img/kira-papan-800.webp 800w, img/kira-papan-1280.webp 1280w, img/kira-papan-1920.webp 1920w" sizes="(min-width: 1024px) 90vw, 100vw" width="1920" height="996" alt="Papan congkak dilihat dari atas: tujuh pasang lubang dan satu rumah di hujung kanan." loading="lazy" decoding="async">
+    <span class="kira-gelang" data-kira-gelang style="inset-inline-start: 38.241%; inline-size: 10.926%"></span>
+    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(41.981cqw, 17.148cqw); z-index: 3"></span>
+    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(43.787cqw, 17.102cqw); z-index: 5"></span>
+    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(41.722cqw, 15.398cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(43.574cqw, 15.380cqw); z-index: 1"></span>
+    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(42.815cqw, 18.389cqw); z-index: 12"></span>
+    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(40.296cqw, 16.639cqw); z-index: 8"></span>
+    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(41.028cqw, 18.148cqw); z-index: 15"></span>
+    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(45.213cqw, 16.130cqw); z-index: 10"></span>
+    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(44.806cqw, 17.824cqw); z-index: 16"></span>
+    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(40.167cqw, 14.833cqw); z-index: 6"></span>
+    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(42.074cqw, 13.648cqw); z-index: 2"></span>
+    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(41.926cqw, 19.046cqw); z-index: 26"></span>
+    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(44.861cqw, 14.370cqw); z-index: 7"></span>
+    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(43.741cqw, 18.898cqw); z-index: 27"></span>
+    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(42.722cqw, 16.657cqw); z-index: 18"></span>
+    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(39.583cqw, 17.528cqw); z-index: 23"></span>
+    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(42.583cqw, 14.917cqw); z-index: 14"></span>
+    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(39.102cqw, 15.843cqw); z-index: 17"></span>
+    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(43.667cqw, 13.000cqw); z-index: 9"></span>
+    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(41.009cqw, 16.361cqw); z-index: 24"></span>
+    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(53.343cqw, 17.398cqw); z-index: 5"></span>
+    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(54.602cqw, 16.130cqw); z-index: 1"></span>
+    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(53.009cqw, 15.287cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(51.750cqw, 16.546cqw); z-index: 6"></span>
+    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(55.056cqw, 17.630cqw); z-index: 9"></span>
+    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(52.009cqw, 18.093cqw); z-index: 13"></span>
+    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(53.722cqw, 18.639cqw); z-index: 15"></span>
+    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(54.806cqw, 14.333cqw); z-index: 2"></span>
+    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(64.694cqw, 17.444cqw); z-index: 4"></span>
+    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(64.963cqw, 15.750cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(62.926cqw, 17.417cqw); z-index: 8"></span>
+    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(66.343cqw, 16.694cqw); z-index: 5"></span>
+    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(75.833cqw, 16.370cqw); z-index: 1"></span>
+    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(74.361cqw, 17.269cqw); z-index: 5"></span>
+    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(88.398cqw, 23.333cqw); z-index: 10"></span>
+    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(87.417cqw, 25.769cqw); z-index: 26"></span>
+    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(41.954cqw, 29.222cqw); z-index: 2"></span>
+    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(43.000cqw, 30.500cqw); z-index: 8"></span>
+    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(43.231cqw, 27.944cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(41.213cqw, 30.519cqw); z-index: 10"></span>
+    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(44.398cqw, 29.352cqw); z-index: 5"></span>
+    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(41.407cqw, 27.500cqw); z-index: 1"></span>
+    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(40.269cqw, 29.019cqw); z-index: 6"></span>
+    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(44.500cqw, 30.694cqw); z-index: 16"></span>
+    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(42.963cqw, 31.528cqw); z-index: 23"></span>
+    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(42.694cqw, 26.231cqw); z-index: 3"></span>
+    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(44.407cqw, 26.731cqw); z-index: 4"></span>
+    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(41.185cqw, 31.435cqw); z-index: 25"></span>
+    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(39.769cqw, 30.222cqw); z-index: 22"></span>
+    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(39.833cqw, 27.278cqw); z-index: 9"></span>
+    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(42.231cqw, 29.222cqw); z-index: 17"></span>
+    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(45.667cqw, 29.306cqw); z-index: 18"></span>
+    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(43.620cqw, 28.074cqw); z-index: 14"></span>
+    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(40.991cqw, 25.898cqw); z-index: 7"></span>
+    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(45.694cqw, 27.537cqw); z-index: 12"></span>
+    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(39.074cqw, 28.556cqw); z-index: 19"></span>
+    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(52.824cqw, 29.528cqw); z-index: 2"></span>
+    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(54.556cqw, 29.963cqw); z-index: 6"></span>
+    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(53.315cqw, 27.824cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(53.222cqw, 30.944cqw); z-index: 10"></span>
+    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(55.111cqw, 28.278cqw); z-index: 1"></span>
+    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(51.574cqw, 28.213cqw); z-index: 5"></span>
+    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(51.537cqw, 30.241cqw); z-index: 11"></span>
+    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(55.222cqw, 30.935cqw); z-index: 17"></span>
+    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(64.676cqw, 29.972cqw); z-index: 4"></span>
+    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(65.009cqw, 28.278cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(62.926cqw, 30.037cqw); z-index: 7"></span>
+    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(63.204cqw, 28.222cqw); z-index: 1"></span>
+    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(76.056cqw, 29.852cqw); z-index: 4"></span>
+    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(75.241cqw, 28.315cqw); z-index: 0"></span>
+    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(86.833cqw, 24.176cqw); z-index: 13"></span>
+    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(89.491cqw, 24.519cqw); z-index: 21"></span>
+    <ol class="kira-lubang"><li>Nampak</li><li>Klik</li><li>Chat</li><li data-mati>Dibalas</li><li>Follow-up</li><li>Book</li><li>Datang</li></ol>
+    <p class="kira-rumah">Pelanggan</p>
+  </div>
+  <form class="kira-isian" data-kira-borang hidden>
+    <p>Isi nombor bulan lepas. Biji bergerak ke lubang tempat lead berhenti. Tak tahu satu nombor? Biar kosong.</p>
+    <label><span>Belanja iklan (RM)</span><input name="belanja" type="text" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Chat masuk</span><input name="chat" type="text" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Dibalas</span><input name="dibalas" type="text" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Masih menjawab</span><input name="menjawab" type="text" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Book</span><input name="book" type="text" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Datang</span><input name="datang" type="text" inputmode="numeric" autocomplete="off"></label>
+    <div class="kira-aksi">
+      <button type="button" data-action="kira-contoh">Guna contoh</button>
+      <button type="button" data-action="kira-kosong">Kosongkan</button>
+    </div>
+  </form>
+  <div class="kira-hasil" data-kira-hasil data-plane="night" aria-live="polite" hidden>
+    <div>
+      <p class="kira-tajuk" data-k="tajuk"></p>
+      <p class="kira-ayat" data-k="ayat"></p>
+      <p data-k="ringkas"></p>
+    </div>
+    <div>
+      <ul data-k="pecahan"></ul>
+      <p class="kira-belum" data-k="belum"></p>
+    </div>
+    <div data-kira-bawa hidden>
+      <p>Bawa nombor ini ke sesi semakan. Salin ringkasan ini, atau <a href="mailto:{{site.businessEmail}}" data-kira-emel>emel kepada saya</a> sebelum sesi.</p>
+      <p class="kira-ringkasan" data-k="ringkasan"></p>
+      <p><button type="button" data-action="kira-salin">Salin ringkasan</button> <span data-k="disalin" role="status"></span></p>
+    </div>
+  </div>
+</div>
