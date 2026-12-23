@@ -1404,8 +1404,11 @@
   .kira > .lead {
     margin-block-start: var(--space-3);
   }
+  /* isolation keeps the seeds' z-index (0 to 71) inside the board; without it
+     they paint over the sticky header and its booking button on scroll. */
   .kira-papan {
     position: relative;
+    isolation: isolate;
     container-type: inline-size;
     aspect-ratio: 1080 / 548;
     overflow: hidden;
