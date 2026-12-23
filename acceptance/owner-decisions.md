@@ -196,3 +196,13 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Exceptions taken from the brief:** the full name "Akmal Haziq Azhar" and the LinkedIn URL appear on /bnm only; /bnm shows combined, unnamed client figures with period and source; four course certificates are listed. `facts.html` and `about.html` were updated so they stay true.
 - **Held back as the brief says:** HEBLUN totals; client names; result lines for case studies 1 and 3 (owner placeholders); the Download CV button and video samples (no current files supplied; the resume found on disk is dated Jul 2026).
 - **Visibility:** noindex, not in nav, footer or sitemap.
+
+## 2026-12-24: congkak board image on the home page (DESIGN.md "Images" exception)
+
+- **Question asked:** "Setuju guna render 3D papan congkak ini sebagai imej kelima di halaman utama?" He was told first that the 2026-11-30 exception covers only four Magnific illustrations in one flat print style.
+- **Akmal's words:** "Setuju, rekodkan".
+- **Decision:** the congkak board in `partials/kira.html` is a fifth illustration on the home page, outside the 2026-11-30 exception in number, source and style.
+- **Source:** a self-made 3D render, not Magnific and not stock, as stated in the patch note for `kira-lubang.patch`.
+- **Files:** `public/img/kira-papan-800.webp`, `public/img/kira-papan-1280.webp`, `public/img/kira-papan-1920.webp` and the seed sprite `src/img/kira-biji.webp`.
+- **Scope:** this board only. It does not raise the limit for other generated or 3D images.
+- **Still open:** the second lime plane on the home page, and the made-up example numbers in `CONTOH` (`src/kira-core.js`).

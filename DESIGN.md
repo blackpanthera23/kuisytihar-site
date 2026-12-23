@@ -295,6 +295,7 @@ Lowest ratio: 3.50:1 (Diagram secondary box on surface (rule, dashed)).
 
 - Only authored images that show real KDH work or a real KDH system. No fabricated client, result or person (Requirement 1.9), and no stock photographs.
 - Exception approved by Akmal on 2026-11-30: up to four generated illustrations made with Magnific, all in one style (sage and brick palette from `src/tokens.css`, flat print texture). They show no people, faces, hands, screens, dashboards, logos, brand names, numbers or text, so they cannot be read as proof of work or results. One may sit in the home hero; the others are small section images. Each is decorative (`alt=""`) unless it carries meaning, is stored as WebP or AVIF with `width`, `height` and `srcset`, and is listed with its prompt and Magnific creation id in `acceptance/owner-decisions.md`. Real screenshots of KDH work still need redaction and stay the preferred image wherever proof matters.
+- Exception approved by Akmal on 2026-12-24: one self-made 3D render of a congkak board, with its seed sprite, in the "Kira lubang" block on the home page (`partials/kira.html`). It is a fifth illustration and does not follow the flat print style above. It covers this board only; the record is in `acceptance/owner-decisions.md`.
 - WebP or AVIF, with `width` and `height`, `srcset` when more than one display size exists, and `loading="lazy"` below the first viewport.
 
 ## Banned: AI_Slop_Patterns
