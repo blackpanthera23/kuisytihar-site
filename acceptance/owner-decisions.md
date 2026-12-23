@@ -206,3 +206,10 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Files:** `public/img/kira-papan-800.webp`, `public/img/kira-papan-1280.webp`, `public/img/kira-papan-1920.webp` and the seed sprite `src/img/kira-biji.webp`.
 - **Scope:** this board only. It does not raise the limit for other generated or 3D images.
 - **Still open:** the second lime plane on the home page, and the made-up example numbers in `CONTOH` (`src/kira-core.js`).
+
+## 2026-12-24: two lime planes on the home page
+
+- **Question asked:** "Halaman utama kini ada dua blok lime. Nak buat apa dengan section Proses?", with the options "Buang lime Proses" (recommended) and "Kekal dua-dua".
+- **Akmal's words:** "Kekal dua-dua".
+- **Decision:** the "Kira lubang" block (`partials/kira.html`) and the process section (`index.html`, `#proses`) both keep `data-plane="lime"`. This is an exception to "one lime band used once" in the 2026-11-30 style tile D entry, and it closes the lime point left open in the entry above.
+- **Scope:** these two planes on the home page only. No markup or style changed.
