@@ -196,3 +196,27 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Exceptions taken from the brief:** the full name "Akmal Haziq Azhar" and the LinkedIn URL appear on /bnm only; /bnm shows combined, unnamed client figures with period and source; four course certificates are listed. `facts.html` and `about.html` were updated so they stay true.
 - **Held back as the brief says:** HEBLUN totals; client names; result lines for case studies 1 and 3 (owner placeholders); the Download CV button and video samples (no current files supplied; the resume found on disk is dated Jul 2026).
 - **Visibility:** noindex, not in nav, footer or sitemap.
+
+## 2026-12-24: congkak board image on the home page (DESIGN.md "Images" exception)
+
+- **Question asked:** "Setuju guna render 3D papan congkak ini sebagai imej kelima di halaman utama?" He was told first that the 2026-11-30 exception covers only four Magnific illustrations in one flat print style.
+- **Akmal's words:** "Setuju, rekodkan".
+- **Decision:** the congkak board in `partials/kira.html` is a fifth illustration on the home page, outside the 2026-11-30 exception in number, source and style.
+- **Source:** a self-made 3D render, not Magnific and not stock, as stated in the patch note for `kira-lubang.patch`.
+- **Files:** `public/img/kira-papan-800.webp`, `public/img/kira-papan-1280.webp`, `public/img/kira-papan-1920.webp` and the seed sprite `src/img/kira-biji.webp`.
+- **Scope:** this board only. It does not raise the limit for other generated or 3D images.
+- **Still open:** the second lime plane on the home page, and the made-up example numbers in `CONTOH` (`src/kira-core.js`).
+
+## 2026-12-24: two lime planes on the home page
+
+- **Question asked:** "Halaman utama kini ada dua blok lime. Nak buat apa dengan section Proses?", with the options "Buang lime Proses" (recommended) and "Kekal dua-dua".
+- **Akmal's words:** "Kekal dua-dua".
+- **Decision:** the "Kira lubang" block (`partials/kira.html`) and the process section (`index.html`, `#proses`) both keep `data-plane="lime"`. This is an exception to "one lime band used once" in the 2026-11-30 style tile D entry, and it closes the lime point left open in the entry above.
+- **Scope:** these two planes on the home page only. No markup or style changed.
+
+## 2026-12-24: example numbers in the "Kira lubang" block
+
+- **Question asked:** "Okay guna nombor contoh 96, 51, 32, 12, 9 dan RM1,500 untuk butang 'Guna contoh'?" He was told that the numbers are made up.
+- **Akmal's words:** "Nombor contoh okay".
+- **Decision:** `CONTOH` in `src/kira-core.js` stays as written: 96 chats, 51 answered, 32 still replying, 12 booked, 9 came, RM1,500 ad spend. They fill the form only when a visitor presses "Guna contoh". They are not client results and must not be quoted as such.
+- **Closes:** the last point left open in the congkak board entry above.

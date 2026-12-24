@@ -899,6 +899,221 @@
     align-items: center;
     min-height: var(--tap-min);
   }
+
+  /* Kira lubang (partials/kira.html, home hero). A congkak board that shows
+     where leads stop. The board box is a size container, so the labels, the
+     marker and the seeds sit in container-query widths (cqw) and scale with
+     it; nothing here is a px, rem or em literal. Seeds move with
+     --motion-enter, which is 0ms under reduced motion (src/tokens.css), and
+     base.css turns transitions off there as well. Square corners, no
+     shadow, gradient or blur, as DESIGN.md asks. Phones: hole numbers only
+     above the board, and the fields in two columns with the hole number in
+     each label. */
+  .kira {
+    margin-block-start: var(--space-7);
+    padding-block-start: var(--space-6);
+  }
+  .kira > h2,
+  .kira > .lead {
+    margin-inline: var(--space-4);
+  }
+  .kira > h2 {
+    max-inline-size: var(--heading-measure);
+    font-size: var(--fs-05);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+  .kira > .lead {
+    margin-block-start: var(--space-3);
+  }
+  /* isolation keeps the seeds' z-index (0 to 71) inside the board; without it
+     they paint over the sticky header and its booking button on scroll. */
+  .kira-papan {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 1080 / 548;
+    overflow: hidden;
+    margin-block-start: var(--space-5);
+  }
+  .kira-papan > img {
+    position: absolute;
+    inset-block-start: 5.74cqw;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .kira-biji {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 3.7037cqw;
+    block-size: 3.5185cqw;
+    background-image: url("./img/kira-biji.webp");
+    background-repeat: no-repeat;
+    background-size: 800% 100%;
+    pointer-events: none;
+    transition: transform var(--motion-enter) var(--ease);
+  }
+  .kira-biji[data-v="1"] { background-position: 14.2857% 0; }
+  .kira-biji[data-v="2"] { background-position: 28.5714% 0; }
+  .kira-biji[data-v="3"] { background-position: 42.8571% 0; }
+  .kira-biji[data-v="4"] { background-position: 57.1429% 0; }
+  .kira-biji[data-v="5"] { background-position: 71.4286% 0; }
+  .kira-biji[data-v="6"] { background-position: 85.7143% 0; }
+  .kira-biji[data-v="7"] { background-position: 100% 0; }
+  .kira-gelang {
+    position: absolute;
+    inset-block-start: 11.3cqw;
+    block-size: 23.9cqw;
+    border: calc(var(--hairline) * 3) solid var(--color-lime);
+    pointer-events: none;
+    transition:
+      inset-inline-start var(--motion-base) var(--ease),
+      inline-size var(--motion-base) var(--ease);
+  }
+  .kira-lubang {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lubang;
+  }
+  .kira-lubang > li {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 11.019%;
+    counter-increment: lubang;
+    font-family: var(--font-mono);
+    font-size: 0;
+    letter-spacing: var(--tracking-label);
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .kira-lubang > li::before {
+    content: counter(lubang);
+    display: block;
+    font-family: var(--font-display);
+    font-size: 4cqw;
+    font-weight: bold;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+  }
+  .kira-lubang > li:nth-child(1) { inset-inline-start: 5.139%; }
+  .kira-lubang > li:nth-child(2) { inset-inline-start: 16.157%; }
+  .kira-lubang > li:nth-child(3) { inset-inline-start: 27.176%; }
+  .kira-lubang > li:nth-child(4) { inset-inline-start: 38.194%; }
+  .kira-lubang > li:nth-child(5) { inset-inline-start: 49.213%; }
+  .kira-lubang > li:nth-child(6) { inset-inline-start: 60.231%; }
+  .kira-lubang > li:nth-child(7) { inset-inline-start: 71.25%; }
+  .kira-lubang > li[data-mati] {
+    color: var(--color-warm);
+  }
+  .kira-rumah {
+    display: none;
+  }
+  .kira-isian {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+    align-items: end;
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    counter-reset: medan 2;
+  }
+  .kira-isian > p,
+  .kira-isian > label:first-of-type,
+  .kira-aksi {
+    grid-column: 1 / -1;
+  }
+  .kira-isian > p {
+    font-size: var(--fs-02);
+    font-weight: bold;
+    line-height: 1.3;
+  }
+  .kira-isian > label + label {
+    counter-increment: medan;
+  }
+  .kira-isian > label > span {
+    display: block;
+    margin-block-end: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .kira-isian > label + label > span::before {
+    content: "Lubang " counter(medan) ". ";
+  }
+  .kira-isian input {
+    inline-size: 100%;
+    min-block-size: var(--tap-min);
+    padding: 0 var(--space-3);
+    border: calc(var(--hairline) * 2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    background-color: transparent;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+  .kira-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .kira button {
+    min-block-size: var(--tap-min);
+    padding: 0 var(--space-4);
+    border: calc(var(--hairline) * 2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    background-color: transparent;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .kira-hasil {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6) var(--space-4);
+  }
+  .kira-hasil > div {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  .kira-hasil ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kira-hasil li {
+    padding-block: var(--space-2);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+  .kira-hasil li[data-mati],
+  .kira-tajuk {
+    color: var(--color-lime);
+    font-weight: bold;
+  }
+  .kira-tajuk {
+    font-family: var(--font-display);
+    font-size: var(--fs-05);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+  .kira-ayat {
+    font-size: var(--fs-03);
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  .kira-belum {
+    color: var(--color-warm);
+  }
+  .kira-ringkasan {
+    padding: var(--space-3);
+    border: var(--hairline) solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: var(--fs-00);
+    user-select: all;
+  }
 }
 
 @layer utilities {
@@ -1185,6 +1400,59 @@
     /* Task 22.1: hero top padding 64 px, against 96 px for other sections. */
     main > .hero[data-layout] {
       padding-block-start: var(--space-8);
+    }
+  }
+
+  /* Kira lubang at 1024px and up: the block takes the full hero grid, the
+     hole names show, and each field sits under its hole (the columns repeat
+     the board: 55, 238, five times 119 and 192 of 1080 units). */
+  @media (min-width: 1024px) {
+    .hero[data-layout] > .kira {
+      grid-column: 1 / -1;
+    }
+    .kira > h2,
+    .kira > .lead {
+      margin-inline: 5.09%;
+    }
+    .kira-lubang > li {
+      font-size: 1.5cqw;
+    }
+    .kira-rumah {
+      display: block;
+      position: absolute;
+      inset-block-start: 4.6cqw;
+      inset-inline-start: 81.065%;
+      inline-size: 15.741%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 1.5cqw;
+      letter-spacing: var(--tracking-label);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .kira-isian {
+      grid-template-columns: 55fr 238fr repeat(5, 119fr) 192fr;
+      column-gap: 0;
+      padding-inline: 0;
+    }
+    .kira-isian > p,
+    .kira-aksi {
+      grid-column: 2 / -1;
+      padding-inline: var(--space-2);
+    }
+    .kira-isian > label {
+      padding-inline: var(--space-2);
+    }
+    .kira-isian > label:first-of-type {
+      grid-column: 2;
+    }
+    .kira-isian > label + label > span::before {
+      content: none;
+    }
+    .kira-hasil {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-7);
+      padding: var(--space-7) 5.09%;
     }
   }
 }

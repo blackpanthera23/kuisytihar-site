@@ -105,9 +105,18 @@ export function enhanceAnchors(root = document) {
   });
 }
 
+// Kira lubang (partials/kira.html): the board on the home page. Its script is
+// a separate chunk, fetched only when the block is on the page, so the other
+// pages do not download it.
+export function loadKira(root = document) {
+  if (!root.querySelector('[data-kira]')) return null;
+  return import('./kira.js').then((kiraModule) => kiraModule.enhanceKira(root));
+}
+
 function init() {
   enhanceMenu();
   enhanceAnchors();
+  loadKira();
 }
 
 if (document.readyState === 'loading') {
