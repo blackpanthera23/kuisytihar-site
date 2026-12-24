@@ -253,7 +253,7 @@ describe('run', () => {
     // The blog index and the articles are content pages; tests/blog.test.js
     // runs these same rules on them.
     const blog = pages.filter((page) => page.id === 'blog' || page.postSlug).map((page) => page.outPath);
-    const frozen = ['blog/youtube-hype/index.html', 'bnm/index.html', 'book/index.html', 'oauth-callback.html', 'start-here.html'];
+    const frozen = ['bnm/index.html', 'book/index.html', 'oauth-callback.html', 'start-here.html'];
     expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog].sort());
     expect(lines[0]).toContain('nav per rule: shared-layout 0');
   });
