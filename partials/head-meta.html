@@ -18,7 +18,11 @@
 <link rel="canonical" href="{{page.canonical}}">
 <link rel="icon" href="{{faviconHref}}" type="image/svg+xml">
 <meta name="theme-color" content="#0e1015">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{page.ogType}}">
+{{#if page.published}}
+<meta property="article:published_time" content="{{page.published}}">
+<meta property="article:modified_time" content="{{page.modified}}">
+{{/if}}
 <meta property="og:locale" content="{{page.ogLocale}}">
 <meta property="og:url" content="{{page.canonical}}">
 <meta property="og:title" content="{{page.title}}">

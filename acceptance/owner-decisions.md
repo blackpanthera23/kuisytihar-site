@@ -220,3 +220,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Akmal's words:** "Nombor contoh okay".
 - **Decision:** `CONTOH` in `src/kira-core.js` stays as written: 96 chats, 51 answered, 32 still replying, 12 booked, 9 came, RM1,500 ad spend. They fill the form only when a visitor presses "Guna contoh". They are not client results and must not be quoted as such.
 - **Closes:** the last point left open in the congkak board entry above.
+
+## 2026-12-24: blog section with marketing articles
+
+- **Akmal's words:** "aku tgk ni https://claude-for.com/guides/claude-code-fast-mode, aku suka dia punya style, boleh tiru utk buat kuisytihar.com/blog or articles cms kan, try buat 2-3 article in manglish dalam tu pasal marketing utk seo".
+- **Decision:** a blog at `/blog/`, linked in the header and the footer, with articles written in Manglish.
+- **How it was read:** the arrangement of that page (breadcrumb, details bar, map of the steps, reading column with a rail) is followed in style D. Its code, text, colours and drawings are not copied. "CMS" is Markdown files in `content/blog/`, with no outside service or login.
+- **Register:** relaxed Manglish on the blog only. "saya" and "anda" stay, as on the other BM pages.
+- **Not decided yet:** the wording of the first three articles, which Akmal reads in the pull request; and whether `/blog/youtube-hype/` joins the index. It is left out because it still has its old markup.

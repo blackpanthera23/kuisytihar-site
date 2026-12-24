@@ -1,0 +1,36 @@
+{{!--
+  The blog index (Akmal, 2026-12-24). Context: `blog.posts` from
+  build/blog.js blogIndexContext(), newest first. A row is one article: its
+  cover drawing (content/blog/img/<slug>.svg, optional), tag, title, summary,
+  date and reading time.
+--}}
+<main id="main" class="blog">
+  <div class="senarai">
+    <header class="senarai__kepala">
+      <nav class="remah" aria-label="Laluan halaman">
+        <ol>
+          <li><a href="{{homeHref}}">Laman utama</a></li>
+        </ol>
+      </nav>
+      <h1>Nota marketing untuk owner bisnes</h1>
+      <p class="artikel__lead">Saya tulis pasal lead, iklan dan Threads dalam bahasa yang kita guna hari-hari. Setiap artikel jawab satu masalah, dan ada kiraan atau contoh mesej yang anda boleh terus guna.</p>
+    </header>
+    <ol class="senarai__artikel">
+      {{#each blog.posts}}
+      <li>
+        <article>
+          {{#if cover}}
+          <div class="senarai__muka">{{{cover}}}</div>
+          {{/if}}
+          <div class="senarai__teks">
+            <p class="cip">{{tag}}</p>
+            <h2><a href="{{href}}">{{title}}</a></h2>
+            <p>{{description}}</p>
+            <p class="artikel__meta"><time datetime="{{isoDate}}">{{date}}</time><span>{{minutes}} minit baca</span></p>
+          </div>
+        </article>
+      </li>
+      {{/each}}
+    </ol>
+  </div>
+</main>

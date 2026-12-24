@@ -1,22 +1,26 @@
 // Generates public/sitemap.xml, public/robots.txt and public/llms.txt from
 // site.manifest.js (Requirements 9.5, 9.6; design.md "Sitemap and robots
 // consistency"), and public/404.html from the shared partials (task 17.1;
-// Requirements 4.10, 9.7, 13.7, 16.2; see renderNotFound() below).
+// Requirements 4.10, 9.7, 13.7, 16.2; see renderNotFound() below). It also
+// writes the page files of the blog, blog/index.html and
+// blog/<slug>/index.html (see renderBlogPages() below).
 //
 //   npm run generate                  write the files that changed
 //   npm run generate -- --check       exit 1 if a file is stale or missing; never writes
 //   npm run generate -- --out-dir <dir>
-//                                     use <dir> instead of public/ (temp copies, tests)
+//                                     use <dir> instead of public/ and, for the
+//                                     blog pages, the repository root (tests)
 //
 // The output is byte-stable: entries follow the manifest order, lines end in
 // LF and each file ends with one newline, so --check is deterministic.
 // Exit codes: 0 up to date or written, 1 stale (--check), 2 bad arguments or
 // an invalid manifest.
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, posix, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BOOKING_URL, BUSINESS_EMAIL, pages as manifestPages, SITE_ORIGIN, validateManifest } from '../site.manifest.js';
+import { BLOG_INDEX_ID } from '../build/blog.js';
 import { hrefFor, loadPartials, pageContext, renderPage } from '../build/partials.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -255,17 +259,48 @@ export function renderNotFound(pages, { origin = SITE_ORIGIN, rootDir = ROOT } =
   return html;
 }
 
+// The page file Vite needs for each blog page. The same few lines for every
+// article: the text stays in content/blog/<slug>.md and the markup in
+// partials/, so a new article is one Markdown file plus `npm run generate`.
+export function renderBlogPage(page) {
+  const root = posix.relative(posix.dirname(page.file), '.');
+  const partial = page.id === BLOG_INDEX_ID ? 'blog-index' : 'blog-article';
+  return `<!doctype html>
+{{!-- Written by scripts/generate.mjs. Do not edit: the article is in content/blog/, the markup in partials/${partial}.html. --}}
+<html lang="{{page.lang}}">
+<head>
+  {{> head-meta }}
+  <script type="module" src="${root}/src/main.js"></script>
+  <link rel="stylesheet" href="${root}/src/blog.css">
+</head>
+<body>
+  {{> header }}
+  {{> ${partial} }}
+  {{> footer }}
+</body>
+</html>
+`;
+}
+
+export function renderBlogPages(pages) {
+  return pages
+    .filter((page) => page.id === BLOG_INDEX_ID || page.postSlug)
+    .map((page) => ({ name: page.file, content: renderBlogPage(page), root: true }));
+}
+
+// Files with root: true belong at the repository root, the others in public/.
 export function renderAll(pages, origin = SITE_ORIGIN) {
   return [
     { name: 'sitemap.xml', content: renderSitemap(pages, origin) },
     { name: 'robots.txt', content: renderRobots(pages, origin) },
     { name: 'llms.txt', content: renderLlmsTxt(pages, origin) },
     { name: '404.html', content: renderNotFound(pages, { origin }) },
+    ...renderBlogPages(pages),
   ];
 }
 
 function parseArgs(argv) {
-  const options = { check: false, outDir: join(ROOT, 'public') };
+  const options = { check: false, outDir: join(ROOT, 'public'), rootDir: ROOT };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--check') {
@@ -274,11 +309,13 @@ function parseArgs(argv) {
       const value = argv[i + 1];
       if (!value || value.startsWith('--')) throw new Error('--out-dir needs a directory');
       options.outDir = resolve(value);
+      options.rootDir = options.outDir;
       i += 1;
     } else if (arg.startsWith('--out-dir=')) {
       const value = arg.slice('--out-dir='.length);
       if (!value) throw new Error('--out-dir needs a directory');
       options.outDir = resolve(value);
+      options.rootDir = options.outDir;
     } else {
       throw new Error(`unknown argument: ${arg}`);
     }
@@ -318,7 +355,7 @@ export function main(argv = process.argv.slice(2), { pages = manifestPages, orig
 
   let stale = 0;
   for (const file of files) {
-    const path = join(options.outDir, file.name);
+    const path = join(file.root ? options.rootDir : options.outDir, file.name);
     const expected = Buffer.from(file.content, 'utf8');
     const current = existsSync(path) ? readFileSync(path) : null;
     if (current !== null && current.equals(expected)) {
@@ -333,6 +370,7 @@ export function main(argv = process.argv.slice(2), { pages = manifestPages, orig
       console.error(`stale       ${display(path)} (${where})`);
       continue;
     }
+    mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, expected);
     console.log(`wrote       ${display(path)}`);
   }

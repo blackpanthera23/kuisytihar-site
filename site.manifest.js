@@ -7,6 +7,11 @@
 // Readers: the partials step in vite.config.js and build/partials.js
 // (task 9.1), the sitemap and
 // robots generator (task 5.2) and the audits (tasks 6 to 13).
+//
+// Blog articles are not listed by hand: each published file in content/blog/
+// becomes a record through postRecord() below (build/blog.js reads them).
+
+import { BLOG_INDEX_ID, loadPosts } from './build/blog.js';
 
 // Site constants. Change each value here only, in a single release
 // (Requirements 4.1, 13.8, 13.9).
@@ -102,10 +107,10 @@ function webPageNode({ url, lang, type = 'WebPage', extra = {} }) {
   });
 }
 
-function graph(pageNode) {
+function graph(...pageNodes) {
   return Object.freeze({
     '@context': 'https://schema.org',
-    '@graph': Object.freeze([ORGANIZATION_NODE, WEBSITE_NODE, pageNode]),
+    '@graph': Object.freeze([ORGANIZATION_NODE, WEBSITE_NODE, ...pageNodes]),
   });
 }
 
@@ -180,6 +185,75 @@ const LANGS = ['ms', 'en'];
 export function isCorePage(page) {
   return CORE_GROUPS.includes(page.group);
 }
+
+// Blog index and articles (Akmal, 2026-12-24; acceptance/owner-decisions.md).
+const BLOG_URL = '/blog/';
+
+function breadcrumbNode(url, items) {
+  return Object.freeze({
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: Object.freeze(
+      items.map(([name, item], index) => Object.freeze({ '@type': 'ListItem', position: index + 1, name, item })),
+    ),
+  });
+}
+
+const BLOG_CRUMBS = [['Laman utama', `${SITE_ORIGIN}/`], ['Blog', `${SITE_ORIGIN}${BLOG_URL}`]];
+
+const BLOG_JSONLD = graph(
+  webPageNode({ url: `${SITE_ORIGIN}${BLOG_URL}`, lang: 'ms', type: 'CollectionPage' }),
+  breadcrumbNode(`${SITE_ORIGIN}${BLOG_URL}`, BLOG_CRUMBS),
+);
+
+function postJsonld(post, url) {
+  return graph(
+    webPageNode({ url, lang: 'ms', extra: { breadcrumb: Object.freeze({ '@id': `${url}#breadcrumb` }) } }),
+    Object.freeze({
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      headline: post.title,
+      description: post.description,
+      inLanguage: 'ms',
+      datePublished: post.date,
+      dateModified: post.updated,
+      image: INTERIM_OG_IMAGE,
+      author: Object.freeze({ '@id': PERSON_ID }),
+      publisher: Object.freeze({ '@id': ORG_ID }),
+      mainEntityOfPage: Object.freeze({ '@id': `${url}#webpage` }),
+    }),
+    breadcrumbNode(url, [...BLOG_CRUMBS, [post.title, url]]),
+  );
+}
+
+// One PageRecord per article. `postSlug` tells build/partials.js which
+// article to render; `published` and `modified` fill the article meta tags.
+function postRecord(post) {
+  const path = `blog/${post.slug}/index.html`;
+  const url = `${BLOG_URL}${post.slug}/`;
+  return record({
+    id: `blog-${post.slug}`,
+    file: path,
+    outPath: path,
+    url,
+    lang: 'ms',
+    group: 'content',
+    title: post.seoTitle,
+    description: post.description,
+    jsonld: postJsonld(post, `${SITE_ORIGIN}${url}`),
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: true,
+    inSitemap: true,
+    lastmod: post.updated,
+    ogImage: INTERIM_OG_IMAGE,
+    postSlug: post.slug,
+    published: post.date,
+    modified: post.updated,
+  });
+}
+
+const POSTS = loadPosts();
 
 // Builds one PageRecord. `canonical` defaults to SITE_ORIGIN + url.
 // `navLabel` is the short link text in the header nav and footer, in the
@@ -326,6 +400,26 @@ export const pages = Object.freeze([
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
+    // The article list. Its lastmod is the newest article's date.
+    id: BLOG_INDEX_ID,
+    file: 'blog/index.html',
+    outPath: 'blog/index.html',
+    url: BLOG_URL,
+    lang: 'ms',
+    group: 'content',
+    navLabel: 'Blog',
+    title: 'Blog marketing untuk owner bisnes | Kuisytihar',
+    description:
+      'Nota marketing dalam bahasa yang owner bisnes guna hari-hari: follow up lead WhatsApp, kos iklan Facebook dan cara guna Threads. Ada kiraan dan contoh mesej.',
+    jsonld: BLOG_JSONLD,
+    inHeaderNav: true,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: POSTS.map((post) => post.updated).sort().at(-1) ?? '2026-12-24',
+    ogImage: INTERIM_OG_IMAGE,
+  }),
+  record({
     // Privacy Policy URL for Meta app review. Keep this exact path
     // (Requirement 12.1).
     id: 'privacy',
@@ -404,6 +498,7 @@ export const pages = Object.freeze([
     lastmod: null,
     ogImage: INTERIM_OG_IMAGE,
   }),
+  ...POSTS.map(postRecord),
   record({
     // Frozen: the YouTube Hype guide merged into main on 2026-11-29 (3a1eabe).
     // Akmal: "everything go" (2026-12-01), so it ships as it is; moving it
