@@ -10,7 +10,7 @@ lead: "Hype beri peminat cara untuk bantu video baharu daripada creator kecil di
 peta:
   title: "Peta: dari video baharu ke carta Hype"
   steps:
-    - label: "Hari 1 hingga 7"
+    - label: "Hari 1-7"
       title: "Video baharu"
       note: "Video panjang untuk umum"
     - label: "Setiap minggu"
