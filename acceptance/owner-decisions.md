@@ -228,3 +228,12 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **How it was read:** the arrangement of that page (breadcrumb, details bar, map of the steps, reading column with a rail) is followed in style D. Its code, text, colours and drawings are not copied. "CMS" is Markdown files in `content/blog/`, with no outside service or login.
 - **Register:** relaxed Manglish on the blog only. "saya" and "anda" stay, as on the other BM pages.
 - **Not decided yet:** the wording of the first three articles, which Akmal reads in the pull request; and whether `/blog/youtube-hype/` joins the index. It is left out because it still has its old markup.
+
+## 2026-12-24: YouTube Hype guide moves into the blog
+
+- **Akmal's words:** none typed for this. He started the task card "Pindahkan panduan YouTube Hype ke blog baru" in the app, which offered to give the page the blog layout.
+- **Decision:** `/blog/youtube-hype/` is no longer frozen. It is written from `content/blog/youtube-hype.md`, keeps its address and is listed on `/blog/`. This closes the index question left open in the blog entry above, and replaces "in its current styling" in the 2026-12-01 release entry.
+- **Wording:** the sentences stay as published, in standard BM, except where a fact changed.
+- **Facts changed since 29 November 2026 (sources read again on 24 December 2026):** Malaysia is now on YouTube's list of locations with Hype; YouTube's own pages disagree on whether creators living in Malaysia are eligible; Hype also works on a computer.
+- **Files:** `content/blog/youtube-hype.md`, `content/blog/img/youtube-hype.svg`, `site.manifest.js`, `audits/__tests__/nav.test.js`, `README.md`.
+- **Not decided yet:** the changed sentences, which Akmal reads in the pull request.

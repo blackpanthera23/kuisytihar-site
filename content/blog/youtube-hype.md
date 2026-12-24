@@ -5,6 +5,7 @@ description: "Apa itu YouTube Hype? Semak status Malaysia, cara mata dan ranking
 tag: "Panduan platform"
 untuk: "Brand yang bekerjasama dengan creator YouTube"
 date: "2026-11-29"
+updated: "2026-12-24"
 lead: "Hype beri peminat cara untuk bantu video baharu daripada creator kecil ditemui. Setiap Hype tambah mata kepada video. Video dengan mata tertinggi boleh masuk carta Hype mengikut negara."
 peta:
   title: "Peta: dari video baharu ke carta Hype"
@@ -21,7 +22,7 @@ peta:
     - label: "Hasil"
       title: "Carta negara"
       note: "Ikut mata penonton di negara itu"
-checked: "2026-11-29"
+checked: "2026-12-24"
 sources:
   - name: "YouTube Help: kelayakan dan senarai negara untuk Hype"
     url: "https://support.google.com/youtube/answer/15509925?hl=en-GB"
@@ -33,6 +34,8 @@ sources:
     url: "https://support.google.com/youtube/answer/3399767?hl=en-GB"
   - name: "YouTube Help: promosi berbayar dan label pendedahan"
     url: "https://support.google.com/youtube/answer/154235?hl=en"
+  - name: "TeamYouTube, Disember 2026: pengumuman 60 negara baharu dan Hype di komputer"
+    url: "https://support.google.com/youtube/thread/480202332?hl=en"
   - name: "TeamYouTube, November 2026: pengumuman tentang Jewels"
     url: "https://support.google.com/youtube/thread/476738871/expanding-the-ability-to-hype-with-jewels-to-more-markets?hl=en"
   - name: "PPC Land, 6 November 2026: laporan mengenai peluasan Jewels"
@@ -41,13 +44,13 @@ sources:
     url: "https://www.advertain.com/blog/youtube-hype"
 ---
 
-> **Status Malaysia:** Malaysia belum tersenarai dalam [senarai rasmi negara yang menyokong Hype](https://support.google.com/youtube/answer/15509925?hl=en-GB) setakat 29 November 2026. Kalau audiens utama anda di Malaysia, jangan bina pelan pelancaran yang bergantung pada butang Hype.
+> **Status Malaysia:** Malaysia kini tersenarai dalam [senarai rasmi negara yang menyokong Hype](https://support.google.com/youtube/answer/15509925?hl=en-GB) setakat 24 Disember 2026, selepas YouTube memperluas Hype pada awal Disember. Penonton di Malaysia boleh memberi Hype. Kelayakan creator yang tinggal di Malaysia belum jelas: [pengumuman YouTube](https://support.google.com/youtube/thread/480202332?hl=en) menyebut creator YPP di semua 99 negara layak, tetapi syarat saluran di halaman kelayakan masih menamakan 39 negara tanpa Malaysia. Jangan bina pelan pelancaran yang bergantung pada Hype sebelum creator sahkan salurannya layak.
 
 ## Cara Hype berfungsi
 
-- **Saluran:** Creator mesti berada di negara yang disokong, menyertai YouTube Partner Program (YPP) dan mempunyai 500 hingga 500,000 subscriber.
+- **Saluran:** Creator mesti berada di negara yang disokong, menyertai YouTube Partner Program (YPP) dan mempunyai 500 hingga 500,000 subscriber. Untuk creator di Malaysia, semak status di atas dahulu.
 - **Video:** Video panjang yang disiarkan kepada umum, dalam tujuh hari pertama selepas diterbitkan. Shorts, video untuk kanak-kanak, video dengan sekatan umur dan video dengan tuntutan hak cipta antara format atau kandungan yang tidak layak.
-- **Penonton:** Di negara yang disokong, penonton dapat tiga Hype percuma seminggu dalam aplikasi YouTube. Kuota diperbaharui setiap Isnin pukul 12 tengah malam waktu tempatan.
+- **Penonton:** Di negara yang disokong, penonton dapat tiga Hype percuma seminggu, melalui aplikasi YouTube atau komputer. Kuota diperbaharui setiap Isnin pukul 12 tengah malam waktu tempatan.
 - **Carta:** Kedudukan ditentukan oleh mata daripada penonton di negara itu, bukan jumlah global. Carta yang sama dipaparkan kepada penonton di negara berkenaan dan boleh ditapis mengikut topik.
 
 YouTube memberi bonus mata lebih besar kepada saluran yang lebih kecil. Dalam [contoh rasmi YouTube](https://support.google.com/youtube/answer/15333273?hl=en-GB), satu Hype memberi **7,500 mata** kepada video daripada saluran dengan 500 subscriber, berbanding **50 mata** bagi saluran dengan 500,000 subscriber. Jadi, bandingkan mata dengan konteks saiz saluran; mata bukan bilangan peminat unik.
@@ -62,7 +65,7 @@ Ini perubahan di pasaran terpilih, bukan pelancaran di Malaysia. Jewels juga buk
 
 ### Jika audiens anda kebanyakannya di Malaysia
 
-Pilih creator berdasarkan negara audiens, kesesuaian topik dan prestasi video yang serupa. Untuk pelancaran, beri penonton satu tindakan yang jelas: contohnya tonton demo seterusnya atau klik pautan ke halaman produk. Letak tag UTM pada pautan supaya trafik dari video boleh dibezakan dalam analitik laman.
+Pilih creator berdasarkan negara audiens, kesesuaian topik dan prestasi video yang serupa. Untuk pelancaran, beri penonton satu tindakan yang jelas: contohnya tonton demo seterusnya atau klik pautan ke halaman produk. Letak tag UTM pada pautan supaya trafik dari video boleh dibezakan dalam analitik laman. Kalau saluran creator layak, Hype boleh jadi tambahan; ikut langkah di bawah.
 
 ### Jika kempen anda menyasar pasaran yang menyokong Hype
 
@@ -81,7 +84,7 @@ Tidak. Hype memberi mata kepada video yang layak untuk carta negara. Penonton di
 
 ### Kenapa saya tak nampak butang Hype?
 
-Semak negara anda dahulu. Di pasaran yang disokong, pastikan anda log masuk dalam aplikasi YouTube versi terkini dan video masih layak. Dalam aplikasi, leret ke kiri pada pratonton komen untuk cari pilihan Hype.
+Semak negara anda dahulu. Di pasaran yang disokong, pastikan anda log masuk dan video masih layak. Dalam aplikasi, guna versi terkini dan leret ke kiri pada pratonton komen untuk cari pilihan Hype. Di komputer, cari Hype di bawah video atau dalam menu More.
 
 ### Boleh video saluran brand menerima Hype?
 
