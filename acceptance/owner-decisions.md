@@ -213,3 +213,10 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Akmal's words:** "Kekal dua-dua".
 - **Decision:** the "Kira lubang" block (`partials/kira.html`) and the process section (`index.html`, `#proses`) both keep `data-plane="lime"`. This is an exception to "one lime band used once" in the 2026-11-30 style tile D entry, and it closes the lime point left open in the entry above.
 - **Scope:** these two planes on the home page only. No markup or style changed.
+
+## 2026-12-24: example numbers in the "Kira lubang" block
+
+- **Question asked:** "Okay guna nombor contoh 96, 51, 32, 12, 9 dan RM1,500 untuk butang 'Guna contoh'?" He was told that the numbers are made up.
+- **Akmal's words:** "Nombor contoh okay".
+- **Decision:** `CONTOH` in `src/kira-core.js` stays as written: 96 chats, 51 answered, 32 still replying, 12 booked, 9 came, RM1,500 ad spend. They fill the form only when a visitor presses "Guna contoh". They are not client results and must not be quoted as such.
+- **Closes:** the last point left open in the congkak board entry above.
