@@ -1,27 +1,27 @@
 ---
 title: "YouTube Hype: panduan untuk brand Malaysia"
 seo_title: "YouTube Hype: Panduan untuk Brand Malaysia | Kuisytihar"
-description: "Apa itu YouTube Hype? Semak status Malaysia, cara mata dan ranking berfungsi, serta langkah untuk brand yang bekerjasama dengan creator."
+description: "Apa itu YouTube Hype, dah boleh guna kat Malaysia ke belum, macam mana mata dan carta dia jalan, dan apa brand patut buat bila taja creator."
 tag: "Panduan platform"
-untuk: "Brand yang bekerjasama dengan creator YouTube"
+untuk: "Brand yang taja video creator YouTube"
 date: "2026-11-29"
-updated: "2026-12-24"
-lead: "Hype beri peminat cara untuk bantu video baharu daripada creator kecil ditemui. Setiap Hype tambah mata kepada video. Video dengan mata tertinggi boleh masuk carta Hype mengikut negara."
+updated: "2026-12-25"
+lead: "Hype ni cara peminat tolong naikkan video baru daripada creator kecil. Setiap Hype tambah mata, dan video yang paling banyak mata boleh masuk carta Hype negara tu. Penonton kat Malaysia dah boleh guna. Creator di sini pula kena semak dulu saluran dia layak ke tak."
 peta:
-  title: "Peta: dari video baharu ke carta Hype"
+  title: "Peta: dari video baru ke carta Hype"
   steps:
     - label: "Hari 1-7"
-      title: "Video baharu"
-      note: "Video panjang untuk umum"
+      title: "Video baru"
+      note: "Video panjang yang public"
     - label: "Setiap minggu"
       title: "Tiga Hype percuma"
-      note: "Kuota baharu setiap Isnin"
+      note: "Kuota baru setiap Isnin"
     - label: "Setiap Hype"
       title: "Mata untuk video"
-      note: "Saluran kecil dapat bonus lebih besar"
+      note: "Saluran kecil dapat bonus lebih"
     - label: "Hasil"
       title: "Carta negara"
-      note: "Ikut mata penonton di negara itu"
+      note: "Ikut mata penonton negara tu"
 checked: "2026-12-24"
 sources:
   - name: "YouTube Help: kelayakan dan senarai negara untuk Hype"
@@ -34,7 +34,7 @@ sources:
     url: "https://support.google.com/youtube/answer/3399767?hl=en-GB"
   - name: "YouTube Help: promosi berbayar dan label pendedahan"
     url: "https://support.google.com/youtube/answer/154235?hl=en"
-  - name: "TeamYouTube, Disember 2026: pengumuman 60 negara baharu dan Hype di komputer"
+  - name: "TeamYouTube, Disember 2026: pengumuman 60 negara baru dan Hype di komputer"
     url: "https://support.google.com/youtube/thread/480202332?hl=en"
   - name: "TeamYouTube, November 2026: pengumuman tentang Jewels"
     url: "https://support.google.com/youtube/thread/476738871/expanding-the-ability-to-hype-with-jewels-to-more-markets?hl=en"
@@ -44,50 +44,64 @@ sources:
     url: "https://www.advertain.com/blog/youtube-hype"
 ---
 
-> **Status Malaysia:** Malaysia kini tersenarai dalam [senarai rasmi negara yang menyokong Hype](https://support.google.com/youtube/answer/15509925?hl=en-GB) setakat 24 Disember 2026, selepas YouTube memperluas Hype pada awal Disember. Penonton di Malaysia boleh memberi Hype. Kelayakan creator yang tinggal di Malaysia belum jelas: [pengumuman YouTube](https://support.google.com/youtube/thread/480202332?hl=en) menyebut creator YPP di semua 99 negara layak, tetapi syarat saluran di halaman kelayakan masih menamakan 39 negara tanpa Malaysia. Jangan bina pelan pelancaran yang bergantung pada Hype sebelum creator sahkan salurannya layak.
+> **Status Malaysia, 24 Disember 2026:** Malaysia dah masuk [senarai rasmi negara yang ada Hype](https://support.google.com/youtube/answer/15509925?hl=en-GB), lepas YouTube tambah 60 negara awal Disember. Jadi penonton kat sini dah boleh bagi Hype.
 
-## Cara Hype berfungsi
+Untuk creator yang tinggal di Malaysia, belum jelas lagi. [Pengumuman YouTube](https://support.google.com/youtube/thread/480202332?hl=en) kata creator dalam YouTube Partner Program (YPP) di semua 99 negara layak. Tapi halaman syarat dia masih senaraikan 39 negara je, dan Malaysia tak ada dalam tu.
 
-- **Saluran:** Creator mesti berada di negara yang disokong, menyertai YouTube Partner Program (YPP) dan mempunyai 500 hingga 500,000 subscriber. Untuk creator di Malaysia, semak status di atas dahulu.
-- **Video:** Video panjang yang disiarkan kepada umum, dalam tujuh hari pertama selepas diterbitkan. Shorts, video untuk kanak-kanak, video dengan sekatan umur dan video dengan tuntutan hak cipta antara format atau kandungan yang tidak layak.
-- **Penonton:** Di negara yang disokong, penonton dapat tiga Hype percuma seminggu, melalui aplikasi YouTube atau komputer. Kuota diperbaharui setiap Isnin pukul 12 tengah malam waktu tempatan.
-- **Carta:** Kedudukan ditentukan oleh mata daripada penonton di negara itu, bukan jumlah global. Carta yang sama dipaparkan kepada penonton di negara berkenaan dan boleh ditapis mengikut topik.
+Jadi jangan rancang launch yang bergantung pada Hype, selagi creator tu belum sahkan saluran dia layak.
 
-YouTube memberi bonus mata lebih besar kepada saluran yang lebih kecil. Dalam [contoh rasmi YouTube](https://support.google.com/youtube/answer/15333273?hl=en-GB), satu Hype memberi **7,500 mata** kepada video daripada saluran dengan 500 subscriber, berbanding **50 mata** bagi saluran dengan 500,000 subscriber. Jadi, bandingkan mata dengan konteks saiz saluran; mata bukan bilangan peminat unik.
+## Macam mana Hype berfungsi
 
-## Hype berbayar: apa yang berubah di UK?
+- **Saluran.** Creator kena berada di negara yang disokong, dah masuk YPP, dan ada 500 hingga 500,000 subscriber.
+- **Video.** Video panjang yang public, dalam tujuh hari pertama lepas publish. Antara yang tak layak: Shorts, video untuk kanak-kanak, video yang ada sekatan umur, dan video yang kena tuntutan hak cipta.
+- **Penonton.** Dapat tiga Hype percuma seminggu, guna app YouTube atau komputer. Kuota baru masuk setiap Isnin, pukul 12 tengah malam waktu tempatan.
+- **Carta.** Kedudukan ikut mata daripada penonton negara tu, bukan satu dunia. Semua orang kat negara tu nampak carta yang sama, dan boleh tapis ikut topik.
 
-Pada 6 November 2026, YouTube memperluas Hype dengan Jewels ke UK dan beberapa pasaran lain. Penonton di pasaran itu boleh menebus Jewels selepas menggunakan tiga Hype percuma. Creator yang layak menerima Rubies, dengan bayaran melalui AdSense untuk YouTube. Pengumuman itu tidak menetapkan harga atau kadar hasil bagi setiap Hype.
+Makin kecil saluran, makin besar bonus mata dia. [Contoh dari YouTube sendiri](https://support.google.com/youtube/answer/15333273?hl=en-GB): satu Hype bagi **7,500 mata** untuk saluran yang ada 500 subscriber, tapi **50 mata** je untuk saluran 500,000 subscriber.
 
-Ini perubahan di pasaran terpilih, bukan pelancaran di Malaysia. Jewels juga bukan cara untuk brand membeli iklan YouTube.
+Jadi bila tengok mata, tengok sekali saiz saluran tu. Banyak mata tak bermakna ramai peminat.
 
-## Apa yang brand patut buat?
+## Hype berbayar belum ada kat Malaysia
 
-### Jika audiens anda kebanyakannya di Malaysia
+Hype ada versi berbayar, guna Jewels. Pada 6 November 2026, YouTube buka versi ni kat UK dan beberapa pasaran lain. Penonton yang dah habis tiga Hype percuma boleh tebus Jewels untuk Hype lagi.
 
-Pilih creator berdasarkan negara audiens, kesesuaian topik dan prestasi video yang serupa. Untuk pelancaran, beri penonton satu tindakan yang jelas: contohnya tonton demo seterusnya atau klik pautan ke halaman produk. Letak tag UTM pada pautan supaya trafik dari video boleh dibezakan dalam analitik laman. Kalau saluran creator layak, Hype boleh jadi tambahan; ikut langkah di bawah.
+Creator yang layak dapat Rubies, dan bayaran dia masuk melalui AdSense untuk YouTube. Pengumuman tu tak sebut harga, dan tak sebut berapa creator dapat untuk setiap Hype.
 
-### Jika kempen anda menyasar pasaran yang menyokong Hype
+Malaysia belum termasuk. Jewels pun bukan cara untuk brand beli iklan YouTube.
 
-1. **Semak dua pihak.** Sahkan kelayakan saluran creator dan negara audiens. Minta creator semak tetapan Hype dalam YouTube Studio sebelum masukkan Hype dalam brief.
-2. **Rancang tujuh hari pertama.** Tetapkan tarikh siaran video panjang dan susun post komuniti atau e-mel dalam minggu pertama. Kalau Hype tersedia, minta sekali secara terbuka. Jangan tawarkan hadiah atau diskaun, dan jangan guna bajet brand untuk membeli Hype.
-3. **Nyatakan tajaan.** Jika video ditaja, minta creator tandakan [promosi berbayar dalam YouTube Studio](https://support.google.com/youtube/answer/154235?hl=en) dan buat pendedahan yang sesuai untuk pasaran sasaran.
-4. **Bandingkan dengan video serupa.** Semak tontonan, masa tontonan, subscriber baharu dan trafik melalui pautan UTM dalam tujuh hari pertama. Catat mata Hype secara berasingan. Kenaikan tontonan sahaja tidak membuktikan Hype yang menyebabkannya.
+## Apa yang brand patut buat
 
-**Contoh:** Brand peralatan hiking Malaysia menaja video panduan memilih kasut untuk audiens tempatan. Ukur lawatan ke halaman produk dan pertanyaan daripada pautan video. Kalau brand yang sama menaja creator di UK untuk pasaran UK, minta creator semak kelayakan Hype dahulu dan rekod mata sebagai isyarat tambahan, bukan sasaran jualan.
+### Kalau audiens anda kebanyakannya kat Malaysia
+
+Pilih creator ikut tiga benda: penonton dia dari negara mana, topik dia kena ke tak dengan barang anda, dan macam mana prestasi video dia yang lebih kurang sama.
+
+Masa launch, suruh penonton buat satu benda je. Contohnya tonton demo seterusnya, atau klik link ke page produk. Letak tag UTM (kod kecil kat hujung link) supaya anda boleh asingkan trafik dari video tu dalam analytics.
+
+Kalau saluran creator tu layak, kira Hype sebagai bonus. Langkahnya kat bawah ni.
+
+### Kalau anda nak masukkan Hype dalam kempen
+
+1. **Semak dua-dua pihak.** Saluran creator tu layak ke, dan penonton dia dari negara mana. Suruh dia tengok setting Hype dalam YouTube Studio dulu, baru masukkan Hype dalam brief.
+2. **Rancang tujuh hari pertama.** Tetapkan tarikh video panjang tu keluar, lepas tu susun community post atau email dalam minggu yang sama. Kalau Hype ada, minta sekali je, terang-terang. Jangan tawar hadiah atau diskaun, dan jangan guna bajet brand untuk beli Hype.
+3. **Bagitahu yang video tu ditaja.** Suruh creator tandakan [promosi berbayar dalam YouTube Studio](https://support.google.com/youtube/answer/154235?hl=en), dan buat pendedahan yang sesuai untuk pasaran tu.
+4. **Banding dengan video yang serupa.** Tengok view, watch time, subscriber baru dan trafik dari link UTM dalam tujuh hari pertama. Catat mata Hype asing-asing. Kalau view naik, itu belum bukti Hype puncanya.
+
+**Contoh:** Katakan anda jual barang hiking, dan anda taja video cara pilih kasut untuk penonton Malaysia. Kira berapa orang yang masuk page produk dan berapa yang bertanya dari link video tu. Kalau anda taja creator UK untuk pasaran UK, suruh dia semak kelayakan Hype dulu. Mata Hype tu isyarat tambahan je, bukan target sales.
 
 ## Soalan lazim
 
-### Hype sama dengan Like?
+### Hype ni sama dengan Like ke?
 
-Tidak. Hype memberi mata kepada video yang layak untuk carta negara. Penonton di pasaran yang disokong ada tiga Hype percuma seminggu, dan boleh guna semuanya pada video yang sama.
+Tak. Hype bagi mata kepada video yang layak, untuk carta negara. Penonton dapat tiga je yang percuma seminggu, dan boleh guna ketiga-tiganya kat video yang sama.
 
 ### Kenapa saya tak nampak butang Hype?
 
-Semak negara anda dahulu. Di pasaran yang disokong, pastikan anda log masuk dan video masih layak. Dalam aplikasi, guna versi terkini dan leret ke kiri pada pratonton komen untuk cari pilihan Hype. Di komputer, cari Hype di bawah video atau dalam menu More.
+Semak tiga benda dulu: negara anda ada dalam senarai, anda dah log masuk, dan video tu masih layak.
 
-### Boleh video saluran brand menerima Hype?
+Kat app, guna versi terbaru, lepas tu leret ke kiri kat pratonton komen sampai nampak Hype. Kat komputer, cari Hype kat bawah video atau dalam menu More.
 
-Boleh jika saluran dan video memenuhi syarat. Tetapi YouTube tidak membenarkan Brand Account memberi Hype sebagai penonton.
+### Video dari saluran brand boleh dapat Hype ke?
 
-> **Asal panduan.** Panduan ini diolah untuk pembaca Malaysia berdasarkan [artikel asal Advertain oleh Oscar Owen](https://www.advertain.com/blog/youtube-hype).
+Boleh, kalau saluran dan video tu cukup syarat. Tapi Brand Account tak boleh bagi Hype sebagai penonton.
+
+> **Asal panduan.** Panduan ni diolah untuk pembaca Malaysia daripada [artikel asal Advertain oleh Oscar Owen](https://www.advertain.com/blog/youtube-hype).

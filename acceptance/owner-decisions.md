@@ -231,9 +231,9 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 
 ## 2026-12-24: YouTube Hype guide moves into the blog
 
-- **Akmal's words:** none typed for this. He started the task card "Pindahkan panduan YouTube Hype ke blog baru" in the app, which offered to give the page the blog layout.
+- **Akmal's words:** none typed for the move. He started the task card "Pindahkan panduan YouTube Hype ke blog baru" in the app, which offered to give the page the blog layout. On 2026-12-25, asked whether to publish pull request 7 with the new sentences, he answered "Ubah ayat dulu".
 - **Decision:** `/blog/youtube-hype/` is no longer frozen. It is written from `content/blog/youtube-hype.md`, keeps its address and is listed on `/blog/`. This closes the index question left open in the blog entry above, and replaces "in its current styling" in the 2026-12-01 release entry.
-- **Wording:** the sentences stay as published, in standard BM, except where a fact changed.
+- **Wording:** rewritten in relaxed Manglish, the register he asked for on the blog on 2026-12-24. His answer named no sentence, so this is how it was read. The facts, numbers and sources stay the same.
 - **Facts changed since 29 November 2026 (sources read again on 24 December 2026):** Malaysia is now on YouTube's list of locations with Hype; YouTube's own pages disagree on whether creators living in Malaysia are eligible; Hype also works on a computer.
 - **Files:** `content/blog/youtube-hype.md`, `content/blog/img/youtube-hype.svg`, `site.manifest.js`, `audits/__tests__/nav.test.js`, `README.md`.
-- **Not decided yet:** the changed sentences, which Akmal reads in the pull request.
+- **Not decided yet:** the new wording, which Akmal reads in the pull request.
