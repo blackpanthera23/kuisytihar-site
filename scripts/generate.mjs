@@ -156,13 +156,13 @@ export function renderLlmsTxt(pages, origin = SITE_ORIGIN) {
 
 // The stylesheet entry whose @layer order and @import list the 404 page
 // copies (task 17.1).
-export const STYLE_ENTRY = 'src/style.css';
+export const STYLE_ENTRY = 'src/ukur.css';
 
 // The site CSS as one string for an inline <style>: the @layer order
-// statement from src/style.css, then each file it imports, in import order
-// and byte for byte (src/tokens.css, src/base.css, src/components.css).
+// statement from src/ukur.css, then each file it imports, in import order
+// and byte for byte (src/tokens.css, src/base.css and the two ukur files).
 // Reading the entry instead of hard-coding the list keeps the 404 page in
-// step with src/main.js.
+// step with src/ukur.js.
 export function inlineCss(rootDir = ROOT) {
   const entry = readFileSync(join(rootDir, STYLE_ENTRY), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const layerOrder = entry.match(/@layer\s+[^;{]+;/);
@@ -188,14 +188,14 @@ export function inlineCss(rootDir = ROOT) {
 //     break. assertAbsoluteUrls() then checks the output and throws on any
 //     relative or root-relative href, src or content URL.
 //   - No <script>: the nav stays the visible list of links (partials/nav.html
-//     without the src/main.js enhancement). The head partial renders the
+//     without the src/site.js enhancement). The head partial renders the
 //     canonical, noindex and Open Graph tags from the manifest record.
 //   - CSS: inlineCss(), one <style> element. When src/tokens.css changes
 //     (task 21 replaces the placeholder greys), run npm run generate again;
 //     generate --check reports public/404.html stale until then.
 //   - Copy: navigation text only, no fact about KDH, so no Claim.
 export const NOT_FOUND_TEMPLATE = `<!doctype html>
-<html lang="{{page.lang}}">
+<html lang="{{page.lang}}" class="ukur">
 <head>
   {{> head-meta }}
   <style>
@@ -203,21 +203,19 @@ export const NOT_FOUND_TEMPLATE = `<!doctype html>
   </style>
 </head>
 <body>
-  {{> header }}
+  {{> ukur-header }}
   <main id="main">
     <section data-section="not-found" data-layout="stack" data-first-view>
-      <h1>Halaman ini tidak dijumpai</h1>
+      <h1>Halaman ini <span class="blok"><span>tidak dijumpai</span></span></h1>
       <div class="prose">
         <p>Alamat yang anda buka tiada di kuisytihar.com. Mungkin pautan itu sudah lama, atau ada huruf yang tersalah taip.</p>
         <p>Anda boleh mula semula dari laman utama, atau baca dulu apa yang berlaku dalam sesi semakan sebelum anda tempah.</p>
-        <ul>
-          <li><a href="{{links.home}}">Kembali ke laman utama</a></li>
-          <li><a href="{{links.session}}">Baca tentang sesi semakan</a></li>
-        </ul>
+        <p class="next-step"><a href="{{links.home}}">Kembali ke laman utama</a></p>
+        <p><a href="{{links.session}}">Baca tentang sesi semakan</a></p>
       </div>
     </section>
   </main>
-  {{> footer }}
+  {{> ukur-footer }}
 </body>
 </html>
 `;

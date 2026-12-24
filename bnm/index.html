@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="{{page.lang}}">
+<html lang="{{page.lang}}" class="ukur">
 <head>
   {{> head-meta }}
-  <script type="module" src="../src/main.js"></script>
+  <script type="module" src="../src/ukur.js"></script>
 </head>
 <body>
-  {{> header }}
+  {{> ukur-header }}
   <main id="main" class="document">
     {{!--
       /bnm: portfolio page for the application to Manager, House of Content
@@ -18,7 +18,7 @@
       The Primary_CTA is the header one; this page adds no second CTA.
     --}}
     <section data-section="intro" data-layout="stack" data-first-view>
-      <h1 data-claim="bnm-headline">Clear content for regulated audiences, measured every week.</h1>
+      <h1 data-claim="bnm-headline">Clear content for regulated audiences, <span class="blok"><span>measured every week.</span></span></h1>
       <div class="prose">
         <p class="lead" data-claim="bnm-intro">I am Akmal Haziq Azhar. I plan, write, produce and measure digital content for healthcare, pharmaceutical and Islamic education brands in Malaysia, where every message has rules.</p>
         <ul data-claim="bnm-proof-lines">
@@ -51,7 +51,7 @@
       </div>
     </section>
 
-    <section data-section="video" data-layout="split" data-label="Video">
+    <section data-section="video" data-layout="split" data-plane="white" data-label="Video">
       <div>
         <h2>Paid TikTok video, four accounts</h2>
       </div>
@@ -80,7 +80,7 @@
       </div>
     </section>
 
-    <section data-section="channels" data-layout="stack" data-label="Channels">
+    <section data-section="channels" data-layout="stack" data-plane="white" data-label="Channels">
       <h2>Meta Ads, Threads and livestream</h2>
       <div class="fact-table">
         <table data-claim="bnm-meta-table">
@@ -113,7 +113,7 @@
       </div>
     </section>
 
-    <section data-section="cases" data-layout="split" data-label="Case studies">
+    <section data-section="cases" data-layout="split" data-plane="white" data-label="Case studies">
       <div>
         <h2>Five pieces of work, closest to BNM first</h2>
       </div>
@@ -165,7 +165,7 @@
       </ol>
     </section>
 
-    <section data-section="method" data-layout="stack" data-label="How I work">
+    <section data-section="method" data-layout="stack" data-plane="white" data-label="How I work">
       <h2>How I work</h2>
       <ol class="steps" data-claim="bnm-method">
         <li>Accuracy before speed. Facts, verses and figures are checked against a source before posting.</li>
@@ -188,6 +188,6 @@
       </div>
     </section>
   </main>
-  {{> footer }}
+  {{> ukur-footer }}
 </body>
 </html>

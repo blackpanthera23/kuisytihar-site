@@ -57,14 +57,24 @@ export const LABELS = Object.freeze({
     homeLink: 'Kuisytihar, kembali ke laman utama',
     nav: 'Navigasi utama',
     bookingLink: 'Kalendar tempahan',
+    footerAsk: 'Iklan anda,',
+    footerAskBlock: 'rasa-rasa okay?',
   }),
   en: Object.freeze({
     skipLink: 'Skip to content',
     homeLink: 'Kuisytihar, back to home',
     nav: 'Main navigation',
     bookingLink: 'Booking calendar',
+    footerAsk: 'Your ads:',
+    footerAskBlock: 'measured or guessed?',
   }),
 });
+
+// The booking page, and the section on it that opens the calendar. Every
+// Primary_CTA leads to the page; on the page itself it leads to the section
+// (Akmal, 2026-12-25: the Google Calendar button sits inside the booking page).
+export const SESSION_PAGE_ID = 'consulting';
+export const SESSION_CALENDAR_ANCHOR = '#tempah';
 
 const OG_LOCALES = Object.freeze({ ms: 'ms_MY', en: 'en_MY' });
 
@@ -98,7 +108,7 @@ function blogContext(page, pages) {
         blog: resolveLink('page:blog'),
         about: resolveLink('page:about'),
         session: resolveLink('page:consulting'),
-        kira: resolveLink('page:home#kira'),
+        kira: resolveLink('page:consulting#kira'),
       },
     },
   };
@@ -118,6 +128,7 @@ export function pageContext(page, pages = manifestPages) {
   const labels = LABELS[page.lang];
   if (!labels) throw new Error(`partials: ${page.id}: no labels for lang "${page.lang}"`);
   const home = { outPath: 'index.html', url: '/' };
+  const session = pages.find((p) => p.id === SESSION_PAGE_ID) ?? manifestPages.find((p) => p.id === SESSION_PAGE_ID);
   const link = (target, current) => ({ href: hrefFor(page, target), label: target.navLabel, current });
 
   return {
@@ -140,6 +151,7 @@ export function pageContext(page, pages = manifestPages) {
       bookingUrl: BOOKING_URL,
       businessEmail: BUSINESS_EMAIL,
       primaryCtaLabel: PRIMARY_CTA_LABEL,
+      primaryCtaHref: page.id === SESSION_PAGE_ID ? SESSION_CALENDAR_ANCHOR : hrefFor(page, session),
     },
     labels,
     homeHref: hrefFor(page, home),

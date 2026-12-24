@@ -240,9 +240,11 @@ describe('committed config files', () => {
     expect(body).toEqual([...new Set(body)].sort());
   });
 
-  test('the approved list has no entries yet and parses cleanly', () => {
-    const parsed = parseApprovedList(readFileSync(join(CONFIG_DIR, APPROVED_LEGACY_FILE), 'utf8'));
-    expect(parsed).toEqual({ entries: [], problems: [] });
+  // One sentence only: a new approval must change this test as well as the list.
+  test('the approved list holds the booking button label and nothing else', () => {
+    const { entries, problems } = parseApprovedList(readFileSync(join(CONFIG_DIR, APPROVED_LEGACY_FILE), 'utf8'));
+    expect(problems).toEqual([]);
+    expect(entries.map((entry) => entry.hash)).toEqual([sentenceHash('Tempah sesi 30 minit')]);
   });
 });
 

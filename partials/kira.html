@@ -1,7 +1,7 @@
 {{!--
-  Kira lubang (home hero, after the hero image). The heading, the board, its
+  Kira lubang (consulting.html, under the headline). The heading, the board, its
   labels and the example seeds are plain HTML, so the picture is complete
-  without JavaScript. src/kira.js (loaded by src/main.js only when this block
+  without JavaScript. src/kira.js (loaded by src/site.js only when this block
   is on the page) shows the form and the result, and moves the seeds.
   Seed positions are container-query widths: slot (x, y) from
   src/kira-slots.js, and the example split is MULA in src/kira-core.js.
@@ -11,10 +11,10 @@
   for. No data-claim here: the block states nothing about results.
 --}}
 <div class="kira" id="kira" data-kira data-plane="lime">
-  <h2>Lead anda mati di lubang mana?</h2>
+  <h2>Tujuh lubang, dari nampak iklan sampai datang</h2>
   <p class="lead">Papan ini contoh. Biji merah bata ialah lead yang berhenti di lubang itu.</p>
   <div class="kira-papan">
-    <img src="img/kira-papan-1280.webp" srcset="img/kira-papan-800.webp 800w, img/kira-papan-1280.webp 1280w, img/kira-papan-1920.webp 1920w" sizes="(min-width: 1024px) 90vw, 100vw" width="1920" height="996" alt="Papan congkak dilihat dari atas: tujuh pasang lubang dan satu rumah di hujung kanan." loading="lazy" decoding="async">
+    <img src="img/ukur/papan-1280.webp" srcset="img/ukur/papan-800.webp 800w, img/ukur/papan-1280.webp 1280w, img/ukur/papan-1920.webp 1920w" sizes="(min-width: 1440px) 1440px, 100vw" width="1920" height="996" alt="Papan congkak dilihat dari atas: tujuh pasang lubang dan satu rumah di hujung kanan." loading="lazy" decoding="async">
     <span class="kira-gelang" data-kira-gelang style="inset-inline-start: 38.241%; inline-size: 10.926%"></span>
     <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(41.981cqw, 17.148cqw); z-index: 3"></span>
     <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(43.787cqw, 17.102cqw); z-index: 5"></span>
@@ -92,7 +92,7 @@
     <p class="kira-rumah">Pelanggan</p>
   </div>
   <form class="kira-isian" data-kira-borang hidden>
-    <p>Isi nombor bulan lepas. Biji bergerak ke lubang tempat lead berhenti. Tak tahu satu nombor? Biar kosong.</p>
+    <p>Isi nombor bulan lepas. Biji bergerak ke lubang tempat lead berhenti. Tak tahu satu nombor? Biar kosong. Nombor ini kekal dalam pelayar anda.</p>
     <label><span>Belanja iklan (RM)</span><input name="belanja" type="text" inputmode="numeric" autocomplete="off"></label>
     <label><span>Chat masuk</span><input name="chat" type="text" inputmode="numeric" autocomplete="off"></label>
     <label><span>Dibalas</span><input name="dibalas" type="text" inputmode="numeric" autocomplete="off"></label>
@@ -115,7 +115,7 @@
       <p class="kira-belum" data-k="belum"></p>
     </div>
     <div data-kira-bawa hidden>
-      <p>Bawa nombor ini ke sesi semakan. Salin ringkasan ini, atau <a href="mailto:{{site.businessEmail}}" data-kira-emel>emel kepada saya</a> sebelum sesi.</p>
+      <p>Bawa nombor ini ke sesi. Salin ringkasan ini ke ruang keterangan borang tempahan, atau <a href="mailto:{{site.businessEmail}}" data-kira-emel>emel kepada saya</a>.</p>
       <p class="kira-ringkasan" data-k="ringkasan"></p>
       <p><button type="button" data-action="kira-salin">Salin ringkasan</button> <span data-k="disalin" role="status"></span></p>
     </div>

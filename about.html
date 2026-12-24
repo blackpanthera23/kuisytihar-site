@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="{{page.lang}}">
+<html lang="{{page.lang}}" class="ukur">
 <head>
   {{> head-meta }}
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/ukur.js"></script>
 </head>
 <body>
-  {{> header }}
+  {{> ukur-header }}
   <main id="main" class="document">
     {{!--
       About page (task 16.2; Requirements 2.6, 9.8, 11.1, 11.6, 11.8).
@@ -23,16 +23,16 @@
       No Handlebars inside a data-claim element: the claim check hashes the
       source and the build, so both must hold the same text.
       The Primary_CTA is the header's a.header-cta[data-cta="primary"]
-      (partials/nav.html). This page adds no second CTA.
+      (partials/ukur-header.html). This page adds no second CTA.
     --}}
     <section data-section="intro" data-layout="stack" data-first-view>
-      <h1 data-claim="about-heading">I run Kuisytihar Digital Hub on my own</h1>
+      <h1 data-claim="about-heading">I run Kuisytihar Digital Hub <span class="blok"><span>on my own</span></span></h1>
       <div class="prose">
         <p data-claim="about-owner">My name is Akmal, and Kuisytihar Digital Hub (KDH) is my business.</p>
         <p data-claim="about-solo">KDH has no staff. I plan the strategy, run the campaigns, write the copy and prepare the reports myself. When you email KDH or book a review session, you deal with me, with no account manager in between.</p>
       </div>
     </section>
-    <section data-section="registration" data-layout="split" data-label="Registration">
+    <section data-section="registration" data-layout="split" data-plane="white" data-label="Registration">
       <div>
         <h2>Where KDH is registered, and since when</h2>
       </div>
@@ -43,7 +43,7 @@
         <p>The <a href="facts.html">company facts page</a> lists the other dated facts about KDH and this website.</p>
       </div>
     </section>
-    <section data-section="work" data-layout="split" data-label="Work">
+    <section data-section="work" data-layout="split" data-plane="white" data-label="Work">
       <div>
         <h2>What I do, and who I do it for</h2>
       </div>
@@ -59,7 +59,7 @@
         <p>The <a href="index.html">home page</a> explains each service in Bahasa Melayu, and the <a href="portfolio.html">portfolio</a> shows examples of the work.</p>
       </div>
     </section>
-    <section data-section="claims" data-layout="stack" data-label="Claims">
+    <section data-section="claims" data-layout="stack" data-plane="white" data-label="Claims">
       <h2>What this site claims, and what it leaves out</h2>
       <div class="prose">
         <p data-claim="about-claim-policy">Each statement of fact on this site has a source record, and I check each one before it goes live. If I cannot point to a source for a statement, it stays off the site.</p>
@@ -84,6 +84,6 @@
       </div>
     </section>
   </main>
-  {{> footer }}
+  {{> ukur-footer }}
 </body>
 </html>

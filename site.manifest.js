@@ -301,7 +301,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -320,7 +320,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -339,7 +339,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -358,7 +358,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-12-04',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -377,7 +377,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-12-04',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -396,7 +396,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-12-01',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({
@@ -437,7 +437,7 @@ export const pages = Object.freeze([
     inFooter: true,
     indexable: true,
     inSitemap: true,
-    lastmod: '2026-11-30',
+    lastmod: '2026-12-25',
     ogImage: INTERIM_OG_IMAGE,
   }),
   record({

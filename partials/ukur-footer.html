@@ -1,0 +1,26 @@
+{{!--
+  Footer for style Satah Ukur (every page except the blog, which keeps
+  partials/footer.html). GAYA-SATAH-UKUR.md "Kaki": a colour band with a
+  two-line call on the left, the session and the address on the right. The
+  call is a text link, so the header's button stays the one Primary_CTA. Then
+  a link to every inFooter page, the Business_Email and a plain link to the
+  Booking_URL (Requirement 4.5). aria-current="page" sits here only when the
+  page is not in the header nav.
+--}}
+<footer class="site-footer" data-partial="footer">
+  <div class="footer-call">
+    <p class="footer-ask">{{labels.footerAsk}} <span class="blok"><span>{{labels.footerAskBlock}}</span></span></p>
+    <p class="footer-go"><a href="{{site.primaryCtaHref}}">{{site.primaryCtaLabel}}</a> <span class="label">kuisytihar.com</span></p>
+  </div>
+  <div class="footer-end">
+    <ul class="footer-links">
+      {{#each footer}}
+      <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
+      {{/each}}
+    </ul>
+    <p class="footer-contact">
+      <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>
+      <a href="{{site.bookingUrl}}" rel="noopener">{{labels.bookingLink}}</a>
+    </p>
+  </div>
+</footer>

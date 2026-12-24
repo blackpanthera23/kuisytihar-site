@@ -272,6 +272,78 @@
       "use": "body",
       "fgToken": "--color-lime",
       "bgToken": "--color-lime-text"
+    },
+    {
+      "name": "Satah Ukur paper: text, headings and links",
+      "fg": "#0e1015",
+      "bg": "#f7f7f5",
+      "use": "body",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-paper"
+    },
+    {
+      "name": "Satah Ukur paper: muted text and labels",
+      "fg": "#52545b",
+      "bg": "#f7f7f5",
+      "use": "body",
+      "fgToken": "--color-muted",
+      "bgToken": "--color-paper"
+    },
+    {
+      "name": "Satah Ukur paper: brick labels and the puzzle reply",
+      "fg": "#a3401a",
+      "bg": "#f7f7f5",
+      "use": "body",
+      "fgToken": "--color-warm",
+      "bgToken": "--color-paper"
+    },
+    {
+      "name": "Satah Ukur paper: rules",
+      "fg": "#7d8086",
+      "bg": "#f7f7f5",
+      "use": "ui",
+      "fgToken": "--color-rule",
+      "bgToken": "--color-paper"
+    },
+    {
+      "name": "Satah Ukur paper: focus ring",
+      "fg": "#a3401a",
+      "bg": "#f7f7f5",
+      "use": "focus",
+      "fgToken": "--color-focus",
+      "bgToken": "--color-paper"
+    },
+    {
+      "name": "Satah Ukur paper: button text on ink button",
+      "fg": "#fcfcfc",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-white",
+      "bgToken": "--color-night"
+    },
+    {
+      "name": "Satah Ukur white: text and ruled boxes",
+      "fg": "#0e1015",
+      "bg": "#fcfcfc",
+      "use": "body",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-white"
+    },
+    {
+      "name": "Satah Ukur colour block on paper, white and ink: heading",
+      "fg": "#0e1015",
+      "bg": "#d9f84a",
+      "use": "large",
+      "fgToken": "--color-ink",
+      "bgToken": "--color-lime"
+    },
+    {
+      "name": "Satah Ukur ink: button fill and lime headings",
+      "fg": "#d9f84a",
+      "bg": "#0e1015",
+      "use": "body",
+      "fgToken": "--color-lime",
+      "bgToken": "--color-night"
     }
   ]
 }

@@ -1,7 +1,7 @@
-// Kira lubang (home hero; partials/kira.html). Progressive enhancement: the
+// Kira lubang (booking page; partials/kira.html). Progressive enhancement: the
 // page already shows the board with an example. This script shows the form
 // and the result, reads the visitor's numbers and moves the seeds to the
-// holes where people stopped. src/main.js loads it only when the block is on
+// holes where people stopped. src/site.js loads it only when the block is on
 // the page.
 //
 // Choices stated here:

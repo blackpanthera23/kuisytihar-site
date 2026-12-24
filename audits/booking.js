@@ -26,8 +26,14 @@
 //     ?subject= is ignored; only the addresses before it are compared.
 //   - Primary CTA: exactly one element with data-cta="primary", whose visible
 //     text (trimmed, whitespace collapsed) equals PRIMARY_CTA_LABEL, and whose
-//     href is BOOKING_URL or resolves (lib/resolve.js resolveUrl) to
-//     consulting.html.
+//     href resolves (lib/resolve.js resolveUrl) to consulting.html. On
+//     consulting.html itself a "#section" link counts, so the visitor keeps the
+//     numbers already typed. The CTA may not skip to BOOKING_URL: since
+//     Akmal's request of 2026-12-25 the calendar opens from inside
+//     the booking page.
+//   - Calendar button: consulting.html has exactly one element with
+//     data-cta="booking", a link whose href is BOOKING_URL. No other page may
+//     have one (Akmal, 2026-12-25: "dalam tu baru button ke google calendar").
 //   - No other call to action: any other element with a data-cta attribute
 //     fails, and so does any other link to BOOKING_URL or to consulting.html
 //     that is styled or marked as a button (its class contains "button",
@@ -87,6 +93,7 @@ export const RULES = Object.freeze({
   PRIMARY_CTA_COUNT: 'primary-cta-count', // Requirements 4.1, 4.10
   PRIMARY_CTA_LABEL: 'primary-cta-label', // Requirement 4.1
   PRIMARY_CTA_DESTINATION: 'primary-cta-destination', // Requirements 4.1, 4.7
+  BOOKING_CTA: 'booking-cta', // Akmal, 2026-12-25
   OTHER_CTA: 'other-cta', // Requirement 4.9
   MISSING_PAGE: 'missing-page',
 });
@@ -302,20 +309,21 @@ export function ctaLabelReason(text, label = PRIMARY_CTA_LABEL) {
 }
 
 // Where an href leads for this audit: 'booking' for the Booking_URL,
-// 'consulting' for a link that resolves to consulting.html, otherwise null.
+// 'consulting' for a link that resolves to consulting.html, a "#section" link
+// on that page included, otherwise null.
 export function bookingDestination(href, { outPath = '', siteOrigin = SITE_ORIGIN, bookingUrl = BOOKING_URL } = {}) {
   const value = String(href ?? '').trim();
   if (value === bookingUrl) return 'booking';
+  if (/^#./.test(value)) return outPath === CONSULTING_PAGE ? 'consulting' : null;
   const resolved = resolveUrl(value, { fromOutPath: outPath, files: CONSULTING_FILES, siteOrigin });
   return resolved.kind === 'internal' && resolved.target === CONSULTING_PAGE ? 'consulting' : null;
 }
 
-// Returns a message when the CTA href leads neither to the Booking_URL nor to
-// consulting.html, or null. href is null when the element has no href.
+// Returns a message when the CTA href does not lead to consulting.html, or
+// null. href is null when the element has no href.
 export function ctaDestinationReason(href, options = {}) {
-  const bookingUrl = options.bookingUrl ?? BOOKING_URL;
   if (href === null || href === undefined) return 'Primary_CTA has no href; put data-cta="primary" on the link itself';
-  return bookingDestination(href, options) === null ? `Primary_CTA must link to ${bookingUrl} or to consulting.html` : null;
+  return bookingDestination(href, options) === 'consulting' ? null : 'Primary_CTA must link to consulting.html, where the calendar button is';
 }
 
 export function primaryCtaFindings(document, { outPath = '', siteOrigin = SITE_ORIGIN, bookingUrl = BOOKING_URL, label = PRIMARY_CTA_LABEL } = {}) {
@@ -336,6 +344,26 @@ export function primaryCtaFindings(document, { outPath = '', siteOrigin = SITE_O
 }
 
 // ---------------------------------------------------------------------------
+// Rule: booking-cta
+
+// Findings for the calendar button: once on consulting.html, a link to the
+// Booking_URL, and on no other page.
+export function bookingCtaFindings(document, { outPath = '', bookingUrl = BOOKING_URL } = {}) {
+  const nodes = [...document.querySelectorAll('[data-cta]')].filter((node) => ctaValue(node) === 'booking');
+  const expected = outPath === CONSULTING_PAGE ? 1 : 0;
+  const out = [];
+  if (nodes.length !== expected) {
+    const where = expected === 1 ? `${CONSULTING_PAGE} needs exactly one` : `only ${CONSULTING_PAGE} may have one`;
+    out.push(finding('[data-cta=booking]', String(nodes.length), `calendar button: ${where}`));
+  }
+  for (const node of nodes) {
+    if (tagOf(node) === 'a' && node.getAttribute('href') === bookingUrl) continue;
+    out.push(finding(`<${tagOf(node)} data-cta=booking>`, node.getAttribute('href') ?? '', `calendar button must be a link to ${bookingUrl}`));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // Rule: other-cta
 
 // True when an element is styled or marked as a button: its class contains
@@ -346,14 +374,14 @@ export function isButtonStyled(node) {
   return normalizeWhitespace(node.getAttribute('role') ?? '').toLowerCase().split(' ').includes('button');
 }
 
-// Findings for every call to action other than the Primary_CTA: any element
-// whose data-cta is not "primary", and any button-styled link without
+// Findings for every call to action other than the Primary_CTA and the
+// calendar button: any element whose data-cta is neither, and any button-styled link without
 // data-cta that leads to the Booking_URL or consulting.html.
 export function otherCtaFindings(document, { outPath = '', siteOrigin = SITE_ORIGIN, bookingUrl = BOOKING_URL } = {}) {
   const out = [];
   for (const node of document.querySelectorAll('[data-cta]')) {
-    if (ctaValue(node) === 'primary') continue;
-    out.push(finding(`<${tagOf(node)} data-cta>`, node.getAttribute('data-cta') ?? '', 'only the Primary_CTA may carry data-cta'));
+    if (['primary', 'booking'].includes(ctaValue(node))) continue;
+    out.push(finding(`<${tagOf(node)} data-cta>`, node.getAttribute('data-cta') ?? '', 'only the Primary_CTA and the calendar button may carry data-cta'));
   }
   for (const node of document.querySelectorAll('a[href]')) {
     if (node.hasAttribute('data-cta') || !isButtonStyled(node)) continue;
@@ -384,6 +412,7 @@ export function checkDocument(document, options = {}) {
   add(RULES.PRIMARY_CTA_COUNT, cta.count);
   add(RULES.PRIMARY_CTA_LABEL, cta.label);
   add(RULES.PRIMARY_CTA_DESTINATION, cta.destination);
+  add(RULES.BOOKING_CTA, bookingCtaFindings(document, options));
   add(RULES.OTHER_CTA, otherCtaFindings(document, options));
   return violations;
 }

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="{{page.lang}}">
+<html lang="{{page.lang}}" class="ukur">
 <head>
   {{> head-meta }}
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/ukur.js"></script>
 </head>
 <body>
-  {{> header }}
+  {{> ukur-header }}
   <main id="main">
     {{!--
       Home (task 15.1; design.md "Landing template"). Sections in the order the
@@ -16,117 +16,154 @@
       source and the build, so both must hold the same text.
       data-first-view marks the content that must show in the first viewport
       at 390 and 1280 CSS px. The Primary_CTA is the header's
-      a.header-cta[data-cta="primary"] (partials/nav.html), the one CTA per page;
+      a.header-cta[data-cta="primary"] (partials/ukur-header.html), the one CTA per page;
       it sits outside the collapsible nav so the mobile menu never hides it.
-      Task 22.1: the hero is type only (the video was archived at task 3.2;
-      task 23.3 decides on a new one). Layout classes are in src/components.css.
+      Style Satah Ukur (2026-12-25), from the K1 board of the canvas page
+      "Sistem: Ukur, Kira, Putus". The hero is a measuring puzzle: two copies of
+      one table top (src/meja.js). The outline and the tapes are drawn in the
+      picture's own units, so they land on the tables at every width. The
+      calculator (partials/kira.html) moved to consulting.html; id="kira" stays
+      here for old links and leads there. Styles: src/ukur-pages.css.
     --}}
-    <section class="hero" data-section="positioning" data-layout="stack" data-first-view>
-      <h1 data-claim="home-positioning">Saya urus iklan berbayar, akaun Threads dan audit funnel untuk SME di Malaysia.</h1>
-      <div class="prose">
-        <p class="lead" data-claim="home-solo-operator">Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. Orang yang anda jumpa dalam sesi ialah orang yang buat kerja itu.</p>
-        <p data-claim="home-first-step">Langkah pertama ialah sesi semakan funnel selama 30 minit di Google Meet. Tekan butang Tempah sesi 30 minit, dan kalendar tempahan saya terus dibuka.</p>
+    <section class="hero hero-short" data-section="positioning" data-layout="stack" data-first-view>
+      <div class="hero-text">
+        <h1>Jangan agak. <span class="blok"><span>Ukur.</span></span></h1>
+        <p class="lead" data-claim="home-positioning">Saya urus iklan berbayar, akaun Threads dan audit funnel untuk SME di Malaysia.</p>
+        <p data-claim="home-solo-operator">Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. Orang yang anda jumpa dalam sesi ialah orang yang buat kerja itu.</p>
+        <p class="next-step"><a href="consulting.html#kira">Kira di mana lead anda berhenti</a></p>
       </div>
-      <img src="img/hero-path-1280.webp" srcset="img/hero-path-800.webp 800w, img/hero-path-1280.webp 1280w, img/hero-path-1920.webp 1920w" sizes="(min-width: 1024px) 40vw, 100vw" width="1920" height="1086" alt="" data-above-fold fetchpriority="high" decoding="async">
-      {{> kira }}
+      <figure class="meja" data-meja>
+        <div class="meja__papan">
+          <img src="img/ukur/meja-1200.webp" srcset="img/ukur/meja-720.webp 720w, img/ukur/meja-1200.webp 1200w, img/ukur/meja-2061.webp 2061w" sizes="(min-width: 1392px) 740px, (min-width: 1024px) 54vw, 92vw" width="2061" height="1173" alt="Dua meja lime. Meja kiri nampak panjang dan kurus, meja kanan nampak pendek dan lebar." data-above-fold fetchpriority="high">
+          <svg class="meja__ukur" viewBox="0 0 1030.5 586.5" aria-hidden="true" focusable="false">
+            <polygon class="meja__garis" points="5.8,379 221.8,4.9 427.2,48.6 211.2,422.7"/>
+            <g class="meja__pita" transform="translate(-36.6 354.5) rotate(-60)"><rect width="432" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7M216.0 0V17M226.8 0V7M237.6 0V7M248.4 0V7M259.2 0V7M270.0 0V12M280.8 0V7M291.6 0V7M302.4 0V7M313.2 0V7M324.0 0V17M334.8 0V7M345.6 0V7M356.4 0V7M367.2 0V7M378.0 0V12M388.8 0V7M399.6 0V7M410.4 0V7M421.2 0V7"/></g>
+            <g class="meja__pita" transform="translate(418.5 161.9) rotate(-12)"><rect width="432" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7M216.0 0V17M226.8 0V7M237.6 0V7M248.4 0V7M259.2 0V7M270.0 0V12M280.8 0V7M291.6 0V7M302.4 0V7M313.2 0V7M324.0 0V17M334.8 0V7M345.6 0V7M356.4 0V7M367.2 0V7M378.0 0V12M388.8 0V7M399.6 0V7M410.4 0V7M421.2 0V7"/></g>
+          </svg>
+        </div>
+        <figcaption>
+          <p class="meja__soal">Meja mana lagi panjang?</p>
+          <div class="meja__pilih" data-meja-pilih hidden>
+            <button type="button" data-action="meja-jawab">Kiri</button>
+            <button type="button" data-action="meja-jawab">Kanan</button>
+            <button type="button" data-action="meja-ulang" hidden>Tengok lagi</button>
+          </div>
+          <p class="meja__jawab" data-meja-jawab role="status"></p>
+          <noscript><p>Sama panjang, sama lebar. Ukur guna jari.</p></noscript>
+        </figcaption>
+      </figure>
     </section>
-    <section id="servis" class="split-sticky" data-section="services" data-layout="split" data-label="Servis">
-      <div>
-        <h2>Apa yang saya buat dalam setiap servis, dan apa yang anda sediakan</h2>
-        <p>Kalau belum pasti servis mana yang kena, baca bahagian Untuk siapa pada setiap servis dahulu.</p>
+    <section id="servis" data-section="services" data-layout="stack" data-plane="white" data-label="Servis">
+      <h2>Mata kita senang tertipu. <span class="blok"><span>Iklan pun sama.</span></span></h2>
+      <p class="prose">Kalau belum pasti servis mana yang kena, baca bahagian Untuk siapa pada setiap servis dahulu.</p>
+      <div class="servis">
+        <div>
+          <p class="servis__soal"><span>Lead nampak murah.</span> Berapa yang datang?</p>
+          <figure class="servis__objek">
+            <img src="img/ukur/suis-panel-720.webp" srcset="img/ukur/suis-panel-720.webp 720w, img/ukur/suis-panel-1200.webp 1200w" sizes="(min-width: 1024px) 432px, 92vw" width="1200" height="700" alt="Panel enam suis iklan: dua hidup, empat mati." loading="lazy" decoding="async">
+            <figcaption>Setiap minggu: tutup, biar atau uji.</figcaption>
+          </figure>
+        </div>
+        <article data-service="paid-lead-generation" data-claim="home-service-lead-gen">
+          <h3>Iklan berbayar untuk lead <span lang="en">(Paid Lead Generation)</span></h3>
+          <div data-part="for">
+            <h4>Untuk siapa</h4>
+            <p>Bisnes yang dapat pelanggan melalui booking, panggilan atau WhatsApp, dan kedai online yang mahu jualan daripada iklan.</p>
+          </div>
+          <div data-part="do">
+            <h4>Apa saya buat</h4>
+            <p>Saya rancang dan jalankan kempen iklan Meta atau Google. Saya mula daripada offer anda dan cara lead disusuli, kemudian baru bina iklannya.</p>
+          </div>
+          <div data-part="provide">
+            <h4>Apa anda sediakan</h4>
+            <p>Akses kepada akaun iklan anda, butiran produk dan offer, dan orang yang menjawab lead yang masuk.</p>
+          </div>
+          <div data-part="receive">
+            <h4>Apa anda terima</h4>
+            <p>Struktur kempen dan audience, sudut kreatif dan ad copy, serta laluan dari landing page ke orang yang menjawab lead. Setiap minggu, saya putuskan kempen mana yang dihentikan, dikekalkan atau diuji.</p>
+          </div>
+          <div data-part="next">
+            <h4>Langkah seterusnya</h4>
+            <p>Bawa pautan iklan atau landing page yang sedang berjalan ke sesi semakan 30 minit. Kita semak pautan itu bersama.</p>
+          </div>
+        </article>
       </div>
-      <div>
-        <div class="service-row">
-          <img src="img/service-leadgen-480.webp" srcset="img/service-leadgen-480.webp 480w, img/service-leadgen-800.webp 800w" sizes="(min-width: 768px) 25vw, 192px" width="800" height="600" alt="" loading="lazy" decoding="async">
-          <article data-service="paid-lead-generation" data-claim="home-service-lead-gen">
-            <h3>Iklan berbayar untuk lead <span lang="en">(Paid Lead Generation)</span></h3>
-            <div data-part="for">
-              <h4>Untuk siapa</h4>
-              <p>Bisnes yang dapat pelanggan melalui booking, panggilan atau WhatsApp, dan kedai online yang mahu jualan daripada iklan.</p>
-            </div>
-            <div data-part="do">
-              <h4>Apa saya buat</h4>
-              <p>Saya rancang dan jalankan kempen iklan Meta atau Google. Saya mula daripada offer anda dan cara lead disusuli, kemudian baru bina iklannya.</p>
-            </div>
-            <div data-part="provide">
-              <h4>Apa anda sediakan</h4>
-              <p>Akses kepada akaun iklan anda, butiran produk dan offer, dan orang yang menjawab lead yang masuk.</p>
-            </div>
-            <div data-part="receive">
-              <h4>Apa anda terima</h4>
-              <p>Struktur kempen dan audience, sudut kreatif dan ad copy, serta laluan dari landing page ke orang yang menjawab lead. Setiap minggu, saya putuskan kempen mana yang dihentikan, dikekalkan atau diuji.</p>
-            </div>
-            <div data-part="next">
-              <h4>Langkah seterusnya</h4>
-              <p>Bawa pautan iklan atau landing page yang sedang berjalan ke sesi semakan 30 minit. Kita semak pautan itu bersama.</p>
-            </div>
-          </article>
+      <div class="servis">
+        <div>
+          <p class="servis__soal"><span>Views nampak banyak.</span> Berapa yang bertanya?</p>
+          <figure class="servis__objek">
+            <img src="img/ukur/syiling-720.webp" srcset="img/ukur/syiling-720.webp 720w, img/ukur/syiling-1200.webp 1200w" sizes="(min-width: 1024px) 432px, 92vw" width="1200" height="704" alt="Dua syiling lime. Satu dikelilingi syiling besar, satu lagi dikelilingi syiling kecil." loading="lazy" decoding="async">
+            <figcaption>Dua syiling lime ini sama besar.</figcaption>
+          </figure>
         </div>
-        <div class="service-row">
-          <img src="img/service-threads-480.webp" srcset="img/service-threads-480.webp 480w, img/service-threads-800.webp 800w" sizes="(min-width: 768px) 25vw, 192px" width="800" height="600" alt="" loading="lazy" decoding="async">
-          <article data-service="threads-account-management" data-claim="home-service-threads">
-            <h3>Pengurusan akaun Threads <span lang="en">(Threads Account Management)</span></h3>
-            <div data-part="for">
-              <h4>Untuk siapa</h4>
-              <p>Founder dan pemilik bisnes yang mahu membina audience di Threads dengan suara mereka sendiri.</p>
-            </div>
-            <div data-part="do">
-              <h4>Apa saya buat</h4>
-              <p>Saya cari sudut content, tulis post dan balas komen di akaun Threads anda, ikut jadual yang tetap.</p>
-            </div>
-            <div data-part="provide">
-              <h4>Apa anda sediakan</h4>
-              <p>Akses kepada akaun Threads anda, topik yang anda mahu dikenali, dan semakan fakta sebelum post diterbitkan.</p>
-            </div>
-            <div data-part="receive">
-              <h4>Apa anda terima</h4>
-              <p>Panduan suara dan topik yang bertulis, jadual post, rutin membalas komen, dan semakan supaya topik lama tidak berulang.</p>
-            </div>
-            <div data-part="next">
-              <h4>Langkah seterusnya</h4>
-              <p>Bawa pautan akaun Threads anda ke sesi semakan 30 minit. Kita lihat post yang sudah ada sebelum bincang rutin baru.</p>
-            </div>
-          </article>
+        <article data-service="threads-account-management" data-claim="home-service-threads">
+          <h3>Pengurusan akaun Threads <span lang="en">(Threads Account Management)</span></h3>
+          <div data-part="for">
+            <h4>Untuk siapa</h4>
+            <p>Founder dan pemilik bisnes yang mahu membina audience di Threads dengan suara mereka sendiri.</p>
+          </div>
+          <div data-part="do">
+            <h4>Apa saya buat</h4>
+            <p>Saya cari sudut content, tulis post dan balas komen di akaun Threads anda, ikut jadual yang tetap.</p>
+          </div>
+          <div data-part="provide">
+            <h4>Apa anda sediakan</h4>
+            <p>Akses kepada akaun Threads anda, topik yang anda mahu dikenali, dan semakan fakta sebelum post diterbitkan.</p>
+          </div>
+          <div data-part="receive">
+            <h4>Apa anda terima</h4>
+            <p>Panduan suara dan topik yang bertulis, jadual post, rutin membalas komen, dan semakan supaya topik lama tidak berulang.</p>
+          </div>
+          <div data-part="next">
+            <h4>Langkah seterusnya</h4>
+            <p>Bawa pautan akaun Threads anda ke sesi semakan 30 minit. Kita lihat post yang sudah ada sebelum bincang rutin baru.</p>
+          </div>
+        </article>
+      </div>
+      <div class="servis">
+        <div>
+          <p class="servis__soal"><span>Rasa-rasa okay.</span> Lead hilang di mana?</p>
+          <figure class="servis__objek" id="kira">
+            <img class="servis__bleed" src="img/ukur/congkak-720.webp" srcset="img/ukur/congkak-720.webp 720w, img/ukur/congkak-1200.webp 1200w" sizes="(min-width: 1024px) 540px, 96vw" width="1200" height="459" alt="Papan congkak dilihat dari atas, dengan tujuh pasang lubang dan satu rumah." loading="lazy" decoding="async">
+            <figcaption>Tujuh lubang, dari nampak iklan sampai datang. <a href="consulting.html#kira">Kira lubang anda</a></figcaption>
+          </figure>
         </div>
-        <div class="service-row">
-          <img src="img/service-audit-480.webp" srcset="img/service-audit-480.webp 480w, img/service-audit-800.webp 800w" sizes="(min-width: 768px) 25vw, 192px" width="800" height="600" alt="" loading="lazy" decoding="async">
-          <article data-service="growth-audit-consultation" data-claim="home-service-audit">
-            <h3>Audit dan konsultasi pertumbuhan <span lang="en">(Growth Audit &amp; Consultation)</span></h3>
-            <div data-part="for">
-              <h4>Untuk siapa</h4>
-              <p>Bisnes yang sudah berbelanja untuk marketing tetapi belum pasti bahagian mana yang patut dibaiki dulu.</p>
-            </div>
-            <div data-part="do">
-              <h4>Apa saya buat</h4>
-              <p>Saya bedah funnel anda untuk cari di mana perhatian, lead atau duit mula terlepas.</p>
-            </div>
-            <div data-part="provide">
-              <h4>Apa anda sediakan</h4>
-              <p>Pautan iklan, landing page dan borang anda, offer utama, dan apa yang sudah dicuba setakat ini.</p>
-            </div>
-            <div data-part="receive">
-              <h4>Apa anda terima</h4>
-              <p>Semakan funnel dan offer, diagnosis iklan dan content, corak yang dipakai pesaing, dan senarai keutamaan yang boleh anda buat.</p>
-            </div>
-            <div data-part="next">
-              <h4>Langkah seterusnya</h4>
-              <p>Mula dengan sesi semakan 30 minit. Dalam sesi itu, kita tentukan sama ada funnel anda perlukan audit penuh.</p>
-            </div>
-          </article>
-        </div>
+        <article data-service="growth-audit-consultation" data-claim="home-service-audit">
+          <h3>Audit dan konsultasi pertumbuhan <span lang="en">(Growth Audit &amp; Consultation)</span></h3>
+          <div data-part="for">
+            <h4>Untuk siapa</h4>
+            <p>Bisnes yang sudah berbelanja untuk marketing tetapi belum pasti bahagian mana yang patut dibaiki dulu.</p>
+          </div>
+          <div data-part="do">
+            <h4>Apa saya buat</h4>
+            <p>Saya bedah funnel anda untuk cari di mana perhatian, lead atau duit mula terlepas.</p>
+          </div>
+          <div data-part="provide">
+            <h4>Apa anda sediakan</h4>
+            <p>Pautan iklan, landing page dan borang anda, offer utama, dan apa yang sudah dicuba setakat ini.</p>
+          </div>
+          <div data-part="receive">
+            <h4>Apa anda terima</h4>
+            <p>Semakan funnel dan offer, diagnosis iklan dan content, corak yang dipakai pesaing, dan senarai keutamaan yang boleh anda buat.</p>
+          </div>
+          <div data-part="next">
+            <h4>Langkah seterusnya</h4>
+            <p>Mula dengan sesi semakan 30 minit. Dalam sesi itu, kita tentukan sama ada funnel anda perlukan audit penuh.</p>
+          </div>
+        </article>
       </div>
     </section>
     <section id="kerja" data-section="work" data-layout="band" data-label="Kerja">
       <article class="work-case">
-        <div data-claim="home-walid-case">
-          <h2>Kes laman web klinik: Poliklinik Walid</h2>
+        <div class="work-case__text" data-claim="home-walid-case">
+          <h2>Kes laman web klinik: <span class="blok"><span>Poliklinik Walid</span></span></h2>
           <p class="work-case__status">Prototaip, belum live</p>
           <p class="prose">Saya bina prototaip laman web 4 halaman dalam Bahasa Melayu untuk kumpulan klinik ini, bermula dari paparan telefon. Laman itu belum live.</p>
         </div>
-        <img class="work-case__shot" src="img/portfolio/walid-home-desktop-1440.webp" srcset="img/portfolio/walid-home-desktop-720.webp 720w, img/portfolio/walid-home-desktop-1440.webp 1440w" sizes="(min-width: 1024px) 576px, 100vw" width="1440" height="625" alt="Tangkapan skrin prototaip pada skrin lebar: pengepala, notis kecemasan, gambar bangunan klinik dan tajuk utama laman utama." loading="lazy" decoding="async">
+        <img class="work-case__shot" src="img/portfolio/walid-home-desktop-1440.webp" srcset="img/portfolio/walid-home-desktop-720.webp 720w, img/portfolio/walid-home-desktop-1440.webp 1440w" sizes="(min-width: 1024px) 740px, 92vw" width="1440" height="625" alt="Tangkapan skrin prototaip pada skrin lebar: pengepala, notis kecemasan, gambar bangunan klinik dan tajuk utama laman utama." loading="lazy" decoding="async">
         <p class="prose"><a href="portfolio.html#poliklinik-walid">Lihat kajian kes</a></p>
       </article>
-      <div data-claim="home-selected-work">
+      <div class="work-more" data-claim="home-selected-work">
         <h2>Contoh kerja iklan Meta yang saya jalankan, tanpa nama pelanggan</h2>
         <p class="prose">Contoh ini datang daripada senarai di halaman Portfolio. Nama pelanggan dan angka tidak dipaparkan, kerana belum ada kebenaran bertulis untuk menerbitkannya.</p>
         <ul class="work-list">
@@ -146,22 +183,22 @@
       </div>
       <p class="prose"><a href="portfolio.html">Halaman Portfolio</a> menerangkan konteks, kerja dan logik keputusan bagi setiap contoh.</p>
     </section>
-    <section id="proses" data-section="process" data-layout="split" data-label="Proses" data-plane="lime">
-      <div>
-        <h2>Apa yang berlaku selepas anda memilih slot</h2>
-      </div>
+    <section id="proses" class="sesi" data-section="process" data-layout="stack" data-label="Sesi semakan" data-plane="lime">
+      <h2>Apa yang berlaku <span class="blok"><span>selepas anda memilih slot</span></span></h2>
       <ol class="steps" data-claim="home-session-steps">
         <li>Anda pilih satu slot kosong di kalendar tempahan Google saya.</li>
         <li>Sebaik sahaja tempahan dibuat, Google Calendar menjana pautan Google Meet untuk slot itu.</li>
         <li>Kita bercakap selama 30 minit di Google Meet. Anda tunjuk funnel yang sedang berjalan, dan kita semak bersama dari iklan atau post hingga lead masuk.</li>
         <li>Sebelum sesi tamat, kita senaraikan bahagian funnel yang anda boleh baiki sendiri dan bahagian yang perlukan bantuan saya.</li>
       </ol>
-      <p class="prose" data-claim="home-session-scope">Sesi ini semakan, bukan kerja servis itu sendiri. Ia tidak termasuk menjalankan kempen, menulis post Threads atau audit penuh. Kalau isu anda perlukan lebih daripada 30 minit, kita atur sesi lain.</p>
+      <p class="prose nota-tepi" data-claim="home-session-scope">Sesi ini semakan, bukan kerja servis itu sendiri. Ia tidak termasuk menjalankan kempen, menulis post Threads atau audit penuh. Kalau isu anda perlukan lebih daripada 30 minit, kita atur sesi lain.</p>
+      {{> pita }}
     </section>
-    <section data-section="fit" data-layout="stack" data-label="Kesesuaian">
-      <h2>Sesi ini sesuai kalau anda sudah ada sesuatu untuk disemak</h2>
+    <section data-section="fit" data-layout="stack" data-plane="white" data-label="Kesesuaian">
+      <h2>Sesi ini sesuai kalau <span class="blok"><span>anda sudah ada sesuatu untuk disemak</span></span></h2>
       <div class="fit-check" data-claim="home-fit-check">
         <div>
+          <img src="img/ukur/suis-hidup-360.webp" srcset="img/ukur/suis-hidup-360.webp 360w, img/ukur/suis-hidup-624.webp 624w" sizes="173px" width="624" height="440" alt="" loading="lazy" decoding="async">
           <h3>Sesuai kalau</h3>
           <ul>
             <li>Funnel anda sudah berjalan, walaupun masih kecil.</li>
@@ -170,6 +207,7 @@
           </ul>
         </div>
         <div>
+          <img src="img/ukur/suis-mati-360.webp" srcset="img/ukur/suis-mati-360.webp 360w, img/ukur/suis-mati-624.webp 624w" sizes="173px" width="624" height="440" alt="" loading="lazy" decoding="async">
           <h3>Belum sesuai kalau</h3>
           <ul>
             <li>Anda belum ada produk atau offer untuk dijual.</li>
@@ -178,26 +216,29 @@
           </ul>
         </div>
       </div>
-      <p class="prose">Kalau kebanyakan perkara dalam senarai pertama kena dengan anda, langkah seterusnya ialah memilih slot di kalendar tempahan.</p>
+      <p class="prose">Kalau kebanyakan perkara dalam senarai pertama kena dengan anda, langkah seterusnya ialah menempah sesi.</p>
     </section>
-    <section data-section="booking" data-layout="band" data-label="Tempah">
-      <h2>Butiran sesi semakan sebelum anda memilih slot</h2>
-      <dl class="session-facts" data-claim="home-session-format">
-        <dt>Tempoh</dt>
-        <dd>30 minit</dd>
-        <dt>Tempat</dt>
-        <dd>Google Meet</dd>
-        <dt>Hari</dt>
-        <dd>Isnin hingga Jumaat</dd>
-        <dt>Waktu</dt>
-        <dd>9 pagi hingga 5 petang, waktu Malaysia (Asia/Kuala_Lumpur)</dd>
-      </dl>
-      <div class="prose">
-        <p class="next-step">Pilih slot di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Pautan ini membuka kalendar yang sama dengan butang tempahan di header.</p>
-        <p>Ada soalan sebelum menempah? Emel saya di <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
+    <section class="on-grid" data-section="booking" data-layout="split" data-label="Tempah">
+      <div class="stack">
+        <h2>Butiran sesi semakan <span class="blok"><span>sebelum anda memilih slot</span></span></h2>
+        <p class="next-step"><a href="consulting.html">Kira lubang anda, kemudian pilih masa</a></p>
+        <p class="prose">Kalendar tempahan ada di halaman itu. Ada soalan dahulu? Emel saya di <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
+      </div>
+      <div class="tiket">
+        <p class="tiket__kepala">Tiket sesi semakan</p>
+        <dl class="session-facts" data-claim="home-session-format">
+          <dt>Tempoh</dt>
+          <dd>30 minit</dd>
+          <dt>Tempat</dt>
+          <dd>Google Meet</dd>
+          <dt>Hari</dt>
+          <dd>Isnin hingga Jumaat</dd>
+          <dt>Waktu</dt>
+          <dd>9 pagi hingga 5 petang, waktu Malaysia (Asia/Kuala_Lumpur)</dd>
+        </dl>
       </div>
     </section>
   </main>
-  {{> footer }}
+  {{> ukur-footer }}
 </body>
 </html>

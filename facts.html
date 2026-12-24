@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="{{page.lang}}">
+<html lang="{{page.lang}}" class="ukur">
 <head>
   {{> head-meta }}
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/ukur.js"></script>
 </head>
 <body>
-  {{> header }}
+  {{> ukur-header }}
   <main id="main" class="document">
     {{!--
       Company facts page (task 16.3; Requirements 9.8, 11.1, 11.2, 11.3, 11.7,
@@ -25,15 +25,15 @@
       Claims. No Handlebars inside a data-claim element: the claim check
       hashes the source and the build, so both must hold the same text.
       The Primary_CTA is the header's a.header-cta[data-cta="primary"]
-      (partials/nav.html). This page adds no second CTA.
+      (partials/ukur-header.html). This page adds no second CTA.
     --}}
     <section data-section="intro" data-layout="stack" data-first-view>
-      <h1>Kuisytihar Digital Hub company facts</h1>
+      <h1>Kuisytihar Digital Hub <span class="blok"><span>company facts</span></span></h1>
       <div class="prose">
         <p class="lead">This page lists the registration details and key dates of Kuisytihar Digital Hub (KDH) and of this website in one table, so that a person or a crawler can check them.</p>
       </div>
     </section>
-    <section data-section="facts" data-layout="stack" data-label="Facts">
+    <section data-section="facts" data-layout="stack" data-plane="white" data-label="Facts">
       <h2>Registration, dates and what the site claims</h2>
       <div class="fact-table" tabindex="0" role="region" aria-label="Company facts table">
         <table>
@@ -129,7 +129,7 @@
         </table>
       </div>
     </section>
-    <section data-section="check" data-layout="split" data-label="Check">
+    <section data-section="check" data-layout="split" data-plane="white" data-label="Check">
       <div>
         <h2>How to check these facts</h2>
       </div>
@@ -139,6 +139,6 @@
       </div>
     </section>
   </main>
-  {{> footer }}
+  {{> ukur-footer }}
 </body>
 </html>

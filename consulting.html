@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="{{page.lang}}">
+<html lang="{{page.lang}}" class="ukur">
 <head>
   {{> head-meta }}
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/ukur.js"></script>
 </head>
 <body>
-  {{> header }}
+  {{> ukur-header }}
   <main id="main">
     {{!--
       Booking page (task 15.2; design.md "Booking template", Requirement 4.8).
@@ -16,20 +16,37 @@
       No Handlebars inside a data-claim element: the claim check hashes the
       source and the build, so both must hold the same text. The email and
       booking links therefore sit outside the claim elements.
-      The Primary_CTA is the header's a.header-cta[data-cta="primary"]
-      (partials/nav.html), which links straight to the Booking_URL. The page
-      adds no second CTA; the booking section has one plain text link.
+      Flow (Akmal, 2026-12-25): every "Tempah sesi 30 minit" on the site leads
+      here; the visitor works out where leads stop, then opens the calendar.
+      The calendar button is a[data-cta="booking"], once, on this page only
+      (audits/booking.js). It sits in the static page right after the board, so
+      the numbers are never a condition for booking. On this page the header's
+      Primary_CTA leads to #tempah.
+      Look: the S-Web board of the canvas page "Sistem: Ukur, Kira, Putus".
     --}}
-    <section class="hero" data-section="intro" data-layout="stack" data-first-view>
-      <h1 data-claim="consulting-heading">Sesi semakan funnel 30 minit di Google Meet, terus dengan saya</h1>
-      <div class="prose">
-        <p class="lead" data-claim="consulting-intro">Saya Akmal. Dalam sesi ini, saya semak funnel yang sedang anda jalankan: offer, iklan, landing page dan cara lead disusuli.</p>
-        <p data-claim="consulting-first-step">Tekan Tempah sesi 30 minit di bahagian atas halaman ini. Kalendar tempahan Google saya terbuka, dan anda pilih slot yang masih kosong.</p>
+    <section class="hero hero-ask" data-section="intro" data-layout="stack" data-plane="lime" data-first-view>
+      <h1>Lead anda mati <span class="blok"><span>di lubang mana?</span></span></h1>
+      <div class="hero-ask__isi">
+        <div>
+          <p class="lead"><strong data-claim="consulting-heading">Sesi semakan funnel 30 minit di Google Meet, terus dengan saya</strong></p>
+          <p data-claim="consulting-intro">Saya Akmal. Dalam sesi ini, saya semak funnel yang sedang anda jalankan: offer, iklan, landing page dan cara lead disusuli.</p>
+        </div>
+        <ol class="gerak" aria-label="Cara menempah">
+          <li><a href="#kira">Kira lubang anda</a></li>
+          <li><a href="#tempah">Pilih masa di Google Calendar</a></li>
+          <li><span>Jumpa di Google Meet</span></li>
+        </ol>
       </div>
     </section>
-    <section data-section="format" data-layout="split" data-label="Format">
-      <div>
-        <h2>Sesi berjalan pada hari bekerja, ikut waktu Malaysia</h2>
+    <section class="kira-satah" data-section="kira" data-layout="stack" data-plane="lime">
+      {{> kira }}
+    </section>
+    <section id="tempah" class="tempah" data-section="booking" data-layout="split" data-plane="night">
+      <div class="tempah__buat">
+        <h2>Bawa ke sesi. <span class="blok"><span>Pilih masa anda.</span></span></h2>
+        <p><a class="button" href="{{site.bookingUrl}}" rel="noopener" data-cta="booking">Pilih masa di Google Calendar</a></p>
+        <p><span data-claim="consulting-no-slot">Tiada slot yang sesuai dengan waktu anda? Emel saya waktu yang anda boleh, dan saya buka slot lain.</span> Alamatnya <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
+        <p><span data-claim="consulting-booking-privacy">Google memproses butiran yang anda isi dalam borang tempahan.</span> Cara saya menggunakannya diterangkan dalam bahagian <span lang="en">Booking appointments</span> di <a href="privacy.html">polisi privasi</a>.</p>
       </div>
       <dl class="session-facts" data-claim="consulting-session-format">
         <dt>Tempoh</dt>
@@ -48,11 +65,24 @@
         <dd>4 jam sebelum slot bermula</dd>
       </dl>
     </section>
-    <section id="persediaan" data-section="prepare" data-layout="stack" data-label="Persediaan">
+    <section data-section="after" data-layout="split" data-plane="white" data-label="Lepas tempah">
       <div>
-        <h2>Apa yang anda sediakan sebelum sesi</h2>
+        <h2>Dari kalendar tempahan <span class="blok"><span>hingga pautan Google Meet</span></span></h2>
       </div>
-      <div class="prose" data-claim="consulting-prepare">
+      <ol class="steps" data-claim="consulting-booking-steps">
+        <li>Buka kalendar tempahan bertajuk Semak funnel · 30 minit. Halaman itu terbuka kepada umum, jadi anda tidak perlu log masuk.</li>
+        <li>Pilih slot kosong, kemudian isi nama, emel dan ruang keterangan. Letak pautan dari senarai persediaan di ruang keterangan itu.</li>
+        <li>Tempahan terus disimpan dalam kalendar saya. Anda tidak perlu menunggu saya meluluskannya.</li>
+        <li>Google Calendar menjana pautan Google Meet dan menghantarnya kepada anda dalam emel pengesahan.</li>
+        <li>Untuk tukar atau batal, guna pautan dalam emel pengesahan atau emel saya. Slot yang anda batalkan kembali kosong untuk orang lain.</li>
+      </ol>
+    </section>
+    <section id="persediaan" class="on-grid" data-section="prepare" data-layout="split" data-label="Persediaan">
+      <div class="stack">
+        <h2>Apa yang anda sediakan <span class="blok"><span>sebelum sesi</span></span></h2>
+        <p class="prose" data-claim="consulting-prepare-fallback">Belum ada semua perkara ini? Tempah juga. Kita bermula dengan bahan yang ada, dan saya tunjuk angka mana yang patut anda mula ukur.</p>
+      </div>
+      <div class="resit" data-claim="consulting-prepare">
         <ul>
           <li>Nama bisnes anda, dan produk atau servis yang anda jual.</li>
           <li>Pautan landing page atau borang yang sedang dipakai.</li>
@@ -62,45 +92,31 @@
         </ul>
         <p>Tulis semua pautan itu dalam ruang keterangan borang tempahan. Saya baca semuanya sebelum sesi, supaya 30 minit itu dipakai untuk funnel anda.</p>
       </div>
-      <p class="prose" data-claim="consulting-prepare-fallback">Belum ada semua perkara ini? Tempah juga. Kita bermula dengan bahan yang ada, dan saya tunjuk angka mana yang patut anda mula ukur.</p>
     </section>
-    <section id="agenda" data-section="agenda" data-layout="split" data-label="Agenda">
-      <div>
-        <h2>Urutan perbualan kita dalam sesi</h2>
-      </div>
+    <section id="agenda" class="agenda" data-section="agenda" data-layout="stack" data-plane="white" data-label="Agenda">
+      <h2>Urutan perbualan kita <span class="blok"><span>dalam sesi</span></span></h2>
       <ol class="steps" data-claim="consulting-agenda">
         <li>Anda mulakan dengan konteks: produk anda, pelanggan yang anda sasarkan, dan kempen yang sedang aktif.</li>
         <li>Kemudian saya kesan titik tempat lead anda hilang. Saya periksa mesej iklan, landing page, follow-up dan langkah booking.</li>
         <li>Akhir sekali, kita pilih tiga perkara untuk dibaiki dahulu. Perkara yang memberi kesan lebih besar pada lead didahulukan.</li>
       </ol>
+      {{> pita }}
     </section>
     <section data-section="deliverable" data-layout="band" data-label="Hasil">
-      <h2>Apa yang anda bawa pulang di hujung sesi</h2>
-      <p class="prose" data-claim="consulting-deliverable">Sebelum sesi tamat, anda ada senarai tiga perkara untuk dibaiki, mengikut urutan. Bagi setiap perkara, kita putuskan sama ada anda buat sendiri atau serahkan kepada saya.</p>
+      <h2>Apa yang anda bawa pulang <span class="blok"><span>di hujung sesi</span></span></h2>
+      <p class="prose hasil-sesi" data-claim="consulting-deliverable">Sebelum sesi tamat, anda ada senarai tiga perkara untuk dibaiki, mengikut urutan. Bagi setiap perkara, kita putuskan sama ada anda buat sendiri atau serahkan kepada saya.</p>
+      <div class="tiga" aria-hidden="true"><i></i><i></i><i></i></div>
     </section>
-    <section data-section="scope" data-layout="stack" data-label="Skop">
-      <h2>Perkara yang tidak termasuk dalam sesi ini</h2>
+    <section data-section="scope" data-layout="split" data-plane="white" data-label="Skop">
+      <div>
+        <h2>Perkara yang tidak termasuk <span class="blok"><span>dalam sesi ini</span></span></h2>
+      </div>
       <ul class="prose" data-claim="consulting-scope">
         <li>Kerja servis itu sendiri. Dalam sesi ini, saya tidak menjalankan kempen, menulis post Threads atau membuat audit penuh.</li>
         <li>Isu yang tidak muat dalam 30 minit. Untuk isu begitu, kita tetapkan sesi kedua pada slot lain.</li>
       </ul>
     </section>
-    <section id="tempah" data-section="booking" data-layout="band" data-label="Tempah">
-      <h2>Dari kalendar tempahan hingga pautan Google Meet</h2>
-      <p class="prose next-step">Mula di <a href="{{site.bookingUrl}}" rel="noopener">kalendar tempahan Google saya</a>. Butang di bahagian atas halaman membuka kalendar yang sama.</p>
-      <ol class="steps" data-claim="consulting-booking-steps">
-        <li>Buka kalendar tempahan bertajuk Semak funnel · 30 minit. Halaman itu terbuka kepada umum, jadi anda tidak perlu log masuk.</li>
-        <li>Pilih slot kosong, kemudian isi nama, emel dan ruang keterangan. Letak pautan dari senarai persediaan di ruang keterangan itu.</li>
-        <li>Tempahan terus disimpan dalam kalendar saya. Anda tidak perlu menunggu saya meluluskannya.</li>
-        <li>Google Calendar menjana pautan Google Meet dan menghantarnya kepada anda dalam emel pengesahan.</li>
-        <li>Untuk tukar atau batal, guna pautan dalam emel pengesahan atau emel saya. Slot yang anda batalkan kembali kosong untuk orang lain.</li>
-      </ol>
-      <div class="prose">
-        <p><span data-claim="consulting-no-slot">Tiada slot yang sesuai dengan waktu anda? Emel saya waktu yang anda boleh, dan saya buka slot lain.</span> Alamatnya <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
-        <p><span data-claim="consulting-booking-privacy">Google memproses butiran yang anda isi dalam borang tempahan.</span> Cara saya menggunakannya diterangkan dalam bahagian <span lang="en">Booking appointments</span> di <a href="privacy.html">polisi privasi</a>.</p>
-      </div>
-    </section>
   </main>
-  {{> footer }}
+  {{> ukur-footer }}
 </body>
 </html>
