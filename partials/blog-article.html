@@ -1,0 +1,88 @@
+{{!--
+  One blog article (Akmal, 2026-12-24). Context: `artikel` from
+  build/blog.js articleContext(). The text comes from content/blog/<slug>.md;
+  nothing here is specific to one article.
+
+  Layout idea from the claude-for.com guides (breadcrumb, details bar, a small
+  map of the steps, one reading column with a rail), redrawn in style D.
+
+  The Primary_CTA is the header one. The two links at the end and in the rail
+  are plain links: they state no fact about KDH beyond what consulting.html
+  and the home page already say.
+--}}
+<main id="main" class="blog">
+  <div class="artikel">
+    <article class="artikel__isi">
+      <header class="artikel__kepala">
+        <nav class="remah" aria-label="Laluan halaman">
+          <ol>
+            <li><a href="{{homeHref}}">Laman utama</a></li>
+            <li><a href="{{artikel.links.blog}}">Blog</a></li>
+          </ol>
+        </nav>
+        <p class="cip">{{artikel.tag}}</p>
+        <h1>{{artikel.title}}</h1>
+        <p class="artikel__meta">Oleh <a href="{{artikel.links.about}}" rel="author">Akmal</a><span>{{#if artikel.edited}}Dikemas kini{{else}}Diterbitkan{{/if}} <time datetime="{{artikel.isoDate}}">{{artikel.date}}</time></span><span>{{artikel.minutes}} minit baca</span></p>
+      </header>
+
+      <dl class="butiran">
+        <div><dt>Untuk</dt><dd>{{artikel.untuk}}</dd></div>
+        {{#if artikel.checked}}
+        <div><dt>Sumber disemak</dt><dd><time datetime="{{artikel.checked.iso}}">{{artikel.checked.text}}</time></dd></div>
+        {{/if}}
+      </dl>
+
+      <p class="artikel__lead">{{artikel.lead}}</p>
+
+      <figure class="peta">
+        <figcaption>{{artikel.peta.title}}</figcaption>
+        <div class="peta__papan">
+          <svg class="peta__petak" aria-hidden="true" focusable="false"><defs><pattern id="petak" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" /></pattern></defs><rect width="100%" height="100%" fill="url(#petak)" /></svg>
+          <ol>
+            {{#each artikel.peta.steps}}
+            <li><span class="peta__label">{{label}}</span><strong>{{title}}</strong>{{#if note}}<span class="peta__nota">{{note}}</span>{{/if}}</li>
+            {{/each}}
+          </ol>
+        </div>
+      </figure>
+
+      <div class="artikel__teks">
+{{{artikel.body}}}
+        {{#if artikel.sources}}
+        <h2 id="sumber">Sumber</h2>
+        <p>Disemak pada {{artikel.checked.text}}. Ciri dan peraturan platform boleh berubah, jadi semak semula sebelum anda buat keputusan besar.</p>
+        <ul class="sumber">
+          {{#each artikel.sources}}
+          <li><a href="{{url}}" rel="noopener">{{name}}</a></li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+
+      <aside class="penutup" aria-labelledby="penutup-tajuk">
+        <h2 id="penutup-tajuk">Nak saya tengok sekali?</h2>
+        <p>Bawa pautan iklan, akaun Threads atau contoh chat anda ke sesi semakan. Kita tengok sama-sama dan cari apa yang patut dibaiki dulu.</p>
+        <p><a href="{{artikel.links.session}}">Baca apa yang jadi dalam sesi semakan</a></p>
+      </aside>
+    </article>
+
+    <aside class="rel" aria-label="Alat dan artikel lain">
+      <div class="rel__alat" data-plane="lime">
+        <p class="rel__label">Alat percuma</p>
+        <h2>Lead masuk, tapi bocor kat mana?</h2>
+        <p>Isi nombor chat, booking dan belanja iklan anda. Papan congkak tunjuk lubang mana yang bocor.</p>
+        <p><a href="{{artikel.links.kira}}">Buka Kira lubang</a></p>
+      </div>
+      {{#if artikel.related}}
+      <div class="rel__lain">
+        <p class="rel__label">Artikel lain</p>
+        <ul>
+          {{#each artikel.related}}
+          <li><a href="{{href}}">{{title}}</a><span>{{date}} / {{minutes}} minit</span></li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/if}}
+    </aside>
+  </div>
+</main>

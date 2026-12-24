@@ -7,6 +7,7 @@ This guide covers the voice, the banned words, the claim process and how to add 
 ## Languages
 
 - BM: `index.html`, `portfolio.html`, `consulting.html` and `404.html`. English on these pages is limited to established marketing terms.
+- BM in a more relaxed register: `blog/` and its articles, Manglish the way owners talk ("tak", "je", "kat", "nak"), as Akmal asked on 2026-12-24. Still "saya" and "anda", never "aku" or "kau".
 - English: `about.html`, `facts.html`, `changelog.html` and `privacy.html`. They stay English on purpose. Do not translate them.
 - A block in the other language that is longer than one sentence carries its own `lang` attribute.
 
@@ -70,6 +71,20 @@ A Third_Party_Identifier is a client or brand name, a Meta ad account ID, a camp
 Do not copy brand names, account IDs or personal names from the old `portfolio.html` into any new file, tests and config included. The audits that need those terms store only SHA-256 hashes (`audits/config/legacy-sentence-hashes.txt` in task 6.2 and `audits/config/third-party-denylist.sha256` in task 13.1).
 
 Open point, not decided: a Permission_Record is a Source_Record in which a brand or account owner confirms that KDH may publish a named result or Third_Party_Identifier. How a Permission_Record identifies the brand it covers while following the public-repository rule is not settled. Ask Akmal before writing the first one.
+
+## Adding a blog article
+
+An article is one Markdown file in `content/blog/`. The page, the index row, the sitemap line, `llms.txt`, the metadata and the JSON-LD are built from it.
+
+1. Copy `content/blog/_template.md` to `content/blog/<slug>.md`. The file name becomes the address: `kos-lead.md` is served at `/blog/kos-lead/`. Do not rename it after publishing.
+2. Fill the fields between the two `---` lines, then write the text. The template shows every block the page can draw: steps, note, table, sample message, worked sum. Raw HTML is refused.
+3. Answer the question in the title inside `lead`, so a reader gets the answer before scrolling.
+4. Write no result, client or statement about KDH that is not already registered. Label made-up numbers as an example ("Contoh"). List every outside fact under `sources`, opened and read on the `checked` date, and put it in your own words.
+5. Optional: a small line drawing for the index at `content/blog/img/<slug>.svg` (`currentColor`, or class `aksen` for the brick accent).
+6. Remove `draft: true`, run `npm run generate` and commit the page files it writes together with the article.
+7. Run `npm test`, `npm run build` and `npm run audit`. Akmal reads the wording in the pull request before it is merged. Merging publishes it.
+
+To change an article later, edit the text and set `updated`.
 
 ## Adding a Portfolio_Entry
 

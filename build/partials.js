@@ -37,6 +37,7 @@ import {
   SITE_ORIGIN,
   pages as manifestPages,
 } from '../site.manifest.js';
+import { articleContext, BLOG_INDEX_ID, blogIndexContext } from './blog.js';
 import { loadPortfolio, portfolioContext } from './portfolio.js';
 
 // The page whose context also carries `portfolio` (task 13.1).
@@ -73,6 +74,36 @@ export function hrefFor(from, to) {
   return posix.relative(posix.dirname(from.outPath), to.outPath);
 }
 
+// The href for a "page:<id>" or "blog:<slug>" link in an article, with an
+// optional "#anchor". An unknown target throws, so a dead link fails the build.
+export function resolveContentLink(from, href, pages = manifestPages) {
+  const [, kind, name, anchor = ''] = /^(page|blog):([a-z0-9-]+)(#.+)?$/.exec(href) ?? [];
+  const id = kind === 'blog' ? `blog-${name}` : name;
+  const target = pages.find((p) => p.id === id);
+  if (!target) throw new Error(`${from.id}: link "${href}" points to no page in site.manifest.js`);
+  return `${hrefFor(from, target)}${anchor}`;
+}
+
+// The blog index gets `blog`, an article page gets `artikel`; both are read
+// from content/blog/ on every render, so `vite dev` shows an edit on reload.
+function blogContext(page, pages) {
+  const hrefToPost = (post) => resolveContentLink(page, `blog:${post.slug}`, pages);
+  if (page.id === BLOG_INDEX_ID) return { blog: blogIndexContext({ hrefToPost }) };
+  if (!page.postSlug) return {};
+  const resolveLink = (href) => resolveContentLink(page, href, pages);
+  return {
+    artikel: {
+      ...articleContext(page.postSlug, { hrefToPost, resolveLink }),
+      links: {
+        blog: resolveLink('page:blog'),
+        about: resolveLink('page:about'),
+        session: resolveLink('page:consulting'),
+        kira: resolveLink('page:home#kira'),
+      },
+    },
+  };
+}
+
 // JSON-LD text that is safe inside <script>: indented, so no "}}" pair
 // appears, and "<" escaped, so "</script>" cannot close the element.
 function jsonForScript(value) {
@@ -99,6 +130,9 @@ export function pageContext(page, pages = manifestPages) {
       ogImage: page.ogImage ?? null,
       ogLocale: OG_LOCALES[page.lang],
       indexable: page.indexable,
+      ogType: page.postSlug ? 'article' : 'website',
+      published: page.published ?? null,
+      modified: page.modified ?? null,
       jsonld: page.jsonld ? jsonForScript(page.jsonld) : null,
     },
     site: {
@@ -115,6 +149,7 @@ export function pageContext(page, pages = manifestPages) {
       .filter((p) => p.inFooter)
       .map((p) => link(p, p.id === page.id && page.inHeaderNav !== true)),
     ...(page.id === PORTFOLIO_PAGE_ID ? { portfolio: portfolioContext(loadPortfolio()) } : {}),
+    ...blogContext(page, pages),
   };
 }
 

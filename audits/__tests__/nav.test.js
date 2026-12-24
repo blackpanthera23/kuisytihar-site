@@ -250,7 +250,11 @@ describe('run', () => {
     const lines = [];
     const { violations, exempt } = run({ distDir: writeSite(), pages, siteOrigin: SITE_ORIGIN, log: (line) => lines.push(line) });
     expect(violations).toEqual([]);
-    expect(exempt.map((entry) => entry.page).sort()).toEqual(['blog/youtube-hype/index.html', 'bnm/index.html', 'book/index.html', 'oauth-callback.html', 'start-here.html']);
+    // The blog index and the articles are content pages; tests/blog.test.js
+    // runs these same rules on them.
+    const blog = pages.filter((page) => page.id === 'blog' || page.postSlug).map((page) => page.outPath);
+    const frozen = ['blog/youtube-hype/index.html', 'bnm/index.html', 'book/index.html', 'oauth-callback.html', 'start-here.html'];
+    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog].sort());
     expect(lines[0]).toContain('nav per rule: shared-layout 0');
   });
 

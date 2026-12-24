@@ -32,6 +32,7 @@ Kuisytihar Digital Hub (KDH) is a Malaysian solo digital marketing operator. Akm
 Pages in the build:
 
 - BM: `index.html` (home), `portfolio.html` (work), `consulting.html` (booking, served at `/consulting`), `404.html` (from `public/404.html`).
+- BM blog: `blog/index.html` and one page per article, built from the Markdown files in `content/blog/`. `CONTENT-GUIDE.md` says how to add one. Never edit `blog/<slug>/index.html` by hand; `npm run generate` writes it.
 - English, on purpose: `about.html`, `facts.html` and `changelog.html` (the Verification_Pages), and `privacy.html`. Do not translate them.
 - Utility pages, kept working and out of the navigation and the sitemap: `book/index.html` (the `/book/` short link), `start-here.html` and `oauth-callback.html`. Task 10.1 asks Akmal whether each stays.
 
