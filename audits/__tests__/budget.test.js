@@ -76,6 +76,11 @@ describe('images', () => {
     ['a lazy image in a hidden part of it', '<section data-first-view><div hidden><img src="a.webp" loading="lazy"></div></section>', false],
     ['an eager image in a hidden part of it', '<section data-first-view><div hidden><img src="a.webp"></div></section>', true],
     ['a video poster', '<video poster="a.webp"></video>', true],
+    ['a lazy image in the first section of main, unmarked', '<main><section><h2>x</h2><img src="a.webp" loading="lazy"></section></main>', true],
+    ['a lazy image in the second section of main', '<main><section></section><section><img src="a.webp" loading="lazy"></section></main>', false],
+    ['a lazy image between an article lead and its first h2', '<main><article><header><h1>x</h1></header><p>y</p><img src="a.webp" loading="lazy"><h2>z</h2></article></main>', true],
+    ['a lazy image after the first h2 of an article', '<main><article><h1>x</h1><h2>z</h2><img src="a.webp" loading="lazy"><section></section></article></main>', false],
+    ['a hidden lazy image at the top of main', '<main><div hidden><img src="a.webp" loading="lazy"></div></main>', false],
   ])('%s', (_, body, expected) => {
     expect(firstView(body)).toEqual([expected]);
   });
@@ -97,6 +102,30 @@ describe('images', () => {
   });
 });
 
+describe('a plain src next to a srcset', () => {
+  const urls = (body, head) => pageImages(page(body, head)).map((image) => image.candidates.map(({ url, size }) => `${url} ${size}`));
+
+  test.each([
+    ['counts when the srcset has only higher densities', '<img src="big.webp" srcset="small.webp 2x">', ['small.webp 2', 'big.webp 1']],
+    ['counts when only a <source> has a srcset', '<picture><source srcset="s.avif 720w"><img src="big.webp"></picture>', ['big.webp 1', 's.avif 720']],
+    ['does not count next to a 1x entry', '<img src="big.webp" srcset="a.webp, b.webp 2x">', ['a.webp 1', 'b.webp 2']],
+    ['does not count next to widths', '<img src="big.webp" srcset="a.webp 1w, b.webp 2w">', ['a.webp 1', 'b.webp 2']],
+  ])('%s', (_, body, expected) => {
+    expect(urls(body)).toEqual([expected]);
+  });
+
+  test('the href of an image preload follows the same rule', () => {
+    expect(urls('', '<link rel="preload" as="image" href="big.webp" imagesrcset="small.webp 2x">')).toEqual([['small.webp 2', 'big.webp 1']]);
+    expect(urls('', '<link rel="preload" as="image" href="big.webp" imagesrcset="small.webp 720w">')).toEqual([['small.webp 720']]);
+  });
+
+  test('its bytes reach the first view and the smallest size', () => {
+    write('big.webp', Buffer.alloc(900));
+    write('small.webp', Buffer.alloc(10));
+    expect(imageWeight(page('<img src="big.webp" srcset="small.webp 2x">'), options())).toMatchObject({ smallest: 900, largest: 10, firstView: 900 });
+  });
+});
+
 describe('budgets', () => {
   const weights = (gzipBytes, firstViewBytes) => ({
     cssJs: { gzip: gzipBytes, items: [{ path: 'a.js', gzip: gzipBytes }], missing: [] },
@@ -112,6 +141,13 @@ describe('budgets', () => {
     const out = budgetFindings(weights(150_001, 400_001));
     expect(out.map((v) => [v.rule, v.value])).toEqual([[RULES.CSS_JS, 150_001], [RULES.FIRST_VIEW_IMAGES, 400_001]]);
     expect(out[0].message).toMatch(/a\.js/);
+  });
+
+  test('a heavy lazy image at the top fails a page marked only in the header', () => {
+    write('big.webp', Buffer.alloc(900_000));
+    write('index.html', '<html><body><header><a data-first-view>CTA</a></header><main><h1>x</h1><img src="big.webp" loading="lazy"></main></body></html>');
+    const { violations } = run({ distDir: dist, pages: [{ outPath: 'index.html' }], log: () => {} });
+    expect(violations.map((v) => [v.rule, v.value])).toEqual([[RULES.FIRST_VIEW_IMAGES, 900_000]]);
   });
 
   test('run reports heavy, unmeasurable and missing pages and logs the numbers', () => {

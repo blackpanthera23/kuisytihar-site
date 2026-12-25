@@ -24,11 +24,19 @@
 //   3. it sits inside a data-first-view element and neither it nor a parent
 //      has the hidden attribute. A lazy image in a hidden element is not
 //      fetched until a script shows it, such as the later puzzle pictures in
-//      the home hero.
+//      the home hero;
+//   4. it sits at the top of <main> and is not hidden in the same way. The top
+//      runs to the end of the first <section>, or to the first <h2> when that
+//      comes before any section, as in a blog article. No marker is needed, so
+//      a page that forgets data-first-view is still measured.
 // A link[rel=preload][as=image], a video poster and an SVG <image> are fetched
-// at once too, so they always count. A CSS background image is not seen here.
+// at once too, so they always count.
 // The heaviest candidate counts, so the result covers 390 and 1280 CSS pixels
 // at any screen density: the real download is the same or smaller.
+//
+// Two limits. A lazy image below that top part counts as 0 even if a tall
+// screen shows it at once; mark it data-above-fold. A CSS background image, in
+// a stylesheet or a style attribute, is never seen here.
 
 import { gzipSync } from 'node:zlib';
 import { existsSync, readFileSync } from 'node:fs';
@@ -102,12 +110,40 @@ export function cssJsWeight(document, { outPath, files, read, siteOrigin = SITE_
   return { bytes: sum('bytes'), gzip: sum('gzip'), items, missing };
 }
 
+function parseSrcset(value) {
+  const out = [];
+  for (const match of String(value ?? '').matchAll(/([^\s,]\S*[^\s,]|[^\s,])(?:\s+([\d.]+)([wx]))?\s*(?:,|$)/g)) {
+    out.push({ url: match[1], size: match[2] === undefined ? 1 : Number(match[2]), unit: match[3] ?? 'x' });
+  }
+  return out;
+}
+
 // The candidates of a srcset: [{ url, size }]. size is the width or density
 // number, 1 when there is none.
 export function srcsetCandidates(value) {
-  const out = [];
-  for (const match of String(value ?? '').matchAll(/([^\s,]\S*[^\s,]|[^\s,])(?:\s+([\d.]+)[wx])?\s*(?:,|$)/g)) {
-    out.push({ url: match[1], size: match[2] === undefined ? 1 : Number(match[2]) });
+  return parseSrcset(value).map(({ url, size }) => ({ url, size }));
+}
+
+// The candidates of one element: its srcset, plus its plain URL as a 1x
+// candidate when the srcset has no width and no 1x entry. That is the HTML
+// standard's rule for img src and for the href of an image preload.
+function ownCandidates(node, urlName, srcsetName) {
+  const parsed = parseSrcset(node.getAttribute(srcsetName));
+  const url = attr(node, urlName);
+  if (url !== '' && !parsed.some(({ size, unit }) => unit === 'w' || size === 1)) parsed.push({ url, size: 1 });
+  return parsed.map((item) => ({ url: item.url, size: item.size }));
+}
+
+// The images at the top of <main>: rule 4 in the header comment.
+function topImages(document) {
+  const out = new Set();
+  for (const node of document.querySelector('main')?.querySelectorAll('section, h2, img') ?? []) {
+    if (node.localName === 'img') {
+      out.add(node);
+      continue;
+    }
+    if (node.localName === 'section') for (const img of node.querySelectorAll('img')) out.add(img);
+    break;
   }
   return out;
 }
@@ -115,14 +151,14 @@ export function srcsetCandidates(value) {
 // Every image a page can load: [{ element, firstView, candidates }].
 export function pageImages(document) {
   const out = [];
+  const top = topImages(document);
   for (const img of document.querySelectorAll('img')) {
     const sources = img.parentNode?.localName === 'picture' ? [...img.parentNode.querySelectorAll('source')] : [];
-    let candidates = [img, ...sources].flatMap((node) => srcsetCandidates(node.getAttribute('srcset')));
-    if (candidates.length === 0 && attr(img, 'src') !== '') candidates = [{ url: attr(img, 'src'), size: 1 }];
+    const candidates = [...ownCandidates(img, 'src', 'srcset'), ...sources.flatMap((node) => srcsetCandidates(node.getAttribute('srcset')))];
     if (candidates.length === 0) continue;
     const eager = lower(img, 'loading') !== 'lazy';
     const marked = img.hasAttribute('data-above-fold') || lower(img, 'fetchpriority') === 'high';
-    const inFirstView = Boolean(img.closest('[data-first-view]')) && !img.closest('[hidden]');
+    const inFirstView = (top.has(img) || Boolean(img.closest('[data-first-view]'))) && !img.closest('[hidden]');
     out.push({ element: `<img src="${attr(img, 'src')}">`, firstView: eager || marked || inFirstView, candidates });
   }
   const single = (node, name) => {
@@ -130,9 +166,8 @@ export function pageImages(document) {
     if (url !== '') out.push({ element: `<${node.localName} ${name}="${url}">`, firstView: true, candidates: [{ url, size: 1 }] });
   };
   for (const link of document.querySelectorAll('link[rel~="preload"][as="image"]')) {
-    const candidates = srcsetCandidates(link.getAttribute('imagesrcset'));
+    const candidates = ownCandidates(link, 'href', 'imagesrcset');
     if (candidates.length > 0) out.push({ element: '<link rel=preload as=image>', firstView: true, candidates });
-    else single(link, 'href');
   }
   for (const video of document.querySelectorAll('video[poster]')) single(video, 'poster');
   for (const image of document.querySelectorAll('image[href]')) single(image, 'href');
@@ -141,7 +176,8 @@ export function pageImages(document) {
 
 // Image bytes of one page:
 //   smallest, largest  every image at its smallest and largest candidate, by
-//                      width or density
+//                      width or density (a plain src is 1, so it ranks below
+//                      the widths of a <source> in the same <picture>)
 //   firstView          the first-viewport images at their heaviest candidate
 //   count, firstViewItems: [{ path, bytes }], missing: [reference]
 // A file used twice counts once in each total.

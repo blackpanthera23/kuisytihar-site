@@ -13,7 +13,8 @@
 //   - 1 KB is 1000 bytes, the smaller reading of the spec and the unit Vite
 //     prints.
 //   - A file the audit cannot measure (missing from dist/, or on another
-//     origin) is a violation, so an unknown weight never counts as zero.
+//     origin) is a violation, so an unknown weight never counts as zero. The
+//     two things weight.js cannot see are listed as limits in its header.
 //   - There is no exception list: on 2026-12-25 every page is within both
 //     budgets. The budgets are the spec's; do not raise them to pass.
 //   - The Lighthouse targets (Performance, LCP, CLS, TBT) need a browser and
