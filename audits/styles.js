@@ -20,10 +20,10 @@
 //     at-rules (@layer > @media > rule) and CSS nesting are walked. No
 //     package was added.
 //   - Sources: every *.css file under src/, plus the <style> blocks and
-//     style="" attributes of the built Core_Pages (isCorePage) in dist/. The
-//     frozen start-here styles (FROZEN_STYLE_FILES) and the frozen pages are
-//     exempt and reported. Non-core pages that are not frozen (book/) are not
-//     Core_Pages and are reported as exempt. dist/assets/*.css is not read,
+//     style="" attributes of the built Core_Pages (isCorePage), the blog index
+//     and the articles (isBlogPage) in dist/. The frozen start-here styles
+//     (FROZEN_STYLE_FILES) and the frozen pages are exempt and reported. Other
+//     pages (book/, bnm/, klinik/) are reported as exempt. dist/assets/*.css is not read,
 //     because it is built from src/. The inline <style> of 404.html holds a
 //     copy of the site CSS (scripts/generate.mjs inlineCss(), task 17.1): its
 //     src/tokens.css part, when byte-identical to the file, is linted as the
@@ -98,7 +98,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
-import { isCorePage, pages as manifestPages, SITE_ORIGIN } from '../site.manifest.js';
+import { isBlogPage, isCorePage, pages as manifestPages, SITE_ORIGIN } from '../site.manifest.js';
 import { parseDocument } from './lib/html.js';
 
 export const RULES = Object.freeze({
@@ -897,7 +897,7 @@ export function run(context = {}) {
       exempt.push({ page: page.outPath, reason: 'frozen page (Requirement 13.3); inline styles and origins not audited' });
       continue;
     }
-    if (!isCorePage(page)) {
+    if (!isCorePage(page) && !isBlogPage(page)) {
       exempt.push({ page: page.outPath, reason: `${page.group} page, not a Core_Page; inline styles and origins not audited` });
       continue;
     }
