@@ -19,8 +19,9 @@
 //   Service blocks (Requirement 2.10, Property 17)
 //     every [data-service] element holds the five parts data-part="for",
 //     "do", "provide", "receive" and "next", each present and non-empty. The
-//     home page has exactly three service blocks (Requirement 4.3, "the
-//     three services").
+//     home page has exactly five service blocks: the three of Requirement
+//     4.3, plus TikTok Ads and Shopee Ads (Akmal, 2026-12-25;
+//     acceptance/owner-decisions.md).
 //   Home section order (Requirement 4.3)
 //     the home page's sections carry data-section values in exactly this
 //     order: positioning, services, work, process, fit, booking.
@@ -118,7 +119,7 @@ export const MIN_SECTIONS_FOR_VARIETY = 4;
 export const MIN_DISTINCT_LAYOUTS = 2;
 export const HOME_PAGE_ID = 'home';
 export const HOME_SECTION_ORDER = Object.freeze(['positioning', 'services', 'work', 'process', 'fit', 'booking']);
-export const HOME_SERVICE_COUNT = 3;
+export const HOME_SERVICE_COUNT = 5;
 export const MIN_REPEAT_WORDS = 8;
 
 // Manifest groups the content audit covers: the Core_Pages and content pages.

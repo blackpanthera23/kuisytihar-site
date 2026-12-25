@@ -71,7 +71,7 @@ function goodHome() {
   const sections = HOME_SECTION_ORDER.map((name, i) => {
     const body =
       name === 'services'
-        ? `${service('lead')}${service('threads')}${service('audit')}`
+        ? `${service('lead')}${service('tiktok')}${service('shopee')}${service('threads')}${service('audit')}`
         : `<p>Bahagian ${name} ini menerangkan satu perkara khusus untuk anda.</p>`;
     return `<section data-section="${name}" data-layout="${layouts[i]}"><h${i === 0 ? 1 : 2}>Tajuk ${name} yang jelas</h${i === 0 ? 1 : 2}>${body}</section>`;
   });

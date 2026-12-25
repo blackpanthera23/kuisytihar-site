@@ -1,6 +1,6 @@
 # Kuisytihar Digital Hub (KDH)
 
-> Kuisytihar Digital Hub is a one-person digital marketing business in Kedah, Malaysia, run by Akmal. It helps SME owners in Malaysia with paid lead generation, Threads account management, and growth audit and consultation. The site is written mainly in Bahasa Melayu, with verification pages in English.
+> Kuisytihar Digital Hub is a one-person digital marketing business in Kedah, Malaysia, run by Akmal. It helps SME owners in Malaysia with paid lead generation on Meta and Google, TikTok Ads, Shopee Ads, Threads account management, and growth audit and consultation. The site is written mainly in Bahasa Melayu, with verification pages in English.
 
 - Website: https://kuisytihar.com/
 - Business email: akmal@kuisytihar.com
@@ -9,6 +9,8 @@
 ## Services
 
 - Iklan berbayar untuk lead (Paid Lead Generation): Meta or Google ad campaigns planned from the offer and how leads are followed up, including campaign structure, audience, creative angles and ad copy.
+- Iklan TikTok (TikTok Ads): TikTok ad campaigns that test several hooks and short videos, including campaign structure, audience, short video scripts and ad copy.
+- Iklan Shopee (Shopee Ads): Shopee ads for a seller's shop, including which products to advertise, keywords, budgets and a check of product titles and pictures.
 - Pengurusan akaun Threads (Threads Account Management): content angles, posts and comment replies on the client Threads account, on a fixed schedule.
 - Audit dan konsultasi pertumbuhan (Growth Audit and Consultation): funnel and offer review, ad and content diagnosis, competitor patterns and a priority list.
 
@@ -19,7 +21,7 @@
 
 ## Pages
 
-- [Iklan, Threads dan audit untuk SME | Kuisytihar Digital Hub](https://kuisytihar.com/): Saya Akmal. Saya jalankan Kuisytihar Digital Hub seorang diri: iklan berbayar, akaun Threads dan audit funnel untuk SME. Mula dengan sesi semakan 30 minit.
+- [Iklan, Threads dan audit untuk SME | Kuisytihar Digital Hub](https://kuisytihar.com/): Iklan Meta, Google, TikTok dan Shopee, akaun Threads dan audit funnel untuk SME. Anda berurusan terus dengan Akmal. Mula dengan sesi semakan 30 minit.
 - [Contoh kerja iklan Meta | Kuisytihar Digital Hub](https://kuisytihar.com/portfolio.html): Kerja yang saya jalankan untuk bisnes sebenar, termasuk satu kes laman web klinik: masalah asal, kerja saya dan logik setiap keputusan. Tiada angka keputusan.
 - [Semak funnel anda dalam 30 minit | Kuisytihar Digital Hub](https://kuisytihar.com/consulting): Sesi 30 minit di Google Meet, Isnin hingga Jumaat, 09:00 hingga 17:00 waktu Malaysia. Apa anda sediakan, apa anda dapat dan apa yang tidak termasuk.
 - [About Akmal, who runs KDH alone | Kuisytihar Digital Hub](https://kuisytihar.com/about.html): Kuisytihar Digital Hub is run by one person, Akmal. What the business does, what this site does and does not claim, and the email to contact it.

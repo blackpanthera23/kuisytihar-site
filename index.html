@@ -19,33 +19,62 @@
       a.header-cta[data-cta="primary"] (partials/ukur-header.html), the one CTA per page;
       it sits outside the collapsible nav so the mobile menu never hides it.
       Style Satah Ukur (2026-12-25), from the K1 board of the canvas page
-      "Sistem: Ukur, Kira, Putus". The hero is a measuring puzzle: two copies of
-      one table top (src/meja.js). The outline and the tapes are drawn in the
-      picture's own units, so they land on the tables at every width. The
+      "Sistem: Ukur, Kira, Putus". The hero is a measuring puzzle of four pairs
+      (src/meja.js), and both things in a pair are always the same size. The
+      outline, tapes and lines are drawn in the picture's own units, so they
+      land on the picture at every width. Only the tables show at first. The
       calculator (partials/kira.html) moved to consulting.html; id="kira" stays
       here for old links and leads there. Styles: src/ukur-pages.css.
     --}}
     <section class="hero hero-short" data-section="positioning" data-layout="stack" data-first-view>
       <div class="hero-text">
         <h1>Jangan agak. <span class="blok"><span>Ukur.</span></span></h1>
-        <p class="lead" data-claim="home-positioning">Saya urus iklan berbayar, akaun Threads dan audit funnel untuk SME di Malaysia.</p>
-        <p data-claim="home-solo-operator">Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. Orang yang anda jumpa dalam sesi ialah orang yang buat kerja itu.</p>
-        <p class="next-step"><a href="consulting.html#kira">Kira di mana lead anda berhenti</a></p>
+        <p class="lead" data-claim="home-positioning">Saya urus iklan Meta, Google, TikTok dan Shopee, akaun Threads dan audit funnel untuk SME di Malaysia.</p>
+        <p data-claim="home-solo-operator">Saya Akmal, pengasas Kuisytihar Digital Hub (KDH). Saya urus setiap projek sendiri, jadi anda berurusan terus dengan saya dari sesi semakan hingga kerja siap.</p>
+        <p class="next-step"><a href="consulting.html#kira">Kira di mana lead anda bocor</a></p>
       </div>
       <figure class="meja" data-meja>
-        <div class="meja__papan">
+        <div class="meja__papan" data-teka="meja">
           <img src="img/ukur/meja-1200.webp" srcset="img/ukur/meja-720.webp 720w, img/ukur/meja-1200.webp 1200w, img/ukur/meja-2061.webp 2061w" sizes="(min-width: 1392px) 740px, (min-width: 1024px) 54vw, 92vw" width="2061" height="1173" alt="Dua meja lime. Meja kiri nampak panjang dan kurus, meja kanan nampak pendek dan lebar." data-above-fold fetchpriority="high">
           <svg class="meja__ukur" viewBox="0 0 1030.5 586.5" aria-hidden="true" focusable="false">
             <polygon class="meja__garis" points="5.8,379 221.8,4.9 427.2,48.6 211.2,422.7"/>
             <g class="meja__pita" transform="translate(-36.6 354.5) rotate(-60)"><rect width="432" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7M216.0 0V17M226.8 0V7M237.6 0V7M248.4 0V7M259.2 0V7M270.0 0V12M280.8 0V7M291.6 0V7M302.4 0V7M313.2 0V7M324.0 0V17M334.8 0V7M345.6 0V7M356.4 0V7M367.2 0V7M378.0 0V12M388.8 0V7M399.6 0V7M410.4 0V7M421.2 0V7"/></g>
             <g class="meja__pita" transform="translate(418.5 161.9) rotate(-12)"><rect width="432" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7M216.0 0V17M226.8 0V7M237.6 0V7M248.4 0V7M259.2 0V7M270.0 0V12M280.8 0V7M291.6 0V7M302.4 0V7M313.2 0V7M324.0 0V17M334.8 0V7M345.6 0V7M356.4 0V7M367.2 0V7M378.0 0V12M388.8 0V7M399.6 0V7M410.4 0V7M421.2 0V7"/></g>
+            <g class="meja__pita meja__pita--lebar" transform="translate(2.7 393.7) rotate(12)"><rect width="210" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7"/></g>
+            <g class="meja__pita meja__pita--lebar" transform="translate(892.9 97) rotate(60)"><rect width="210" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7"/></g>
+          </svg>
+        </div>
+        <div class="meja__papan" data-teka="kerusi" hidden>
+          <img src="img/ukur/kerusi-1200.webp" srcset="img/ukur/kerusi-720.webp 720w, img/ukur/kerusi-1200.webp 1200w, img/ukur/kerusi-2061.webp 2061w" sizes="(min-width: 1392px) 740px, (min-width: 1024px) 54vw, 92vw" width="2061" height="1173" alt="Dua kerusi lime di atas lantai berpetak. Kerusi kanan, yang jauh ke belakang, nampak lebih besar." loading="lazy" decoding="async">
+          <svg class="meja__ukur" viewBox="0 0 1030.5 586.5" aria-hidden="true" focusable="false">
+            <path class="meja__garis" fill-rule="evenodd" d="M201,265.5 193.5,267 192.5,270 113,287 108,285.5 100.5,287 100.5,407.5 95,409 95,419 100.5,422 100.5,528.5 104.5,530.5 112.5,529 112.5,501.5 118,503.5 158.5,526 158.5,560 163,562.5 170.5,560.5 170.5,516.5 242.5,501 251,506 251,540 255.5,542.5 263,541 263,434 268.5,432.5 268.5,422.5 205,387.5 205,268ZM205,481.5 231,495 205.5,501ZM192.5,448.5 193,503.5 171,508.5 170.5,454ZM205.5,446 250.5,436.5 251,491 243,493 205.5,472.5ZM113,428.5 158.5,453.5 158,517 112.5,492ZM193,362 192.5,388 112.5,404.5 113,378.5ZM193,320 193,341 112.5,358 113.5,336Z"/>
+            <g class="meja__pita" transform="translate(83 265.5) rotate(90)"><rect width="297.5" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7M216.0 0V17M226.8 0V7M237.6 0V7M248.4 0V7M259.2 0V7M270.0 0V12M280.8 0V7M291.6 0V7"/></g>
+            <g class="meja__pita" transform="translate(673 8.5) rotate(90)"><rect width="297.5" height="34"/><path d="M10.8 0V7M21.6 0V7M32.4 0V7M43.2 0V7M54.0 0V12M64.8 0V7M75.6 0V7M86.4 0V7M97.2 0V7M108.0 0V17M118.8 0V7M129.6 0V7M140.4 0V7M151.2 0V7M162.0 0V12M172.8 0V7M183.6 0V7M194.4 0V7M205.2 0V7M216.0 0V17M226.8 0V7M237.6 0V7M248.4 0V7M259.2 0V7M270.0 0V12M280.8 0V7M291.6 0V7"/></g>
+          </svg>
+        </div>
+        <div class="meja__papan" data-teka="pisang" hidden>
+          <img src="img/ukur/pisang-1200.webp" srcset="img/ukur/pisang-720.webp 720w, img/ukur/pisang-1200.webp 1200w, img/ukur/pisang-2061.webp 2061w" sizes="(min-width: 1392px) 740px, (min-width: 1024px) 54vw, 92vw" width="2061" height="1173" alt="Dua pisang lime, satu di atas satu lagi. Pisang bawah nampak lebih panjang." loading="lazy" decoding="async">
+          <svg class="meja__ukur" viewBox="0 0 1030.5 586.5" aria-hidden="true" focusable="false">
+            <path class="meja__garis" fill-rule="evenodd" d="M107,208.5 110,212.5 109.5,227 131,248 146,247 149.5,250.5 272.5,184.5 317.5,165 352,153 387,143.5 430.5,135.5 467.5,132 515,132 552,135.5 586.5,141.5 624,151 665,165 734,196.5 833,250.5 836,247.5 880,277 900.5,257.5 873,214 875.5,208.5 869.5,197 851,170 814.5,132 766.5,96 716.5,68.5 687.5,56 655,44.5 614.5,33.5 584.5,27.5 522,20.5 460.5,20.5 398,27.5 334,42.5 272.5,65.5 246,78.5 216,96 172,128.5 143.5,156 131.5,170 118.5,188Z"/>
+            <path class="meja__had meja__had--alas" d="M107 10V570M901 10V570"/><path class="meja__had" d="M107 10V570M901 10V570"/>
+          </svg>
+        </div>
+        <div class="meja__papan" data-teka="kuih" hidden>
+          <img src="img/ukur/kuih-1200.webp" srcset="img/ukur/kuih-720.webp 720w, img/ukur/kuih-1200.webp 1200w, img/ukur/kuih-2061.webp 2061w" sizes="(min-width: 1392px) 740px, (min-width: 1024px) 54vw, 92vw" width="2061" height="1173" alt="Dua kuih keria lime. Satu di atas pinggan besar, satu lagi di atas pinggan kecil." loading="lazy" decoding="async">
+          <svg class="meja__ukur" viewBox="0 0 1030.5 586.5" aria-hidden="true" focusable="false">
+            <path class="meja__garis" fill-rule="evenodd" d="M286,174 264,178 240,188 224.5,198.5 207.5,215.5 197,231 187,255 183.5,272 183,294.5 187,316.5 197,340.5 207.5,356 224.5,373 240,383.5 264,393.5 281,397 303.5,397.5 325.5,393.5 349.5,383.5 365,373 382,356 392.5,340.5 402.5,316.5 406,299.5 406.5,277 402.5,255 392.5,231 382,215.5 365,198.5 349.5,188 325.5,178 308.5,174.5ZM292,247.5 304,248.5 319.5,256.5 328.5,267.5 333,283 332,295 324,310.5 313,319.5 297.5,324 285.5,323 270,315 261,304 256.5,288.5 257.5,276.5 265.5,261 276.5,252Z"/>
+            <path class="meja__had meja__had--alas" d="M20 174H1010M20 398H1010"/><path class="meja__had" d="M20 174H1010M20 398H1010"/>
           </svg>
         </div>
         <figcaption>
-          <p class="meja__soal">Meja mana lagi panjang?</p>
-          <div class="meja__pilih" data-meja-pilih hidden>
+          <div>
+            <p class="meja__kiraan" data-meja-kiraan></p>
+            <p class="meja__soal" id="meja-soal" data-meja-soal>Meja mana lagi panjang?</p>
+          </div>
+          <div class="meja__pilih" data-meja-pilih role="group" aria-labelledby="meja-soal" hidden>
             <button type="button" data-action="meja-jawab">Kiri</button>
             <button type="button" data-action="meja-jawab">Kanan</button>
+            <button type="button" class="meja__lain" data-action="meja-lain" hidden>Cuba kerusi</button>
             <button type="button" data-action="meja-ulang" hidden>Tengok lagi</button>
           </div>
           <p class="meja__jawab" data-meja-jawab role="status"></p>
@@ -90,6 +119,70 @@
       </div>
       <div class="servis">
         <div>
+          <p class="servis__soal"><span>Tiga video diuji.</span> Yang mana jalan?</p>
+          <figure class="servis__objek">
+            <img src="img/ukur/telefon-720.webp" srcset="img/ukur/telefon-720.webp 720w, img/ukur/telefon-1200.webp 1200w" sizes="(min-width: 1024px) 432px, 92vw" width="1200" height="704" alt="Tiga telefon dengan video. Skrin telefon tengah berwarna lime." loading="lazy" decoding="async">
+            <figcaption>Uji beberapa video, kekalkan yang jalan.</figcaption>
+          </figure>
+        </div>
+        <article data-service="tiktok-ads" data-claim="home-service-tiktok-ads">
+          <h3>Iklan TikTok <span lang="en">(TikTok Ads)</span></h3>
+          <div data-part="for">
+            <h4>Untuk siapa</h4>
+            <p>Kedai online dan bisnes yang produknya senang ditunjuk dalam video pendek.</p>
+          </div>
+          <div data-part="do">
+            <h4>Apa saya buat</h4>
+            <p>Saya rancang dan jalankan kempen TikTok Ads. Saya mula daripada offer anda, kemudian uji beberapa hook dan video untuk tahu mana satu yang patut diteruskan.</p>
+          </div>
+          <div data-part="provide">
+            <h4>Apa anda sediakan</h4>
+            <p>Akses kepada akaun TikTok Ads anda, produk atau video yang boleh dipakai, dan orang yang menjawab mesej yang masuk.</p>
+          </div>
+          <div data-part="receive">
+            <h4>Apa anda terima</h4>
+            <p>Struktur kempen dan audience, hook dan skrip video pendek, serta ad copy. Setiap minggu, saya putuskan video mana yang dihentikan, dikekalkan atau diuji.</p>
+          </div>
+          <div data-part="next">
+            <h4>Langkah seterusnya</h4>
+            <p>Bawa pautan akaun TikTok atau iklan yang sedang berjalan ke sesi semakan 30 minit. Kita tengok video mana yang patut diuji dahulu.</p>
+          </div>
+        </article>
+      </div>
+      <div class="servis">
+        <div>
+          <p class="servis__soal"><span>Order nampak banyak.</span> Untungnya berapa?</p>
+          <figure class="servis__objek">
+            <img src="img/ukur/parcel-720.webp" srcset="img/ukur/parcel-720.webp 720w, img/ukur/parcel-1200.webp 1200w" sizes="(min-width: 1024px) 432px, 92vw" width="1200" height="704" alt="Timbunan parcel. Satu parcel lime di atas sekali." loading="lazy" decoding="async">
+            <figcaption>Banyak order belum tentu banyak untung.</figcaption>
+          </figure>
+        </div>
+        <article data-service="shopee-ads" data-claim="home-service-shopee-ads">
+          <h3>Iklan Shopee <span lang="en">(Shopee Ads)</span></h3>
+          <div data-part="for">
+            <h4>Untuk siapa</h4>
+            <p>Penjual Shopee yang sudah ada produk dan order, dan mahu tahu iklan mana yang betul-betul beri untung.</p>
+          </div>
+          <div data-part="do">
+            <h4>Apa saya buat</h4>
+            <p>Saya rancang dan jalankan Shopee Ads untuk kedai anda. Saya pilih produk yang sesuai diiklankan dahulu, kemudian tetapkan kata kunci dan bajet.</p>
+          </div>
+          <div data-part="provide">
+            <h4>Apa anda sediakan</h4>
+            <p>Akses kepada akaun penjual Shopee anda, harga jualan dan kos setiap produk, dan stok yang ada.</p>
+          </div>
+          <div data-part="receive">
+            <h4>Apa anda terima</h4>
+            <p>Senarai produk untuk diiklankan, kata kunci dan bajet bagi setiap iklan, serta semakan tajuk dan gambar produk. Setiap minggu, saya putuskan iklan mana yang dihentikan, dikekalkan atau diuji.</p>
+          </div>
+          <div data-part="next">
+            <h4>Langkah seterusnya</h4>
+            <p>Bawa pautan kedai Shopee anda ke sesi semakan 30 minit. Kita pilih produk mana yang patut diiklankan dahulu.</p>
+          </div>
+        </article>
+      </div>
+      <div class="servis">
+        <div>
           <p class="servis__soal"><span>Views nampak banyak.</span> Berapa yang bertanya?</p>
           <figure class="servis__objek">
             <img src="img/ukur/syiling-720.webp" srcset="img/ukur/syiling-720.webp 720w, img/ukur/syiling-1200.webp 1200w" sizes="(min-width: 1024px) 432px, 92vw" width="1200" height="704" alt="Dua syiling lime. Satu dikelilingi syiling besar, satu lagi dikelilingi syiling kecil." loading="lazy" decoding="async">
@@ -124,8 +217,8 @@
         <div>
           <p class="servis__soal"><span>Rasa-rasa okay.</span> Lead hilang di mana?</p>
           <figure class="servis__objek" id="kira">
-            <img class="servis__bleed" src="img/ukur/congkak-720.webp" srcset="img/ukur/congkak-720.webp 720w, img/ukur/congkak-1200.webp 1200w" sizes="(min-width: 1024px) 540px, 96vw" width="1200" height="459" alt="Papan congkak dilihat dari atas, dengan tujuh pasang lubang dan satu rumah." loading="lazy" decoding="async">
-            <figcaption>Tujuh lubang, dari nampak iklan sampai datang. <a href="consulting.html#kira">Kira lubang anda</a></figcaption>
+            <img class="servis__bleed" src="img/ukur/paip-720.webp" srcset="img/ukur/paip-720.webp 720w, img/ukur/paip-1200.webp 1200w" sizes="(min-width: 1024px) 540px, 96vw" width="1200" height="660" alt="Paip lime bocor di tiga sambungan. Sambungan tengah bocor paling banyak." loading="lazy" decoding="async">
+            <figcaption>Tiga tempat bocor, satu paling teruk. <a href="consulting.html#kira">Kira kebocoran</a></figcaption>
           </figure>
         </div>
         <article data-service="growth-audit-consultation" data-claim="home-service-audit">
@@ -157,10 +250,10 @@
       <article class="work-case">
         <div class="work-case__text" data-claim="home-walid-case">
           <h2>Kes laman web klinik: <span class="blok"><span>Poliklinik Walid</span></span></h2>
-          <p class="work-case__status">Prototaip, belum live</p>
-          <p class="prose">Saya bina prototaip laman web 4 halaman dalam Bahasa Melayu untuk kumpulan klinik ini, bermula dari paparan telefon. Laman itu belum live.</p>
+          <p class="work-case__status">Sudah live</p>
+          <p class="prose">Saya bina laman web WordPress untuk kumpulan klinik ini, dengan halaman servis, prosedur dan cawangan. Setiap halaman ada pautan WhatsApp ke klinik.</p>
         </div>
-        <img class="work-case__shot" src="img/portfolio/walid-home-desktop-1440.webp" srcset="img/portfolio/walid-home-desktop-720.webp 720w, img/portfolio/walid-home-desktop-1440.webp 1440w" sizes="(min-width: 1024px) 740px, 92vw" width="1440" height="625" alt="Tangkapan skrin prototaip pada skrin lebar: pengepala, notis kecemasan, gambar bangunan klinik dan tajuk utama laman utama." loading="lazy" decoding="async">
+        <img class="work-case__shot" src="img/portfolio/walid-live-desktop-1440.webp" srcset="img/portfolio/walid-live-desktop-720.webp 720w, img/portfolio/walid-live-desktop-1440.webp 1440w" sizes="(min-width: 1024px) 740px, 92vw" width="1440" height="695" alt="Laman utama Poliklinik Walid pada skrin lebar: menu, gambar doktor, tajuk utama dan butang WhatsApp." loading="lazy" decoding="async">
         <p class="prose"><a href="portfolio.html#poliklinik-walid">Lihat kajian kes</a></p>
       </article>
       <div class="work-more" data-claim="home-selected-work">
@@ -221,7 +314,7 @@
     <section class="on-grid" data-section="booking" data-layout="split" data-label="Tempah">
       <div class="stack">
         <h2>Butiran sesi semakan <span class="blok"><span>sebelum anda memilih slot</span></span></h2>
-        <p class="next-step"><a href="consulting.html">Kira lubang anda, kemudian pilih masa</a></p>
+        <p class="next-step"><a href="consulting.html">Kira kebocoran, kemudian pilih masa</a></p>
         <p class="prose">Kalendar tempahan ada di halaman itu. Ada soalan dahulu? Emel saya di <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
       </div>
       <div class="tiket">

@@ -6,7 +6,7 @@
 entry_id: poliklinik-walid
 terms:
   - Poliklinik Walid
-subject: Poliklinik Walid, a clinic group, shown as a named case study of a website prototype that is not live.
+subject: Poliklinik Walid, a clinic group, shown as a named case study of its website, which is live.
 permission_text: >-
   Akmal answered "yes" to "Has Dr Walid or the clinic agreed to be named on
   kuisytihar.com?" on 2026-12-01. See acceptance/owner-decisions.md.
@@ -14,9 +14,13 @@ granted_by: ""
 granted_on: ""
 channel: ""
 evidence_file: ""
-covers: Name of the clinic group and screenshots of the prototype home page top section. No results, ratings, branch count, registration number or doctor names.
+covers: Name of the clinic group and screenshots of the home page top section. No results, ratings, branch count, registration number or doctor names in our own text.
 confirmed_by: ""
 note: >-
   Who agreed, when and in what channel were not stated. Akmal fills granted_by,
   granted_on, channel and evidence_file, and confirmed_by, before the
   case study is treated as confirmed.
+  2026-12-25: the screenshots now come from the live website and show the
+  doctor's photo and the name "Dr Walid", as published on the clinic's own home
+  page. The answer of 2026-12-01 was about naming the clinic. Whether it also
+  covers the photo is open until Akmal says so.

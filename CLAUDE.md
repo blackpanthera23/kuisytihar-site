@@ -27,7 +27,7 @@ The Declaration Sheet visual identity is retired on kuisytihar.com. Do not resto
 
 ## The business
 
-Kuisytihar Digital Hub (KDH) is a Malaysian solo digital marketing operator. Akmal runs it alone and is the only person who approves published claims, visuals and deployments. KDH offers three services: Paid Lead Generation, Threads Account Management, and Growth Audit & Consultation. The site's single job is to turn a visitor into a booked 30 minute review call.
+Kuisytihar Digital Hub (KDH) is a Malaysian solo digital marketing operator. Akmal runs it alone and is the only person who approves published claims, visuals and deployments. KDH offers five services: Paid Lead Generation (Meta and Google), TikTok Ads, Shopee Ads, Threads Account Management, and Growth Audit & Consultation. The site's single job is to turn a visitor into a booked 30 minute review call.
 
 Pages in the build:
 

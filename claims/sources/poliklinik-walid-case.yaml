@@ -15,12 +15,22 @@ document: >-
   needs clinical review before indexing), and the UI/UX research file of
   2026-09-27 (the research and decision log). The two screenshots on the page
   are crops of the top of the prototype home page, rendered from that folder.
-date: "2026-09-27"
+  Since 2026-12-25 the entry describes the live website, read on that day at
+  https://poliklinikdrwalid.com: its public sitemaps (29 pages: services,
+  procedures, branches, doctors), its WordPress theme name in the page source,
+  and a check of all 29 pages, each of which has a WhatsApp link and none of
+  which has a contact form. The screenshots are crops of the top of its home
+  page at 1280 and 390 px wide.
+date: "2026-12-25"
 confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
 note: >-
   Not confirmed by Akmal yet; the register keeps confirmed empty. Naming the
   clinic rests on Akmal's answer "yes" on 2026-12-01 (acceptance/owner-decisions.md);
   who agreed and when were not stated, so the Permission_Record in
   acceptance/permission-records/poliklinik-walid.yaml has open fields. The
-  prototype is not live. The entry makes no review, rating, branch count,
-  medical, credential or result claim, and no registration number appears.
+  website is live (Akmal, 2026-12-25: "buang tulisan prototype, belum live
+  tu"). The entry makes no review, rating, branch count, medical, credential or
+  result claim, and no registration number appears: the screenshots stop above
+  the row on the home page that shows them. The screenshots do show the
+  doctor's photo and the name "Dr Walid", which the first Permission_Record
+  did not cover.

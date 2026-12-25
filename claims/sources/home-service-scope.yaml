@@ -7,13 +7,17 @@ claim_ids:
   - home-service-lead-gen
   - home-service-threads
   - home-service-audit
+  - home-service-tiktok-ads
+  - home-service-shopee-ads
 document: >-
   CLAUDE.md on site-revamp since bfa46f8 (line 30), which names the three
   services; index.html on main at b2ec0dd (lines 148 to 200, the services
   section), which lists what each service covers and who it suits;
   content/portfolio.yaml at a9f8ce4, which describes the Meta campaign work;
   consulting.html on main at b2ec0dd (the preparation list), which lists what
-  a visitor brings to a review
+  a visitor brings to a review. For the two entries home-service-tiktok-ads
+  and home-service-shopee-ads: Akmal's message of 2026-12-25, "tambah servis
+  aku tiktok ads sekali, shopee ads sekali" (acceptance/owner-decisions.md)
 date: ""
 confirmed_by: "Akmal, 2026-12-01: \"remove my full name eberything go\""
 note: >-
@@ -24,3 +28,8 @@ note: >-
   before a post goes out. The weekly stop, keep or test decision and the
   mention of Google campaigns come from the old home page only; the
   portfolio shows Meta work alone. Akmal confirms or corrects each part.
+  2026-12-25: the TikTok Ads and Shopee Ads blocks. Akmal stated that he
+  offers both services. What each block says about who it suits, what he does,
+  what a client provides and what a client receives is drafted from the shape
+  of the paid ads block and is inferred, not stated. Neither block claims a
+  result, a client, a partner status or a number.
