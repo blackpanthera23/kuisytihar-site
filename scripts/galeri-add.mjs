@@ -272,6 +272,7 @@ async function convert(cwebp, args) {
 export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = CWEBP, now = new Date(), log = console.log, error = console.error } = {}) {
   let work = null;
   let tempYaml = null;
+  let lock = null;
   const moved = [];
   try {
     const args = parseArgs(argv);
@@ -292,9 +293,23 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     }
     const id = args.id ?? slugify(args.title);
     if (!GALLERY_ID.test(id)) refuse(`id "${id}" must be lower case letters, digits and hyphens; pass --id`);
+    // The id becomes the public file name and the page anchor, so the rule on
+    // result figures in text covers it too (a slug has hyphens, not spaces).
+    if (/(?:^|-)rm-?\d/.test(id) || /\d-?(?:peratus|percent)(?:-|$)/.test(id)) {
+      refuse(`id "${id}" holds a result figure; file names are public, so pass an --id without it`);
+    }
 
     const yamlPath = join(root, config.file);
     if (!existsSync(yamlPath)) refuse(`${config.file} is missing`);
+    // One run at a time: two runs that read the same list would each write
+    // their own record over the other's. mkdir is atomic, so it is the lock.
+    const lockPath = `${yamlPath}.galeri-add.lock`;
+    try {
+      mkdirSync(lockPath);
+    } catch {
+      refuse(`${config.file} is locked by another galeri:add run (${lockPath}); wait for it, or remove that empty folder if no run is active`);
+    }
+    lock = lockPath;
     const before = readFileSync(yamlPath, 'utf8');
     const existing = validateGallery(config.kind, parseYaml(before), { root, now });
     if (existing.some((record) => record.id === id)) refuse(`id "${id}" is already in ${config.file}; pass another --id`);
@@ -380,6 +395,7 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     if (failure instanceof Refusal && failure.code === 2) error(USAGE);
     return failure instanceof Refusal ? failure.code : 1;
   } finally {
+    if (lock !== null) rmSync(lock, { recursive: true, force: true });
     if (work !== null) rmSync(work, { recursive: true, force: true });
   }
 }
