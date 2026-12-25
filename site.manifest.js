@@ -41,8 +41,9 @@ export const MORE_BLOCK = Object.freeze({
 
 // Akmal's other sites on a kuisytihar.com subdomain. `note` is shown in
 // brackets after the label, as part of the link text. A site goes here only
-// once its address answers; the game has no address yet.
+// once its address answers.
 export const OUTSIDE_SITES = Object.freeze([
+  Object.freeze({ label: 'Klinik Kampung', href: 'https://game.kuisytihar.com/', note: 'game' }),
   Object.freeze({ label: 'Minal', href: 'https://minal.kuisytihar.com/', note: 'salasilah keluarga' }),
   Object.freeze({ label: 'Studio', href: 'https://studio.kuisytihar.com/', note: 'untuk kegunaan saya sahaja' }),
 ]);

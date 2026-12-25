@@ -371,6 +371,7 @@ describe('the "Lagi" footer block lists a gallery only while its page exists', (
   const videos = validateGallery('video', { videos: [video(1)] }, { root, now: NOW });
   const partials = loadPartials();
   const sites = [
+    ['Klinik Kampung (game)', 'https://game.kuisytihar.com/'],
     ['Minal (salasilah keluarga)', 'https://minal.kuisytihar.com/'],
     ['Studio (untuk kegunaan saya sahaja)', 'https://studio.kuisytihar.com/'],
   ];

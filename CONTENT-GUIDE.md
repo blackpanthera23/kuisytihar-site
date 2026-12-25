@@ -116,7 +116,7 @@ Decided on the same day: neither page gets its own header link. Both are reached
 
 The header link "Lagi" jumps to a block in the footer of every page. Poster and Video appear there by themselves while their pages exist. The other sites are the list `OUTSIDE_SITES` in `site.manifest.js`: a label, an https address and one short note that is shown in brackets, for example "Studio (untuk kegunaan saya sahaja)".
 
-1. Add a site only when Akmal asks for it and its address answers. The game he asked for has no address yet.
+1. Add a site only when Akmal asks for it and its address answers. The game, Klinik Kampung, was added on 2026-12-25 once `game.kuisytihar.com` answered.
 2. If a visitor cannot get in, or needs a login, the note says so. Only Akmal can log in to Studio, so its note says it is for his own use, not just that a login is needed.
 3. Run `npm run generate` and commit `public/404.html` with the change.
 
