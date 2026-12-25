@@ -221,6 +221,12 @@ export function isCorePage(page) {
 // Blog index and articles (Akmal, 2026-12-24; acceptance/owner-decisions.md).
 const BLOG_URL = '/blog/';
 
+// The blog index and every article. They are not Core_Pages, but the meta and
+// styles audits hold them to the same rules (loop week 0, 2026-12-25).
+export function isBlogPage(page) {
+  return page.id === BLOG_INDEX_ID || Boolean(page.postSlug);
+}
+
 function breadcrumbNode(url, items) {
   return Object.freeze({
     '@type': 'BreadcrumbList',

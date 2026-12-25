@@ -287,6 +287,15 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Wording confirmed and release approved:** "Sahkan & terbit" on 2026-12-25, to the question whether to confirm this wording for publishing on kuisytihar.com. Before that he was shown, in the conversation, the hero lines and the clinic text word for word, pictures of the full TikTok Ads and Shopee Ads blocks, and a summary of the matching changes on the portfolio, about and facts pages. This covers nine claims: `home-positioning`, `home-solo-operator`, `home-service-tiktok-ads`, `home-service-shopee-ads`, `home-walid-case`, `portfolio-intro`, `portfolio-entry-1`, `about-services`, `facts-services`. It also covers push, pull request and merge.
 - **Still open:** whether the clinic agrees to the doctor's photo and name in the screenshots. Akmal was told that the permission on record does not cover them and was advised to ask the clinic, and chose to publish.
 
+## 2026-12-25: week 0 of the weekly improvement loop
+
+- **Akmal's words:** "Setuju all", in reply to the offer "Bina minggu 0 (ukuran, ujian laju, audit artikel, dan skill loop dalam brainaline; semua lalu PR, kau yang merge)".
+- **What was built here:** a byte budget audit (`audits/budget.js`, with the limits of Requirement 8.3 applied to every page); the meta and styles audits now cover the blog index and the articles; `npm run loop:snapshot` writes the weekly measurements as JSON. `README.md`, "Weekly improvement loop", says how the Monday loop uses them. The loop skill itself lives in another repository.
+- **Exceptions recorded:** none. Every page is within both budgets, and every article passes the added rules without a change to its wording.
+- **Known limit:** Google PageSpeed Insights refuses calls without a key (HTTP 429, daily quota 0), so the first snapshot has no Performance, LCP, CLS or TBT numbers.
+- **No visible page changed:** no copy, claim, image, DNS or deploy step.
+- **Not decided yet:** a Search Console property for measurement; a ruleset on `main` (task 28.2, which only Akmal can do); and which improvement goes first.
+
 ## 2026-12-25: public poster and video galleries, /poster and /video
 
 - **Akmal's words, on posters being public:** "Poster tu ok je letak kat public, sebab ringan kan".
