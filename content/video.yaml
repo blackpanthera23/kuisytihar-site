@@ -1,0 +1,33 @@
+# Videos shown on /video (video.html), newest first by `date`.
+#
+# The page exists only while this list holds at least one record. With
+# "videos: []" there is no /video page, no footer link and no sitemap line.
+#
+# The video itself stays on YouTube. The site holds one small thumbnail per
+# video, self-hosted as WebP, that links out to YouTube. Nothing is embedded.
+#
+# Add a record with the helper, not by hand (CONTENT-GUIDE.md, "How to add a
+# poster or a video"):
+#
+#   npm run galeri:add -- video /path/to/thumbnail.png --youtube AbCdEfGhIjK \
+#     --title "Tajuk pendek" --alt "Apa yang kelihatan pada gambar" --date 2026-12-25
+#
+# Shape of one record (build/gallery.js checks every field and fails the build
+# on a bad one):
+#
+#   - id: tajuk-pendek                # lower case letters, digits, hyphens; unique
+#     title: "Tajuk pendek"           # shown under the thumbnail
+#     alt: "Apa yang kelihatan"       # describes the picture; never empty
+#     date: "2026-12-25"              # YYYY-MM-DD, quoted
+#     youtube_id: "AbCdEfGhIjK"       # the 11 characters after "v=" in the address
+#     image: img/video/tajuk-pendek-960.webp     # the large file, under public/
+#     width: 960                      # pixel size of `image`, read from the file
+#     height: 540
+#     srcset:                         # every file exists; w is its real width
+#       - { path: img/video/tajuk-pendek-480.webp, w: 480 }
+#       - { path: img/video/tajuk-pendek-960.webp, w: 960 }
+#
+# The repository is public. A video goes here only after Akmal picks it, and
+# only once it is public on YouTube.
+
+videos: []

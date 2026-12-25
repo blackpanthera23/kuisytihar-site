@@ -1,0 +1,29 @@
+# Posters shown on /poster (poster.html), newest first by `date`.
+#
+# The page exists only while this list holds at least one record. With
+# "posters: []" there is no /poster page, no footer link and no sitemap line.
+#
+# Add a record with the helper, not by hand (CONTENT-GUIDE.md, "How to add a
+# poster or a video"):
+#
+#   npm run galeri:add -- poster /path/to/poster.png \
+#     --title "Tajuk pendek" --alt "Apa yang kelihatan pada poster" --date 2026-12-25
+#
+# Shape of one record (build/gallery.js checks every field and fails the build
+# on a bad one):
+#
+#   - id: tajuk-pendek                # lower case letters, digits, hyphens; unique
+#     title: "Tajuk pendek"           # shown under the poster
+#     alt: "Apa yang kelihatan"       # describes the picture; never empty
+#     date: "2026-12-25"              # YYYY-MM-DD, quoted
+#     image: img/poster/tajuk-pendek-1440.webp   # the large file, under public/
+#     width: 1440                     # pixel size of `image`, read from the file
+#     height: 1800
+#     srcset:                         # every file exists; w is its real width
+#       - { path: img/poster/tajuk-pendek-720.webp, w: 720 }
+#       - { path: img/poster/tajuk-pendek-1440.webp, w: 1440 }
+#
+# The repository is public. A poster goes here only after Akmal picks it.
+# No client name or result figure in a title, alt text or file name.
+
+posters: []
