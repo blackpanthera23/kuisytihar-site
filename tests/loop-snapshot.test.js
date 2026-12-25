@@ -109,6 +109,14 @@ describe('PageSpeed Insights', () => {
     const offline = async () => { throw new TypeError('fetch failed', { cause: new Error('ENOTFOUND') }); };
     expect((await pagespeed(`${ORIGIN}/`, { fetch: offline })).reason).toBe('fetch failed: ENOTFOUND');
   });
+
+  it('records a body that stops halfway as such, not as a missing result', async () => {
+    const timeout = () => Promise.reject(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
+    const { status, reason } = await pagespeed(`${ORIGIN}/`, { fetch: async () => ({ ok: true, status: 200, json: timeout }) });
+    expect(status).toBe('unavailable');
+    expect(reason).toBe('HTTP 200, but the body could not be read: The operation was aborted due to timeout');
+    expect((await pagespeed(`${ORIGIN}/`, { fetch: async () => reply('<html>') })).reason).toBe('the response has no lighthouseResult');
+  });
 });
 
 describe('--live', () => {
@@ -166,6 +174,41 @@ describe('command line', () => {
     const out = join(root, 'snapshot.json');
     const { log } = await run(['--out', out]);
     expect(readFileSync(out, 'utf8')).toBe(`${log.mock.calls[0][0]}\n`);
+  });
+
+  it('a relative --out starts at the folder npm was called from', () => {
+    expect(parseArgs(['--out', 'a/snap.json'], { cwd: root }).out).toBe(join(root, 'a/snap.json'));
+    expect(parseArgs([`--out=${join(root, 'b.json')}`], { cwd: '/elsewhere' }).out).toBe(join(root, 'b.json'));
+    vi.stubEnv('INIT_CWD', root);
+    try {
+      expect(parseArgs(['--out', 'snap.json']).out).toBe(join(root, 'snap.json'));
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('refuses an --out it cannot write before it measures anything', async () => {
+    for (const out of [join(root, 'none/snap.json'), join(root, 'dist')]) {
+      const { code, log, error, fetch } = await run(['--live', '--out', out]);
+      expect(code).toBe(2);
+      expect(error.mock.calls[0][0]).toContain('--out');
+      expect(fetch).not.toHaveBeenCalled();
+      expect(log).not.toHaveBeenCalled();
+    }
+    expect(readdirSync(root)).toEqual(['dist']);
+  });
+
+  it('still prints the snapshot when the write fails after the live run', async () => {
+    const folder = join(root, 'week');
+    mkdirSync(folder);
+    const fetch = async () => {
+      rmSync(folder, { recursive: true, force: true });
+      throw new Error('down');
+    };
+    const { code, log, error } = await run(['--live', '--out', join(folder, 'snap.json')], { fetch });
+    expect(code).toBe(2);
+    expect(JSON.parse(log.mock.calls[0][0])).toHaveProperty('live');
+    expect(error.mock.calls[0][0]).toMatch(/could not write .*snap\.json/);
   });
 
   it('refuses bad arguments and a missing build', async () => {

@@ -11,17 +11,19 @@
 // the public URLs of the sitemap and asks the public PageSpeed Insights API
 // (v5, no key) about three of them. It sends nothing else. A number that could
 // not be measured is recorded as { status: "unavailable", reason }, never
-// guessed. The only file it ever writes is the one --out names.
+// guessed. The only file it ever writes is the one --out names. A relative
+// name starts at the folder the command was typed in, also through npm.
 //
 // Byte counts are of the files in dist/. "gzip" is zlib at its default level.
 // audits/lib/weight.js says what counts as CSS, JavaScript and images.
 //
 // Exit codes: 0 snapshot printed (an unavailable live number is not a
-// failure), 2 bad arguments, or dist/ missing or incomplete.
+// failure), 2 bad arguments, no folder for --out, dist/ missing or incomplete,
+// or the --out file could not be written (the JSON is printed first).
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
@@ -209,7 +211,10 @@ export async function pagespeed(url, { fetch = globalThis.fetch } = {}) {
   const query = new URLSearchParams({ url, strategy: 'MOBILE', category: 'PERFORMANCE' });
   try {
     const response = await fetch(`${PAGESPEED_ENDPOINT}?${query}`, { signal: AbortSignal.timeout(PAGESPEED_TIMEOUT_MS) });
-    const data = await response.json().catch(() => null);
+    const data = await response.json().catch((error) => {
+      if (error instanceof SyntaxError) return null; // not JSON, such as a proxy's HTML page
+      throw new Error(`HTTP ${response.status}, but the body could not be read: ${failure(error)}`);
+    });
     if (!response.ok) return { url, ...unavailable(pagespeedError(response.status, data?.error)) };
     return { url, ...pagespeedNumbers(data) };
   } catch (error) {
@@ -242,7 +247,9 @@ export async function liveSnapshot({ urls, articles, siteOrigin = SITE_ORIGIN, f
 // ---------------------------------------------------------------------------
 // Command line
 
-export function parseArgs(argv) {
+// npm runs a script from the package root and keeps the caller's folder in
+// INIT_CWD.
+export function parseArgs(argv, { cwd = process.env.INIT_CWD ?? process.cwd() } = {}) {
   const options = { live: false, out: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -250,10 +257,17 @@ export function parseArgs(argv) {
     else if (arg === '--out' || arg.startsWith('--out=')) {
       const value = arg === '--out' ? argv[(i += 1)] : arg.slice('--out='.length);
       if (!value || value.startsWith('--')) throw new Error('--out needs a file');
-      options.out = resolve(value);
+      options.out = resolve(cwd, value);
     } else throw new Error(`unknown argument: ${arg}`);
   }
   return options;
+}
+
+// Checked before anything is measured, so a wrong path costs no live run.
+function checkOut(out) {
+  const isFolder = (path) => statSync(path, { throwIfNoEntry: false })?.isDirectory() ?? false;
+  if (!isFolder(dirname(out))) throw new Error(`the folder ${dirname(out)} for --out does not exist; create it first`);
+  if (isFolder(out)) throw new Error(`--out ${out} is a folder, not a file`);
 }
 
 function gitCommit() {
@@ -276,6 +290,7 @@ export async function main(argv = process.argv.slice(2), options = {}) {
   }
   let snapshot;
   try {
+    if (args.out) checkOut(args.out);
     if (!existsSync(distDir)) throw new Error(`${distDir} does not exist; run npm run build`);
     snapshot = buildSnapshot({ commit: gitCommit(), ...options.build, distDir });
   } catch (error) {
@@ -284,8 +299,15 @@ export async function main(argv = process.argv.slice(2), options = {}) {
   }
   if (args.live) snapshot.live = await liveSnapshot({ urls: snapshot.pages.map((page) => page.url), articles: snapshot.articles, fetch });
   const json = JSON.stringify(snapshot, null, 2);
-  if (args.out) writeFileSync(args.out, `${json}\n`);
   log(json);
+  if (args.out) {
+    try {
+      writeFileSync(args.out, `${json}\n`);
+    } catch (error) {
+      errorLog(`loop-snapshot: could not write ${args.out}: ${error.message}. The snapshot is on stdout.`);
+      return 2;
+    }
+  }
   return 0;
 }
 
