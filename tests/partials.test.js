@@ -172,7 +172,7 @@ describe('the "Lagi" link and its footer block', () => {
     for (const site of OUTSIDE_SITES) expect(site.href).toMatch(/^https:\/\/[a-z]+\.kuisytihar\.com\/$/);
     const document = parse(render('home'));
     const links = OUTSIDE_SITES.map((site) => document.querySelector(`#${MORE_BLOCK.id} a[href="${site.href}"]`));
-    expect(links.map((link) => link.textContent)).toEqual(['Minal (salasilah keluarga)', 'Studio (untuk kegunaan saya sahaja)']);
+    expect(links.map((link) => link.textContent)).toEqual(['Klinik Kampung (game)', 'Minal (salasilah keluarga)', 'Studio (untuk kegunaan saya sahaja)']);
     for (const link of links) {
       expect(link.getAttribute('rel')).toBe('noopener');
       expect(link.hasAttribute('target')).toBe(false);

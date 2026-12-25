@@ -328,3 +328,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Still open:**
   1. The address of the game. When it has one, add it to `OUTSIDE_SITES`.
   2. The wording above.
+
+## 2026-12-25: the game link in the "Lagi" block
+
+- **Asked, on a question card:** "Nak aku naikkan game kat game.kuisytihar.com/klinik dan tambah link dalam menu?"
+- **Akmal's answer, typed:** "Naikkan game"
+- **Done:** the game Klinik Kampung (private repo `blackpanthera23/klinik-kampung`, static files only) was deployed to Cloudflare at `https://game.kuisytihar.com/`, which sends visitors to `/klinik/`. One entry was added to `OUTSIDE_SITES`, first in the list; the link reads "Klinik Kampung (game)".
+- **Draft, not read by Akmal:** the label "Klinik Kampung (game)".
+- **For Akmal to know:** the game says on its start screen and result cards that its first aid is simplified and not reviewed by a doctor. Nobody has played it on a real phone or heard its sound yet.
