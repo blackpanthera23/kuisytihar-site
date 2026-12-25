@@ -30,6 +30,15 @@ Hand-written HTML entries are wired in `vite.config.js`:
 | `privacy.html` | English | Privacy policy for the Meta apps built by this business (data, sharing, retention, deletion, contact) |
 | `blog/index.html` | BM | Blog index, newest article first. Built from `content/blog/` |
 | `blog/<slug>/index.html` | BM | One page per article in `content/blog/<slug>.md`. Written by `npm run generate`; how to add one is in `CONTENT-GUIDE.md` |
+| `poster.html` | BM | Poster gallery, served at `/poster`, newest first. Built from `content/poster.yaml`, and only while that list has a record. Each poster links to its large WebP file |
+| `video.html` | BM | Video gallery, served at `/video`, newest first. Built from `content/video.yaml`, and only while that list has a record. Self-hosted thumbnails that link out to YouTube; nothing is embedded |
+
+`poster.html` and `video.html` are in the repository all the time, but
+`site.manifest.js` lists each one only while its YAML list has a record, and
+the build inputs come from the manifest. With an empty list the page is not
+built, linked or put in the sitemap. `npm run galeri:add` adds a record on the
+Mac (it needs `cwebp`); the steps are in `CONTENT-GUIDE.md`, "How to add a
+poster or a video".
 
 The three English pages exist so a crawler or an automated review system can
 confirm the business and the site are real and how old they are. They carry

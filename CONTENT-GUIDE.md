@@ -86,6 +86,24 @@ An article is one Markdown file in `content/blog/`. The page, the index row, the
 
 To change an article later, edit the text and set `updated`.
 
+## How to add a poster or a video
+
+`/poster` and `/video` are built from `content/poster.yaml` and `content/video.yaml`. Each page exists only while its list holds at least one record. With an empty list there is no page, no footer link and no sitemap line, so nothing is ever published empty.
+
+Akmal picks each poster and each video himself, one at a time. Add only what he picked.
+
+1. On the Mac, run the helper from the repository. It needs `cwebp` (`brew install webp`).
+   - Poster: `npm run galeri:add -- poster /path/to/poster.png --title "Tajuk pendek" --alt "Apa yang kelihatan pada poster" --date 2026-12-25`
+   - Video: `npm run galeri:add -- video /path/to/thumbnail.png --youtube <id> --title "Tajuk pendek" --alt "Apa yang kelihatan pada gambar" --date 2026-12-25`. The id is the 11 characters after `v=` in the YouTube address. The video must already be public on YouTube.
+2. The helper converts the picture to WebP (posters at 720 and 1440 px wide, thumbnails at 480 and 960, never wider than the source), writes the files to `public/img/poster/` or `public/img/video/`, reads their real pixel size and adds one record to the end of the YAML file. It commits nothing. It refuses a source that is not a PNG, JPEG or WebP file, an id already in the list, and a title or alt text that is empty, too long, or holds an em dash, "aku", "kau", "kami" or "pasukan".
+3. The alt text and the title are visible copy, so the voice rules above apply. Describe what the picture shows; do not copy the poster's own words into the alt text. The repository is public: no client name and no result figure in a title, an alt text or a file name. A sentence about KDH on a poster is still a Claim, so ask Akmal before publishing one that is not registered.
+4. Run `npm run generate` and commit what it changes (`public/sitemap.xml`, `public/llms.txt`, `public/404.html`) together with the YAML file and the new WebP files, each by its path.
+5. Run `npm run build`, `npm run generate -- --check`, `npm test` and `npm run audit`. Merging publishes it, and that is Akmal's step.
+
+To take one down, remove its record and its WebP files (Akmal approves each deleted path), then run `npm run generate` again. When the last record goes, the page goes with it.
+
+Not decided yet (see `acceptance/owner-decisions.md`, 2026-12-25): whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md`, the wording on the two pages, and whether either page gets a header link.
+
 ## Adding a Portfolio_Entry
 
 Entries live in `content/portfolio.yaml` and render on `portfolio.html` (task 13.1). By default every entry is an Anonymized_Entry: a business category and the work performed, with no Third_Party_Identifier and no Result_Figure (Open Decision 4).
