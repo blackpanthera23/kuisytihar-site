@@ -121,7 +121,7 @@ Cara nak tahu: guna label dalam WhatsApp Business selama dua minggu. Buat empat 
 - **Ramai berborak, tapi hilang lepas bincang harga.** Cerita beza anda dengan lebih jelas, atau sediakan pilihan yang lebih kecil.
 - **Ramai booking, tapi tak datang.** Confirm balik sehari sebelum, dan bagi dia cara senang nak tukar tarikh.
 
-Kalau nak tengok dalam bentuk nombor, isi [Kira lubang](page:home#kira) dengan angka bulan lepas. Kalau yang masuk memang lead salah orang, kira dulu [berapa kos satu lead yang anda boleh bayar](blog:kos-lead-facebook-ads-malaysia).
+Kalau nak tengok dalam bentuk nombor, isi [Kira lubang](page:consulting#kira) dengan angka bulan lepas. Kalau yang masuk memang lead salah orang, kira dulu [berapa kos satu lead yang anda boleh bayar](blog:kos-lead-facebook-ads-malaysia).
 
 ## Soalan lazim
 

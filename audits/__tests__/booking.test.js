@@ -20,7 +20,8 @@ import { parseDocument } from '../lib/html.js';
 import { BOOKING_URL, BUSINESS_EMAIL, PRIMARY_CTA_LABEL } from '../../site.manifest.js';
 
 const ORIGIN = 'https://kuisytihar.com';
-const CTA = `<a class="button" data-cta="primary" href="${BOOKING_URL}">${PRIMARY_CTA_LABEL}</a>`;
+const CTA = `<a class="button" data-cta="primary" href="consulting.html">${PRIMARY_CTA_LABEL}</a>`;
+const CALENDAR = `<a class="button" data-cta="booking" href="${BOOKING_URL}">Pilih masa di Google Calendar</a>`;
 const MAIL = `<a href="mailto:${BUSINESS_EMAIL}?subject=Sesi">${BUSINESS_EMAIL}</a>`;
 
 function page(body, head = '') {
@@ -106,12 +107,12 @@ describe('primary-cta-count', () => {
 
 describe('primary-cta-label', () => {
   test('passes the label with extra whitespace', () => {
-    expect(rulesOf(page(`<a data-cta="primary" href="${BOOKING_URL}">\n  Tempah   sesi 30 minit </a>`))).toEqual([]);
+    expect(rulesOf(page(`<a data-cta="primary" href="consulting.html">\n  Tempah   sesi 30 minit </a>`))).toEqual([]);
   });
 
   test('fails other wording and an added glyph', () => {
-    expect(rulesOf(page(`<a data-cta="primary" href="${BOOKING_URL}">Hubungi saya</a>`))).toEqual([RULES.PRIMARY_CTA_LABEL]);
-    expect(rulesOf(page(`<a data-cta="primary" href="${BOOKING_URL}">${PRIMARY_CTA_LABEL} <span aria-hidden="true">→</span></a>`))).toEqual([
+    expect(rulesOf(page(`<a data-cta="primary" href="consulting.html">Hubungi saya</a>`))).toEqual([RULES.PRIMARY_CTA_LABEL]);
+    expect(rulesOf(page(`<a data-cta="primary" href="consulting.html">${PRIMARY_CTA_LABEL} <span aria-hidden="true">→</span></a>`))).toEqual([
       RULES.PRIMARY_CTA_LABEL,
     ]);
   });
@@ -127,10 +128,16 @@ describe('primary-cta-destination', () => {
     expect(at(`${ORIGIN}/consulting.html`, '404.html')).toBe('consulting');
     expect(at('consulting/')).toBeNull();
     expect(at('portfolio.html')).toBeNull();
+    expect(at('#tempah', 'consulting.html')).toBe('consulting');
+    expect(at('#tempah')).toBeNull();
   });
 
   test('passes a link to consulting.html', () => {
     expect(rulesOf(page(`<a data-cta="primary" href="consulting.html">${PRIMARY_CTA_LABEL}</a>`))).toEqual([]);
+  });
+
+  test('fails a link straight to the calendar', () => {
+    expect(rulesOf(page(`<a data-cta="primary" href="${BOOKING_URL}">${PRIMARY_CTA_LABEL}</a>`))).toEqual([RULES.PRIMARY_CTA_DESTINATION]);
   });
 
   test('fails another page, the book/ short link and a wrapper with no href', () => {
@@ -139,6 +146,22 @@ describe('primary-cta-destination', () => {
     expect(rulesOf(page(`<div data-cta="primary"><a href="${BOOKING_URL}">${PRIMARY_CTA_LABEL}</a></div>`))).toEqual([
       RULES.PRIMARY_CTA_DESTINATION,
     ]);
+  });
+});
+
+describe('booking-cta', () => {
+  const session = { outPath: 'consulting.html' };
+
+  test('passes one calendar button on consulting.html, and none elsewhere', () => {
+    expect(rulesOf(page(`${CTA}${CALENDAR}`), session)).toEqual([]);
+    expect(rulesOf(page(CTA))).toEqual([]);
+  });
+
+  test('fails none or two on consulting.html, one on another page, and a wrong target', () => {
+    expect(rulesOf(page(CTA), session)).toEqual([RULES.BOOKING_CTA]);
+    expect(rulesOf(page(`${CTA}${CALENDAR}${CALENDAR}`), session)).toEqual([RULES.BOOKING_CTA]);
+    expect(rulesOf(page(`${CTA}${CALENDAR}`))).toEqual([RULES.BOOKING_CTA]);
+    expect(rulesOf(page(`${CTA}<a data-cta="booking" href="book/">x</a>`), session)).toEqual([RULES.BOOKING_CTA]);
   });
 });
 

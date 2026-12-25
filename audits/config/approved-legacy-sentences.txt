@@ -14,4 +14,4 @@
 # "home, booking button") and never holds the sentence text or a brand, account or personal
 # name. Get the hash with: node scripts/legacy-hashes.mjs --hash "<sentence>"
 #
-# No sentence is approved yet.
+153c89570651d5f5b5a20041d35c332aaa53c739a6ab8a47a3e45d2e55e7543f  every page, booking button

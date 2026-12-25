@@ -110,7 +110,7 @@ describe('helpers', () => {
 
   test('a link to a page or article that does not exist throws', () => {
     const from = pages.find((page) => page.id === BLOG_INDEX_ID);
-    expect(resolveContentLink(from, 'page:home#kira')).toBe('../index.html#kira');
+    expect(resolveContentLink(from, 'page:consulting#kira')).toBe('../consulting.html#kira');
     expect(() => resolveContentLink(from, 'blog:tak-wujud')).toThrow('points to no page');
   });
 });

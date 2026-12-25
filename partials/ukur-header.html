@@ -1,0 +1,25 @@
+{{!--
+  Header for style Satah Ukur (every page except the blog, which keeps
+  partials/header.html). The skip link first, then the name with its line, the
+  nav and the one Primary_CTA. The CTA is outside the nav, so the mobile menu
+  (src/site.js puts its toggle just before the nav) never hides it and it stays
+  in the first viewport at every width (data-first-view).
+  site.primaryCtaHref is the booking page; on that page it is the calendar
+  section (build/partials.js). data-partial marks the shared header for
+  audits/nav.js.
+--}}
+<a class="skip-link" href="#main">{{labels.skipLink}}</a>
+<header class="site-header" data-partial="header">
+  <div class="brand">
+    <a class="wordmark" href="{{homeHref}}" aria-label="{{labels.homeLink}}">KUISYTIHAR</a>
+    <span class="tagline" lang="ms">Diukur, bukan diagak.</span>
+  </div>
+  <nav class="primary-nav" id="primary-nav" aria-label="{{labels.nav}}">
+    <ul class="nav-list">
+      {{#each nav}}
+      <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
+      {{/each}}
+    </ul>
+  </nav>
+  <a class="header-cta" href="{{site.primaryCtaHref}}" data-cta="primary" data-first-view>{{site.primaryCtaLabel}}</a>
+</header>

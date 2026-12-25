@@ -27,7 +27,7 @@
 //   ```kira Label        a worked sum: "label | value" per line; a line that
 //                        starts with "=" is the result
 //   [text](page:consulting)   link to a page by its manifest id
-//   [text](page:home#kira)    the same, with an anchor
+//   [text](page:consulting#kira)  the same, with an anchor
 //   [text](blog:slug)         link to another article
 //   [text](https://...)       external link
 

@@ -150,6 +150,43 @@
   --motion-enter: 360ms; /* the entrance effects, off under reduced motion */
   --motion-rise: 0.4em;
   --motion-drift: 1rem;
+
+  /* Style Satah Ukur (src/ukur.css: every page except the blog). Values from
+     GAYA-SATAH-UKUR.md and the "Sistem: Ukur, Kira, Putus" canvas page, picked
+     by Akmal on 2026-12-25. The names above keep their style D values, so the
+     blog is unchanged; the .ukur block below re-points them. */
+  --color-paper: #f7f7f5; /* kertas */
+  --color-white: #fcfcfc; /* putih */
+  --color-block: var(--color-lime); /* colour block behind a heading's second line */
+  --color-block-ink: var(--color-lime-text);
+  --fs-ukur-short: clamp(2.75rem, 0.2rem + 12.6vw, 6.25rem); /* two-word headline, one column */
+  --fs-ukur-short-wide: clamp(4.25rem, 0.5rem + 6.3vw, 6.75rem); /* the same beside the tables */
+  --fs-ukur-ask: clamp(2.375rem, 0.1rem + 10.6vw, 7rem); /* booking page headline */
+  --fs-ukur-page: clamp(2.25rem, 1.15rem + 4.7vw, 4.75rem); /* sentence headline */
+  --fs-ukur-h2: clamp(1.875rem, 1.3rem + 2.5vw, 3.5rem);
+  --fs-ukur-h3: clamp(1.3125rem, 1.15rem + 0.8vw, 1.875rem);
+  --fs-ukur-lead: clamp(1.1875rem, 1.08rem + 0.5vw, 1.5rem);
+  --fs-ukur-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* mono labels, 13 to 14 px */
+  --tracking-ukur: -0.035em; /* headings */
+  --lh-ukur-head: 1.02;
+  --lh-ukur-block: 1.3; /* lines inside a colour block: the block's own height, so lines touch */
+  --ukur-block-gap: 0.1em; /* keeps the block clear of the descenders above it */
+  --ukur-max: 81rem; /* 12 grid squares of 108 px */
+  --ukur-side: max(var(--page-x), (100% - var(--ukur-max)) / 2);
+  --ukur-y: clamp(3.5rem, 2.2rem + 5.4vw, 7.5rem); /* section padding */
+  --ukur-square: 6.75rem; /* 108 px */
+  --ukur-line: 2px; /* table heads, inputs, frames */
+  --ukur-field: 50px;
+  --motion-ukur: 900ms; /* the outline that moves from one table to the other */
+  /* Background grid: one hairline each way per 108 px square. The upright line
+     sits mid-tile, so with a centred background the lines meet the edges of
+     the 12-square frame. */
+  --ukur-grid-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath d='M54 0V108M0 107.5H108' fill='none' stroke='%230e1015' stroke-opacity='.09'/%3E%3C/svg%3E");
+  --ukur-grid-lime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath d='M54 0V108M0 107.5H108' fill='none' stroke='%230e1015' stroke-opacity='.14'/%3E%3C/svg%3E");
+  --ukur-grid-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath d='M54 0V108M0 107.5H108' fill='none' stroke='%23fcfcfc' stroke-opacity='.1'/%3E%3C/svg%3E");
+  --ukur-grid: var(--ukur-grid-ink);
+  /* Tape: ten ticks per 108 px square, lime on ink. */
+  --ukur-tape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 44'%3E%3Cpath d='M11.3 0V9M22.1 0V9M32.9 0V9M43.7 0V9M54.5 0V15M65.3 0V9M76.1 0V9M86.9 0V9M97.7 0V9M107.5 0V22' fill='none' stroke='%23d9f84a' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 /* Planes (style D): inside a night plane or the lime band the paper token
@@ -179,6 +216,31 @@
   --color-accent: var(--color-lime-text);
   --color-accent-ink: var(--color-lime);
 }
+/* Style Satah Ukur: <html class="ukur">. The paper plane re-points the shared
+   names, and the ink and lime planes add a lime button and a colour block.
+   Blog pages have no .ukur, so none of this reaches them. */
+.ukur {
+  --color-bg: var(--color-paper);
+  --color-surface: var(--color-white);
+}
+.ukur [data-plane="white"] {
+  --color-bg: var(--color-white);
+  --color-surface: var(--color-paper);
+}
+.ukur :is([data-layout="band"], [data-plane="night"], .site-footer) {
+  --color-accent: var(--color-lime);
+  --color-accent-ink: var(--color-lime-text);
+  --ukur-grid: var(--ukur-grid-night);
+}
+.ukur [data-plane="lime"] {
+  --color-block: var(--color-lime-text);
+  --color-block-ink: var(--color-lime);
+  --ukur-grid: var(--ukur-grid-lime);
+}
+.ukur [data-plane="lime"] [data-plane="night"] {
+  --color-block: var(--color-lime);
+  --color-block-ink: var(--color-lime-text);
+}
 /* Breakpoints, mobile first (Requirement 6.1). Custom properties cannot be
    used in media queries, so components.css writes the four values directly:
    min-width 480px, 768px, 1024px and 1280px. max-width queries are not used.
@@ -194,5 +256,6 @@
     --motion-fast: 0ms;
     --motion-base: 0ms;
     --motion-enter: 0ms;
+    --motion-ukur: 0ms;
   }
 }

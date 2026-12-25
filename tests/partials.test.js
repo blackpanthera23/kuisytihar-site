@@ -72,8 +72,9 @@ describe('renderPage with a manifest record', () => {
     expect(ctas).toHaveLength(1);
     expect(ctas[0].getAttribute('data-cta')).toBe('primary');
     expect(ctas[0].textContent.trim()).toBe(PRIMARY_CTA_LABEL);
-    expect(ctas[0].getAttribute('href')).toBe(BOOKING_URL);
-    expect(ctas[0].getAttribute('rel')).toContain('noopener');
+    // Through the booking page, not straight to the calendar (Akmal, 2026-12-25).
+    expect(ctas[0].getAttribute('href')).toBe('consulting.html');
+    expect(ctas[0].hasAttribute('rel')).toBe(false);
     // Outside the collapsible nav so the mobile menu never hides it (Requirement 4.2).
     expect(ctas[0].closest('header')).not.toBeNull();
     expect(ctas[0].closest('nav')).toBeNull();
@@ -83,6 +84,20 @@ describe('renderPage with a manifest record', () => {
     expect(footerHrefs).toEqual(pages.filter((page) => page.inFooter).map((page) => page.outPath));
     expect(document.querySelector(`footer a[href="mailto:${BUSINESS_EMAIL}"]`).textContent).toBe(BUSINESS_EMAIL);
     expect(document.querySelector(`footer a[href="${BOOKING_URL}"]`).getAttribute('rel')).toContain('noopener');
+  });
+
+  test('the Satah Ukur header and footer hold the same links, and the CTA is an in-page link on consulting', () => {
+    const fixture = FIXTURE.replace('{{> header }}', '{{> ukur-header }}').replace('{{> footer }}', '{{> ukur-footer }}');
+    const ukur = (id) => parse(renderPage(fixture, pageContext(byId(id), pages), partials));
+    const lama = parse(render('portfolio'));
+    const baru = ukur('portfolio');
+    for (const pilih of ['header nav ul a', 'footer ul a']) {
+      expect(hrefs(baru.querySelectorAll(pilih))).toEqual(hrefs(lama.querySelectorAll(pilih)));
+    }
+    const cta = (document) => document.querySelector('[data-cta="primary"]').getAttribute('href');
+    expect(cta(baru)).toBe('consulting.html');
+    expect(cta(ukur('consulting'))).toBe('#tempah');
+    expect(baru.querySelector('.tagline').textContent).toBe('Diukur, bukan diagak.');
   });
 
   test('a page outside the header nav marks its footer link, once', () => {

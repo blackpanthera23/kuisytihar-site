@@ -237,3 +237,23 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Facts changed since 29 November 2026 (sources read again on 24 December 2026):** Malaysia is now on YouTube's list of locations with Hype; YouTube's own pages disagree on whether creators living in Malaysia are eligible; Hype also works on a computer.
 - **Files:** `content/blog/youtube-hype.md`, `content/blog/img/youtube-hype.svg`, `site.manifest.js`, `audits/__tests__/nav.test.js`, `README.md`.
 - **Not decided yet:** the Manglish wording, which Akmal reads in its own pull request.
+
+## 2026-12-25: style Satah Ukur on every page except the blog, and the booking flow
+
+- **Akmal's words:** "bro rework all look and feel kat kuisytihar.com kecuali blog. tak lawala. tolong ejas, refer libraria utk website yg ok, sekarang refer utk overall gaya-satah-ukur.md ni", and, about the canvas page "Sistem: Ukur, Kira, Putus": "mungkin sesuai nak letak kat tempah sesi 30 minit dan dalam tu baru button ke google calendar".
+- **Decision, style:** style Satah Ukur replaces style D on every templated page except the blog. The blog keeps `src/style.css`, `src/blog.css`, `partials/header.html` and `partials/footer.html`. The other pages use `src/ukur.css`, `partials/ukur-header.html` and `partials/ukur-footer.html`.
+- **Decision, booking flow:** every "Tempah sesi 30 minit" leads to `/consulting`. The calculator "Kira lubang" moves there from the home page, and the one Google Calendar button sits after it. The blog's header button follows the same flow, and looks the same.
+- **Audit change:** `audits/booking.js` now requires that flow: the Primary_CTA must lead to `consulting.html`, and `data-cta="booking"` (the calendar button) must appear once on that page and nowhere else. The plain calendar link in the footer and the `/book/` redirect stay.
+- **Claims:** `home-first-step` and `consulting-first-step` said that the button opens the calendar straight away. They are no longer true, so both sentences and their register entries are gone. Every other claim keeps its text and its hash.
+- **Images:** the tables, coins and switches are self-made 3D renders from Akmal's canvas "Poster kolaj editorial Kuisytihar", resized for the web in `public/img/ukur/`. No Magnific and no stock. The two lime coins measure the same in the file (264 by 251 px). The four Magnific illustrations of 2026-11-30 are no longer used on any page; their files are kept.
+- **Lime planes:** the home page now has one (the session section), because the calculator's lime plane moved to `/consulting`.
+- **Booking label:** the label "Tempah sesi 30 minit" was confirmed on 2026-12-01 (entry above). Its legacy hash is listed as approved because the new header shows it as a text block of its own: 153c89570651d5f5b5a20041d35c332aaa53c739a6ab8a47a3e45d2e55e7543f.
+- **Not decided yet:** the new headings and captions, and the choice of picture for each service, which Akmal reads in the preview; and whether the privacy sentence "The booking buttons on this website open a Google Calendar appointment schedule" should mention the page in between.
+
+## 2026-12-25: privacy statement about the booking buttons
+
+- **Akmal's words:** "Ubah ayat", to whether to change the sentence about the booking buttons on the privacy page before merging pull request 9. Then "Sahkan ayat", after reading the exact old and new wording in the conversation.
+- **Booking statement (P54):** "The booking buttons on this website open a Google Calendar appointment schedule operated by Kuisytihar Digital Hub." is now "The booking buttons on this website open our booking page first. A button on that page opens a Google Calendar appointment schedule operated by Kuisytihar Digital Hub." The rest of that section is unchanged.
+- **Date (P03):** "last updated on" moves from 13 October 2026 to 25 December 2026, with a dated note under "Changes to this policy" and an entry in `changelog.html`, as the policy promises for every change. `dateModified` in `site.manifest.js` follows.
+- **Records:** `claims/sources/privacy-update-2026-12-25.yaml`; four entries in `claims/registry.yaml` carry the confirmation date.
+- **If the merge happens on another day:** the date changes to that day in all of these places.

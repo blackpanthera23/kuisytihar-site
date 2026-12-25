@@ -1,0 +1,15 @@
+/*
+  Stylesheet entry for style Satah Ukur: every page except the blog and the
+  frozen pages. src/ukur.js imports it, and scripts/generate.mjs copies the
+  same files into public/404.html. The blog keeps src/style.css.
+
+  The layer order is declared before the imports, so it holds whatever order
+  the files define their layers in.
+*/
+
+@layer reset, base, components, utilities, responsive;
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./ukur-system.css";
+@import "./ukur-pages.css";

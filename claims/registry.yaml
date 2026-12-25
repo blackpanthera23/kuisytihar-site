@@ -95,11 +95,6 @@ claims:
     text_hash: "c41c221327f2"
     source_record: claims/sources/home-business-and-services.yaml
     confirmed: "2026-12-01"
-  - id: home-first-step
-    page: home
-    text_hash: "905be7acd403"
-    source_record: claims/sources/review-session.yaml
-    confirmed: "2026-12-01"
   - id: home-service-lead-gen
     page: home
     text_hash: "61eac6d2924a"
@@ -153,11 +148,6 @@ claims:
   - id: consulting-intro
     page: consulting
     text_hash: "994597ea76e4"
-    source_record: claims/sources/review-session.yaml
-    confirmed: "2026-12-01"
-  - id: consulting-first-step
-    page: consulting
-    text_hash: "1ad7bbfcc2d1"
     source_record: claims/sources/review-session.yaml
     confirmed: "2026-12-01"
   - id: consulting-session-format
@@ -405,6 +395,11 @@ claims:
     text_hash: "d18e7255b621"
     source_record: claims/sources/facts-page.yaml
     confirmed: "2026-12-01"
+  - id: changelog-privacy-update
+    page: changelog
+    text_hash: "7e8ba4326019"
+    source_record: claims/sources/privacy-update-2026-12-25.yaml
+    confirmed: "2026-12-25"
   - id: changelog-portfolio-page
     page: changelog
     text_hash: "536afee8a2a9"
@@ -472,9 +467,9 @@ claims:
     confirmed: "2026-12-01"
   - id: privacy-scope
     page: privacy
-    text_hash: "54ae3baa2d56"
+    text_hash: "4d181c63e21b"
     source_record: claims/sources/privacy-page.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: privacy-coverage
     page: privacy
     text_hash: "806ffcaf9a4d"
@@ -532,14 +527,14 @@ claims:
     confirmed: "2026-12-01"
   - id: privacy-booking
     page: privacy
-    text_hash: "363be1d6d1c7"
-    source_record: claims/sources/privacy-page.yaml
-    confirmed: "2026-12-01"
+    text_hash: "050d7b335aa1"
+    source_record: claims/sources/privacy-update-2026-12-25.yaml
+    confirmed: "2026-12-25"
   - id: privacy-changes
     page: privacy
-    text_hash: "dc2fdc2eb35e"
-    source_record: claims/sources/privacy-page.yaml
-    confirmed: "2026-12-01"
+    text_hash: "14e8e0dd000b"
+    source_record: claims/sources/privacy-update-2026-12-25.yaml
+    confirmed: "2026-12-25"
   - id: privacy-contact-business
     page: privacy
     text_hash: "251f6efaf648"

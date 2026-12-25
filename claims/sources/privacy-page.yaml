@@ -16,8 +16,6 @@ claim_ids:
   - privacy-deletion-scope
   - privacy-security
   - privacy-children
-  - privacy-booking
-  - privacy-changes
   - privacy-contact-business
   - privacy-contact-ssm
   - privacy-contact-location
@@ -38,4 +36,7 @@ note: >-
   own record is ssm-certificate.yaml. Not yet confirmed by Akmal in this
   rebuild; confirmation is task 17.3, and task 16.6 reviews the diff against
   main. A change to how the Meta apps handle data changes these claims, the
-  register and this page in the same commit.
+  register and this page in the same commit. The last-updated date in
+  privacy-scope moved to 25 December 2026 with
+  privacy-update-2026-12-25.yaml, which now holds the records of the booking
+  and changes statements.
