@@ -10,8 +10,15 @@
 //
 // Blog articles are not listed by hand: each published file in content/blog/
 // becomes a record through postRecord() below (build/blog.js reads them).
+//
+// The galleries /poster and /video are not listed by hand either: each gets a
+// record only while its list in content/poster.yaml or content/video.yaml
+// holds at least one item (galleryRecords() below; build/gallery.js reads and
+// checks the lists). With an empty list the page is not built, linked or
+// listed anywhere.
 
 import { BLOG_INDEX_ID, loadPosts } from './build/blog.js';
+import { loadGallery, newestDate } from './build/gallery.js';
 
 // Site constants. Change each value here only, in a single release
 // (Requirements 4.1, 13.8, 13.9).
@@ -19,6 +26,26 @@ export const BOOKING_URL = 'https://calendar.app.google/xdUFWLS56EgWv47c6';
 export const BUSINESS_EMAIL = 'akmal@kuisytihar.com';
 export const SITE_ORIGIN = 'https://kuisytihar.com';
 export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
+
+// "Lagi" (Akmal, 2026-12-25; acceptance/owner-decisions.md): one header nav
+// link that jumps to a block in the shared footer. The block lists the gallery
+// pages that exist, then OUTSIDE_SITES. The link takes the fifth and last
+// place in the header nav (audits/nav.js MAX_NAV_LINKS). The id has an
+// underscore because headingId() in build/blog.js never writes one, so an
+// article heading "Lagi" cannot take the same id.
+export const MORE_BLOCK = Object.freeze({
+  id: 'kaki_lagi',
+  navLabel: 'Lagi',
+  heading: 'Lagi dari Kuisytihar',
+});
+
+// Akmal's other sites on a kuisytihar.com subdomain. `note` is shown in
+// brackets after the label, as part of the link text. A site goes here only
+// once its address answers; the game has no address yet.
+export const OUTSIDE_SITES = Object.freeze([
+  Object.freeze({ label: 'Minal', href: 'https://minal.kuisytihar.com/', note: 'salasilah keluarga' }),
+  Object.freeze({ label: 'Studio', href: 'https://studio.kuisytihar.com/', note: 'untuk kegunaan saya sahaja' }),
+]);
 
 // Open Graph image: public/og-ukur.jpg, 1200x630, style Satah Ukur (task 23.5).
 // A changed image gets a new file name, because chat apps keep the old one by
@@ -266,6 +293,62 @@ function postRecord(post) {
 
 const POSTS = loadPosts();
 
+// The galleries (Akmal, 2026-12-25; acceptance/owner-decisions.md). Each page
+// is a content page like the blog: in the footer, not in the header nav, in
+// the sitemap, with the newest item's date as its lastmod.
+export const POSTER_PAGE_ID = 'poster';
+export const VIDEO_PAGE_ID = 'video';
+
+const GALLERY_PAGES = Object.freeze([
+  Object.freeze({
+    id: POSTER_PAGE_ID,
+    list: 'posters',
+    file: 'poster.html',
+    url: '/poster',
+    navLabel: 'Poster',
+    title: 'Galeri poster | Kuisytihar Digital Hub',
+    description:
+      'Poster di kuisytihar.com, disusun daripada yang terbaru. Tekan mana-mana poster untuk membuka saiz penuhnya.',
+  }),
+  Object.freeze({
+    id: VIDEO_PAGE_ID,
+    list: 'videos',
+    file: 'video.html',
+    url: '/video',
+    navLabel: 'Video',
+    title: 'Galeri video | Kuisytihar Digital Hub',
+    description:
+      'Senarai video Kuisytihar di YouTube, disusun daripada yang terbaru. Tekan mana-mana gambar untuk menonton videonya di YouTube.',
+  }),
+]);
+
+// The PageRecords of the galleries that have content: none for an empty
+// list, so the page then does not exist. `posters` and `videos` are the
+// checked records from build/gallery.js, newest first.
+export function galleryRecords({ posters = [], videos = [] } = {}) {
+  const lists = { posters, videos };
+  return GALLERY_PAGES.filter((page) => lists[page.list].length > 0).map((page) =>
+    record({
+      id: page.id,
+      file: page.file,
+      outPath: page.file,
+      url: page.url,
+      lang: 'ms',
+      group: 'content',
+      navLabel: page.navLabel,
+      title: page.title,
+      description: page.description,
+      jsonld: graph(webPageNode({ url: `${SITE_ORIGIN}${page.url}`, lang: 'ms', type: 'CollectionPage' })),
+      inHeaderNav: false,
+      inFooter: true,
+      indexable: true,
+      inSitemap: true,
+      lastmod: newestDate(lists[page.list]),
+      ogImage: OG_IMAGE,
+    }),
+  );
+}
+
 // Builds one PageRecord. `canonical` defaults to SITE_ORIGIN + url.
 // `navLabel` is the short link text in the header nav and footer, in the
 // page's own language; pages in neither keep null.
@@ -430,6 +513,8 @@ export const pages = Object.freeze([
     lastmod: POSTS.map((post) => post.updated).sort().at(-1) ?? '2026-12-24',
     ogImage: OG_IMAGE,
   }),
+  // /poster and /video, each only while its list has an item.
+  ...galleryRecords({ posters: loadGallery('poster'), videos: loadGallery('video') }),
   record({
     // Privacy Policy URL for Meta app review. Keep this exact path
     // (Requirement 12.1).

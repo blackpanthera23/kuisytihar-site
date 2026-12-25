@@ -1,0 +1,35 @@
+# Posters shown on /poster (poster.html), newest first by `date`.
+#
+# The page exists only while this list holds at least one record. With
+# "posters: []" there is no /poster page, no footer link and no sitemap line.
+#
+# Add a record with the helper, not by hand (CONTENT-GUIDE.md, "How to add a
+# poster or a video"):
+#
+#   npm run galeri:add -- poster /path/to/poster.png \
+#     --title "Tajuk pendek" --alt "Apa yang kelihatan pada poster" --date 2026-12-25
+#
+# Shape of one record (build/gallery.js checks every field and fails the build
+# on a bad one):
+#
+#   - id: "tajuk-pendek"              # quoted; lower case letters, digits, hyphens; unique
+#     title: "Tajuk pendek"           # shown under the poster
+#     alt: "Apa yang kelihatan"       # describes the picture; never empty
+#     date: "2026-12-25"              # YYYY-MM-DD, quoted; not in the future
+#     image: img/poster/tajuk-pendek-1440.webp   # the large file, under public/
+#     width: 1440                     # pixel size of `image`, read from the file
+#     height: 1800
+#     srcset:                         # every file exists; w is its real width
+#       - { path: img/poster/tajuk-pendek-720.webp, w: 720 }
+#       - { path: img/poster/tajuk-pendek-1440.webp, w: 1440 }
+#
+# The repository is public. A poster goes here only after Akmal picks it, and
+# only a new poster: he does not want the old ones here.
+# No client name and no result figure in a title, an alt text or a file name,
+# and none VISIBLE IN THE PICTURE either: look at the poster itself before it
+# is published. The only exception is a name covered by a Permission_Record,
+# and for a figure a Source_Record as well (CONTENT-GUIDE.md). No check reads
+# the pixels, so this one is done by eye.
+# A poster that carries a Claim which is not registered is not published.
+
+posters: []

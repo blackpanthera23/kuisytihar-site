@@ -6,7 +6,8 @@
   in the first viewport at every width (data-first-view).
   site.primaryCtaHref is the booking page; on that page it is the calendar
   section (build/partials.js). data-partial marks the shared header for
-  audits/nav.js.
+  audits/nav.js. The last nav link, "Lagi", jumps to the block with that name in
+  the shared footer; it is a plain in-page link, so it works without JavaScript.
 --}}
 <a class="skip-link" href="#main">{{labels.skipLink}}</a>
 <header class="site-header" data-partial="header">
@@ -19,6 +20,7 @@
       {{#each nav}}
       <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
       {{/each}}
+      <li><a href="#{{lagi.id}}" lang="ms">{{lagi.navLabel}}</a></li>
     </ul>
   </nav>
   <a class="header-cta" href="{{site.primaryCtaHref}}" data-cta="primary" data-first-view>{{site.primaryCtaLabel}}</a>

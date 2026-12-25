@@ -86,6 +86,40 @@ An article is one Markdown file in `content/blog/`. The page, the index row, the
 
 To change an article later, edit the text and set `updated`.
 
+## How to add a poster or a video
+
+`/poster` and `/video` are built from `content/poster.yaml` and `content/video.yaml`. Each page exists only while its list holds at least one record. With an empty list there is no page, no footer link and no sitemap line, so nothing is ever published empty.
+
+Akmal picks each poster and each video himself, one at a time. Add only what he picked. Only new posters go in: he does not want the old ones on the page, so do not offer or add them.
+
+1. On the Mac, run the helper from the repository. It needs `cwebp` (`brew install webp`).
+   - Poster: `npm run galeri:add -- poster /path/to/poster.png --title "Tajuk pendek" --alt "Apa yang kelihatan pada poster" --date 2026-12-25`
+   - Video: `npm run galeri:add -- video /path/to/thumbnail.png --youtube <id> --title "Tajuk pendek" --alt "Apa yang kelihatan pada gambar" --date 2026-12-25`. The id is the 11 characters after `v=` in the YouTube address. The video must already be public on YouTube.
+2. The helper converts the picture to WebP (posters at 720 and 1440 px wide, thumbnails at 480 and 960, never wider than the source), writes the files to `public/img/poster/` or `public/img/video/`, reads their real pixel size and adds one record to the end of the YAML file. It commits nothing. It refuses a source that is not a PNG, JPEG or WebP file, an id already in the list, a date after today in Malaysia, and a title or alt text that is empty, too long, or holds an em dash, "aku", "kau", "kami" or "pasukan". It also refuses a title or alt text with a currency amount ("RM" followed by digits) or a percentage, because a result figure needs a Source_Record and Akmal's confirmation. It refuses a JPEG whose EXIF Orientation tag is not 1 (a phone photo stored turned), because the converted file would be published sideways: rotate or re-export the picture so it is upright, then run the helper again. It never writes over a file that is already there, and it stops if the YAML file changed while it ran.
+3. The alt text and the title are visible copy, so the voice rules above apply. Describe what the picture shows; do not copy the poster's own words into the alt text. The repository is public: no client name and no result figure in a title, an alt text or a file name.
+4. Look at the picture itself before it is published. The same ban covers what is visible in the picture: no client name, brand or logo (a Third_Party_Identifier) and no Result_Figure in the artwork, unless a Permission_Record exists for it, and for a figure a Source_Record as well. No audit reads pixels, so this check is done by eye, on the poster or thumbnail that will be published.
+5. A sentence about KDH on a poster is still a Claim, and the claim process above applies to it. A poster that carries an unregistered Claim is not published. The gallery has no way yet to register a claim that sits inside an image (the record has no claim field and the page carries no `data-claim`), so such a poster waits for Akmal's decision on that; see the open points below.
+6. Run `npm run generate` and commit what it changes (`public/sitemap.xml`, `public/llms.txt`, `public/404.html`) together with the YAML file and the new WebP files, each by its path.
+7. Run `npm run build`, `npm run generate -- --check`, `npm test` and `npm run audit`. The build fails on a record dated more than one day ahead (it runs in UTC in CI, where Malaysia can be a day ahead) and on a WebP file whose size does not match its own header, which is how a file cut short shows. Merging publishes it, and that is Akmal's step.
+
+To take one down, remove its record and its WebP files (Akmal approves each deleted path), then run `npm run generate` again. When the last record goes, the page goes with it.
+
+The page's date in the sitemap follows the newest item's `date`. It is not the day the page last changed: adding an item with an older date does not move it, and removing the newest item moves it back.
+
+On the page each item's element id is `poster-<id>` or `video-<id>`, so a link to one item is `poster.html#poster-<id>`.
+
+Not decided yet (see `acceptance/owner-decisions.md`, 2026-12-25): whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md`, the wording on the two pages, and how a claim inside an image is registered.
+
+Decided on the same day: neither page gets its own header link. Both are reached through the "Lagi" block below, and the header nav is full, so do not set `inHeaderNav: true` on them.
+
+## How to add a site to the "Lagi" block
+
+The header link "Lagi" jumps to a block in the footer of every page. Poster and Video appear there by themselves while their pages exist. The other sites are the list `OUTSIDE_SITES` in `site.manifest.js`: a label, an https address and one short note that is shown in brackets, for example "Studio (untuk kegunaan saya sahaja)".
+
+1. Add a site only when Akmal asks for it and its address answers. The game he asked for has no address yet.
+2. If a visitor cannot get in, or needs a login, the note says so. Only Akmal can log in to Studio, so its note says it is for his own use, not just that a login is needed.
+3. Run `npm run generate` and commit `public/404.html` with the change.
+
 ## Adding a Portfolio_Entry
 
 Entries live in `content/portfolio.yaml` and render on `portfolio.html` (task 13.1). By default every entry is an Anonymized_Entry: a business category and the work performed, with no Third_Party_Identifier and no Result_Figure (Open Decision 4).

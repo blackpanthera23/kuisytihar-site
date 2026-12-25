@@ -295,3 +295,36 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Known limit:** Google PageSpeed Insights refuses calls without a key (HTTP 429, daily quota 0), so the first snapshot has no Performance, LCP, CLS or TBT numbers.
 - **No visible page changed:** no copy, claim, image, DNS or deploy step.
 - **Not decided yet:** a Search Console property for measurement; a ruleset on `main` (task 28.2, which only Akmal can do); and which improvement goes first.
+
+## 2026-12-25: public poster and video galleries, /poster and /video
+
+- **Akmal's words, on posters being public:** "Poster tu ok je letak kat public, sebab ringan kan".
+- **Akmal's words, typed, on old posters and on videos (one sentence, in full):** "Poster lama takyah, nak susun poster baru je, pastu mungkin yg video tu nanti boleh letak kat youtube kiranya kat kuisytihar.com tu ada thumbnail je jadi tak berat".
+- **Only new posters are wanted.** "Poster lama takyah, nak susun poster baru je": the old posters do not go on the page. Do not offer or add them.
+- **The YouTube route is his tentative direction, not a settled decision.** He wrote "mungkin" (maybe): the videos may go to YouTube later, with only a thumbnail on kuisytihar.com so the site stays light. The agent then asked "Video: kalau video nanti duduk kat YouTube, nak teruskan studio.kuisytihar.com (Studio penuh dari phone, berkunci) atau tak payah?" and he selected the option "Dua-dua (Recommended)". That is a selected option, not typed words.
+- **Which posters go public: an option he selected, not words he typed.** The agent asked the multiple-choice question "Poster yang naik ke public: siapa tentukan mana yang keluar?" with the options "Aku pilih satu-satu (Recommended)" and "Semua terus keluar". He selected "Aku pilih satu-satu".
+- **How new posters are made: also a selected option, not typed words.** To the agent's question "Poster baru: macam mana nak bagi ia masuk ke kuisytihar.com/poster sendiri?" he selected "Kekal buat dalam chat Claude".
+- **What was built from that:** two gallery pages, `poster.html` at `/poster` and `video.html` at `/video`, fed by `content/poster.yaml` and `content/video.yaml`. Both lists are committed empty. A page is in `site.manifest.js` only while its list holds a record, so with empty lists the build output, the sitemap, `llms.txt` and `404.html` are what they were before. The video page follows his tentative YouTube direction: a video stays on YouTube, and the site holds a self-hosted WebP thumbnail per video that links out, with no embed and no request to another origin. `npm run galeri:add` adds one record at a time on Akmal's Mac.
+- **Nothing is published by this entry.** No poster and no video is in the lists. Each one goes in only after Akmal picks it, and merging stays his step.
+- **The agent's choices, not Akmal's words:** both pages are in the `content` group, in the footer and out of the header nav, as the smallest default until he decides. The wording on the pages and their titles and descriptions is a draft he has not read.
+- **Not decided yet:**
+  1. Whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md` ("Images": only authored images of real KDH work, with the recorded exceptions).
+  2. The wording on the two pages.
+  3. Whether either page gets a header link. The header holds five links at most and has four.
+  4. How a claim inside an image is registered. The claim process needs a Source_Record, a `data-claim` marker and a registry entry; a gallery record has no claim field and the pages carry no `data-claim`, so a statement about KDH that sits in a poster's artwork cannot be registered yet. Until he decides, a poster that carries an unregistered Claim is not published.
+  5. Whether the videos do go to YouTube. His word was "mungkin".
+
+## 2026-12-25: the "Lagi" menu link, and links to his other sites
+
+- **Akmal's words, typed:** "Kat menu kuisytihar.com tu masukkan sekali button utk ke subdomain lain macam game, minal, studio dan ke poster dan video tu"
+- **Layout: an option he selected, not words he typed.** The header holds five links at most and had four. To the question how to arrange the new ones he selected "Satu link 'Lagi' (Recommended)", described to him as one link in the top menu that jumps to the full list at the bottom of the page, with the five-link limit kept.
+- **Studio and Minal shown to visitors: also a selected option, not typed words.** He was asked whether ordinary visitors should see both, with the note that Studio is locked to his own login and that Minal opens the page `/family`. He selected "Tunjuk dua-dua".
+- **The game, typed:** "Check aku ada sembang dengan claude duet". No address for a game was found: `game.kuisytihar.com` has no DNS record and no deployed project was found. No game link was added.
+- **What was built:** the header link "Lagi" on every page with the shared header, the blog, `404.html` and `/bnm` included. It jumps to the block `#kaki_lagi` in the shared footer: "Poster" and "Video", each only while its page exists, then "Minal (salasilah keluarga)" and "Studio (untuk kegunaan saya sahaja)". The sites are listed once, in `OUTSIDE_SITES` in `site.manifest.js`. Poster and Video also keep their links in the main footer list. This settles open point 3 of the gallery entry above: neither page gets its own header link. The header nav is now full.
+- **The wording is a draft he has not read:** "Lagi", "Lagi dari Kuisytihar", "Minal (salasilah keluarga)", "Studio (untuk kegunaan saya sahaja)". It is in Malay on the English pages too.
+- **What publishing it shows to visitors:**
+  - The host name studio.kuisytihar.com becomes public on every page. The site behind it stays locked.
+  - The Minal link sends visitors to a family tree that is open to anyone with the address, living relatives included. That project asks search engines not to list it, and a public link makes it easier to find.
+- **Still open:**
+  1. The address of the game. When it has one, add it to `OUTSIDE_SITES`.
+  2. The wording above.

@@ -1,0 +1,16 @@
+{{!--
+  "Lagi" (Akmal, 2026-12-25): the block in both shared footers that the header
+  nav link of the same name jumps to. Poster and Video are here only while
+  their pages exist; the outside sites come from OUTSIDE_SITES in
+  site.manifest.js. The text is Malay on every page, so it carries lang="ms".
+  The note sits inside the link, so the link name says that Studio is for
+  Akmal's own use. Outside links open in the same tab.
+--}}
+<div class="footer-lagi" id="{{lagi.id}}" lang="ms">
+  <h2>{{lagi.heading}}</h2>
+  <ul class="lagi-links">
+    {{#each lagi.links}}
+    <li><a href="{{href}}"{{#if outside}} rel="noopener"{{/if}}>{{label}}{{#if note}} ({{note}}){{/if}}</a></li>
+    {{/each}}
+  </ul>
+</div>

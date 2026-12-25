@@ -859,6 +859,20 @@
     color: var(--color-block-ink);
   }
 
+  /* "Lagi": where the header link of that name lands. Its links are Akmal's
+     other pages and sites, so they are set quieter than the call above. */
+  .footer-lagi {
+    display: grid;
+    gap: var(--space-2) var(--space-7);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .footer-lagi h2 {
+    font-size: var(--fs-ukur-h3);
+    line-height: 1.3;
+  }
+
   .footer-end {
     display: grid;
     gap: var(--space-4) var(--space-7);
@@ -867,6 +881,7 @@
   }
 
   .footer-links,
+  .lagi-links,
   .footer-contact {
     display: flex;
     flex-wrap: wrap;
@@ -878,13 +893,14 @@
   }
 
   .footer-links a,
+  .lagi-links a,
   .footer-contact a {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-min);
   }
 
-  .footer-links a:not(:hover) {
+  :is(.footer-links, .lagi-links) a:not(:hover) {
     text-decoration-color: var(--color-rule);
   }
 
@@ -1161,7 +1177,7 @@
   @media (min-width: 768px) {
     .site-header {
       display: flex;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .brand {
@@ -1177,9 +1193,13 @@
       display: block;
     }
 
+    /* Five links, the wordmark and the CTA fit one row from 768 px with this
+       gap, the header gap above and the CTA padding below, also beside a
+       15 px scrollbar (about 5 px to spare on the consulting page); all three
+       widen at 1024 px. */
     .nav-list {
       display: flex;
-      gap: var(--space-4);
+      gap: var(--space-3);
       border-block-start: 0;
     }
 
@@ -1189,7 +1209,7 @@
 
     .header-cta {
       margin-block: var(--space-2);
-      padding-inline: var(--space-4);
+      padding-inline: var(--space-2);
     }
 
     .footer-call {
@@ -1230,6 +1250,7 @@
       position: sticky;
       inset-block-start: 0;
       z-index: 1;
+      gap: var(--space-4);
       min-height: calc(var(--header-height) + var(--space-3));
     }
 
@@ -1240,6 +1261,11 @@
     .header-cta {
       margin-inline-start: var(--space-4);
       padding-inline: var(--space-5);
+    }
+
+    .footer-lagi {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
     }
 
     .footer-end {
@@ -2412,6 +2438,7 @@
         <li><a href="https://kuisytihar.com/consulting">Sesi semakan</a></li>
         <li><a href="https://kuisytihar.com/about.html">About</a></li>
         <li><a href="https://kuisytihar.com/blog/">Blog</a></li>
+        <li><a href="#kaki_lagi" lang="ms">Lagi</a></li>
       </ul>
     </nav>
     <a class="header-cta" href="https://kuisytihar.com/consulting" data-cta="primary" data-first-view>Tempah sesi 30 minit</a>
@@ -2431,6 +2458,13 @@
     <div class="footer-call">
       <p class="footer-ask">Iklan anda, <span class="blok"><span>rasa-rasa okay?</span></span></p>
       <p class="footer-go"><a href="https://kuisytihar.com/consulting">Tempah sesi 30 minit</a> <span class="label">kuisytihar.com</span></p>
+    </div>
+    <div class="footer-lagi" id="kaki_lagi" lang="ms">
+      <h2>Lagi dari Kuisytihar</h2>
+      <ul class="lagi-links">
+        <li><a href="https://minal.kuisytihar.com/" rel="noopener">Minal (salasilah keluarga)</a></li>
+        <li><a href="https://studio.kuisytihar.com/" rel="noopener">Studio (untuk kegunaan saya sahaja)</a></li>
+      </ul>
     </div>
     <div class="footer-end">
       <ul class="footer-links">

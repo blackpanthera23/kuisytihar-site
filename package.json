@@ -13,6 +13,7 @@
     "claims:check": "node scripts/claims-check.mjs",
     "loop:snapshot": "node scripts/loop-snapshot.mjs",
     "privacy:diff": "node scripts/privacy-diff.mjs",
+    "galeri:add": "node scripts/galeri-add.mjs",
     "test": "vitest --run"
   },
   "devDependencies": {

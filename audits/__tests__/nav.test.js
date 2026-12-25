@@ -180,6 +180,8 @@ describe('aria-current', () => {
 
   test('two links to the page that both carry the mark fail', () => {
     const document = doc('portfolio');
+    // The nav is full at five links, so the second link takes another's place.
+    navList(document).querySelector('a[href="about.html"]').remove();
     addLink(navList(document), 'portfolio.html').setAttribute('aria-current', 'page');
     const violations = check(document, 'portfolio');
     expect(violations.map((v) => v.rule)).toEqual([RULES.ARIA_CURRENT]);
@@ -254,7 +256,10 @@ describe('run', () => {
     // runs these same rules on them.
     const blog = pages.filter((page) => page.id === 'blog' || page.postSlug).map((page) => page.outPath);
     const frozen = ['bnm/index.html', 'book/index.html', 'klinik/index.html', 'klinik/privasi/index.html', 'oauth-callback.html', 'start-here.html'];
-    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog].sort());
+    // /poster and /video are content pages too, and are in the manifest only
+    // while their lists have an item (tests/gallery.test.js).
+    const galleries = pages.filter((page) => page.id === 'poster' || page.id === 'video').map((page) => page.outPath);
+    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog, ...galleries].sort());
     expect(lines[0]).toContain('nav per rule: shared-layout 0');
   });
 
