@@ -87,19 +87,29 @@ claims:
     confirmed: "2026-12-01"
   - id: home-positioning
     page: home
-    text_hash: "5b6d2d8276b1"
+    text_hash: "deb3e9a8ee4c"
     source_record: claims/sources/home-business-and-services.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: home-solo-operator
     page: home
-    text_hash: "c41c221327f2"
+    text_hash: "ce405b21c74d"
     source_record: claims/sources/home-business-and-services.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: home-service-lead-gen
     page: home
     text_hash: "61eac6d2924a"
     source_record: claims/sources/home-service-scope.yaml
     confirmed: "2026-12-01"
+  - id: home-service-tiktok-ads
+    page: home
+    text_hash: "05433e330ba1"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: "2026-12-25"
+  - id: home-service-shopee-ads
+    page: home
+    text_hash: "27d0181ed707"
+    source_record: claims/sources/home-service-scope.yaml
+    confirmed: "2026-12-25"
   - id: home-service-threads
     page: home
     text_hash: "36248d195905"
@@ -112,9 +122,9 @@ claims:
     confirmed: "2026-12-01"
   - id: home-walid-case
     page: home
-    text_hash: "df924b01883d"
+    text_hash: "e20746ef8fde"
     source_record: claims/sources/poliklinik-walid-case.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: home-selected-work
     page: home
     text_hash: "73095f71f42b"
@@ -202,9 +212,9 @@ claims:
     confirmed: "2026-12-01"
   - id: portfolio-intro
     page: portfolio
-    text_hash: "dec5ad88dc17"
+    text_hash: "c45d368ba2e2"
     source_record: claims/sources/portfolio-entries.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: portfolio-order
     page: portfolio
     text_hash: "3a0ea6fda5da"
@@ -212,9 +222,9 @@ claims:
     confirmed: "2026-12-01"
   - id: portfolio-entry-1
     page: portfolio
-    text_hash: "41bc1e410631"
+    text_hash: "4bd4c17fcb80"
     source_record: claims/sources/poliklinik-walid-case.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: portfolio-entry-2
     page: portfolio
     text_hash: "4398ec59e659"
@@ -302,9 +312,9 @@ claims:
     confirmed: "2026-12-01"
   - id: about-services
     page: about
-    text_hash: "e4b7b1d14c88"
+    text_hash: "55ea0f1fa56d"
     source_record: claims/sources/about-page.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: about-claim-policy
     page: about
     text_hash: "87c1a282718e"
@@ -372,9 +382,9 @@ claims:
     confirmed: "2026-12-01"
   - id: facts-services
     page: facts
-    text_hash: "2f75847126df"
+    text_hash: "af4d93eae6e1"
     source_record: claims/sources/about-page.yaml
-    confirmed: "2026-12-01"
+    confirmed: "2026-12-25"
   - id: facts-review-session
     page: facts
     text_hash: "56a1b20b131a"

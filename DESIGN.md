@@ -31,10 +31,10 @@ Files:
 Booking flow:
 
 1. Every "Tempah sesi 30 minit" leads to `consulting.html`. On that page it leads to `#tempah`, so numbers already typed stay.
-2. `consulting.html` opens with "Kira lubang" (`partials/kira.html`, moved from the home page), then the result, then `#tempah`.
+2. `consulting.html` opens with "Kira kebocoran" (`partials/kira.html`, a pipe that leaks), then the result, then `#tempah`.
 3. `#tempah` holds the only Google Calendar button, `data-cta="booking"`. `audits/booking.js` fails if it is missing, doubled or on another page. The links at the top of the page let a visitor skip the calculator.
 
-Motion: the home page's table outline moves for 900 ms after a visitor answers "Meja mana lagi panjang?", because the move is the answer. The calculator's seeds move when a number changes. Both are off under reduced motion. Nothing moves on scroll.
+Motion: on the home page's puzzle (four pairs: tables, chairs, bananas, kuih) the outline of one piece moves onto the other for 900 ms after a visitor answers, because the move is the answer. It is off under reduced motion. The next pair waits for a click. The calculator's pipe is redrawn when a number changes, without movement. Nothing moves on scroll.
 
 ## How the identity was chosen (task 20)
 
@@ -243,7 +243,7 @@ Components (task 11.1):
 
 Page templates (design.md, Components and Interfaces):
 
-- Landing: `index.html`. Sections in this order: positioning, the three services (`id="servis"`), selected work (`id="kerja"`), how a call proceeds (`id="proses"`), fit check, booking. Keep those three ids, because `start-here.html` and existing links target them. The first viewport at 390 and 1280 CSS pixels states who KDH is for, what KDH does and the Primary_CTA.
+- Landing: `index.html`. Sections in this order: positioning, the five services (`id="servis"`), selected work (`id="kerja"`), how a call proceeds (`id="proses"`), fit check, booking. Keep those three ids, because `start-here.html` and existing links target them. The first viewport at 390 and 1280 CSS pixels states who KDH is for, what KDH does and the Primary_CTA.
 - Portfolio: `portfolio.html`.
 - Booking: `consulting.html`.
 - Document: `about.html`, `facts.html`, `changelog.html` and `privacy.html`.
@@ -336,6 +336,7 @@ Lowest ratio: 3.50:1 (Diagram secondary box on surface (rule, dashed)).
 - Exception approved by Akmal on 2026-11-30: up to four generated illustrations made with Magnific, all in one style (sage and brick palette from `src/tokens.css`, flat print texture). They show no people, faces, hands, screens, dashboards, logos, brand names, numbers or text, so they cannot be read as proof of work or results. One may sit in the home hero; the others are small section images. Each is decorative (`alt=""`) unless it carries meaning, is stored as WebP or AVIF with `width`, `height` and `srcset`, and is listed with its prompt and Magnific creation id in `acceptance/owner-decisions.md`. Real screenshots of KDH work still need redaction and stay the preferred image wherever proof matters.
 - Exception approved by Akmal on 2026-12-24: one self-made 3D render of a congkak board, with its seed sprite, in the "Kira lubang" block on the home page (`partials/kira.html`). It is a fifth illustration and does not follow the flat print style above. It covers this board only; the record is in `acceptance/owner-decisions.md`.
 - Satah Ukur (2026-12-25): the pages outside the blog use self-made 3D renders from Akmal's canvas "Poster kolaj editorial Kuisytihar", in `public/img/ukur/`: two tables, a switch panel, single switches, coins and the congkak board (the 2026-12-24 render with its shadow trimmed so the right side is not cut). No image generator and no stock. The two lime coins measure the same in the file (264 by 251 px), so the caption "Dua syiling lime ini sama besar." is true; `tests/meja.test.js` holds the same for the tables. The Magnific illustrations of 2026-11-30 are no longer on any page; their files are kept.
+- Satah Ukur, second set (2026-12-25): the chairs, bananas, kuih, phones, parcels and leaking pipe in `public/img/ukur/` are drawn by a script of our own (Python, dots 10.8 px apart, one lime object), to match the first set. In each puzzle pair both pieces are the same drawing, and `tests/meja.test.js` checks the sizes. The pipe replaces the congkak board on the home page and on the booking page; the files of the board are kept. The pipe on the booking page is an SVG from `src/kira-paip.js`, whose static example is always labelled "Contoh sahaja, bukan data pelanggan."
 - Share image (2026-12-25): `public/og-ukur.jpg`, 1200x630 JPEG under 300 KB, one for every page. It repeats the home page's headline, tables and question on the paper plane, with the header and the tape. Set its address in `OG_IMAGE` in `site.manifest.js`, and give a changed image a new file name.
 - WebP or AVIF, with `width` and `height`, `srcset` when more than one display size exists, and `loading="lazy"` below the first viewport.
 
