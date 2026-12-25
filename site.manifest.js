@@ -157,7 +157,7 @@ const PRIVACY_JSONLD = graph(
   webPageNode({
     url: `${SITE_ORIGIN}/privacy.html`,
     lang: 'en',
-    extra: { datePublished: '2026-10-13', dateModified: '2026-10-13' },
+    extra: { datePublished: '2026-10-13', dateModified: '2026-12-25' },
   }),
 );
 

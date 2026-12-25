@@ -249,3 +249,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Lime planes:** the home page now has one (the session section), because the calculator's lime plane moved to `/consulting`.
 - **Booking label:** the label "Tempah sesi 30 minit" was confirmed on 2026-12-01 (entry above). Its legacy hash is listed as approved because the new header shows it as a text block of its own: 153c89570651d5f5b5a20041d35c332aaa53c739a6ab8a47a3e45d2e55e7543f.
 - **Not decided yet:** the new headings and captions, and the choice of picture for each service, which Akmal reads in the preview; and whether the privacy sentence "The booking buttons on this website open a Google Calendar appointment schedule" should mention the page in between.
+
+## 2026-12-25: privacy statement about the booking buttons
+
+- **Akmal's words:** "Ubah ayat", to whether to change the sentence about the booking buttons on the privacy page before merging pull request 9. Then "Sahkan ayat", after reading the exact old and new wording in the conversation.
+- **Booking statement (P54):** "The booking buttons on this website open a Google Calendar appointment schedule operated by Kuisytihar Digital Hub." is now "The booking buttons on this website open our booking page first. A button on that page opens a Google Calendar appointment schedule operated by Kuisytihar Digital Hub." The rest of that section is unchanged.
+- **Date (P03):** "last updated on" moves from 13 October 2026 to 25 December 2026, with a dated note under "Changes to this policy" and an entry in `changelog.html`, as the policy promises for every change. `dateModified` in `site.manifest.js` follows.
+- **Records:** `claims/sources/privacy-update-2026-12-25.yaml`; four entries in `claims/registry.yaml` carry the confirmation date.
+- **If the merge happens on another day:** the date changes to that day in all of these places.

@@ -1,0 +1,23 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows, empty when the citing files
+# do not give it), confirmed_by (Akmal, once confirmed), note.
+# Public repository: the private document is named by a neutral label only.
+claim_ids:
+  - changelog-privacy-update
+  - privacy-booking
+  - privacy-changes
+document: >-
+  Pull request 9, opened 2026-12-25: partials/ukur-header.html and
+  partials/header.html link the booking button to consulting.html, and
+  consulting.html holds the one button to the Google Calendar schedule. The
+  rest of the booking statement is unchanged from the version that
+  privacy-page.yaml cites
+date: "2026-12-25"
+confirmed_by: "Akmal, 2026-12-25: \"Sahkan ayat\""
+note: >-
+  Akmal answered "Ubah ayat" on 2026-12-25 when asked whether to change the
+  sentence about the booking buttons before the merge. The new date, the
+  dated note and the changelog entry follow from the policy's own promise in
+  its section on changes. He was then shown the exact old and new wording
+  and answered "Sahkan ayat".
