@@ -278,12 +278,17 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 ## 2026-12-25: public poster and video galleries, /poster and /video
 
 - **Akmal's words, on posters being public:** "Poster tu ok je letak kat public, sebab ringan kan".
-- **Akmal's words, on which posters:** "Aku pilih satu-satu".
-- **Akmal's words, on videos:** "kat kuisytihar.com tu ada thumbnail je jadi tak berat".
-- **What was built from that:** two gallery pages, `poster.html` at `/poster` and `video.html` at `/video`, fed by `content/poster.yaml` and `content/video.yaml`. Both lists are committed empty. A page is in `site.manifest.js` only while its list holds a record, so with empty lists the build output, the sitemap, `llms.txt` and `404.html` are what they were before. Videos stay on YouTube; the site holds a self-hosted WebP thumbnail per video that links out, with no embed and no request to another origin. `npm run galeri:add` adds one record at a time on Akmal's Mac.
+- **Akmal's words, typed, on old posters and on videos (one sentence, in full):** "Poster lama takyah, nak susun poster baru je, pastu mungkin yg video tu nanti boleh letak kat youtube kiranya kat kuisytihar.com tu ada thumbnail je jadi tak berat".
+- **Only new posters are wanted.** "Poster lama takyah, nak susun poster baru je": the old posters do not go on the page. Do not offer or add them.
+- **The YouTube route is his tentative direction, not a settled decision.** He wrote "mungkin" (maybe): the videos may go to YouTube later, with only a thumbnail on kuisytihar.com so the site stays light. The agent then asked "Video: kalau video nanti duduk kat YouTube, nak teruskan studio.kuisytihar.com (Studio penuh dari phone, berkunci) atau tak payah?" and he selected the option "Dua-dua (Recommended)". That is a selected option, not typed words.
+- **Which posters go public: an option he selected, not words he typed.** The agent asked the multiple-choice question "Poster yang naik ke public: siapa tentukan mana yang keluar?" with the options "Aku pilih satu-satu (Recommended)" and "Semua terus keluar". He selected "Aku pilih satu-satu".
+- **How new posters are made: also a selected option, not typed words.** To the agent's question "Poster baru: macam mana nak bagi ia masuk ke kuisytihar.com/poster sendiri?" he selected "Kekal buat dalam chat Claude".
+- **What was built from that:** two gallery pages, `poster.html` at `/poster` and `video.html` at `/video`, fed by `content/poster.yaml` and `content/video.yaml`. Both lists are committed empty. A page is in `site.manifest.js` only while its list holds a record, so with empty lists the build output, the sitemap, `llms.txt` and `404.html` are what they were before. The video page follows his tentative YouTube direction: a video stays on YouTube, and the site holds a self-hosted WebP thumbnail per video that links out, with no embed and no request to another origin. `npm run galeri:add` adds one record at a time on Akmal's Mac.
 - **Nothing is published by this entry.** No poster and no video is in the lists. Each one goes in only after Akmal picks it, and merging stays his step.
 - **The agent's choices, not Akmal's words:** both pages are in the `content` group, in the footer and out of the header nav, as the smallest default until he decides. The wording on the pages and their titles and descriptions is a draft he has not read.
 - **Not decided yet:**
   1. Whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md` ("Images": only authored images of real KDH work, with the recorded exceptions).
   2. The wording on the two pages.
   3. Whether either page gets a header link. The header holds five links at most and has four.
+  4. How a claim inside an image is registered. The claim process needs a Source_Record, a `data-claim` marker and a registry entry; a gallery record has no claim field and the pages carry no `data-claim`, so a statement about KDH that sits in a poster's artwork cannot be registered yet. Until he decides, a poster that carries an unregistered Claim is not published.
+  5. Whether the videos do go to YouTube. His word was "mungkin".
