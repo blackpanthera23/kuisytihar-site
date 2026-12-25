@@ -645,3 +645,88 @@ claims:
     text_hash: "a2f6ebbcfa19"
     source_record: claims/sources/bnm-portfolio-brief.yaml
     confirmed: "2026-12-01"
+  - id: klinik-offer
+    page: klinik
+    text_hash: "6ad55037d8d8"
+    source_record: claims/sources/klinik-offer.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-owner
+    page: klinik
+    text_hash: "a3ff5e010249"
+    source_record: claims/sources/klinik-offer.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-next-steps
+    page: klinik
+    text_hash: "050de554e389"
+    source_record: claims/sources/klinik-offer.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-intro
+    page: klinik-privasi
+    text_hash: "8ae9e542532c"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-data
+    page: klinik-privasi
+    text_hash: "20031eed82aa"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-purpose
+    page: klinik-privasi
+    text_hash: "62c0532e26a3"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-required
+    page: klinik-privasi
+    text_hash: "0b1e50c87b27"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-sharing
+    page: klinik-privasi
+    text_hash: "f3457d6a762a"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-retention
+    page: klinik-privasi
+    text_hash: "35869a7c33af"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-ms-rights
+    page: klinik-privasi
+    text_hash: "1c317af7cc10"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-intro
+    page: klinik-privasi
+    text_hash: "6b86069554c0"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-data
+    page: klinik-privasi
+    text_hash: "9a36966564c9"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-purpose
+    page: klinik-privasi
+    text_hash: "b082fd9b993a"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-required
+    page: klinik-privasi
+    text_hash: "98b927304cfe"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-sharing
+    page: klinik-privasi
+    text_hash: "87ef5cef74f2"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-retention
+    page: klinik-privasi
+    text_hash: "325f2b59e6f4"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"
+  - id: klinik-privacy-en-rights
+    page: klinik-privasi
+    text_hash: "7310f17ed3ef"
+    source_record: claims/sources/klinik-privacy.yaml
+    confirmed: "2026-12-25"

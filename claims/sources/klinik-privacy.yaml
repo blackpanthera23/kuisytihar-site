@@ -1,0 +1,31 @@
+# Source_Record for the /klinik privacy notice (fields: see business-start.yaml).
+claim_ids:
+  - klinik-privacy-ms-intro
+  - klinik-privacy-ms-data
+  - klinik-privacy-ms-purpose
+  - klinik-privacy-ms-required
+  - klinik-privacy-ms-sharing
+  - klinik-privacy-ms-retention
+  - klinik-privacy-ms-rights
+  - klinik-privacy-en-intro
+  - klinik-privacy-en-data
+  - klinik-privacy-en-purpose
+  - klinik-privacy-en-required
+  - klinik-privacy-en-sharing
+  - klinik-privacy-en-retention
+  - klinik-privacy-en-rights
+document: >-
+  The form's own fields (klinik/index.html, src/klinik.js); a read-only query
+  of the form database on 2026-12-25 (new rows only for the public role, and
+  an active daily job that deletes rows older than 12 months); the database
+  server's address, which belongs to a data centre region in Ohio; and
+  Akmal's decisions on retention, the use of AI and the contact number. The
+  SSM numbers are those of ssm-certificate.yaml.
+date: "2026-12-25"
+confirmed_by: "Akmal, 2026-12-25: \"https://kuisytihar.com/klinik push live sekarang kat sini\""
+note: >-
+  Akmal's earlier answers: "ya, guna AI", "Sanggup buang dulu" (contact details
+  are removed before anything goes to an AI model) and "ok 12 bulan". Removing
+  contact details and answering requests within the stated days are promises
+  Akmal keeps by hand; no software enforces them. The deletion job had not yet
+  deleted anything when this was written, because no row was old enough.

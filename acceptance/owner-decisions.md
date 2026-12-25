@@ -264,3 +264,13 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **What changes:** `og:image` and `twitter:image` point to `public/og-ukur.jpg` (1200x630) on every page that has a share image, the blog included. It repeats the home page's headline, tables and question, with no new claim. This is the replacement that the task 3.2 entry set aside for `public/og-image.jpg` ("keep for now, replace once the look is chosen").
 - **File kept:** `public/og-image.jpg` stays, because links already shared may still ask for it.
 - **Not decided yet:** the image itself, which Akmal looks at before it goes live.
+
+## 2026-12-25: landing page /klinik with its own form
+
+- **Akmal's words:** "https://kuisytihar.com/klinik push live sekarang kat sini, or suruh claude". Before that, on the address: "kuisytihar.com/klinik"; on the notice: "ya, guna AI", "Sanggup buang dulu", "ok 12 bulan", and the phone number for the notice.
+- **What it is:** a landing page for clinic and dental owners, offering a free written funnel review, and a privacy notice for its form in Malay and English at `/klinik/privasi/`. Style Satah Ukur, no new dependency, no tracker.
+- **Form:** `src/klinik.js` sends one row to the form database, with the publishable key. That key can add a row and cannot read, change or delete one. Rows older than 12 months are deleted by a daily job in the database.
+- **Not a Core_Page:** both pages are in the `content` group and in `NOINDEX_PAGES`, out of the nav, the footer and the sitemap, like `/bnm`. The page has its own header, because the shared Primary_CTA would compete with the form.
+- **`privacy.html`:** unchanged. It covers the Meta apps; the form has its own notice.
+- **Copy:** three sentences from the draft matched sentences of the old site, so they were rewritten instead of recorded as approved.
+- **Not decided yet:** whether search engines may index the page, and how Akmal is told about a new form entry.

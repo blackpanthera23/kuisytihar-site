@@ -1,0 +1,16 @@
+# Source_Record for the /klinik landing page (fields: see business-start.yaml).
+claim_ids:
+  - klinik-offer
+  - klinik-owner
+  - klinik-next-steps
+document: >-
+  Akmal's decisions in the Claude Code session: a free funnel review for
+  clinic and dental owners, delivered as a written note with three things to
+  fix first. That Akmal runs the business alone is the same fact as
+  about-owner (about-page.yaml).
+date: "2026-12-25"
+confirmed_by: "Akmal, 2026-12-25: \"https://kuisytihar.com/klinik push live sekarang kat sini\""
+note: >-
+  Earlier, Akmal answered "setuju klinik dental, semakan percuma, mula draf".
+  The instruction to publish covers the page as a whole; the sentences were
+  not confirmed one by one.
