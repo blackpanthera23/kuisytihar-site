@@ -17,7 +17,7 @@ Akmal asked for it on 2026-12-25 with his style file `GAYA-SATAH-UKUR.md` and th
 - **One halftone object per section,** self-rendered, with one lime or brick part. See "Images".
 - **Labels:** "01 / Servis" in mono above a heading comes from `data-label` and a CSS counter.
 - **Header:** wordmark with "Diukur, bukan diagak." under it, a 2 px rule below. **Footer:** an ink band with a two-line question on the left and the next step on the right, then the "Lagi" block, then the page links.
-- **"Lagi" (2026-12-25):** the last header link, on the blog too, jumps to `#lagi` in the footer (`partials/lagi.html`): a heading and one row of links to Poster and Video (only while those pages exist), Minal and Studio. Outside links open in the same tab. A link that needs a login says so in its name. With "Lagi" the header nav is full: five links, on one row from 768 px.
+- **"Lagi" (2026-12-25):** the last header link, on the blog too, jumps to `#kaki_lagi` in the footer (`partials/lagi.html`): a heading and one row of links to Poster and Video (only while those pages exist), Minal and Studio. Outside links open in the same tab. The Studio link says in its name that it is for Akmal's own use, because only he can log in. With "Lagi" the header nav is full: five links, on one row from 768 px.
 - **Tape:** `partials/pita.html`, an ink strip with lime ticks, at most once per page.
 
 Files:

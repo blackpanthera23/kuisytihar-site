@@ -108,14 +108,16 @@ The page's date in the sitemap follows the newest item's `date`. It is not the d
 
 On the page each item's element id is `poster-<id>` or `video-<id>`, so a link to one item is `poster.html#poster-<id>`.
 
-Not decided yet (see `acceptance/owner-decisions.md`, 2026-12-25): whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md`, the wording on the two pages, whether either page gets a header link, and how a claim inside an image is registered.
+Not decided yet (see `acceptance/owner-decisions.md`, 2026-12-25): whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md`, the wording on the two pages, and how a claim inside an image is registered.
+
+Decided on the same day: neither page gets its own header link. Both are reached through the "Lagi" block below, and the header nav is full, so do not set `inHeaderNav: true` on them.
 
 ## How to add a site to the "Lagi" block
 
-The header link "Lagi" jumps to a block in the footer of every page. Poster and Video appear there by themselves while their pages exist. The other sites are the list `OUTSIDE_SITES` in `site.manifest.js`: a label, an https address and one short note that is shown in brackets, for example "Studio (perlu log masuk)".
+The header link "Lagi" jumps to a block in the footer of every page. Poster and Video appear there by themselves while their pages exist. The other sites are the list `OUTSIDE_SITES` in `site.manifest.js`: a label, an https address and one short note that is shown in brackets, for example "Studio (untuk kegunaan saya sahaja)".
 
 1. Add a site only when Akmal asks for it and its address answers. The game he asked for has no address yet.
-2. If a visitor needs a login, the note says so.
+2. If a visitor cannot get in, or needs a login, the note says so. Only Akmal can log in to Studio, so its note says it is for his own use, not just that a login is needed.
 3. Run `npm run generate` and commit `public/404.html` with the change.
 
 ## Adding a Portfolio_Entry

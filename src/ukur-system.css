@@ -634,7 +634,7 @@
   @media (min-width: 768px) {
     .site-header {
       display: flex;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .brand {
@@ -651,7 +651,9 @@
     }
 
     /* Five links, the wordmark and the CTA fit one row from 768 px with this
-       gap and the CTA padding below; both widen at 1024 px. */
+       gap, the header gap above and the CTA padding below, also beside a
+       15 px scrollbar (about 5 px to spare on the consulting page); all three
+       widen at 1024 px. */
     .nav-list {
       display: flex;
       gap: var(--space-3);
@@ -664,7 +666,7 @@
 
     .header-cta {
       margin-block: var(--space-2);
-      padding-inline: var(--space-3);
+      padding-inline: var(--space-2);
     }
 
     .footer-call {
@@ -705,6 +707,7 @@
       position: sticky;
       inset-block-start: 0;
       z-index: 1;
+      gap: var(--space-4);
       min-height: calc(var(--header-height) + var(--space-3));
     }
 

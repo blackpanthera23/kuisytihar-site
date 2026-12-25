@@ -13,6 +13,7 @@ import {
   pages,
   validateManifest,
 } from '../site.manifest.js';
+import { headingId } from '../build/blog.js';
 import { hrefFor, loadPartials, pageContext, partialsPlugin, renderPage } from '../build/partials.js';
 
 // A page as tasks 15 to 17 will write it: its own body, shared head, header
@@ -63,7 +64,7 @@ describe('renderPage with a manifest record', () => {
 
     const navHrefs = hrefs(document.querySelectorAll('header nav ul a'));
     // The manifest's header pages, then "Lagi", the jump to the footer block.
-    expect(navHrefs).toEqual([...pages.filter((page) => page.inHeaderNav).map((page) => page.outPath), '#lagi']);
+    expect(navHrefs).toEqual([...pages.filter((page) => page.inHeaderNav).map((page) => page.outPath), `#${MORE_BLOCK.id}`]);
     expect(navHrefs.length).toBeLessThanOrEqual(5);
 
     const current = document.querySelectorAll('[aria-current]');
@@ -161,11 +162,17 @@ describe('the "Lagi" link and its footer block', () => {
     }
   });
 
-  test('the outside sites come from the manifest: https, noopener, same tab, and Studio says it needs a login', () => {
+  test('no article heading can take the id of the block', () => {
+    expect(headingId(MORE_BLOCK.navLabel)).not.toBe(MORE_BLOCK.id);
+    // headingId() changes the id itself, so no heading text gives it.
+    expect(headingId(MORE_BLOCK.id)).not.toBe(MORE_BLOCK.id);
+  });
+
+  test('the outside sites come from the manifest: https, noopener, same tab, and Studio says it is private', () => {
     for (const site of OUTSIDE_SITES) expect(site.href).toMatch(/^https:\/\/[a-z]+\.kuisytihar\.com\/$/);
     const document = parse(render('home'));
-    const links = OUTSIDE_SITES.map((site) => document.querySelector(`#lagi a[href="${site.href}"]`));
-    expect(links.map((link) => link.textContent)).toEqual(['Minal (salasilah keluarga)', 'Studio (perlu log masuk)']);
+    const links = OUTSIDE_SITES.map((site) => document.querySelector(`#${MORE_BLOCK.id} a[href="${site.href}"]`));
+    expect(links.map((link) => link.textContent)).toEqual(['Minal (salasilah keluarga)', 'Studio (untuk kegunaan saya sahaja)']);
     for (const link of links) {
       expect(link.getAttribute('rel')).toBe('noopener');
       expect(link.hasAttribute('target')).toBe(false);

@@ -30,9 +30,11 @@ export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
 // "Lagi" (Akmal, 2026-12-25; acceptance/owner-decisions.md): one header nav
 // link that jumps to a block in the shared footer. The block lists the gallery
 // pages that exist, then OUTSIDE_SITES. The link takes the fifth and last
-// place in the header nav (audits/nav.js MAX_NAV_LINKS).
+// place in the header nav (audits/nav.js MAX_NAV_LINKS). The id has an
+// underscore because headingId() in build/blog.js never writes one, so an
+// article heading "Lagi" cannot take the same id.
 export const MORE_BLOCK = Object.freeze({
-  id: 'lagi',
+  id: 'kaki_lagi',
   navLabel: 'Lagi',
   heading: 'Lagi dari Kuisytihar',
 });
@@ -42,7 +44,7 @@ export const MORE_BLOCK = Object.freeze({
 // once its address answers; the game has no address yet.
 export const OUTSIDE_SITES = Object.freeze([
   Object.freeze({ label: 'Minal', href: 'https://minal.kuisytihar.com/', note: 'salasilah keluarga' }),
-  Object.freeze({ label: 'Studio', href: 'https://studio.kuisytihar.com/', note: 'perlu log masuk' }),
+  Object.freeze({ label: 'Studio', href: 'https://studio.kuisytihar.com/', note: 'untuk kegunaan saya sahaja' }),
 ]);
 
 // Open Graph image: public/og-ukur.jpg, 1200x630, style Satah Ukur (task 23.5).

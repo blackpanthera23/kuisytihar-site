@@ -13,7 +13,7 @@ import { crc32, deflateSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
 import { parseHTML } from 'linkedom';
 import { parse as parseYaml } from 'yaml';
-import { galleryRecords, pages, POSTER_PAGE_ID, validateManifest, VIDEO_PAGE_ID } from '../site.manifest.js';
+import { galleryRecords, MORE_BLOCK, pages, POSTER_PAGE_ID, validateManifest, VIDEO_PAGE_ID } from '../site.manifest.js';
 import { loadPartials, pageContext, renderPage } from '../build/partials.js';
 import { dateLabel, GALLERIES, galleryContext, latestDate, loadGallery, newestDate, validateGallery, webpSize } from '../build/gallery.js';
 import { renderLlmsTxt, renderSitemap } from '../scripts/generate.mjs';
@@ -361,7 +361,7 @@ function moreLinks(list, id, partials) {
   const context = pageContext(list.find((page) => page.id === id), list);
   return ['footer', 'ukur-footer'].map((name) => {
     const { document } = parseHTML(renderPage(`<!doctype html><html><body>{{> ${name} }}</body></html>`, context, partials));
-    return [...document.querySelectorAll('#lagi li a')].map((link) => [link.textContent, link.getAttribute('href')]);
+    return [...document.querySelectorAll(`#${MORE_BLOCK.id} li a`)].map((link) => [link.textContent, link.getAttribute('href')]);
   });
 }
 
@@ -372,7 +372,7 @@ describe('the "Lagi" footer block lists a gallery only while its page exists', (
   const partials = loadPartials();
   const sites = [
     ['Minal (salasilah keluarga)', 'https://minal.kuisytihar.com/'],
-    ['Studio (perlu log masuk)', 'https://studio.kuisytihar.com/'],
+    ['Studio (untuk kegunaan saya sahaja)', 'https://studio.kuisytihar.com/'],
   ];
 
   test.each([
