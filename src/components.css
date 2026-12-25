@@ -153,6 +153,7 @@
 
   .nav-list a,
   .footer-links a,
+  .lagi-links a,
   .footer-contact a {
     display: inline-flex;
     align-items: center;
@@ -224,6 +225,25 @@
   .footer-links {
     display: grid;
     row-gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* "Lagi": where the header link of that name lands (partials/lagi.html). */
+  .footer-lagi {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .footer-lagi h2 {
+    font-size: var(--fs-02);
+  }
+
+  .lagi-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1166,11 +1186,12 @@
       padding-block-end: 0;
     }
 
-    /* Inline links: no row rules, a 16 px gap, so the row fits at 768. */
+    /* Inline links: no row rules, a 12 px gap, so five links fit the row at
+       768; the gap is 16 px again from 1024 px. */
     .nav-list {
       flex-direction: row;
       flex-wrap: wrap;
-      column-gap: var(--space-4);
+      column-gap: var(--space-3);
     }
 
     .nav-list > li + li {
@@ -1293,6 +1314,10 @@
        keeps a focused or targeted element clear of it (Requirement 7.3). */
     html {
       scroll-padding-top: calc(var(--header-height) + var(--space-4));
+    }
+
+    .nav-list {
+      column-gap: var(--space-4);
     }
 
     .site-header {

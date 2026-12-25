@@ -5,7 +5,8 @@
   outside the nav element, so the mobile menu (src/site.js, which inserts its
   toggle just before the nav) never hides it and it stays in the first
   viewport at every width (data-first-view). DOM order matches the visual
-  order: CTA, menu toggle, nav.
+  order: CTA, menu toggle, nav. The last nav link, "Lagi", jumps to the block
+  with that name in partials/footer.html.
 --}}
 <a class="header-cta" href="{{site.primaryCtaHref}}" data-cta="primary" data-first-view>{{site.primaryCtaLabel}}</a>
 <nav class="primary-nav" id="primary-nav" aria-label="{{labels.nav}}">
@@ -13,5 +14,6 @@
     {{#each nav}}
     <li><a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
     {{/each}}
+    <li><a href="#{{lagi.id}}" lang="ms">{{lagi.navLabel}}</a></li>
   </ul>
 </nav>

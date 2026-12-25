@@ -316,6 +316,20 @@
     color: var(--color-block-ink);
   }
 
+  /* "Lagi": where the header link of that name lands. Its links are Akmal's
+     other pages and sites, so they are set quieter than the call above. */
+  .footer-lagi {
+    display: grid;
+    gap: var(--space-2) var(--space-7);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .footer-lagi h2 {
+    font-size: var(--fs-ukur-h3);
+    line-height: 1.3;
+  }
+
   .footer-end {
     display: grid;
     gap: var(--space-4) var(--space-7);
@@ -324,6 +338,7 @@
   }
 
   .footer-links,
+  .lagi-links,
   .footer-contact {
     display: flex;
     flex-wrap: wrap;
@@ -335,13 +350,14 @@
   }
 
   .footer-links a,
+  .lagi-links a,
   .footer-contact a {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-min);
   }
 
-  .footer-links a:not(:hover) {
+  :is(.footer-links, .lagi-links) a:not(:hover) {
     text-decoration-color: var(--color-rule);
   }
 
@@ -634,9 +650,11 @@
       display: block;
     }
 
+    /* Five links, the wordmark and the CTA fit one row from 768 px with this
+       gap and the CTA padding below; both widen at 1024 px. */
     .nav-list {
       display: flex;
-      gap: var(--space-4);
+      gap: var(--space-3);
       border-block-start: 0;
     }
 
@@ -646,7 +664,7 @@
 
     .header-cta {
       margin-block: var(--space-2);
-      padding-inline: var(--space-4);
+      padding-inline: var(--space-3);
     }
 
     .footer-call {
@@ -697,6 +715,11 @@
     .header-cta {
       margin-inline-start: var(--space-4);
       padding-inline: var(--space-5);
+    }
+
+    .footer-lagi {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
     }
 
     .footer-end {

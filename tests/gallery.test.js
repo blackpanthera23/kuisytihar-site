@@ -355,6 +355,44 @@ describe('the committed lists and the manifest', () => {
   });
 });
 
+// The labels in the "Lagi" footer block as each of the two shared
+// footers renders them.
+function moreLinks(list, id, partials) {
+  const context = pageContext(list.find((page) => page.id === id), list);
+  return ['footer', 'ukur-footer'].map((name) => {
+    const { document } = parseHTML(renderPage(`<!doctype html><html><body>{{> ${name} }}</body></html>`, context, partials));
+    return [...document.querySelectorAll('#lagi li a')].map((link) => [link.textContent, link.getAttribute('href')]);
+  });
+}
+
+describe('the "Lagi" footer block lists a gallery only while its page exists', () => {
+  const root = fixtureRoot();
+  const posters = validateGallery('poster', { posters: [poster(1)] }, { root, now: NOW });
+  const videos = validateGallery('video', { videos: [video(1)] }, { root, now: NOW });
+  const partials = loadPartials();
+  const sites = [
+    ['Minal (salasilah keluarga)', 'https://minal.kuisytihar.com/'],
+    ['Studio (perlu log masuk)', 'https://studio.kuisytihar.com/'],
+  ];
+
+  test.each([
+    ['empty lists', {}, []],
+    ['one poster', { posters }, [['Poster', 'poster.html']]],
+    ['one video', { videos }, [['Video', 'video.html']]],
+    ['one of each', { posters, videos }, [['Poster', 'poster.html'], ['Video', 'video.html']]],
+  ])('%s', (_name, lists, galleries) => {
+    const list = manifestWith(galleryRecords(lists));
+    for (const links of moreLinks(list, 'home', partials)) expect(links).toEqual([...galleries, ...sites]);
+  });
+
+  test('the links are relative from an article and absolute on the 404 page', () => {
+    const list = manifestWith(galleryRecords({ posters }));
+    const article = list.find((page) => page.postSlug).id;
+    for (const links of moreLinks(list, article, partials)) expect(links[0]).toEqual(['Poster', '../../poster.html']);
+    for (const links of moreLinks(list, 'not-found', partials)) expect(links[0]).toEqual(['Poster', 'https://kuisytihar.com/poster']);
+  });
+});
+
 describe('one record: the page, the footer and the sitemap', () => {
   const root = fixtureRoot();
   const posters = validateGallery('poster', { posters: [poster(1), poster(2)] }, { root, now: NOW });

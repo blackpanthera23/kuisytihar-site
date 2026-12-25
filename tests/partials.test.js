@@ -1,10 +1,13 @@
 // Partials step (task 9.1): renders a fixture page through build/partials.js
 // with real manifest records and the real partials/ files.
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { parseHTML } from 'linkedom';
 import {
   BOOKING_URL,
   BUSINESS_EMAIL,
+  MORE_BLOCK,
+  OUTSIDE_SITES,
   PRIMARY_CTA_LABEL,
   SITE_ORIGIN,
   pages,
@@ -59,7 +62,8 @@ describe('renderPage with a manifest record', () => {
     expect(document.querySelector('button')).toBeNull();
 
     const navHrefs = hrefs(document.querySelectorAll('header nav ul a'));
-    expect(navHrefs).toEqual(pages.filter((page) => page.inHeaderNav).map((page) => page.outPath));
+    // The manifest's header pages, then "Lagi", the jump to the footer block.
+    expect(navHrefs).toEqual([...pages.filter((page) => page.inHeaderNav).map((page) => page.outPath), '#lagi']);
     expect(navHrefs.length).toBeLessThanOrEqual(5);
 
     const current = document.querySelectorAll('[aria-current]');
@@ -80,7 +84,7 @@ describe('renderPage with a manifest record', () => {
     expect(ctas[0].closest('nav')).toBeNull();
     expect(ctas[0].hasAttribute('data-first-view')).toBe(true);
 
-    const footerHrefs = hrefs(document.querySelectorAll('footer ul a'));
+    const footerHrefs = hrefs(document.querySelectorAll('footer ul.footer-links a'));
     expect(footerHrefs).toEqual(pages.filter((page) => page.inFooter).map((page) => page.outPath));
     expect(document.querySelector(`footer a[href="mailto:${BUSINESS_EMAIL}"]`).textContent).toBe(BUSINESS_EMAIL);
     expect(document.querySelector(`footer a[href="${BOOKING_URL}"]`).getAttribute('rel')).toContain('noopener');
@@ -91,7 +95,7 @@ describe('renderPage with a manifest record', () => {
     const ukur = (id) => parse(renderPage(fixture, pageContext(byId(id), pages), partials));
     const lama = parse(render('portfolio'));
     const baru = ukur('portfolio');
-    for (const pilih of ['header nav ul a', 'footer ul a']) {
+    for (const pilih of ['header nav ul a', 'footer ul.footer-links a', 'footer ul.lagi-links a']) {
       expect(hrefs(baru.querySelectorAll(pilih))).toEqual(hrefs(lama.querySelectorAll(pilih)));
     }
     const cta = (document) => document.querySelector('[data-cta="primary"]').getAttribute('href');
@@ -128,6 +132,44 @@ describe('renderPage with a manifest record', () => {
 
   test('a variable missing from the context throws', () => {
     expect(() => renderPage('<p>{{page.missing}}</p>', pageContext(byId('home'), pages), partials)).toThrow();
+  });
+});
+
+describe('the "Lagi" link and its footer block', () => {
+  // Every page source that uses the shared header, rendered as the build does.
+  const templated = pages
+    .filter((page) => !page.frozen)
+    .map((page) => ({ page, source: readFileSync(new URL(`../${page.file}`, import.meta.url), 'utf8') }))
+    .filter(({ page, source }) => page.id === 'not-found' || /\{\{> (?:ukur-)?header \}\}/.test(source));
+
+  test('every page that shows the link has its target, once, in the footer', () => {
+    const ids = templated.map(({ page }) => page.id);
+    for (const id of ['home', 'consulting', 'privacy', 'blog', 'not-found']) expect(ids).toContain(id);
+    expect(ids.some((id) => id.startsWith('blog-'))).toBe(true);
+
+    for (const { page, source } of templated) {
+      const document = parse(renderPage(source, pageContext(page, pages), partials));
+      const links = [...document.querySelectorAll('[data-partial="header"] nav a')];
+      expect(links.length, page.id).toBeLessThanOrEqual(5);
+      const more = links.filter((link) => link.getAttribute('href') === `#${MORE_BLOCK.id}`);
+      expect(more.map((link) => link.textContent), page.id).toEqual(['Lagi']);
+      expect(more[0].hasAttribute('aria-current'), page.id).toBe(false);
+      const targets = [...document.querySelectorAll('[id]')].filter((node) => node.id === MORE_BLOCK.id);
+      expect(targets, page.id).toHaveLength(1);
+      expect(targets[0].closest('[data-partial="footer"]'), page.id).not.toBeNull();
+      expect(targets[0].querySelector('h2').textContent, page.id).toBe(MORE_BLOCK.heading);
+    }
+  });
+
+  test('the outside sites come from the manifest: https, noopener, same tab, and Studio says it needs a login', () => {
+    for (const site of OUTSIDE_SITES) expect(site.href).toMatch(/^https:\/\/[a-z]+\.kuisytihar\.com\/$/);
+    const document = parse(render('home'));
+    const links = OUTSIDE_SITES.map((site) => document.querySelector(`#lagi a[href="${site.href}"]`));
+    expect(links.map((link) => link.textContent)).toEqual(['Minal (salasilah keluarga)', 'Studio (perlu log masuk)']);
+    for (const link of links) {
+      expect(link.getAttribute('rel')).toBe('noopener');
+      expect(link.hasAttribute('target')).toBe(false);
+    }
   });
 });
 

@@ -33,8 +33,12 @@ import handlebars from 'vite-plugin-handlebars';
 import {
   BOOKING_URL,
   BUSINESS_EMAIL,
+  MORE_BLOCK,
+  OUTSIDE_SITES,
+  POSTER_PAGE_ID,
   PRIMARY_CTA_LABEL,
   SITE_ORIGIN,
+  VIDEO_PAGE_ID,
   pages as manifestPages,
 } from '../site.manifest.js';
 import { articleContext, BLOG_INDEX_ID, blogIndexContext } from './blog.js';
@@ -123,6 +127,20 @@ function galleryPageContext(page) {
   return { [page.id]: galleryContext(page.id, loadGallery(page.id), { prefix }) };
 }
 
+// The "Lagi" block in the footer and the header link to it: the gallery pages
+// that are in the manifest, then the outside sites. These links never carry
+// aria-current; the page's own link in the main footer list does.
+function moreContext(page, pages) {
+  const galleries = [POSTER_PAGE_ID, VIDEO_PAGE_ID]
+    .map((id) => pages.find((p) => p.id === id))
+    .filter(Boolean)
+    .map((target) => ({ href: hrefFor(page, target), label: target.navLabel, note: null, outside: false }));
+  return {
+    ...MORE_BLOCK,
+    links: [...galleries, ...OUTSIDE_SITES.map((site) => ({ ...site, outside: true }))],
+  };
+}
+
 // JSON-LD text that is safe inside <script>: indented, so no "}}" pair
 // appears, and "<" escaped, so "</script>" cannot close the element.
 function jsonForScript(value) {
@@ -169,6 +187,7 @@ export function pageContext(page, pages = manifestPages) {
     footer: pages
       .filter((p) => p.inFooter)
       .map((p) => link(p, p.id === page.id && page.inHeaderNav !== true)),
+    lagi: moreContext(page, pages),
     ...(page.id === PORTFOLIO_PAGE_ID ? { portfolio: portfolioContext(loadPortfolio()) } : {}),
     ...blogContext(page, pages),
     ...galleryPageContext(page),

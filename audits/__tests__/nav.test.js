@@ -180,6 +180,8 @@ describe('aria-current', () => {
 
   test('two links to the page that both carry the mark fail', () => {
     const document = doc('portfolio');
+    // The nav is full at five links, so the second link takes another's place.
+    navList(document).querySelector('a[href="about.html"]').remove();
     addLink(navList(document), 'portfolio.html').setAttribute('aria-current', 'page');
     const violations = check(document, 'portfolio');
     expect(violations.map((v) => v.rule)).toEqual([RULES.ARIA_CURRENT]);

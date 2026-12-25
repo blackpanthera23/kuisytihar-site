@@ -27,6 +27,24 @@ export const BUSINESS_EMAIL = 'akmal@kuisytihar.com';
 export const SITE_ORIGIN = 'https://kuisytihar.com';
 export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
 
+// "Lagi" (Akmal, 2026-12-25; acceptance/owner-decisions.md): one header nav
+// link that jumps to a block in the shared footer. The block lists the gallery
+// pages that exist, then OUTSIDE_SITES. The link takes the fifth and last
+// place in the header nav (audits/nav.js MAX_NAV_LINKS).
+export const MORE_BLOCK = Object.freeze({
+  id: 'lagi',
+  navLabel: 'Lagi',
+  heading: 'Lagi dari Kuisytihar',
+});
+
+// Akmal's other sites on a kuisytihar.com subdomain. `note` is shown in
+// brackets after the label, as part of the link text. A site goes here only
+// once its address answers; the game has no address yet.
+export const OUTSIDE_SITES = Object.freeze([
+  Object.freeze({ label: 'Minal', href: 'https://minal.kuisytihar.com/', note: 'salasilah keluarga' }),
+  Object.freeze({ label: 'Studio', href: 'https://studio.kuisytihar.com/', note: 'perlu log masuk' }),
+]);
+
 // Open Graph image: public/og-ukur.jpg, 1200x630, style Satah Ukur (task 23.5).
 // A changed image gets a new file name, because chat apps keep the old one by
 // its address. The earlier public/og-image.jpg stays for links already shared.
