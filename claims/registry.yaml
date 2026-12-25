@@ -89,12 +89,12 @@ claims:
     page: home
     text_hash: "deb3e9a8ee4c"
     source_record: claims/sources/home-business-and-services.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: home-solo-operator
     page: home
     text_hash: "ce405b21c74d"
     source_record: claims/sources/home-business-and-services.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: home-service-lead-gen
     page: home
     text_hash: "61eac6d2924a"
@@ -104,12 +104,12 @@ claims:
     page: home
     text_hash: "05433e330ba1"
     source_record: claims/sources/home-service-scope.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: home-service-shopee-ads
     page: home
     text_hash: "27d0181ed707"
     source_record: claims/sources/home-service-scope.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: home-service-threads
     page: home
     text_hash: "36248d195905"
@@ -124,7 +124,7 @@ claims:
     page: home
     text_hash: "e20746ef8fde"
     source_record: claims/sources/poliklinik-walid-case.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: home-selected-work
     page: home
     text_hash: "73095f71f42b"
@@ -214,7 +214,7 @@ claims:
     page: portfolio
     text_hash: "c45d368ba2e2"
     source_record: claims/sources/portfolio-entries.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: portfolio-order
     page: portfolio
     text_hash: "3a0ea6fda5da"
@@ -224,7 +224,7 @@ claims:
     page: portfolio
     text_hash: "4bd4c17fcb80"
     source_record: claims/sources/poliklinik-walid-case.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: portfolio-entry-2
     page: portfolio
     text_hash: "4398ec59e659"
@@ -314,7 +314,7 @@ claims:
     page: about
     text_hash: "55ea0f1fa56d"
     source_record: claims/sources/about-page.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: about-claim-policy
     page: about
     text_hash: "87c1a282718e"
@@ -384,7 +384,7 @@ claims:
     page: facts
     text_hash: "af4d93eae6e1"
     source_record: claims/sources/about-page.yaml
-    confirmed: ""
+    confirmed: "2026-12-25"
   - id: facts-review-session
     page: facts
     text_hash: "56a1b20b131a"
