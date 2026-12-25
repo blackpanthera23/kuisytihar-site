@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="{{page.lang}}" class="ukur">
+<head>
+  {{> head-meta }}
+  <script type="module" src="../src/klinik.js"></script>
+</head>
+<body>
+  {{!--
+    /klinik: landing page for clinic and dental owners, offering a free written
+    funnel review (Akmal, 2026-12-25: "https://kuisytihar.com/klinik push live
+    sekarang"). A content page, not a Core_Page: it has its own small header and
+    footer, because the site header's Primary_CTA would compete with the form.
+    The form posts to the funnel_review_requests table (src/klinik.js), which
+    accepts new rows and lets nobody read them with the public key. Without
+    JavaScript the button stays disabled, so no answer can end up in a URL.
+  --}}
+  <a class="skip-link" href="#main">{{labels.skipLink}}</a>
+  <header class="site-header klinik-header">
+    <div class="brand">
+      <a class="wordmark" href="{{homeHref}}" aria-label="{{labels.homeLink}}">KUISYTIHAR</a>
+      <span class="tagline">Diukur, bukan diagak.</span>
+    </div>
+    <a class="button" href="#borang">Hantar funnel</a>
+  </header>
+  <main id="main">
+    <section class="klinik-hero" data-section="intro" data-layout="stack" data-first-view>
+      <div>
+        <h1>Lead murah <span class="blok"><span>tak bayar gaji staff klinik.</span></span></h1>
+        <p class="lead" data-claim="klinik-offer">Saya semak iklan, ayat follow-up dan aliran WhatsApp klinik anda, kemudian tulis 3 perkara yang patut dibaiki dulu. Percuma, untuk pemilik klinik dan dental.</p>
+        <p><a class="button" href="#borang">Hantar funnel untuk disemak</a></p>
+      </div>
+      <figure>
+        <img src="../img/ukur/syiling-720.webp" srcset="../img/ukur/syiling-720.webp 720w, ../img/ukur/syiling-1200.webp 1200w" sizes="(min-width: 1392px) 580px, (min-width: 1024px) 42vw, 92vw" width="1200" height="704" alt="Dua syiling lime. Satu dikelilingi syiling besar, satu lagi dikelilingi syiling kecil." data-above-fold>
+        <figcaption class="label">Dua syiling lime ini sama besar.</figcaption>
+      </figure>
+    </section>
+    <section data-section="measure" data-layout="stack" data-plane="white" data-label="Ukuran">
+      <h2>Kos per pesakit yang hadir, <span class="blok"><span>bukan kos per lead.</span></span></h2>
+      <div class="kata">
+        <ol>
+          <li><b>Lead</b> <span>Baru satu nombor WhatsApp.</span></li>
+          <li><b>Qualified</b> <span>Memang mahu rawatan, bukan tanya harga sahaja.</span></li>
+          <li><b>Ditempah</b> <span>Tarikh dan masa sudah disahkan.</span></li>
+          <li><b>Hadir</b> <span>Pesakit sampai di kaunter. Yang ini bayar gaji.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="on-grid" data-section="chat" data-layout="band" data-label="Follow-up">
+      <h2>Lead boleh hilang <span class="blok"><span>dalam perbualan macam ini.</span></span></h2>
+      <div class="bual">
+        <div class="bual__baris">
+          <p class="mesej">Hi, saya nampak iklan scaling. Nak tanya. <span class="label">9:12 pagi</span></p>
+          <div class="bual__nota">
+            <h3>Iklan</h3>
+            <p>Saya semak offer, sudut iklan dan siapa yang disasarkan.</p>
+          </div>
+        </div>
+        <div class="bual__baris">
+          <p class="mesej mesej--balas">Ya, boleh. Nak tahu apa? <span class="label">1:40 petang</span></p>
+          <div class="bual__nota">
+            <h3>Follow-up WhatsApp</h3>
+            <p>Saya semak ayat pertama, kelajuan balas, dan apa jadi lepas lead senyap.</p>
+          </div>
+        </div>
+        <div class="bual__baris">
+          <p class="mesej mesej--senyap">Tiada balasan. Tiada siapa catat.</p>
+          <div class="bual__nota">
+            <h3>Tracking</h3>
+            <p>Saya semak sama ada klinik tahu lead mana yang akhirnya hadir.</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Perbualan ini rekaan untuk contoh, bukan daripada pesakit atau klinik sebenar.</p>
+    </section>
+    <section data-section="note" data-layout="split" data-plane="lime" data-label="Nota">
+      <div class="stack">
+        <h2>Anda terima <span class="blok"><span>satu nota bertulis.</span></span></h2>
+        <p class="lead">3 perkara untuk dibaiki dulu, ikut keutamaan.</p>
+        <p class="note">Tiga perkara dalam senarai ini contoh format sahaja, bukan kes sebenar.</p>
+      </div>
+      <ol class="steps nota-contoh">
+        <li>
+          <div>
+            <h3>Tukar ayat pertama di WhatsApp</h3>
+            <p>Tawarkan dua slot terus, supaya lead pilih masa dan bukan mula bertanya semula.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Catat siapa yang hadir</h3>
+            <p>Tambah satu lajur dalam sheet yang sama, diisi di kaunter.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Baru sentuh iklan</h3>
+            <p>Bila dua perkara di atas berjalan, baru nampak iklan mana yang bawa pesakit.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section data-section="fit" data-layout="stack" data-plane="white" data-label="Kesesuaian">
+      <h2>Kalau puncanya bukan iklan, <span class="blok"><span>saya cakap bukan iklan.</span></span></h2>
+      <div class="fit-check">
+        <div>
+          <img src="../img/ukur/suis-hidup-360.webp" srcset="../img/ukur/suis-hidup-360.webp 360w, ../img/ukur/suis-hidup-624.webp 624w" sizes="173px" width="624" height="440" alt="" loading="lazy" decoding="async">
+          <h3>Sesuai kalau</h3>
+          <ul>
+            <li>Anda mahu tahu sebab di sebalik setiap keputusan, bukan report sahaja.</li>
+            <li>Anda sanggup baiki offer dan follow-up, bukan iklan sahaja.</li>
+            <li>Anda mahu berhubung terus dengan orang yang menyemak funnel anda.</li>
+          </ul>
+        </div>
+        <div>
+          <img src="../img/ukur/suis-mati-360.webp" srcset="../img/ukur/suis-mati-360.webp 360w, ../img/ukur/suis-mati-624.webp 624w" sizes="173px" width="624" height="440" alt="" loading="lazy" decoding="async">
+          <h3>Belum sesuai kalau</h3>
+          <ul>
+            <li>Anda mahu hasil dijamin sebelum data atau offer dilihat.</li>
+            <li>Anda perlukan pasukan besar untuk satu akaun.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="prose"><span data-claim="klinik-owner">Saya Akmal. Saya jalankan Kuisytihar Digital Hub seorang diri, jadi orang yang baca borang anda ialah orang yang tulis nota itu.</span> <a href="../about.html">Tentang saya</a> dan <a href="../facts.html">fakta syarikat</a>.</p>
+    </section>
+    <section id="borang" class="borang on-grid" data-section="form" data-layout="stack" data-plane="night" data-label="Borang">
+      <div class="borang__isi">
+        <h2>Hantar funnel <span class="blok"><span>untuk disemak.</span></span></h2>
+        <noscript><p>Borang ini perlukan JavaScript. Emel saya terus di <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p></noscript>
+        <form method="post" novalidate data-klinik-form>
+          <p class="visually-hidden" role="alert" data-form-summary></p>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="f-kod_semak">Biarkan kosong</label>
+            <input id="f-kod_semak" name="kod_semak" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="medan">
+            <label for="f-name">Nama</label>
+            <input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="medan">
+            <label for="f-clinic_name">Nama klinik</label>
+            <input id="f-clinic_name" name="clinic_name" type="text" required maxlength="150" autocomplete="organization">
+          </div>
+          <div class="medan">
+            <label for="f-role">Peranan</label>
+            <select id="f-role" name="role" required>
+              <option value="">Pilih peranan</option>
+              <option>Pemilik</option>
+              <option>Doktor</option>
+              <option>Marketing</option>
+              <option>Lain-lain</option>
+            </select>
+          </div>
+          <div class="medan">
+            <label for="f-email">Emel</label>
+            <input id="f-email" name="email" type="email" required maxlength="255" autocomplete="email">
+          </div>
+          <div class="medan">
+            <label for="f-whatsapp">No WhatsApp <span>(pilihan)</span></label>
+            <input id="f-whatsapp" name="whatsapp" type="tel" maxlength="30" autocomplete="tel">
+          </div>
+          <div class="medan">
+            <label for="f-link">Link iklan, website atau Instagram <span>(pilihan)</span></label>
+            <input id="f-link" name="link" type="text" inputmode="url" maxlength="500">
+          </div>
+          <div class="medan medan--penuh">
+            <label for="f-concern">Apa yang merisaukan anda sekarang?</label>
+            <p class="note" id="h-concern">Jangan masukkan nama atau maklumat pesakit. <span lang="en">Please leave out patient names or details.</span></p>
+            <textarea id="f-concern" name="concern" rows="4" required maxlength="1000" aria-describedby="h-concern"></textarea>
+          </div>
+          <div class="medan medan--penuh">
+            <div class="setuju">
+              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="h-consent">
+              <label for="f-consent">Saya sudah baca <a href="privasi/index.html" target="_blank" rel="noopener">notis privasi<span class="visually-hidden"> (buka tab baharu)</span></a> dan setuju maklumat ini disimpan oleh Kuisytihar Digital Hub, termasuk di server luar Malaysia, untuk semakan ini sahaja.</label>
+            </div>
+            <p class="note" id="h-consent" lang="en">I have read the <a href="privasi/index.html#english" target="_blank" rel="noopener">privacy notice<span class="visually-hidden"> (opens in a new tab)</span></a> and agree that Kuisytihar Digital Hub may store these details, including on servers outside Malaysia, for this review only.</p>
+          </div>
+          <div class="medan--penuh">
+            <button class="button" type="submit" disabled>Hantar untuk disemak</button>
+            <p class="ralat" role="alert" data-form-failed hidden>Borang tak berjaya dihantar. Sila cuba lagi, atau emel terus ke <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a>.</p>
+          </div>
+        </form>
+        <p class="lead" role="status" tabindex="-1" data-form-done hidden>Terima kasih. Saya akan baca konteks anda dahulu dan balas melalui emel.</p>
+      </div>
+      <div class="borang__lepas">
+        <h3>Lepas anda tekan hantar</h3>
+        <ol class="steps" data-claim="klinik-next-steps">
+          <li>Saya baca konteks anda dulu.</li>
+          <li>Anda terima nota bertulis melalui emel.</li>
+          <li>Kalau sesuai, kita bincang. Kalau tak sesuai, saya cakap terus.</li>
+        </ol>
+        <p>Lebih senang emel? <a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer klinik-footer">
+    <nav aria-label="Pautan kaki">
+      <ul class="footer-links">
+        <li><a href="{{homeHref}}">kuisytihar.com</a></li>
+        <li><a href="privasi/index.html">Notis privasi</a></li>
+        <li><a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

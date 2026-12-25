@@ -177,6 +177,8 @@ export const NOINDEX_PAGES = Object.freeze([
   'start-here.html',
   'oauth-callback.html',
   'bnm/index.html',
+  'klinik/index.html',
+  'klinik/privasi/index.html',
 ]);
 
 // Core_Pages in requirements.md are the "core" group plus the "verification"
@@ -493,6 +495,46 @@ export const pages = Object.freeze([
     title: 'Akmal Haziq Azhar: content portfolio for BNM | Kuisytihar',
     description:
       'Content, video and performance work for regulated brands in Malaysia, with every figure dated and sourced. Prepared for BNM House of Content, Job ID 759.',
+    jsonld: null,
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: OG_IMAGE,
+  }),
+  record({
+    // /klinik: landing page for clinic and dental owners with its own form
+    // (Akmal, 2026-12-25). For ads and direct links: noindex, not in nav,
+    // footer or sitemap.
+    id: 'klinik',
+    file: 'klinik/index.html',
+    outPath: 'klinik/index.html',
+    url: '/klinik/',
+    lang: 'ms',
+    group: 'content',
+    title: 'Semakan funnel percuma untuk klinik & dental | Kuisytihar',
+    description:
+      'Saya semak iklan, ayat follow-up dan aliran WhatsApp klinik anda, kemudian bagi 3 perkara yang patut dibaiki dulu. Percuma, untuk pemilik klinik dan dental.',
+    jsonld: null,
+    inHeaderNav: false,
+    inFooter: false,
+    indexable: false,
+    inSitemap: false,
+    lastmod: null,
+    ogImage: OG_IMAGE,
+  }),
+  record({
+    // The notice for the /klinik form. privacy.html covers the Meta apps.
+    id: 'klinik-privasi',
+    file: 'klinik/privasi/index.html',
+    outPath: 'klinik/privasi/index.html',
+    url: '/klinik/privasi/',
+    lang: 'ms',
+    group: 'content',
+    title: 'Notis privasi borang semakan funnel klinik | Kuisytihar',
+    description:
+      'Maklumat apa yang borang semakan funnel klinik kumpul, untuk apa, siapa yang terlibat, berapa lama disimpan, dan cara meminta salinan atau pemadaman.',
     jsonld: null,
     inHeaderNav: false,
     inFooter: false,

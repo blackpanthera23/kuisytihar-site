@@ -1,0 +1,278 @@
+/*
+  /klinik and its privacy notice, on top of style Satah Ukur (src/ukur.css).
+  Only what the shared parts do not have: the small header and footer, the four
+  growing words, the chat and the form. Tokens only, mobile first. The words
+  size themselves from their own box (cqi), so they never cause a sideways
+  scroll. Nothing here moves.
+*/
+
+@layer reset, base, components, utilities, responsive;
+
+@layer components {
+  .klinik-header > .button {
+    margin-block: var(--space-2);
+    padding-inline: var(--space-4);
+  }
+
+  .site-footer.klinik-footer {
+    padding-block: var(--space-6);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .klinik-hero {
+    display: grid;
+    gap: var(--space-7) var(--gutter);
+  }
+
+  .klinik-hero > div > * + * {
+    margin-block-start: var(--space-5);
+  }
+
+  .klinik-hero > figure {
+    display: grid;
+    gap: var(--space-3);
+    align-content: center;
+    margin-block-start: 0;
+  }
+
+  /* ----- Four words that grow to the one that matters ----- */
+
+  .kata {
+    container-type: inline-size;
+  }
+
+  .kata > ol {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kata li {
+    display: grid;
+    gap: var(--space-2);
+    max-inline-size: none;
+    padding-block-start: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .kata b {
+    color: var(--color-muted);
+    letter-spacing: var(--tracking-ukur);
+    line-height: 1;
+  }
+
+  .kata li:nth-child(1) b {
+    font-size: 6cqi;
+  }
+
+  .kata li:nth-child(2) b {
+    font-size: 9cqi;
+  }
+
+  .kata li:nth-child(3) b {
+    font-size: 14cqi;
+  }
+
+  .kata li:nth-child(4) {
+    border-block-start: var(--ukur-line) solid var(--color-ink);
+  }
+
+  .kata li:nth-child(4) b {
+    color: var(--color-warm);
+    font-size: 36cqi;
+    line-height: 0.9;
+  }
+
+  /* ----- Chat ----- */
+
+  [data-layout] > .bual {
+    display: grid;
+    gap: var(--space-7);
+    margin-block: var(--space-7);
+  }
+
+  .bual__baris {
+    display: grid;
+    gap: var(--space-4) var(--space-7);
+  }
+
+  .mesej {
+    display: grid;
+    gap: var(--space-2);
+    max-inline-size: 26ch;
+    padding: var(--space-4);
+    border: var(--ukur-line) solid var(--color-rule);
+    font-size: var(--fs-ukur-lead);
+    line-height: 1.35;
+  }
+
+  .mesej--balas {
+    justify-self: end;
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .mesej--balas > .label {
+    color: inherit;
+  }
+
+  .mesej--senyap {
+    border-style: dashed;
+    color: var(--color-muted);
+  }
+
+  .bual__nota {
+    padding-inline-start: var(--space-4);
+    border-inline-start: calc(var(--ukur-line) * 2) solid var(--color-warm);
+  }
+
+  .bual__nota p {
+    margin-block-start: var(--space-2);
+  }
+
+  .nota-contoh p {
+    margin-block-start: var(--space-2);
+  }
+
+  /* ----- Form ----- */
+
+  .borang {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .borang > * {
+    margin-block-start: 0;
+    min-inline-size: 0;
+  }
+
+  .borang form {
+    display: grid;
+    gap: var(--space-5) var(--gutter);
+    margin-block-start: var(--space-6);
+  }
+
+  .borang noscript p,
+  .borang [data-form-done] {
+    margin-block-start: var(--space-6);
+  }
+
+  .medan {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .medan > label {
+    font-weight: bold;
+  }
+
+  .medan > label > span {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  .medan :is(input:not([type="checkbox"]), select, textarea) {
+    inline-size: 100%;
+    min-block-size: var(--ukur-field);
+    padding: var(--space-3);
+    border: var(--ukur-line) solid var(--color-rule);
+    border-radius: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .medan :is(input, select, textarea)[aria-invalid="true"]:not([type="checkbox"]) {
+    border-color: var(--color-warm);
+  }
+
+  .medan select {
+    color-scheme: dark;
+  }
+
+  .setuju {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .setuju > input {
+    inline-size: var(--space-5);
+    block-size: var(--space-5);
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+
+  .ralat {
+    color: var(--color-warm);
+    font-weight: bold;
+  }
+
+  .borang [data-form-failed] {
+    margin-block-start: var(--space-4);
+  }
+
+  .borang button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .borang__lepas > * + * {
+    margin-block-start: var(--space-5);
+  }
+}
+
+@layer responsive {
+  @media (min-width: 768px) {
+    .kata li {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: var(--space-6);
+      align-items: end;
+    }
+
+    .kata li:nth-child(1) b {
+      font-size: 2.5cqi;
+    }
+
+    .kata li:nth-child(2) b {
+      font-size: 4cqi;
+    }
+
+    .kata li:nth-child(3) b {
+      font-size: 7cqi;
+    }
+
+    .kata li:nth-child(4) b {
+      font-size: 24cqi;
+    }
+
+    .bual__baris {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+
+    .borang form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .medan--penuh {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .klinik-hero {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+
+    .borang {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: var(--space-8);
+    }
+  }
+}

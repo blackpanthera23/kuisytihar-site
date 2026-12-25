@@ -265,6 +265,16 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **File kept:** `public/og-image.jpg` stays, because links already shared may still ask for it.
 - **Not decided yet:** the image itself, which Akmal looks at before it goes live.
 
+## 2026-12-25: landing page /klinik with its own form
+
+- **Akmal's words:** "https://kuisytihar.com/klinik push live sekarang kat sini, or suruh claude". Before that, on the address: "kuisytihar.com/klinik"; on the notice: "ya, guna AI", "Sanggup buang dulu", "ok 12 bulan", and the phone number for the notice.
+- **What it is:** a landing page for clinic and dental owners, offering a free written funnel review, and a privacy notice for its form in Malay and English at `/klinik/privasi/`. Style Satah Ukur, no new dependency, no tracker.
+- **Form:** `src/klinik.js` sends one row to the form database, with the publishable key. That key can add a row and cannot read, change or delete one. Rows older than 12 months are deleted by a daily job in the database.
+- **Not a Core_Page:** both pages are in the `content` group and in `NOINDEX_PAGES`, out of the nav, the footer and the sitemap, like `/bnm`. The page has its own header, because the shared Primary_CTA would compete with the form.
+- **`privacy.html`:** unchanged. It covers the Meta apps; the form has its own notice.
+- **Copy:** three sentences from the draft matched sentences of the old site, so they were rewritten instead of recorded as approved.
+- **Not decided yet:** whether search engines may index the page, and how Akmal is told about a new form entry.
+
 ## 2026-12-25: more objects in the puzzle, the leaking pipe, two services, the live clinic website
 
 - **Akmal's words:** "meja tu nice bro tapi macam lebar dia macam memang tak sama je hahaha. buatkan 3-4 benda lain, maksudnya lepas dah teka mana yg panjang tu tukar objek, cth kerusi pulak ke"; "ayat ni pelik la - Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. [...] tukar kasi lebih professional"; "no 1 tu kira kebocoran, bukan kira lubang anda, sounds weird"; "visual congkak tu macam tak kena dengan ayat dan tak tunjuk masalah"; "tambah servis aku tiktok ads sekali, shopee ads sekali"; "kat kes study walid tu tukar display ke website baru, buang tulisan prototype, belum live tu".
