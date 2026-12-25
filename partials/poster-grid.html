@@ -1,0 +1,19 @@
+{{!--
+  The poster grid on poster.html. Context: `poster.items` from
+  build/gallery.js galleryContext(), newest first. Each item is one link to
+  the large WebP file, so a visitor opens the full poster without a script.
+  The picture meets DESIGN.md "Images": WebP, integer width and height,
+  srcset with w descriptors, sizes, and loading="lazy" on every picture after
+  the first, which is marked data-above-fold instead.
+--}}
+<ol class="galeri" data-galeri="poster">
+  {{#each poster.items}}
+  <li class="galeri__item" id="{{id}}">
+    <a class="galeri__link" href="{{href}}">
+      <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}"{{#if lazy}} loading="lazy"{{else}} data-above-fold{{/if}} decoding="async">
+      <span class="galeri__title">{{title}}</span>
+    </a>
+    <time class="label" datetime="{{date}}">{{dateLabel}}</time>
+  </li>
+  {{/each}}
+</ol>

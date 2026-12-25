@@ -10,8 +10,15 @@
 //
 // Blog articles are not listed by hand: each published file in content/blog/
 // becomes a record through postRecord() below (build/blog.js reads them).
+//
+// The galleries /poster and /video are not listed by hand either: each gets a
+// record only while its list in content/poster.yaml or content/video.yaml
+// holds at least one item (galleryRecords() below; build/gallery.js reads and
+// checks the lists). With an empty list the page is not built, linked or
+// listed anywhere.
 
 import { BLOG_INDEX_ID, loadPosts } from './build/blog.js';
+import { loadGallery, newestDate } from './build/gallery.js';
 
 // Site constants. Change each value here only, in a single release
 // (Requirements 4.1, 13.8, 13.9).
@@ -258,6 +265,62 @@ function postRecord(post) {
 
 const POSTS = loadPosts();
 
+// The galleries (Akmal, 2026-12-25; acceptance/owner-decisions.md). Each page
+// is a content page like the blog: in the footer, not in the header nav, in
+// the sitemap, with the newest item's date as its lastmod.
+export const POSTER_PAGE_ID = 'poster';
+export const VIDEO_PAGE_ID = 'video';
+
+const GALLERY_PAGES = Object.freeze([
+  Object.freeze({
+    id: POSTER_PAGE_ID,
+    list: 'posters',
+    file: 'poster.html',
+    url: '/poster',
+    navLabel: 'Poster',
+    title: 'Galeri poster | Kuisytihar Digital Hub',
+    description:
+      'Poster di kuisytihar.com, disusun daripada yang terbaru. Tekan mana-mana poster untuk membuka saiz penuhnya.',
+  }),
+  Object.freeze({
+    id: VIDEO_PAGE_ID,
+    list: 'videos',
+    file: 'video.html',
+    url: '/video',
+    navLabel: 'Video',
+    title: 'Galeri video | Kuisytihar Digital Hub',
+    description:
+      'Senarai video Kuisytihar di YouTube, disusun daripada yang terbaru. Tekan mana-mana gambar untuk menonton videonya di YouTube.',
+  }),
+]);
+
+// The PageRecords of the galleries that have content: none for an empty
+// list, so the page then does not exist. `posters` and `videos` are the
+// checked records from build/gallery.js, newest first.
+export function galleryRecords({ posters = [], videos = [] } = {}) {
+  const lists = { posters, videos };
+  return GALLERY_PAGES.filter((page) => lists[page.list].length > 0).map((page) =>
+    record({
+      id: page.id,
+      file: page.file,
+      outPath: page.file,
+      url: page.url,
+      lang: 'ms',
+      group: 'content',
+      navLabel: page.navLabel,
+      title: page.title,
+      description: page.description,
+      jsonld: graph(webPageNode({ url: `${SITE_ORIGIN}${page.url}`, lang: 'ms', type: 'CollectionPage' })),
+      inHeaderNav: false,
+      inFooter: true,
+      indexable: true,
+      inSitemap: true,
+      lastmod: newestDate(lists[page.list]),
+      ogImage: OG_IMAGE,
+    }),
+  );
+}
+
 // Builds one PageRecord. `canonical` defaults to SITE_ORIGIN + url.
 // `navLabel` is the short link text in the header nav and footer, in the
 // page's own language; pages in neither keep null.
@@ -422,6 +485,8 @@ export const pages = Object.freeze([
     lastmod: POSTS.map((post) => post.updated).sort().at(-1) ?? '2026-12-24',
     ogImage: OG_IMAGE,
   }),
+  // /poster and /video, each only while its list has an item.
+  ...galleryRecords({ posters: loadGallery('poster'), videos: loadGallery('video') }),
   record({
     // Privacy Policy URL for Meta app review. Keep this exact path
     // (Requirement 12.1).

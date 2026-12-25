@@ -254,7 +254,10 @@ describe('run', () => {
     // runs these same rules on them.
     const blog = pages.filter((page) => page.id === 'blog' || page.postSlug).map((page) => page.outPath);
     const frozen = ['bnm/index.html', 'book/index.html', 'klinik/index.html', 'klinik/privasi/index.html', 'oauth-callback.html', 'start-here.html'];
-    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog].sort());
+    // /poster and /video are content pages too, and are in the manifest only
+    // while their lists have an item (tests/gallery.test.js).
+    const galleries = pages.filter((page) => page.id === 'poster' || page.id === 'video').map((page) => page.outPath);
+    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog, ...galleries].sort());
     expect(lines[0]).toContain('nav per rule: shared-layout 0');
   });
 

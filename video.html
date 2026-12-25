@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{page.lang}}" class="ukur">
+<head>
+  {{> head-meta }}
+  <script type="module" src="./src/ukur.js"></script>
+  <link rel="stylesheet" href="./src/galeri.css">
+</head>
+<body>
+  {{> ukur-header }}
+  <main id="main">
+    {{!--
+      /video: the videos stay on YouTube, and this page holds one self-hosted
+      thumbnail per video that links out (Akmal, 2026-12-25;
+      acceptance/owner-decisions.md). The list comes from content/video.yaml
+      through build/gallery.js and partials/video-grid.html. The page is in
+      site.manifest.js only while that list holds a record, so it is never
+      built empty. No iframe and no request to another origin: YouTube is
+      contacted only after the visitor follows a link.
+      The wording says only what the page does. It states no fact about KDH,
+      so it carries no data-claim.
+      The Primary_CTA is the header's a.header-cta[data-cta="primary"].
+    --}}
+    <section data-section="intro" data-layout="stack" data-first-view>
+      <h1>Galeri <span class="blok"><span>video</span></span></h1>
+      <p class="lead">Tekan mana-mana gambar untuk menonton videonya di YouTube.</p>
+    </section>
+    <section id="senarai" data-section="list" data-layout="stack" data-plane="white" data-label="Video">
+      <h2>Senarai video, yang terbaru dahulu</h2>
+      {{> video-grid }}
+    </section>
+  </main>
+  {{> ukur-footer }}
+</body>
+</html>

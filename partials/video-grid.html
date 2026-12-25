@@ -1,0 +1,18 @@
+{{!--
+  The video grid on video.html. Context: `video.items` from build/gallery.js
+  galleryContext(), newest first. Each item is one link to the video on
+  YouTube with rel="noopener", in the same tab. The thumbnail is a WebP file
+  of this site, so the page asks no other origin for anything, and nothing is
+  embedded. Picture rules as in partials/poster-grid.html.
+--}}
+<ol class="galeri" data-galeri="video">
+  {{#each video.items}}
+  <li class="galeri__item" id="{{id}}">
+    <a class="galeri__link" href="{{href}}" rel="noopener">
+      <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}"{{#if lazy}} loading="lazy"{{else}} data-above-fold{{/if}} decoding="async">
+      <span class="galeri__title">{{title}}</span>
+    </a>
+    <time class="label" datetime="{{date}}">{{dateLabel}}</time>
+  </li>
+  {{/each}}
+</ol>

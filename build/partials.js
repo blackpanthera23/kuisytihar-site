@@ -38,6 +38,7 @@ import {
   pages as manifestPages,
 } from '../site.manifest.js';
 import { articleContext, BLOG_INDEX_ID, blogIndexContext } from './blog.js';
+import { GALLERIES, galleryContext, loadGallery } from './gallery.js';
 import { loadPortfolio, portfolioContext } from './portfolio.js';
 
 // The page whose context also carries `portfolio` (task 13.1).
@@ -114,6 +115,14 @@ function blogContext(page, pages) {
   };
 }
 
+// The gallery pages get `poster` or `video`, named after the page id, read
+// from content/ on every render. The image paths are relative to the page.
+function galleryPageContext(page) {
+  if (!Object.hasOwn(GALLERIES, page.id)) return {};
+  const prefix = hrefFor(page, { outPath: 'index.html', url: '/' }).replace(/index\.html$/, '');
+  return { [page.id]: galleryContext(page.id, loadGallery(page.id), { prefix }) };
+}
+
 // JSON-LD text that is safe inside <script>: indented, so no "}}" pair
 // appears, and "<" escaped, so "</script>" cannot close the element.
 function jsonForScript(value) {
@@ -162,6 +171,7 @@ export function pageContext(page, pages = manifestPages) {
       .map((p) => link(p, p.id === page.id && page.inHeaderNav !== true)),
     ...(page.id === PORTFOLIO_PAGE_ID ? { portfolio: portfolioContext(loadPortfolio()) } : {}),
     ...blogContext(page, pages),
+    ...galleryPageContext(page),
   };
 }
 
