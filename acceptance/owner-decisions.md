@@ -304,3 +304,18 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
   3. Whether either page gets a header link. The header holds five links at most and has four.
   4. How a claim inside an image is registered. The claim process needs a Source_Record, a `data-claim` marker and a registry entry; a gallery record has no claim field and the pages carry no `data-claim`, so a statement about KDH that sits in a poster's artwork cannot be registered yet. Until he decides, a poster that carries an unregistered Claim is not published.
   5. Whether the videos do go to YouTube. His word was "mungkin".
+
+## 2026-12-25: the "Lagi" menu link, and links to his other sites
+
+- **Akmal's words, typed:** "Kat menu kuisytihar.com tu masukkan sekali button utk ke subdomain lain macam game, minal, studio dan ke poster dan video tu"
+- **Layout: an option he selected, not words he typed.** The header holds five links at most and had four. To the question how to arrange the new ones he selected "Satu link 'Lagi' (Recommended)", described to him as one link in the top menu that jumps to the full list at the bottom of the page, with the five-link limit kept.
+- **Studio and Minal shown to visitors: also a selected option, not typed words.** He was asked whether ordinary visitors should see both, with the note that Studio is locked to his own login and that Minal opens the page `/family`. He selected "Tunjuk dua-dua".
+- **The game, typed:** "Check aku ada sembang dengan claude duet". No address for a game was found: `game.kuisytihar.com` has no DNS record and no deployed project was found. No game link was added.
+- **What was built:** the header link "Lagi" on every page with the shared header, the blog, `404.html` and `/bnm` included. It jumps to the block `#lagi` in the shared footer: "Poster" and "Video", each only while its page exists, then "Minal (salasilah keluarga)" and "Studio (perlu log masuk)". The sites are listed once, in `OUTSIDE_SITES` in `site.manifest.js`. Poster and Video also keep their links in the main footer list. This settles open point 3 of the gallery entry above: neither page gets its own header link. The header nav is now full.
+- **The wording is a draft he has not read:** "Lagi", "Lagi dari Kuisytihar", "Minal (salasilah keluarga)", "Studio (perlu log masuk)". It is in Malay on the English pages too.
+- **What publishing it shows to visitors:**
+  - The host name studio.kuisytihar.com becomes public on every page. The site behind it stays locked.
+  - The Minal link sends visitors to a family tree that is open to anyone with the address, living relatives included. That project asks search engines not to list it, and a public link makes it easier to find.
+- **Still open:**
+  1. The address of the game. When it has one, add it to `OUTSIDE_SITES`.
+  2. The wording above.

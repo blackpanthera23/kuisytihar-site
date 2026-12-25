@@ -16,15 +16,16 @@ Akmal asked for it on 2026-12-25 with his style file `GAYA-SATAH-UKUR.md` and th
 - **Corners and depth:** square corners, 2 px ink frames, no shadows, gradients or blur.
 - **One halftone object per section,** self-rendered, with one lime or brick part. See "Images".
 - **Labels:** "01 / Servis" in mono above a heading comes from `data-label` and a CSS counter.
-- **Header:** wordmark with "Diukur, bukan diagak." under it, a 2 px rule below. **Footer:** an ink band with a two-line question on the left and the next step on the right.
+- **Header:** wordmark with "Diukur, bukan diagak." under it, a 2 px rule below. **Footer:** an ink band with a two-line question on the left and the next step on the right, then the "Lagi" block, then the page links.
+- **"Lagi" (2026-12-25):** the last header link, on the blog too, jumps to `#lagi` in the footer (`partials/lagi.html`): a heading and one row of links to Poster and Video (only while those pages exist), Minal and Studio. Outside links open in the same tab. A link that needs a login says so in its name. With "Lagi" the header nav is full: five links, on one row from 768 px.
 - **Tape:** `partials/pita.html`, an ink strip with lime ticks, at most once per page.
 
 Files:
 
 | Pages | Style entry | Script | Shared partials |
 |---|---|---|---|
-| All templated pages except the blog, and `404.html` | `src/ukur.css` (tokens, base, `ukur-system.css`, `ukur-pages.css`) | `src/ukur.js` | `ukur-header.html`, `ukur-footer.html`, `pita.html` |
-| Blog | `src/style.css`, `src/blog.css` | `src/main.js` | `header.html`, `nav.html`, `footer.html` |
+| All templated pages except the blog, and `404.html` | `src/ukur.css` (tokens, base, `ukur-system.css`, `ukur-pages.css`) | `src/ukur.js` | `ukur-header.html`, `ukur-footer.html`, `lagi.html`, `pita.html` |
+| Blog | `src/style.css`, `src/blog.css` | `src/main.js` | `header.html`, `nav.html`, `footer.html`, `lagi.html` |
 
 `src/site.js` holds the menu, anchor and calculator loading for both. `src/tokens.css` serves both: the names the blog uses keep their values, and the `.ukur` block points them at the new planes. Change a shared token value only after checking the blog.
 

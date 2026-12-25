@@ -110,6 +110,14 @@ On the page each item's element id is `poster-<id>` or `video-<id>`, so a link t
 
 Not decided yet (see `acceptance/owner-decisions.md`, 2026-12-25): whether a poster with generated imagery gets an exception to the image rule in `DESIGN.md`, the wording on the two pages, whether either page gets a header link, and how a claim inside an image is registered.
 
+## How to add a site to the "Lagi" block
+
+The header link "Lagi" jumps to a block in the footer of every page. Poster and Video appear there by themselves while their pages exist. The other sites are the list `OUTSIDE_SITES` in `site.manifest.js`: a label, an https address and one short note that is shown in brackets, for example "Studio (perlu log masuk)".
+
+1. Add a site only when Akmal asks for it and its address answers. The game he asked for has no address yet.
+2. If a visitor needs a login, the note says so.
+3. Run `npm run generate` and commit `public/404.html` with the change.
+
 ## Adding a Portfolio_Entry
 
 Entries live in `content/portfolio.yaml` and render on `portfolio.html` (task 13.1). By default every entry is an Anonymized_Entry: a business category and the work performed, with no Third_Party_Identifier and no Result_Figure (Open Decision 4).
