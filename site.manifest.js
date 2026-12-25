@@ -20,9 +20,10 @@ export const BUSINESS_EMAIL = 'akmal@kuisytihar.com';
 export const SITE_ORIGIN = 'https://kuisytihar.com';
 export const PRIMARY_CTA_LABEL = 'Tempah sesi 30 minit';
 
-// Interim Open Graph image: public/og-image.jpg, 1200x630 (Open Decision 7 in
-// design.md). Task 23.5 replaces it with an on-identity image.
-const INTERIM_OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
+// Open Graph image: public/og-ukur.jpg, 1200x630, style Satah Ukur (task 23.5).
+// A changed image gets a new file name, because chat apps keep the old one by
+// its address. The earlier public/og-image.jpg stays for links already shared.
+const OG_IMAGE = `${SITE_ORIGIN}/og-ukur.jpg`;
 
 // The JSON-LD potentialAction shared by the home and consulting pages. Its
 // target is BOOKING_URL, so a Booking_URL change reaches every potentialAction
@@ -217,7 +218,7 @@ function postJsonld(post, url) {
       inLanguage: 'ms',
       datePublished: post.date,
       dateModified: post.updated,
-      image: INTERIM_OG_IMAGE,
+      image: OG_IMAGE,
       author: Object.freeze({ '@id': PERSON_ID }),
       publisher: Object.freeze({ '@id': ORG_ID }),
       mainEntityOfPage: Object.freeze({ '@id': `${url}#webpage` }),
@@ -246,7 +247,7 @@ function postRecord(post) {
     indexable: true,
     inSitemap: true,
     lastmod: post.updated,
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
     postSlug: post.slug,
     published: post.date,
     modified: post.updated,
@@ -302,7 +303,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     id: 'portfolio',
@@ -321,7 +322,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     id: 'consulting',
@@ -340,7 +341,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     id: 'about',
@@ -359,7 +360,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     id: 'facts',
@@ -378,7 +379,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     id: 'changelog',
@@ -397,7 +398,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     // The article list. Its lastmod is the newest article's date.
@@ -417,7 +418,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: POSTS.map((post) => post.updated).sort().at(-1) ?? '2026-12-24',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     // Privacy Policy URL for Meta app review. Keep this exact path
@@ -438,7 +439,7 @@ export const pages = Object.freeze([
     indexable: true,
     inSitemap: true,
     lastmod: '2026-12-25',
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     // Copied from public/ by Vite, so it is not a rollupOptions input.
@@ -456,7 +457,7 @@ export const pages = Object.freeze([
     indexable: false,
     inSitemap: false,
     lastmod: null,
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   record({
     // The /book/ short link: redirects to BOOKING_URL (Requirement 13.1).
@@ -496,7 +497,7 @@ export const pages = Object.freeze([
     indexable: false,
     inSitemap: false,
     lastmod: null,
-    ogImage: INTERIM_OG_IMAGE,
+    ogImage: OG_IMAGE,
   }),
   ...POSTS.map(postRecord),
   record({
