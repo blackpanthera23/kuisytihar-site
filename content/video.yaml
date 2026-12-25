@@ -15,10 +15,10 @@
 # Shape of one record (build/gallery.js checks every field and fails the build
 # on a bad one):
 #
-#   - id: tajuk-pendek                # lower case letters, digits, hyphens; unique
+#   - id: "tajuk-pendek"              # quoted; lower case letters, digits, hyphens; unique
 #     title: "Tajuk pendek"           # shown under the thumbnail
 #     alt: "Apa yang kelihatan"       # describes the picture; never empty
-#     date: "2026-12-25"              # YYYY-MM-DD, quoted
+#     date: "2026-12-25"              # YYYY-MM-DD, quoted; not in the future
 #     youtube_id: "AbCdEfGhIjK"       # the 11 characters after "v=" in the address
 #     image: img/video/tajuk-pendek-960.webp     # the large file, under public/
 #     width: 960                      # pixel size of `image`, read from the file
@@ -29,5 +29,11 @@
 #
 # The repository is public. A video goes here only after Akmal picks it, and
 # only once it is public on YouTube.
+# No client name and no result figure in a title, an alt text or a file name,
+# and none VISIBLE IN THE PICTURE either: look at the thumbnail itself before
+# it is published. The only exception is a name covered by a Permission_Record,
+# and for a figure a Source_Record as well (CONTENT-GUIDE.md). No check reads
+# the pixels, so this one is done by eye.
+# A thumbnail that carries a Claim which is not registered is not published.
 
 videos: []
