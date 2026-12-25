@@ -10,13 +10,14 @@
 //   rule is one of RULES below, so the report can count violations per rule.
 //
 // Decisions (fixed for this task):
-//   - Scope: only Core_Pages (isCorePage: groups core and verification) get
-//     rules. Frozen pages are exempt and reported. Utility pages (book/) are
-//     not Core_Pages and get no per-page rules; they are reported as exempt.
+//   - Scope: Core_Pages (isCorePage: groups core and verification), the blog
+//     index and the blog articles (isBlogPage; loop week 0, 2026-12-25) get
+//     every rule. Frozen pages are exempt and reported. Other pages (book/,
+//     bnm/, klinik/) get no per-page rules; they are reported as exempt.
 //   - Title and description: exactly one head <title> and one
 //     meta[name=description], each non-empty, within 60 and 160 characters,
 //     and equal to the manifest's title and description, so the manifest
-//     stays the single source. Uniqueness is across the audited Core_Pages.
+//     stays the single source. Uniqueness is across every audited page.
 //   - Length is counted in Unicode code points after trimming and collapsing
 //     whitespace; the manifest comparison uses the same normalisation.
 //   - Canonical: exactly one link[rel=canonical], whose href equals the
@@ -41,6 +42,23 @@
 //     plus the structured value fields of the Source_Record files (free text
 //     never counts; see below). design.md ("Claim register and
 //     Source_Record") puts Source_Records under claims/sources/.
+//   - JSON-LD on blog pages (isBlogPage) names things claims/facts.yaml does
+//     not hold: the article's own headline, dates, picture and breadcrumb.
+//     Two exact rules check those values against the page itself
+//     (blogPostingFindings(), breadcrumbFindings()), and only the fields those
+//     rules check are left out of the fact check (withoutCheckedFields()). Any
+//     other value, such as a wordCount or a rating, still needs a fact entry.
+//       jsonld-article     one BlogPosting per article: headline equals the
+//                          visible h1; description, language, dates and image
+//                          equal the manifest, and the dates and image also
+//                          equal the article: and og:image meta tags;
+//                          dateModified is not before datePublished; author is
+//                          a named Person and publisher a named Organization
+//                          in the same graph; mainEntityOfPage is this page.
+//                          og:type is "article".
+//       jsonld-breadcrumb  one BreadcrumbList: positions 1, 2, 3; every item
+//                          is a page of the site under its navLabel, and the
+//                          last one is this page.
 //   - If claims/facts.yaml is missing, every Core_Page that has JSON-LD gets
 //     one violation, "claims/facts.yaml missing; task 12.1 creates it". It is
 //     never a silent pass. Parsing uses the yaml package.
@@ -83,7 +101,7 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { parse as parseYaml } from 'yaml';
 
-import { isCorePage, pages as manifestPages, SITE_ORIGIN } from '../site.manifest.js';
+import { isBlogPage, isCorePage, pages as manifestPages, SITE_ORIGIN } from '../site.manifest.js';
 import { parseDocument } from './lib/html.js';
 
 export const RULES = Object.freeze({
@@ -100,6 +118,8 @@ export const RULES = Object.freeze({
   JSONLD_PARSE: 'jsonld-parse', // Requirement 9.8
   JSONLD_ROUND_TRIP: 'jsonld-round-trip', // Requirement 9.8
   JSONLD_FACTS: 'jsonld-facts', // Requirement 9.9
+  JSONLD_ARTICLE: 'jsonld-article', // blog articles
+  JSONLD_BREADCRUMB: 'jsonld-breadcrumb', // blog index and articles
   MISSING_PAGE: 'missing-page',
 });
 
@@ -441,12 +461,107 @@ export function jsonLdFactFindings(leaves, factSet, index = 0) {
 }
 
 // ---------------------------------------------------------------------------
+// Rules: BlogPosting and BreadcrumbList on blog pages (see the header)
+
+const POSTING_FIELDS = ['headline', 'description', 'inLanguage', 'datePublished', 'dateModified', 'image'];
+const CRUMB_FIELDS = ['position', 'name', 'item'];
+
+const hasType = (node, type) => [node?.['@type']].flat().includes(type);
+
+// The nodes of parsed JSON-LD values: the entries of each @graph, or the value.
+export function graphNodes(parsedBlocks) {
+  return parsedBlocks.flatMap((value) => (Array.isArray(value?.['@graph']) ? value['@graph'] : [value].flat()));
+}
+
+function visibleHeading(document) {
+  return normalize(document.querySelector('h1')?.textContent);
+}
+
+export function blogPostingFindings(document, nodes, page = {}) {
+  const out = [];
+  const types = metaContents(document, 'og:type');
+  if (types.length === 1 && types[0] !== 'article') out.push(finding('og:type', types[0], 'og:type of an article must be "article"'));
+
+  const postings = nodes.filter((node) => hasType(node, 'BlogPosting'));
+  if (postings.length !== 1) {
+    out.push(finding('BlogPosting', String(postings.length), `${postings.length} BlogPosting nodes; expected one`));
+    return out;
+  }
+  const [posting] = postings;
+  const same = (field, expected, source) => {
+    const value = typeof posting[field] === 'string' ? normalize(posting[field]) : '';
+    if (value === '') out.push(finding(`BlogPosting ${field}`, '', `BlogPosting has no ${field}`));
+    else if (value !== normalize(expected)) out.push(finding(`BlogPosting ${field}`, value, `${field} differs from ${source}: "${normalize(expected)}"`));
+  };
+  same('headline', visibleHeading(document), 'the visible h1');
+  same('description', page.description, 'the manifest');
+  same('inLanguage', page.lang, 'the manifest');
+  same('datePublished', page.published, 'the manifest');
+  same('dateModified', page.modified, 'the manifest');
+  same('image', page.ogImage, 'the manifest');
+  for (const [field, tag] of [['datePublished', 'article:published_time'], ['dateModified', 'article:modified_time'], ['image', 'og:image']]) {
+    const values = metaContents(document, tag);
+    if (!values.includes(normalize(posting[field]))) out.push(finding(tag, values.join(', '), `${tag} differs from BlogPosting ${field}: "${normalize(posting[field])}"`));
+  }
+  if (normalize(posting.dateModified) < normalize(posting.datePublished)) {
+    out.push(finding('BlogPosting dateModified', posting.dateModified, 'dateModified is before datePublished'));
+  }
+  for (const [field, type] of [['author', 'Person'], ['publisher', 'Organization']]) {
+    const id = posting[field]?.['@id'];
+    // The Person is nested in the Organization as its founder.
+    const owner = [...nodes, ...nodes.map((node) => node?.founder)].find((node) => id && node?.['@id'] === id && hasType(node, type));
+    if (!normalize(owner?.name)) out.push(finding(`BlogPosting ${field}`, id ?? '', `${field} must point to a named ${type} in the same JSON-LD`));
+  }
+  const main = posting.mainEntityOfPage?.['@id'];
+  if (main !== `${page.canonical}#webpage`) out.push(finding('BlogPosting mainEntityOfPage', main ?? '', `mainEntityOfPage is not "${page.canonical}#webpage"`));
+  return out;
+}
+
+export function breadcrumbFindings(document, nodes, page = {}, pages = manifestPages) {
+  const lists = nodes.filter((node) => hasType(node, 'BreadcrumbList'));
+  if (lists.length !== 1) return [finding('BreadcrumbList', String(lists.length), `${lists.length} BreadcrumbList nodes; expected one`)];
+  const items = [lists[0].itemListElement ?? []].flat();
+  if (items.length < 2) return [finding('BreadcrumbList', String(items.length), 'BreadcrumbList needs at least two items')];
+  const out = [];
+  items.forEach((item, i) => {
+    const element = `BreadcrumbList item ${i + 1}`;
+    if (item?.position !== i + 1) out.push(finding(element, String(item?.position ?? ''), `position must be ${i + 1}`));
+    const target = pages.find((candidate) => candidate.canonical === item?.item);
+    if (!target) {
+      out.push(finding(element, String(item?.item ?? ''), 'item is not the canonical URL of a page in the manifest'));
+      return;
+    }
+    const expected = target.navLabel ?? (target.canonical === page.canonical ? visibleHeading(document) : target.title);
+    if (normalize(item.name) !== normalize(expected)) out.push(finding(element, String(item.name ?? ''), `name differs from "${normalize(expected)}"`));
+  });
+  if (items.at(-1)?.item !== page.canonical) out.push(finding('BreadcrumbList', String(items.at(-1)?.item ?? ''), 'the last item is not this page'));
+  return out;
+}
+
+function omit(value, keys) {
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)));
+}
+
+// The parsed JSON-LD of a blog page without the fields the two rules above
+// check. Positions in the arrays are kept, so the reported paths stay right.
+export function withoutCheckedFields(parsed, page = {}) {
+  const strip = (node) => {
+    if (hasType(node, 'BlogPosting') && page.postSlug) return omit(node, POSTING_FIELDS);
+    if (hasType(node, 'BreadcrumbList')) return { ...node, itemListElement: [node.itemListElement ?? []].flat().map((item) => omit(item, CRUMB_FIELDS)) };
+    return node;
+  };
+  if (Array.isArray(parsed?.['@graph'])) return { ...parsed, '@graph': parsed['@graph'].map(strip) };
+  return Array.isArray(parsed) ? parsed.map(strip) : strip(parsed);
+}
+
+// ---------------------------------------------------------------------------
 // One page
 
-// Applies every rule to one parsed Core_Page and returns its violations.
-// options: { page (PageRecord), factSet, pageUrls }. Uniqueness is checked
+// Applies every rule to one parsed page and returns its violations.
+// options: { page (PageRecord), factSet, pageUrls, pages }. Uniqueness is checked
 // across pages in run().
-export function checkDocument(document, { page = {}, factSet = factSetFrom([], [FACTS_MISSING]), pageUrls = pageUrlSet() } = {}) {
+export function checkDocument(document, { page = {}, factSet = factSetFrom([], [FACTS_MISSING]), pageUrls = pageUrlSet(), pages = manifestPages } = {}) {
   const violations = [];
   const add = (rule, items) => {
     for (const item of items) violations.push({ page: page.outPath, ...item, rule });
@@ -462,13 +577,23 @@ export function checkDocument(document, { page = {}, factSet = factSetFrom([], [
   add(RULES.VIEWPORT, viewportFindings(document));
 
   const blocks = jsonLdBlocks(document);
+  const blog = isBlogPage(page);
+  const parsedBlocks = [];
   const leaves = [];
   blocks.forEach((text, index) => {
     const block = jsonLdBlockFindings(text, index);
     add(RULES.JSONLD_PARSE, block.findings.parse);
     add(RULES.JSONLD_ROUND_TRIP, block.findings.roundTrip);
-    if (block.ok) leaves.push(...factLeaves(block.parsed, pageUrls).map((leaf) => ({ ...leaf, index })));
+    if (!block.ok) return;
+    parsedBlocks.push(block.parsed);
+    const facts = blog ? withoutCheckedFields(block.parsed, page) : block.parsed;
+    leaves.push(...factLeaves(facts, pageUrls).map((leaf) => ({ ...leaf, index })));
   });
+  if (blog) {
+    const nodes = graphNodes(parsedBlocks);
+    if (page.postSlug) add(RULES.JSONLD_ARTICLE, blogPostingFindings(document, nodes, page));
+    add(RULES.JSONLD_BREADCRUMB, breadcrumbFindings(document, nodes, page, pages));
+  }
   if (blocks.length > 0) {
     if (factSet.errors.length > 0) {
       add(RULES.JSONLD_FACTS, jsonLdFactFindings([], factSet));
@@ -552,7 +677,7 @@ export function run(context = {}) {
       exempt.push({ page: page.outPath, reason: 'frozen, content unchanged per Requirement 13.3' });
       continue;
     }
-    if (!isCorePage(page)) {
+    if (!isCorePage(page) && !isBlogPage(page)) {
       exempt.push({ page: page.outPath, reason: `${page.group} page, not a Core_Page; no metadata rules apply` });
       continue;
     }
@@ -562,7 +687,7 @@ export function run(context = {}) {
       continue;
     }
     const document = parseDocument(readFileSync(path, 'utf8'));
-    violations.push(...checkDocument(document, { page, factSet, pageUrls }));
+    violations.push(...checkDocument(document, { page, factSet, pageUrls, pages }));
     const pageTitles = headTitles(document);
     const pageDescriptions = metaContents(document, 'description');
     if (pageTitles.length === 1) titles.push({ page: page.outPath, value: pageTitles[0] });
