@@ -47,6 +47,42 @@ Facts on those pages must stay sourced. Current sources: SSM certificate
 registration 16 March 2025, WordPress install 5 August 2026, static build
 16 September 2026. Never invent or round a date to look older.
 
+## Weekly improvement loop
+
+Every Monday a loop outside this repository measures the site, picks one
+improvement and opens a pull request here. This repository gives it three
+things (added 2026-12-25):
+
+| What | Command | What it does |
+|---|---|---|
+| Byte budget | `npm run audit -- budget` | Fails when a page has more than 150 KB of CSS and JavaScript after gzip, or more than 400 KB of images in the first viewport. No browser: `audits/lib/weight.js` says which images count. |
+| Article audits | `npm run audit -- meta styles` | The blog index and the articles follow the same metadata and style rules as the main pages. Each article's `BlogPosting` and breadcrumb data must match the page. |
+| Snapshot | `npm run --silent loop:snapshot` | Prints one JSON document: articles, page weights, internal links and structured data. It reads `dist/`, so run `npm run build` first. |
+
+The two audits are part of `npm run audit`, which runs on every pull request
+into `main` and again before every deploy.
+
+How the loop uses them on a Monday:
+
+1. `npm run build`, then `npm run loop:snapshot -- --live --out <file outside the repo>`.
+   `--live` adds the status and timing of every sitemap page on
+   kuisytihar.com, two home page headers and Google PageSpeed Insights numbers
+   for the home page, `/consulting` and the newest article.
+2. Compare the file with last week's and pick one improvement.
+3. Make the change, run the checks, and take a second snapshot without
+   `--live` to show the difference in the pull request.
+
+Limits to know:
+
+- PageSpeed Insights is called without a key. On 2026-12-25 Google answered
+  every such call with HTTP 429 and a daily quota of 0. The snapshot then
+  records `"status": "unavailable"` with the reason. Do not read that as a
+  score.
+- The speed targets of the spec (Performance 90, LCP 2.5 s, CLS 0.1, TBT
+  200 ms) need a browser, so no check here fails on them.
+- The timings of the live pages depend on the network of the machine that runs
+  the snapshot. Compare them only between runs on the same machine.
+
 ## Deploy
 
 GitHub Actions builds and publishes `dist/` to GitHub Pages on every push to
