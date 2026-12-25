@@ -5,10 +5,12 @@
   The picture meets DESIGN.md "Images": WebP, integer width and height,
   srcset with w descriptors, sizes, and loading="lazy" on every picture after
   the first, which is marked data-above-fold instead.
+  The element id is "poster-<id>", so a record id such as "main" or "senarai"
+  can never repeat an id the page itself uses.
 --}}
 <ol class="galeri" data-galeri="poster">
   {{#each poster.items}}
-  <li class="galeri__item" id="{{id}}">
+  <li class="galeri__item" id="poster-{{id}}">
     <a class="galeri__link" href="{{href}}">
       <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}"{{#if lazy}} loading="lazy"{{else}} data-above-fold{{/if}} decoding="async">
       <span class="galeri__title">{{title}}</span>

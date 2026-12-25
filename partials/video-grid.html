@@ -3,11 +3,12 @@
   galleryContext(), newest first. Each item is one link to the video on
   YouTube with rel="noopener", in the same tab. The thumbnail is a WebP file
   of this site, so the page asks no other origin for anything, and nothing is
-  embedded. Picture rules as in partials/poster-grid.html.
+  embedded. Picture rules as in partials/poster-grid.html. The element id is
+  "video-<id>", so a record id can never repeat an id the page itself uses.
 --}}
 <ol class="galeri" data-galeri="video">
   {{#each video.items}}
-  <li class="galeri__item" id="{{id}}">
+  <li class="galeri__item" id="video-{{id}}">
     <a class="galeri__link" href="{{href}}" rel="noopener">
       <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}"{{#if lazy}} loading="lazy"{{else}} data-above-fold{{/if}} decoding="async">
       <span class="galeri__title">{{title}}</span>

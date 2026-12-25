@@ -13,10 +13,15 @@
 //     whose value is a list
 //   - id: lower case letters, digits and hyphens, unique in the file
 //   - title and alt: non-empty strings
-//   - date: a real calendar date written as a YYYY-MM-DD string
+//   - date: a real calendar date written as a YYYY-MM-DD string, at most one
+//     day after today in UTC. scripts/galeri-add.mjs is stricter (nothing after
+//     today in Asia/Kuala_Lumpur); the build runs in UTC in CI, where Malaysia
+//     is up to a day ahead, so it leaves that one day of room
 //   - image: the large WebP under public/, a path of the form
 //     img/<kind>/<name>.webp; width and height are its pixel size as positive
-//     integers and must equal the size read from the file itself
+//     integers and must equal the size read from the file itself; the size
+//     the file's RIFF header states must equal the file's real size, so a
+//     file cut short fails
 //   - srcset: a non-empty list of { path, w }; every file exists, every w
 //     equals that file's real width, and `image` is one of them
 //   - videos only: youtube_id matches YOUTUBE_ID
@@ -25,7 +30,7 @@
 // The images are self-hosted, so the pages ask no other origin for anything.
 // A video record links out to YouTube and never embeds it.
 
-import { closeSync, existsSync, openSync, readFileSync, readSync } from 'node:fs';
+import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
@@ -82,6 +87,11 @@ export function isIsoDate(value) {
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+// The latest date the build accepts: the day after `now` in UTC.
+export function latestDate(now = new Date()) {
+  return new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
 // "2026-12-25" -> "25 Dis 2026", the short label under each picture.
 export function dateLabel(date) {
   const [year, month, day] = date.split('-').map(Number);
@@ -109,13 +119,17 @@ export function webpSize(bytes) {
   return null;
 }
 
-// Reads only the header of a file under public/.
-function readWebpSize(path) {
+// Reads the header of a file under public/ and the file's size on disk.
+// `riffBytes` is the size the RIFF header states for the whole file: its size
+// field (bytes 4 to 7) plus the 8 bytes before the payload.
+function readWebpFile(path) {
   const header = Buffer.alloc(32);
   const fd = openSync(path, 'r');
   try {
     const read = readSync(fd, header, 0, header.length, 0);
-    return webpSize(header.subarray(0, read));
+    const size = webpSize(header.subarray(0, read));
+    if (size === null) return null;
+    return { ...size, riffBytes: header.readUInt32LE(4) + 8, fileBytes: fstatSync(fd).size };
   } finally {
     closeSync(fd);
   }
@@ -128,8 +142,11 @@ function imageFile(path, at, field, config, root) {
   }
   const full = join(root, 'public', path);
   if (!existsSync(full)) fail(at, `${field} ${path} does not exist under public/`);
-  const size = readWebpSize(full);
+  const size = readWebpFile(full);
   if (size === null) fail(at, `${field} ${path} is not a WebP image`);
+  if (size.riffBytes !== size.fileBytes) {
+    fail(at, `${field} ${path} is cut short or damaged: its header says ${size.riffBytes} bytes, the file is ${size.fileBytes} bytes`);
+  }
   return size;
 }
 
@@ -137,7 +154,7 @@ function positiveInteger(value) {
   return Number.isInteger(value) && value > 0;
 }
 
-function checkRecord(record, index, config, root) {
+function checkRecord(record, index, config, root, latest) {
   const name = isFilled(record?.id) ? record.id : `record ${index + 1}`;
   const at = `${config.file}: ${name}`;
   if (record === null || typeof record !== 'object' || Array.isArray(record)) fail(at, 'must be a mapping');
@@ -150,6 +167,7 @@ function checkRecord(record, index, config, root) {
   if (!isFilled(record.title)) fail(at, 'title is empty');
   if (!isFilled(record.alt)) fail(at, 'alt is empty');
   if (!isIsoDate(record.date)) fail(at, `date "${record.date}" is not a YYYY-MM-DD date`);
+  if (record.date > latest) fail(at, `date "${record.date}" is in the future (after ${latest})`);
 
   for (const field of ['width', 'height']) {
     if (record[field] === undefined || record[field] === null) fail(at, `missing field ${field}`);
@@ -192,7 +210,8 @@ function checkRecord(record, index, config, root) {
 }
 
 // Checks parsed YAML for one gallery and returns its records, newest first.
-export function validateGallery(kind, data, { root = REPO_ROOT } = {}) {
+// `now` is the moment the dates are compared with; tests pass their own.
+export function validateGallery(kind, data, { root = REPO_ROOT, now = new Date() } = {}) {
   const config = gallery(kind);
   if (data === null || typeof data !== 'object' || Array.isArray(data)) {
     fail(config.file, `expected a mapping with the list "${config.key}"`);
@@ -201,7 +220,8 @@ export function validateGallery(kind, data, { root = REPO_ROOT } = {}) {
   if (extra.length > 0) fail(config.file, `unknown key ${extra.join(', ')}; the file holds only "${config.key}"`);
   if (!Array.isArray(data[config.key])) fail(config.file, `"${config.key}" must be a list; write "${config.key}: []" when it is empty`);
 
-  const records = data[config.key].map((record, index) => checkRecord(record, index, config, root));
+  const latest = latestDate(now);
+  const records = data[config.key].map((record, index) => checkRecord(record, index, config, root, latest));
   const seen = new Set();
   for (const record of records) {
     if (seen.has(record.id)) fail(`${config.file}: ${record.id}`, 'id is used twice');
@@ -212,7 +232,7 @@ export function validateGallery(kind, data, { root = REPO_ROOT } = {}) {
 }
 
 // Reads and checks content/<kind>.yaml under `root`.
-export function loadGallery(kind, { root = REPO_ROOT } = {}) {
+export function loadGallery(kind, { root = REPO_ROOT, now = new Date() } = {}) {
   const config = gallery(kind);
   const path = join(root, config.file);
   if (!existsSync(path)) fail(config.file, 'file is missing');
@@ -222,7 +242,7 @@ export function loadGallery(kind, { root = REPO_ROOT } = {}) {
   } catch (error) {
     fail(config.file, `not valid YAML: ${error.message}`);
   }
-  return validateGallery(kind, data, { root });
+  return validateGallery(kind, data, { root, now });
 }
 
 // The newest record's date, or null for an empty list: the page's lastmod.

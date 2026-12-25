@@ -7,19 +7,28 @@
 //   optional: --id <slug>   (default: made from the title)
 //
 // What it does, in order, stopping with a message at the first problem:
-//   1. checks the arguments: kind, title, alt, date, the YouTube id for a
-//      video, and that the id is not already in the list
+//   1. checks the arguments: kind, title, alt, date (not after today in
+//      Asia/Kuala_Lumpur), the YouTube id for a video, and that the id is not
+//      already in the list. A title or alt with a currency amount ("RM" and
+//      digits) or a percentage is refused: a result figure needs a
+//      Source_Record and the owner's confirmation first
 //   2. checks the source: the one path given, a regular file whose first
 //      bytes are PNG, JPEG or WebP. No globbing and no shell: cwebp is
-//      started with execFile and an argument array
+//      started with execFile and an argument array. A JPEG whose EXIF
+//      Orientation tag is not 1 is refused, because cwebp drops the tag and
+//      the picture would be published sideways
 //   3. converts it to WebP in a temporary folder at the widths the page uses
 //      (GALLERIES in build/gallery.js), never wider than the source
 //   4. reads the real pixel size of every file it made
 //   5. builds the record, adds it to the end of content/<kind>.yaml as text,
 //      so the comments and the records already there keep their bytes, and
 //      checks the new file with the build's own validator
-//   6. only then moves the WebP files to public/img/<kind>/ and writes the
-//      YAML. On a failure nothing is left behind
+//   6. only then copies the WebP files to public/img/<kind>/, never over a
+//      file or a link that is already there, and writes the YAML: to a
+//      temporary file beside it, which is then renamed over it. If the YAML
+//      changed on disk since step 1 (another run, an editor), it stops. On a
+//      refusal or an error the pictures it copied are removed and the YAML is
+//      as it was
 //
 // It never stages, commits or pushes. Afterwards run `npm run generate` and
 // the checks (CONTENT-GUIDE.md, "How to add a poster or a video").
@@ -27,7 +36,7 @@
 // Exit codes: 0 added, 1 refused or failed, 2 bad arguments.
 
 import { execFile } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { constants, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -52,6 +61,13 @@ const USAGE = [
 // Words the copy rules keep off the Malay pages (CONTENT-GUIDE.md "Voice").
 const BANNED_WORDS = Object.freeze(['aku', 'kau', 'kami', 'pasukan']);
 const EM_DASH = '\u2014';
+
+// A result figure in a title or an alt text: "RM" followed by digits, or a
+// percentage. CONTENT-GUIDE.md: a Result_Figure is published only with a
+// Source_Record and Akmal's confirmation, and this helper has neither.
+const CURRENCY = /(?<![\p{L}\p{N}])RM\s*\d/iu;
+const PERCENTAGE = /\d\s*(?:%|\uFF05|peratus|percent)/iu;
+const TIME_ZONE = 'Asia/Kuala_Lumpur';
 
 class Refusal extends Error {
   constructor(message, code = 1) {
@@ -97,7 +113,21 @@ export function textProblem(name, value, max) {
       return `--${name} contains "${word}"; the site says "saya" and "anda" and names no team`;
     }
   }
+  const figure = CURRENCY.test(text) ? 'a currency amount' : PERCENTAGE.test(text) ? 'a percentage' : null;
+  if (figure) {
+    return `--${name} contains ${figure}; result figures need a Source_Record and the owner's confirmation, so leave the figure out`;
+  }
   return null;
+}
+
+// Today's date in Malaysia as YYYY-MM-DD.
+export function todayInMalaysia(now = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(now)
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 // "Kos lead: apa nak tengok?" -> "kos-lead-apa-nak-tengok"
@@ -118,6 +148,50 @@ export function imageType(bytes) {
   return null;
 }
 
+// The EXIF Orientation tag (1 to 8) of a JPEG, or null when the bytes are
+// not a JPEG or carry no such tag. Reads the first IFD of the Exif APP1
+// segment, which is where cameras and phones write it.
+export function jpegOrientation(bytes) {
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+  let at = 2;
+  while (at + 4 <= bytes.length) {
+    if (bytes[at] !== 0xff) return null;
+    const marker = bytes[at + 1];
+    if (marker === 0xff) {
+      at += 1; // a fill byte before the marker
+      continue;
+    }
+    if (marker === 0xda || marker === 0xd9) return null; // picture data starts: no Exif before it
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      at += 2; // markers without a length
+      continue;
+    }
+    const length = bytes.readUInt16BE(at + 2);
+    if (length < 2) return null;
+    const end = Math.min(at + 2 + length, bytes.length);
+    if (marker === 0xe1 && bytes.toString('latin1', at + 4, at + 10) === 'Exif\0\0') {
+      const tiff = at + 10;
+      if (tiff + 8 > end) return null;
+      const order = bytes.toString('latin1', tiff, tiff + 2);
+      if (order !== 'II' && order !== 'MM') return null;
+      const u16 = (offset) => (order === 'II' ? bytes.readUInt16LE(offset) : bytes.readUInt16BE(offset));
+      const u32 = (offset) => (order === 'II' ? bytes.readUInt32LE(offset) : bytes.readUInt32BE(offset));
+      if (u16(tiff + 2) !== 42) return null;
+      const ifd = tiff + u32(tiff + 4);
+      if (ifd + 2 > end) return null;
+      const count = u16(ifd);
+      for (let i = 0; i < count; i += 1) {
+        const entry = ifd + 2 + i * 12;
+        if (entry + 12 > end) return null;
+        if (u16(entry) === 0x0112) return u16(entry + 8);
+      }
+      return null;
+    }
+    at += 2 + length;
+  }
+  return null;
+}
+
 function checkSource(path) {
   let stats;
   try {
@@ -126,7 +200,16 @@ function checkSource(path) {
     refuse(`source ${path} does not exist`);
   }
   if (!stats.isFile()) refuse(`source ${path} is not a file`);
-  if (imageType(readFileSync(path)) === null) refuse(`source ${path} is not a PNG, JPEG or WebP image`);
+  const bytes = readFileSync(path);
+  const type = imageType(bytes);
+  if (type === null) refuse(`source ${path} is not a PNG, JPEG or WebP image`);
+  const orientation = type === 'jpeg' ? jpegOrientation(bytes) : null;
+  if (orientation !== null && orientation !== 1) {
+    refuse(
+      `source ${path} has EXIF Orientation ${orientation}: its pixels are stored turned or mirrored, and the converted file would be published that way. ` +
+        'Rotate or re-export the picture first so it is upright with Orientation 1 or no tag, then run this again',
+    );
+  }
 }
 
 function quote(text) {
@@ -136,7 +219,7 @@ function quote(text) {
 // The YAML text of one record, in the shape the comment block documents.
 export function recordYaml(record) {
   const lines = [
-    `  - id: ${record.id}`,
+    `  - id: ${quote(record.id)}`,
     `    title: ${quote(record.title)}`,
     `    alt: ${quote(record.alt)}`,
     `    date: ${quote(record.date)}`,
@@ -185,9 +268,10 @@ async function convert(cwebp, args) {
   }
 }
 
-// Returns the exit code; never throws. `root` and `cwebp` are for tests.
-export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = CWEBP, log = console.log, error = console.error } = {}) {
+// Returns the exit code; never throws. `root`, `cwebp` and `now` are for tests.
+export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = CWEBP, now = new Date(), log = console.log, error = console.error } = {}) {
   let work = null;
+  let tempYaml = null;
   const moved = [];
   try {
     const args = parseArgs(argv);
@@ -199,6 +283,8 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
       if (problem) refuse(problem);
     }
     if (!isIsoDate(args.date)) refuse('--date must be a real date written as YYYY-MM-DD');
+    const today = todayInMalaysia(now);
+    if (args.date > today) refuse(`--date ${args.date} is in the future; today is ${today} in Malaysia`);
     if (config.kind === 'video') {
       if (!YOUTUBE_ID.test(args.youtube ?? '')) refuse('--youtube must be the 11 characters after "v=" in the YouTube address');
     } else if (args.youtube !== undefined) {
@@ -210,7 +296,7 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     const yamlPath = join(root, config.file);
     if (!existsSync(yamlPath)) refuse(`${config.file} is missing`);
     const before = readFileSync(yamlPath, 'utf8');
-    const existing = validateGallery(config.kind, parseYaml(before), { root });
+    const existing = validateGallery(config.kind, parseYaml(before), { root, now });
     if (existing.some((record) => record.id === id)) refuse(`id "${id}" is already in ${config.file}; pass another --id`);
 
     const source = resolve(args.source);
@@ -250,19 +336,37 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     };
     const after = appendRecord(before, config.key, recordYaml(record));
 
-    // Move the pictures in, then check the new YAML against them with the
-    // build's validator before it is written.
+    // Copy the pictures in, then check the new YAML against them with the
+    // build's validator before it is written. A target goes on the rollback
+    // list before its copy starts, so a copy that stops halfway is removed
+    // too. COPYFILE_EXCL never writes over a file or through a link that is
+    // already there; such a target is not ours, so it leaves the list.
     mkdirSync(join(root, 'public', config.imageDir), { recursive: true });
     for (const file of files) {
       const target = join(root, 'public', file.path);
-      copyFileSync(file.temp, target);
       moved.push(target);
+      try {
+        copyFileSync(file.temp, target, constants.COPYFILE_EXCL);
+      } catch (failure) {
+        if (failure.code !== 'EEXIST') throw failure;
+        moved.pop();
+        refuse(`public/${file.path} already exists; pass another --id`);
+      }
     }
-    const checked = validateGallery(config.kind, parseYaml(after), { root });
+    const checked = validateGallery(config.kind, parseYaml(after), { root, now });
     if (checked.length !== existing.length + 1 || !checked.some((item) => item.id === id)) {
       refuse(`the new ${config.file} does not read back as ${existing.length + 1} records; nothing was changed`);
     }
-    writeFileSync(yamlPath, after);
+    // Another run or an editor may have changed the list since it was read.
+    if (readFileSync(yamlPath, 'utf8') !== before) {
+      refuse(`${config.file} changed while this ran; nothing was changed. Run the command again`);
+    }
+    // Write beside the list and rename over it, so the list is never half
+    // written. "wx" refuses a temporary file that is already there.
+    tempYaml = `${yamlPath}.galeri-add-${process.pid}.tmp`;
+    writeFileSync(tempYaml, after, { flag: 'wx' });
+    renameSync(tempYaml, yamlPath);
+    tempYaml = null;
     moved.length = 0;
 
     log(`added ${config.kind} "${id}" to ${config.file}`);
@@ -271,6 +375,7 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     return 0;
   } catch (failure) {
     for (const path of moved) rmSync(path, { force: true });
+    if (tempYaml !== null) rmSync(tempYaml, { force: true });
     error(`galeri:add: ${failure.message}`);
     if (failure instanceof Refusal && failure.code === 2) error(USAGE);
     return failure instanceof Refusal ? failure.code : 1;
