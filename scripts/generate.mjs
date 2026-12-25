@@ -105,7 +105,7 @@ export function renderLlmsTxt(pages, origin = SITE_ORIGIN) {
   const lines = [
     '# Kuisytihar Digital Hub (KDH)',
     '',
-    '> Kuisytihar Digital Hub is a one-person digital marketing business in Kedah, Malaysia, run by Akmal. It helps SME owners in Malaysia with paid lead generation, Threads account management, and growth audit and consultation. The site is written mainly in Bahasa Melayu, with verification pages in English.',
+    '> Kuisytihar Digital Hub is a one-person digital marketing business in Kedah, Malaysia, run by Akmal. It helps SME owners in Malaysia with paid lead generation on Meta and Google, TikTok Ads, Shopee Ads, Threads account management, and growth audit and consultation. The site is written mainly in Bahasa Melayu, with verification pages in English.',
     '',
     `- Website: ${origin}/`,
     `- Business email: ${BUSINESS_EMAIL}`,
@@ -114,6 +114,8 @@ export function renderLlmsTxt(pages, origin = SITE_ORIGIN) {
     '## Services',
     '',
     '- Iklan berbayar untuk lead (Paid Lead Generation): Meta or Google ad campaigns planned from the offer and how leads are followed up, including campaign structure, audience, creative angles and ad copy.',
+    '- Iklan TikTok (TikTok Ads): TikTok ad campaigns that test several hooks and short videos, including campaign structure, audience, short video scripts and ad copy.',
+    '- Iklan Shopee (Shopee Ads): Shopee ads for a seller\'s shop, including which products to advertise, keywords, budgets and a check of product titles and pictures.',
     '- Pengurusan akaun Threads (Threads Account Management): content angles, posts and comment replies on the client Threads account, on a fixed schedule.',
     '- Audit dan konsultasi pertumbuhan (Growth Audit and Consultation): funnel and offer review, ad and content diagnosis, competitor patterns and a priority list.',
     '',

@@ -1,98 +1,27 @@
 {{!--
-  Kira lubang (consulting.html, under the headline). The heading, the board, its
-  labels and the example seeds are plain HTML, so the picture is complete
-  without JavaScript. src/kira.js (loaded by src/site.js only when this block
-  is on the page) shows the form and the result, and moves the seeds.
-  Seed positions are container-query widths: slot (x, y) from
-  src/kira-slots.js, and the example split is MULA in src/kira-core.js.
-  tests/kira.test.js fails when these inline styles and those two files
-  disagree. Hole numbers come from a CSS counter, so no digit sits in the
-  text. Buttons carry data-action, the handler marker the links audit asks
+  Kira kebocoran (consulting.html, under the headline). A pipe that leaks: it
+  is as wide as the number of people still there, and the people who stopped
+  leave it to the right. The heading and the example are plain HTML, so the
+  picture is complete without JavaScript. src/kira.js (loaded by src/site.js
+  only when this block is on the page) shows the form and the result, and
+  redraws the pipe from the visitor's numbers.
+  The drawing inside the <svg> is the output of lukisPaip() in
+  src/kira-paip.js for CONTOH in src/kira-core.js. tests/kira.test.js fails
+  when the two differ. The numbers are made up and always labelled as an
+  example. Buttons carry data-action, the handler marker the links audit asks
   for. No data-claim here: the block states nothing about results.
 --}}
 <div class="kira" id="kira" data-kira data-plane="lime">
-  <h2>Tujuh lubang, dari nampak iklan sampai datang</h2>
-  <p class="lead">Papan ini contoh. Biji merah bata ialah lead yang berhenti di lubang itu.</p>
-  <div class="kira-papan">
-    <img src="img/ukur/papan-1280.webp" srcset="img/ukur/papan-800.webp 800w, img/ukur/papan-1280.webp 1280w, img/ukur/papan-1920.webp 1920w" sizes="(min-width: 1440px) 1440px, 100vw" width="1920" height="996" alt="Papan congkak dilihat dari atas: tujuh pasang lubang dan satu rumah di hujung kanan." loading="lazy" decoding="async">
-    <span class="kira-gelang" data-kira-gelang style="inset-inline-start: 38.241%; inline-size: 10.926%"></span>
-    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(41.981cqw, 17.148cqw); z-index: 3"></span>
-    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(43.787cqw, 17.102cqw); z-index: 5"></span>
-    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(41.722cqw, 15.398cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(43.574cqw, 15.380cqw); z-index: 1"></span>
-    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(42.815cqw, 18.389cqw); z-index: 12"></span>
-    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(40.296cqw, 16.639cqw); z-index: 8"></span>
-    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(41.028cqw, 18.148cqw); z-index: 15"></span>
-    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(45.213cqw, 16.130cqw); z-index: 10"></span>
-    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(44.806cqw, 17.824cqw); z-index: 16"></span>
-    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(40.167cqw, 14.833cqw); z-index: 6"></span>
-    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(42.074cqw, 13.648cqw); z-index: 2"></span>
-    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(41.926cqw, 19.046cqw); z-index: 26"></span>
-    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(44.861cqw, 14.370cqw); z-index: 7"></span>
-    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(43.741cqw, 18.898cqw); z-index: 27"></span>
-    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(42.722cqw, 16.657cqw); z-index: 18"></span>
-    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(39.583cqw, 17.528cqw); z-index: 23"></span>
-    <span class="kira-biji" data-baris="t" data-v="4" style="transform: translate(42.583cqw, 14.917cqw); z-index: 14"></span>
-    <span class="kira-biji" data-baris="t" data-v="7" style="transform: translate(39.102cqw, 15.843cqw); z-index: 17"></span>
-    <span class="kira-biji" data-baris="t" data-v="6" style="transform: translate(43.667cqw, 13.000cqw); z-index: 9"></span>
-    <span class="kira-biji" data-baris="t" data-v="5" style="transform: translate(41.009cqw, 16.361cqw); z-index: 24"></span>
-    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(53.343cqw, 17.398cqw); z-index: 5"></span>
-    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(54.602cqw, 16.130cqw); z-index: 1"></span>
-    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(53.009cqw, 15.287cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(51.750cqw, 16.546cqw); z-index: 6"></span>
-    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(55.056cqw, 17.630cqw); z-index: 9"></span>
-    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(52.009cqw, 18.093cqw); z-index: 13"></span>
-    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(53.722cqw, 18.639cqw); z-index: 15"></span>
-    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(54.806cqw, 14.333cqw); z-index: 2"></span>
-    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(64.694cqw, 17.444cqw); z-index: 4"></span>
-    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(64.963cqw, 15.750cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(62.926cqw, 17.417cqw); z-index: 8"></span>
-    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(66.343cqw, 16.694cqw); z-index: 5"></span>
-    <span class="kira-biji" data-baris="t" data-v="0" style="transform: translate(75.833cqw, 16.370cqw); z-index: 1"></span>
-    <span class="kira-biji" data-baris="t" data-v="3" style="transform: translate(74.361cqw, 17.269cqw); z-index: 5"></span>
-    <span class="kira-biji" data-baris="t" data-v="2" style="transform: translate(88.398cqw, 23.333cqw); z-index: 10"></span>
-    <span class="kira-biji" data-baris="t" data-v="1" style="transform: translate(87.417cqw, 25.769cqw); z-index: 26"></span>
-    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(41.954cqw, 29.222cqw); z-index: 2"></span>
-    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(43.000cqw, 30.500cqw); z-index: 8"></span>
-    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(43.231cqw, 27.944cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(41.213cqw, 30.519cqw); z-index: 10"></span>
-    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(44.398cqw, 29.352cqw); z-index: 5"></span>
-    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(41.407cqw, 27.500cqw); z-index: 1"></span>
-    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(40.269cqw, 29.019cqw); z-index: 6"></span>
-    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(44.500cqw, 30.694cqw); z-index: 16"></span>
-    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(42.963cqw, 31.528cqw); z-index: 23"></span>
-    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(42.694cqw, 26.231cqw); z-index: 3"></span>
-    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(44.407cqw, 26.731cqw); z-index: 4"></span>
-    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(41.185cqw, 31.435cqw); z-index: 25"></span>
-    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(39.769cqw, 30.222cqw); z-index: 22"></span>
-    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(39.833cqw, 27.278cqw); z-index: 9"></span>
-    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(42.231cqw, 29.222cqw); z-index: 17"></span>
-    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(45.667cqw, 29.306cqw); z-index: 18"></span>
-    <span class="kira-biji" data-baris="b" data-v="7" style="transform: translate(43.620cqw, 28.074cqw); z-index: 14"></span>
-    <span class="kira-biji" data-baris="b" data-v="6" style="transform: translate(40.991cqw, 25.898cqw); z-index: 7"></span>
-    <span class="kira-biji" data-baris="b" data-v="5" style="transform: translate(45.694cqw, 27.537cqw); z-index: 12"></span>
-    <span class="kira-biji" data-baris="b" data-v="4" style="transform: translate(39.074cqw, 28.556cqw); z-index: 19"></span>
-    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(52.824cqw, 29.528cqw); z-index: 2"></span>
-    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(54.556cqw, 29.963cqw); z-index: 6"></span>
-    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(53.315cqw, 27.824cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(53.222cqw, 30.944cqw); z-index: 10"></span>
-    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(55.111cqw, 28.278cqw); z-index: 1"></span>
-    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(51.574cqw, 28.213cqw); z-index: 5"></span>
-    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(51.537cqw, 30.241cqw); z-index: 11"></span>
-    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(55.222cqw, 30.935cqw); z-index: 17"></span>
-    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(64.676cqw, 29.972cqw); z-index: 4"></span>
-    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(65.009cqw, 28.278cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(62.926cqw, 30.037cqw); z-index: 7"></span>
-    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(63.204cqw, 28.222cqw); z-index: 1"></span>
-    <span class="kira-biji" data-baris="b" data-v="3" style="transform: translate(76.056cqw, 29.852cqw); z-index: 4"></span>
-    <span class="kira-biji" data-baris="b" data-v="2" style="transform: translate(75.241cqw, 28.315cqw); z-index: 0"></span>
-    <span class="kira-biji" data-baris="b" data-v="1" style="transform: translate(86.833cqw, 24.176cqw); z-index: 13"></span>
-    <span class="kira-biji" data-baris="b" data-v="0" style="transform: translate(89.491cqw, 24.519cqw); z-index: 21"></span>
-    <ol class="kira-lubang"><li>Nampak</li><li>Klik</li><li>Chat</li><li data-mati>Dibalas</li><li>Follow-up</li><li>Book</li><li>Datang</li></ol>
-    <p class="kira-rumah">Pelanggan</p>
+  <div class="kira__kepala">
+    <h2>Setiap tahap, ada lead yang hilang</h2>
+    <p class="lead">Paip makin kecil bila lead berhenti. Bahagian merah bata ialah bocor paling besar.</p>
   </div>
+  <figure class="kira-rajah">
+    <svg class="paip" viewBox="0 0 640 660" role="img" aria-label="Contoh. Paip bocor: chat masuk 96, dibalas 51, menjawab 32, book 12, datang 9. Bocor paling besar: 45 chat tak dibalas." data-kira-paip focusable="false"><g class="paip__bocor" data-besar><g stroke-dasharray="0 10.045"><path stroke-width="12.7" d="M256.7 67.9V128.3"/><path stroke-width="12.5" d="M266.7 67.9V128.3"/><path stroke-width="12.1" d="M276.7 67.9V128.3"/><path stroke-width="11.8" d="M286.7 67.9V128.3"/><path stroke-width="11.4" d="M296.7 67.9V128.3"/><path stroke-width="11" d="M306.7 67.9V128.3"/><path stroke-width="10.5" d="M316.7 67.9V128.3"/><path stroke-width="10.1" d="M326.7 67.9V128.3"/><path stroke-width="9.6" d="M336.7 67.9V128.3"/><path stroke-width="9.1" d="M346.7 67.9V128.3"/><path stroke-width="8.5" d="M356.7 67.9V128.3"/><path stroke-width="8" d="M366.7 67.9V128.3"/><path stroke-width="7.5" d="M376.7 67.9V128.3"/><path stroke-width="6.9" d="M386.7 67.9V128.3"/><path stroke-width="6.3" d="M396.7 67.9V128.3"/><path stroke-width="5.7" d="M406.7 67.9V128.3"/><path stroke-width="5.1" d="M416.7 67.9V128.3"/><path stroke-width="4.5" d="M426.7 67.9V128.3"/><path stroke-width="3.9" d="M436.7 67.9V128.3"/><path stroke-width="3.3" d="M446.7 67.9V128.3"/><path stroke-width="2.6" d="M456.7 67.9V128.3"/></g><text class="paip__n" x="478" y="102">45</text><text x="478" y="130">tak dibalas</text></g><g class="paip__bocor"><g stroke-dasharray="0 9.896"><path stroke-width="12.7" d="M227 216.1V236.1"/><path stroke-width="12.5" d="M237 216.1V236.1"/><path stroke-width="12.2" d="M247 216.1V236.1"/><path stroke-width="11.9" d="M257 216.1V236.1"/><path stroke-width="11.6" d="M267 216.1V236.1"/><path stroke-width="11.3" d="M277 216.1V236.1"/><path stroke-width="10.9" d="M287 216.1V236.1"/><path stroke-width="10.5" d="M297 216.1V236.1"/><path stroke-width="10.1" d="M307 216.1V236.1"/><path stroke-width="9.7" d="M317 216.1V236.1"/><path stroke-width="9.2" d="M327 216.1V236.1"/><path stroke-width="8.8" d="M337 216.1V236.1"/><path stroke-width="8.3" d="M347 216.1V236.1"/><path stroke-width="7.8" d="M357 216.1V236.1"/><path stroke-width="7.3" d="M367 216.1V236.1"/><path stroke-width="6.9" d="M377 216.1V236.1"/><path stroke-width="6.4" d="M387 216.1V236.1"/><path stroke-width="5.8" d="M397 216.1V236.1"/><path stroke-width="5.3" d="M407 216.1V236.1"/><path stroke-width="4.8" d="M417 216.1V236.1"/><path stroke-width="4.2" d="M427 216.1V236.1"/><path stroke-width="3.7" d="M437 216.1V236.1"/><path stroke-width="3.1" d="M447 216.1V236.1"/><path stroke-width="2.6" d="M457 216.1V236.1"/></g><text class="paip__n" x="478" y="230">19</text><text x="478" y="258">terus senyap</text></g><g class="paip__bocor"><g stroke-dasharray="0 10.417"><path stroke-width="12.7" d="M195.8 343.6V364.6"/><path stroke-width="12.6" d="M205.8 343.6V364.6"/><path stroke-width="12.3" d="M215.8 343.6V364.6"/><path stroke-width="12.1" d="M225.8 343.6V364.6"/><path stroke-width="11.8" d="M235.8 343.6V364.6"/><path stroke-width="11.5" d="M245.8 343.6V364.6"/><path stroke-width="11.2" d="M255.8 343.6V364.6"/><path stroke-width="10.8" d="M265.8 343.6V364.6"/><path stroke-width="10.5" d="M275.8 343.6V364.6"/><path stroke-width="10.1" d="M285.8 343.6V364.6"/><path stroke-width="9.7" d="M295.8 343.6V364.6"/><path stroke-width="9.4" d="M305.8 343.6V364.6"/><path stroke-width="9" d="M315.8 343.6V364.6"/><path stroke-width="8.6" d="M325.8 343.6V364.6"/><path stroke-width="8.2" d="M335.8 343.6V364.6"/><path stroke-width="7.7" d="M345.8 343.6V364.6"/><path stroke-width="7.3" d="M355.8 343.6V364.6"/><path stroke-width="6.9" d="M365.8 343.6V364.6"/><path stroke-width="6.4" d="M375.8 343.6V364.6"/><path stroke-width="6" d="M385.8 343.6V364.6"/><path stroke-width="5.5" d="M395.8 343.6V364.6"/><path stroke-width="5" d="M405.8 343.6V364.6"/><path stroke-width="4.6" d="M415.8 343.6V364.6"/><path stroke-width="4.1" d="M425.8 343.6V364.6"/><path stroke-width="3.6" d="M435.8 343.6V364.6"/><path stroke-width="3.1" d="M445.8 343.6V364.6"/><path stroke-width="2.6" d="M455.8 343.6V364.6"/></g><text class="paip__n" x="478" y="358">20</text><text x="478" y="386">tak jadi book</text></g><g class="paip__bocor"><g stroke-dasharray="0 4.688"><path stroke-width="7.5" d="M191.1 482V482.2"/><path stroke-width="7.4" d="M201.1 482V482.2"/><path stroke-width="7.2" d="M211.1 482V482.2"/><path stroke-width="7.1" d="M221.1 482V482.2"/><path stroke-width="6.9" d="M231.1 482V482.2"/><path stroke-width="6.7" d="M241.1 482V482.2"/><path stroke-width="6.6" d="M251.1 482V482.2"/><path stroke-width="6.4" d="M261.1 482V482.2"/><path stroke-width="6.2" d="M271.1 482V482.2"/><path stroke-width="6" d="M281.1 482V482.2"/><path stroke-width="5.7" d="M291.1 482V482.2"/><path stroke-width="5.5" d="M301.1 482V482.2"/><path stroke-width="5.3" d="M311.1 482V482.2"/><path stroke-width="5.1" d="M321.1 482V482.2"/><path stroke-width="4.8" d="M331.1 482V482.2"/><path stroke-width="4.6" d="M341.1 482V482.2"/><path stroke-width="4.3" d="M351.1 482V482.2"/><path stroke-width="4.1" d="M361.1 482V482.2"/><path stroke-width="3.8" d="M371.1 482V482.2"/><path stroke-width="3.6" d="M381.1 482V482.2"/><path stroke-width="3.3" d="M391.1 482V482.2"/><path stroke-width="3.1" d="M401.1 482V482.2"/><path stroke-width="2.8" d="M411.1 482V482.2"/><path stroke-width="2.5" d="M421.1 482V482.2"/><path stroke-width="2.2" d="M431.1 482V482.2"/><path stroke-width="1.9" d="M441.1 482V482.2"/><path stroke-width="1.7" d="M451.1 482V482.2"/><path stroke-width="1.4" d="M461.1 482V482.2"/></g><text class="paip__n" x="478" y="486">3</text><text x="478" y="514">tak datang</text></g><path class="paip__badan" d="M172 34H322V62.8H251.7V211.2H222V338.4H190.8V479.7H186.1V602H172Z"/><rect class="paip__kolar" x="160" y="34" width="174" height="16"/><text class="paip__n" x="144" y="54" text-anchor="end">96</text><text x="144" y="82" text-anchor="end">Chat masuk</text><rect class="paip__kolar" x="160" y="162" width="103.7" height="16"/><text class="paip__n" x="144" y="182" text-anchor="end">51</text><text x="144" y="210" text-anchor="end">Dibalas</text><rect class="paip__kolar" x="160" y="290" width="74" height="16"/><text class="paip__n" x="144" y="310" text-anchor="end">32</text><text x="144" y="338" text-anchor="end">Menjawab</text><rect class="paip__kolar" x="160" y="418" width="42.8" height="16"/><text class="paip__n" x="144" y="438" text-anchor="end">12</text><text x="144" y="466" text-anchor="end">Book</text><rect class="paip__kolar" x="160" y="546" width="38.1" height="16"/><text class="paip__n" x="144" y="566" text-anchor="end">9</text><text x="144" y="594" text-anchor="end">Datang</text></svg>
+    <figcaption data-kira-nota>Contoh sahaja, bukan data pelanggan.</figcaption>
+  </figure>
   <form class="kira-isian" data-kira-borang hidden>
-    <p>Isi nombor bulan lepas. Biji bergerak ke lubang tempat lead berhenti. Tak tahu satu nombor? Biar kosong. Nombor ini kekal dalam pelayar anda.</p>
+    <p>Isi nombor bulan lepas, dan paip ini berubah ikut nombor anda. Tak tahu satu nombor? Biar kosong. Nombor ini kekal dalam pelayar anda.</p>
     <label><span>Belanja iklan (RM)</span><input name="belanja" type="text" inputmode="numeric" autocomplete="off"></label>
     <label><span>Chat masuk</span><input name="chat" type="text" inputmode="numeric" autocomplete="off"></label>
     <label><span>Dibalas</span><input name="dibalas" type="text" inputmode="numeric" autocomplete="off"></label>

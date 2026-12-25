@@ -275,6 +275,18 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Copy:** three sentences from the draft matched sentences of the old site, so they were rewritten instead of recorded as approved.
 - **Not decided yet:** whether search engines may index the page, and how Akmal is told about a new form entry.
 
+## 2026-12-25: more objects in the puzzle, the leaking pipe, two services, the live clinic website
+
+- **Akmal's words:** "meja tu nice bro tapi macam lebar dia macam memang tak sama je hahaha. buatkan 3-4 benda lain, maksudnya lepas dah teka mana yg panjang tu tukar objek, cth kerusi pulak ke"; "ayat ni pelik la - Saya Akmal. Saya jalankan Kuisytihar Digital Hub (KDH) seorang diri. [...] tukar kasi lebih professional"; "no 1 tu kira kebocoran, bukan kira lubang anda, sounds weird"; "visual congkak tu macam tak kena dengan ayat dan tak tunjuk masalah"; "tambah servis aku tiktok ads sekali, shopee ads sekali"; "kat kes study walid tu tukar display ke website baru, buang tulisan prototype, belum live tu".
+- **Decision, puzzle:** after the tables come chairs, bananas and kuih, one pair at a time, on a click. The answer for the tables now shows a tape for the width too. The two table tops are equal in the picture (long edges 872 and 875 px, area within 0.1%).
+- **Decision, calculator:** it is called "Kira kebocoran" everywhere, and "lubang" is gone from the booking page's headline. A pipe that leaks replaces the congkak board, here and in the audit service on the home page. The blog's tool box and one article link use the new name; the look of the blog is unchanged.
+- **Example numbers:** the pipe shows `CONTOH` (96, 51, 32, 12, 9) before the visitor types, with the note "Contoh sahaja, bukan data pelanggan." This changes the 2026-12-24 entry, which said that these numbers appear only after "Guna contoh". They are still made up and are not client results.
+- **Decision, services:** five instead of three, in this order: Meta and Google ads, TikTok Ads, Shopee Ads, Threads, audit. `HOME_SERVICE_COUNT` in `audits/content.js` moves from 3 to 5 for this reason; every block still needs its five parts. The spec under `.kiro/` keeps its original wording ("the three services").
+- **Decision, clinic case:** the entry says "Sudah live", describes the live website and shows new screenshots of it. The "Apa berlaku sebelum go-live" list is gone.
+- **Files kept, no longer used:** `public/img/ukur/congkak-*.webp`, `public/img/ukur/papan-*.webp`, `src/img/kira-biji.webp`, `src/kira-slots.js`, `public/img/portfolio/walid-home-*.webp`.
+- **Wording confirmed and release approved:** "Sahkan & terbit" on 2026-12-25, to the question whether to confirm this wording for publishing on kuisytihar.com. Before that he was shown, in the conversation, the hero lines and the clinic text word for word, pictures of the full TikTok Ads and Shopee Ads blocks, and a summary of the matching changes on the portfolio, about and facts pages. This covers nine claims: `home-positioning`, `home-solo-operator`, `home-service-tiktok-ads`, `home-service-shopee-ads`, `home-walid-case`, `portfolio-intro`, `portfolio-entry-1`, `about-services`, `facts-services`. It also covers push, pull request and merge.
+- **Still open:** whether the clinic agrees to the doctor's photo and name in the screenshots. Akmal was told that the permission on record does not cover them and was advised to ask the clinic, and chose to publish.
+
 ## 2026-12-25: public poster and video galleries, /poster and /video
 
 - **Akmal's words, on posters being public:** "Poster tu ok je letak kat public, sebab ringan kan".

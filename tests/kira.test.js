@@ -1,12 +1,15 @@
-// Kira lubang (partials/kira.html, src/kira-core.js, src/kira.js).
+// Kira kebocoran (partials/kira.html, src/kira-core.js, src/kira-paip.js,
+// src/kira.js).
 //
 // What these tests hold:
-//   - the arithmetic: seeds always add up, people are never lost or invented,
-//     the marked hole is the one with the largest loss (properties);
+//   - the arithmetic: people are never lost or invented, and the marked leak
+//     is the one with the largest loss (properties);
+//   - the drawing: the pipe and the leaks share one scale, and only the
+//     largest leak is marked;
 //   - the wording for the example a visitor gets from "Guna contoh";
-//   - the static example in partials/kira.html agrees with src/kira-slots.js
-//     and MULA, so the picture without JavaScript and the script cannot drift;
-//   - the enhancement in a DOM: the form appears, typing moves the result.
+//   - the static example in partials/kira.html is what lukisPaip() draws for
+//     CONTOH, and it is always labelled as an example;
+//   - the enhancement in a DOM: the form appears, typing redraws the pipe.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -14,13 +17,14 @@ import { describe, expect } from 'vitest';
 import { test, fc } from '@fast-check/vitest';
 import { Window } from 'happy-dom';
 
-import { BIJI, CONTOH, MULA, TAHAP, bahagi, kira, nombor, susun } from '../src/kira-core.js';
-import { GEO, SLOTS } from '../src/kira-slots.js';
-import { enhanceKira, rupaBiji, tempatBiji } from '../src/kira.js';
+import { CONTOH, TAHAP, fmt, kira, nombor } from '../src/kira-core.js';
+import { PAPAN, lukisPaip, sebutPaip } from '../src/kira-paip.js';
+import { enhanceKira } from '../src/kira.js';
 
-const PARTIAL = readFileSync(resolve(import.meta.dirname, '../partials/kira.html'), 'utf8');
-const LUBANG = [4, 5, 6, 7, 'rumah'];
+const PARTIAL = readFileSync(resolve(import.meta.dirname, '../partials/kira.html'), 'utf8').replace(/\{\{!--[\s\S]*?--\}\}/g, '');
+const SVG = /<svg class="paip"([^>]*)>([\s\S]*?)<\/svg>/.exec(PARTIAL);
 const jumlah = (senarai) => senarai.reduce((a, b) => a + b, 0);
+const { belanja: BELANJA, ...NILAI } = CONTOH;
 
 // A funnel that only shrinks, with any stages left blank, at least two filled
 // and the first filled stage above zero: everything kira() accepts.
@@ -45,47 +49,27 @@ const funnel = fc
   });
 
 describe('kira-core: arithmetic', () => {
-  test.prop([funnel])('each row always holds 36 seeds, and a hole has seeds exactly when it has people', (nilai) => {
+  test.prop([funnel])('nobody is lost or invented: the leaks and the people left add up to the first number', (nilai) => {
     const k = kira(nilai);
     expect(k.status).toBe('kira');
-    expect(jumlah(LUBANG.map((h) => k.biji[h]))).toBe(BIJI);
-    for (const h of LUBANG) expect(k.biji[h] > 0).toBe(k.orang[h] > 0);
+    expect(k.paip.map((p) => p.n)).toEqual(TAHAP.filter((t) => nilai[t.id] !== undefined).map((t) => nilai[t.id]));
+    expect(k.bocor).toHaveLength(k.paip.length - 1);
+    expect(jumlah(k.bocor.map((b) => b.n)) + k.paip.at(-1).n).toBe(k.paip[0].n);
   });
 
-  test.prop([funnel])('nobody is lost or invented: the holes add up to the first number given', (nilai) => {
+  test.prop([funnel])('the marked leak has the largest loss, and nothing is marked when nobody is lost', (nilai) => {
     const k = kira(nilai);
-    expect(jumlah(LUBANG.map((h) => k.orang[h]))).toBe(k.asas);
+    const terbesar = Math.max(...k.bocor.map((b) => b.n));
+    if (terbesar === 0) expect(k.besar).toBe(null);
+    else expect(k.bocor[k.besar].n).toBe(terbesar);
+    expect(k.pecahan.filter((p) => p.besar)).toHaveLength(terbesar === 0 ? 0 : 1);
   });
 
-  test.prop([funnel])('the marked hole has the largest loss, and never is the hole where the survivors sit', (nilai) => {
+  test.prop([funnel])('a leak across a blank stage is not pinned on one stage', (nilai) => {
     const k = kira(nilai);
-    const hilang = [4, 5, 6, 7].filter((h) => h !== k.hidup);
-    const terbesar = Math.max(...hilang.map((h) => k.orang[h]));
-    if (terbesar === 0) expect(k.mati).toBe(null);
-    else {
-      expect(k.mati).not.toBe(k.hidup);
-      expect(k.orang[k.mati]).toBe(terbesar);
-    }
+    const isi = TAHAP.map((t, i) => (nilai[t.id] === undefined ? -1 : i)).filter((i) => i >= 0);
+    k.bocor.forEach((b, i) => expect(b.kabur).toBe(isi[i + 1] - isi[i] > 1));
   });
-
-  test.prop([funnel])('every seed lands in a slot that exists on the board', (nilai) => {
-    const k = kira(nilai);
-    for (const baris of ['t', 'b']) {
-      const letak = susun(k.biji, baris);
-      expect(letak).toHaveLength(BIJI);
-      for (const z of letak) expect(SLOTS[z.kunci][z.slot]).toBeDefined();
-    }
-  });
-
-  test.prop([fc.array(fc.integer({ min: 0, max: 100000 }), { minLength: 1, maxLength: 6 })])(
-    'bahagi() shares the seeds out fully and gives every non-zero amount at least one',
-    (amaun) => {
-      const keluar = bahagi(amaun);
-      if (jumlah(amaun) === 0) expect(jumlah(keluar)).toBe(0);
-      else expect(jumlah(keluar)).toBe(BIJI);
-      amaun.forEach((a, i) => expect(keluar[i] > 0).toBe(a > 0));
-    },
-  );
 
   test.prop([fc.integer({ min: 0, max: 3 }), fc.integer({ min: 1, max: 5000 }), fc.integer({ min: 1, max: 5000 })])(
     'a later stage larger than the one before it is refused, not drawn',
@@ -96,9 +80,9 @@ describe('kira-core: arithmetic', () => {
     },
   );
 
-  test('fewer than two numbers shows the example, and letters are refused', () => {
+  test('fewer than two numbers waits for more, and letters are refused', () => {
     expect(kira({}).status).toBe('mula');
-    expect(kira({ chat: 40 }).biji).toEqual(MULA);
+    expect(kira({ chat: 40 }).status).toBe('mula');
     expect(kira({ chat: NaN, book: 3 }).status).toBe('ralat');
     expect(kira({ chat: 0, book: 0 }).status).toBe('ralat');
   });
@@ -115,10 +99,9 @@ describe('kira-core: arithmetic', () => {
 
 describe('kira-core: wording', () => {
   test('the "Guna contoh" numbers', () => {
-    const { belanja, ...nilai } = CONTOH;
-    const k = kira(nilai, belanja);
-    expect(k.tajuk).toBe('Lubang 4.');
-    expect(k.ayat).toBe('45 chat tak dibalas.');
+    const k = kira(NILAI, BELANJA);
+    expect(k.tajuk).toBe('45 chat tak dibalas.');
+    expect(k.ayat).toBe('Di sini paling ramai lead anda hilang.');
     expect(k.ringkas).toBe('Dari 96 chat, 9 datang.');
     expect(k.kos).toEqual(['Kos setiap chat: RM15.63.', 'Kos setiap orang yang datang: RM167.']);
     expect(k.pecahan.map((p) => p.teks)).toEqual([
@@ -130,51 +113,71 @@ describe('kira-core: wording', () => {
     expect(k.belum).toEqual([]);
   });
 
-  test('a blank stage is named as not measured, and the loss is not pinned on one hole', () => {
+  test('a blank stage is named as not measured', () => {
     const k = kira({ chat: 240, book: 30, datang: 21 });
-    expect(k.tajuk).toBe('Lubang 4 hingga 6.');
-    expect(k.ayat).toBe('210 orang hilang di antara lubang 4 dan 6.');
-    expect(k.nota).toContain('belum diukur');
+    expect(k.tajuk).toBe('210 orang hilang antara chat dan book.');
+    expect(k.ayat).toContain('belum diukur');
+    expect(k.bocor[0].label).toBe('belum pasti');
     expect(k.belum).toEqual(['dibalas', 'masih menjawab']);
   });
 
-  test('no outside benchmark: with no spend given there is no cost line', () => {
+  test('nobody lost is said plainly, and no spend means no cost line', () => {
+    expect(kira({ chat: 9, datang: 9 }).tajuk).toBe('Tiada yang bocor.');
     expect(kira({ chat: 96, datang: 9 }).kos).toEqual([]);
   });
 });
 
+describe('kira-paip: the drawing', () => {
+  const nombor1 = (teks) => [...teks.matchAll(/-?[\d.]+/g)].map((m) => Number(m[0]));
+
+  test.prop([funnel])('the collars are as wide as the people left, on one scale', (nilai) => {
+    const k = kira(nilai);
+    const lebar = [...lukisPaip(k).matchAll(/class="paip__kolar"[^>]* width="([\d.]+)"/g)].map((m) => Number(m[1]) - 24);
+    expect(lebar).toHaveLength(k.paip.length);
+    k.paip.forEach((p, i) => expect(Math.abs(lebar[i] - (p.n / k.paip[0].n) * 150)).toBeLessThan(0.11));
+  });
+
+  test.prop([funnel])('each leak that lost people is drawn once with its number, and only the largest is marked', (nilai) => {
+    const k = kira(nilai);
+    const svg = lukisPaip(k);
+    const ada = k.bocor.filter((b) => b.n > 0);
+    expect(svg.match(/<g class="paip__bocor"/g) ?? []).toHaveLength(ada.length);
+    expect(svg.match(/data-besar/g) ?? []).toHaveLength(ada.length ? 1 : 0);
+    if (ada.length) expect(/data-besar>[\s\S]*?class="paip__n"[^>]*>([^<]+)</.exec(svg)[1]).toBe(fmt(k.bocor[k.besar].n));
+  });
+
+  test.prop([funnel])('nothing is drawn outside the frame', (nilai) => {
+    for (const [, d] of lukisPaip(kira(nilai)).matchAll(/ d="([^"]+)"/g)) {
+      expect(d).not.toMatch(/NaN|Infinity/);
+      for (const n of nombor1(d)) {
+        expect(n).toBeGreaterThanOrEqual(0);
+        expect(n).toBeLessThanOrEqual(PAPAN.tinggi);
+      }
+    }
+  });
+});
+
 describe('partials/kira.html: the picture without JavaScript', () => {
-  const corak = /<span class="kira-biji" data-baris="([tb])" data-v="(\d)" style="transform: translate\(([\d.]+)cqw, ([\d.]+)cqw\); z-index: (\d+)"><\/span>/g;
-  const statik = [...PARTIAL.matchAll(corak)].map((m) => ({ baris: m[1], v: Number(m[2]), x: Number(m[3]), y: Number(m[4]), z: Number(m[5]) }));
+  const contoh = kira(NILAI);
 
-  test('36 seeds in each row', () => {
-    expect(statik.filter((s) => s.baris === 't')).toHaveLength(BIJI);
-    expect(statik.filter((s) => s.baris === 'b')).toHaveLength(BIJI);
+  test('the static pipe is what the script draws for the example', () => {
+    expect(SVG[2]).toBe(lukisPaip(contoh));
+    expect(SVG[1]).toContain(`viewBox="0 0 ${PAPAN.lebar} ${PAPAN.tinggi}"`);
   });
 
-  test('the static seeds sit where the script would put the example', () => {
-    ['t', 'b'].forEach((baris, r) => {
-      const dalamFail = statik.filter((s) => s.baris === baris);
-      susun(MULA, baris).forEach((letak, i) => {
-        const slot = SLOTS[letak.kunci][letak.slot];
-        const [, x, y] = tempatBiji(slot).match(/translate\(([\d.]+)cqw, ([\d.]+)cqw\)/);
-        expect(dalamFail[i].x).toBeCloseTo(Number(x), 2);
-        expect(dalamFail[i].y).toBeCloseTo(Number(y), 2);
-        expect(dalamFail[i].z).toBe(slot[2]);
-        expect(dalamFail[i].v).toBe(rupaBiji(i, r, letak.lubang === 4));
-      });
-    });
+  test('the made-up numbers are labelled as an example, in the note and in the picture label', () => {
+    expect(PARTIAL).toContain('<figcaption data-kira-nota>Contoh sahaja, bukan data pelanggan.</figcaption>');
+    expect(SVG[1]).toContain(`aria-label="Contoh. ${sebutPaip(contoh)}"`);
   });
 
-  test('no digit in the visible text, so the claims audit has nothing to warn about', () => {
-    const teks = PARTIAL.replace(/\{\{!--[\s\S]*?--\}\}/g, '').replace(/<[^>]*>/g, ' ');
-    expect(teks).not.toMatch(/\d/);
+  test('outside the picture there is no digit', () => {
+    expect(PARTIAL.replace(SVG[0], '').replace(/<[^>]*>/g, ' ')).not.toMatch(/\d/);
   });
 
   test('the form and the result start hidden, and the block makes no claim', () => {
     expect(PARTIAL).toMatch(/<form class="kira-isian" data-kira-borang hidden>/);
     expect(PARTIAL).toMatch(/data-kira-hasil data-plane="night" aria-live="polite" hidden>/);
-    expect(PARTIAL.replace(/\{\{!--[\s\S]*?--\}\}/g, '')).not.toContain('data-claim');
+    expect(PARTIAL).not.toContain('data-claim');
   });
 });
 
@@ -182,8 +185,7 @@ describe('kira.js: enhancement in a DOM', () => {
   function halaman() {
     const window = new Window();
     const { document } = window;
-    const html = PARTIAL.replace(/\{\{!--[\s\S]*?--\}\}/g, '').replace('{{site.businessEmail}}', 'akmal@example.test');
-    document.body.innerHTML = `<main><section class="hero">${html}</section></main>`;
+    document.body.innerHTML = `<main><section class="hero">${PARTIAL.replace('{{site.businessEmail}}', 'akmal@example.test')}</section></main>`;
     return { window, document, blok: enhanceKira(document) };
   }
   const taip = (ctx, nama, nilai) => {
@@ -192,58 +194,63 @@ describe('kira.js: enhancement in a DOM', () => {
     input.dispatchEvent(new ctx.window.Event('input', { bubbles: true }));
   };
   const teks = (ctx, kunci) => ctx.document.querySelector(`[data-k="${kunci}"]`).textContent;
+  const nota = (ctx) => ctx.document.querySelector('[data-kira-nota]').textContent;
+  const label = (ctx) => ctx.document.querySelector('[data-kira-paip]').getAttribute('aria-label');
+  const nombor2 = (ctx) => [...ctx.document.querySelectorAll('[data-kira-paip] .paip__n')].map((t) => t.textContent);
 
-  test('shows the form and the result, once', () => {
+  test('shows the form and the result, once, with the example still labelled', () => {
     const ctx = halaman();
     expect(ctx.blok).not.toBe(null);
     expect(ctx.document.querySelector('[data-kira-borang]').hidden).toBe(false);
     expect(ctx.document.querySelector('[data-kira-hasil]').hidden).toBe(false);
-    expect(teks(ctx, 'tajuk')).toBe('Contoh papan.');
+    expect(teks(ctx, 'tajuk')).toBe('Giliran anda.');
+    expect(nota(ctx)).toBe('Contoh sahaja, bukan data pelanggan.');
     expect(enhanceKira(ctx.document)).toBe(null);
   });
 
-  test('typing two numbers names the hole and marks its label', () => {
+  test('typing two numbers redraws the pipe with them and says whose they are', () => {
     const ctx = halaman();
-    taip(ctx, 'chat', '96');
-    taip(ctx, 'dibalas', '51');
-    expect(teks(ctx, 'tajuk')).toBe('Lubang 4.');
-    expect(teks(ctx, 'ayat')).toBe('45 chat tak dibalas.');
-    const label = [...ctx.document.querySelectorAll('.kira-lubang > li')];
-    expect(label.map((li) => li.hasAttribute('data-mati'))).toEqual([false, false, false, true, false, false, false]);
+    taip(ctx, 'chat', '80');
+    taip(ctx, 'dibalas', '50');
+    expect(teks(ctx, 'tajuk')).toBe('30 chat tak dibalas.');
+    expect(nombor2(ctx).sort()).toEqual(['30', '50', '80']);
+    expect(nota(ctx)).toBe('Rajah ini ikut nombor yang anda isi.');
+    expect(label(ctx)).toBe('Paip bocor: chat masuk 80, dibalas 50. Bocor paling besar: 30 chat tak dibalas.');
     expect(ctx.document.querySelector('[data-kira-bawa]').hidden).toBe(false);
   });
 
-  test('"Guna contoh" fills the fields; the email link carries the summary', () => {
+  test('"Guna contoh" fills the fields, keeps the label, and the email link carries the summary', () => {
     const ctx = halaman();
     ctx.document.querySelector('[data-action="kira-contoh"]').click();
     expect(ctx.document.querySelector('input[name="datang"]').value).toBe('9');
     expect(teks(ctx, 'ringkas')).toBe('Dari 96 chat, 9 datang. Kos setiap chat: RM15.63. Kos setiap orang yang datang: RM167.');
+    expect(nota(ctx)).toBe('Contoh sahaja, bukan data pelanggan.');
+    expect(label(ctx)).toMatch(/^Contoh\. /);
     const href = ctx.document.querySelector('[data-kira-emel]').getAttribute('href');
     expect(href.startsWith('mailto:akmal@example.test?subject=')).toBe(true);
     expect(decodeURIComponent(href.split('&body=')[1])).toBe(teks(ctx, 'ringkasan'));
   });
 
-  test('a mistake says what to check and keeps the board as it was', () => {
+  test('a mistake says what to check and keeps the pipe as it was', () => {
     const ctx = halaman();
     taip(ctx, 'chat', '96');
     taip(ctx, 'dibalas', '51');
-    const sebelum = [...ctx.document.querySelectorAll('.kira-biji')].map((el) => el.getAttribute('style'));
+    const sebelum = ctx.document.querySelector('[data-kira-paip]').innerHTML;
     taip(ctx, 'book', '900');
     expect(teks(ctx, 'tajuk')).toBe('Semak nombor.');
     expect(teks(ctx, 'ayat')).toContain('Semak dua nombor itu.');
-    expect([...ctx.document.querySelectorAll('.kira-biji')].map((el) => el.getAttribute('style'))).toEqual(sebelum);
+    expect(ctx.document.querySelector('[data-kira-paip]').innerHTML).toBe(sebelum);
     expect(ctx.document.querySelector('[data-kira-bawa]').hidden).toBe(true);
   });
 
-  test('"Kosongkan" returns to the example', () => {
+  test('"Kosongkan" returns to the labelled example', () => {
     const ctx = halaman();
-    ctx.document.querySelector('[data-action="kira-contoh"]').click();
+    taip(ctx, 'chat', '80');
+    taip(ctx, 'dibalas', '50');
     ctx.document.querySelector('[data-action="kira-kosong"]').click();
-    expect(teks(ctx, 'tajuk')).toBe('Contoh papan.');
+    expect(teks(ctx, 'tajuk')).toBe('Giliran anda.');
+    expect(nombor2(ctx)).toContain('96');
+    expect(nota(ctx)).toBe('Contoh sahaja, bukan data pelanggan.');
     expect(ctx.document.querySelector('[data-kira-emel]').getAttribute('href')).toBe('mailto:akmal@example.test');
-  });
-
-  test('the board geometry the script uses matches the stylesheet values', () => {
-    expect(GEO).toEqual({ lebar: 1080, atas: 62, cx: 472, jarak: 119 });
   });
 });

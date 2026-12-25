@@ -67,23 +67,18 @@ entries:
     draft: true
     client: Poliklinik Walid
     category: Laman web kumpulan klinik
-    status: Prototaip, belum live
+    status: Sudah live
     context: >-
       Kumpulan klinik ini mahu laman web baharu yang mudah dibaca di telefon.
-      Laman itu masih prototaip dan belum live.
+      Laman baharu itu sudah live.
     work: >-
-      Saya bina prototaip 4 halaman dalam Bahasa Melayu, bermula dari paparan
-      telefon. Setiap servis ada pautan WhatsApp sendiri. Saya sediakan pakej
-      serahan untuk WordPress dengan Kadence. Saya tulis kajian dan log
-      keputusan UI/UX, dan saya jalankan semakan QA.
+      Saya bina laman web ini dalam WordPress dengan tema khas, dalam bahasa
+      Inggeris. Ada halaman servis, prosedur, cawangan dan doktor. Setiap
+      halaman ada pautan WhatsApp ke klinik.
     decision_logic: >-
-      Penilaian dahulu, sebelum apa-apa tawaran. Tiada dakwaan ditulis sebelum
-      semakan perubatan. Halaman cawangan menunggu data yang sudah disahkan.
-    before_launch:
-      - Semakan perubatan.
-      - Pemilik privasi ditetapkan.
-      - Data cawangan disahkan.
-      - Kelulusan go-live.
+      Penilaian dahulu, sebelum apa-apa tawaran. Pesakit baca tentang prosedur
+      dahulu, kemudian baru bertanya. Tiada borang untuk diisi. Pesakit
+      bertanya terus melalui WhatsApp atau telefon.
     artifact: null
     adAccountCount: null
     hasPermissionRecord: true
@@ -91,22 +86,23 @@ entries:
     resultFigures: []
     images:
       - alt: >-
-          Tangkapan skrin prototaip pada skrin lebar: pengepala, notis
-          kecemasan, gambar bangunan klinik dan tajuk utama laman utama.
+          Laman utama Poliklinik Walid pada skrin lebar: menu, gambar doktor,
+          tajuk utama dan butang WhatsApp.
         width: 1440
-        height: 625
+        height: 695
         sizes: "(min-width: 1024px) 576px, 100vw"
         srcset:
-          - { path: img/portfolio/walid-home-desktop-720.webp, w: 720 }
-          - { path: img/portfolio/walid-home-desktop-1440.webp, w: 1440 }
+          - { path: img/portfolio/walid-live-desktop-720.webp, w: 720 }
+          - { path: img/portfolio/walid-live-desktop-1440.webp, w: 1440 }
       - alt: >-
-          Tangkapan skrin prototaip pada telefon: pengepala, notis kecemasan,
-          gambar bangunan klinik dan tajuk utama laman utama.
-        width: 390
-        height: 876
+          Laman utama Poliklinik Walid pada telefon: menu, gambar doktor, tajuk
+          utama dan butang WhatsApp.
+        width: 780
+        height: 1552
         sizes: "240px"
         srcset:
-          - { path: img/portfolio/walid-home-mobile-390.webp, w: 390 }
+          - { path: img/portfolio/walid-live-mobile-390.webp, w: 390 }
+          - { path: img/portfolio/walid-live-mobile-780.webp, w: 780 }
   - order: 2
     draft: true
     category: Kedai online buku dan produk gaya hidup Islam

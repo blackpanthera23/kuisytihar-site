@@ -1,13 +1,13 @@
 /*
-  Satah Ukur, page by page: the table puzzle, services, work, session and fit
-  (index.html), the congkak board and booking (consulting.html), the portfolio
+  Satah Ukur, page by page: the measuring puzzle, services, work, session and fit
+  (index.html), the leaking pipe and booking (consulting.html), the portfolio
   list (portfolio.html) and the /bnm page. Shared parts are in
-  src/ukur-system.css. The board and the puzzle are size containers, so their
-  marks sit in cqw or % and scale with the picture.
+  src/ukur-system.css. The puzzle and the pipe are drawings with their own
+  units, so their marks scale with the picture.
 */
 
 @layer components {
-  /* ----- Home: headline and the two tables ----- */
+  /* ----- Home: headline and the measuring puzzle ----- */
 
   .hero-short h1 {
     font-size: var(--fs-ukur-short);
@@ -39,19 +39,21 @@
     overflow: visible;
   }
 
-  /* The outline is drawn on the left table, then moves and turns onto the
-     right one: the same shape, so it fits. The percentages are of the
+  /* The outline is drawn on one piece, then moves onto the other: the same
+     shape, so it fits. The table's also turns. The percentages are of the
      drawing's viewBox. */
   .meja__garis {
     fill: var(--color-white);
-    fill-opacity: 0.5;
+    fill-opacity: 0.6;
     stroke: var(--color-ink);
     stroke-width: 5;
+    stroke-linejoin: round;
     opacity: 0;
     transform-box: view-box;
     transform-origin: 21.009% 36.454%;
   }
 
+  .meja__had,
   .meja__pita {
     opacity: 0;
   }
@@ -66,15 +68,42 @@
     stroke-width: 1.4;
   }
 
+  /* The short side has its own tape, white, so length is not read as width. */
+  .meja__pita--lebar rect {
+    fill: var(--color-white);
+    stroke: var(--color-ink);
+    stroke-width: 2;
+  }
+
+  .meja__pita--lebar path {
+    stroke: var(--color-ink);
+  }
+
+  /* Two lines across both pieces: they touch each piece at the same place. */
+  .meja__had {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 4;
+  }
+
+  .meja__had--alas {
+    stroke: var(--color-white);
+    stroke-width: 10;
+  }
+
   .meja[data-terjawab] .meja__garis {
     opacity: 1;
-    transform: translate(46.191%, 7.161%) rotate(48deg);
     transition:
       opacity var(--motion-fast) var(--ease),
       transform var(--motion-ukur) var(--ease) var(--motion-base);
   }
 
-  .meja[data-terjawab] .meja__pita {
+  .meja[data-terjawab] [data-teka="meja"] .meja__garis { transform: translate(46.191%, 7.161%) rotate(48deg); }
+  .meja[data-terjawab] [data-teka="kerusi"] .meja__garis { transform: translate(57.254%, -43.819%); }
+  .meja[data-terjawab] [data-teka="pisang"] .meja__garis { transform: translate(0%, 37.511%); }
+  .meja[data-terjawab] [data-teka="kuih"] .meja__garis { transform: translate(49.976%, 0%); }
+
+  .meja[data-terjawab] :is(.meja__pita, .meja__had) {
     opacity: 1;
     transition: opacity var(--motion-base) var(--ease) var(--motion-ukur);
   }
@@ -92,6 +121,18 @@
     font-weight: bold;
     letter-spacing: var(--tracking-ukur);
     line-height: 1.15;
+  }
+
+  .meja__kiraan {
+    margin-block-end: var(--space-1);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-ukur-label);
+    letter-spacing: var(--tracking-label);
+  }
+
+  .meja__kiraan:empty {
+    display: none;
   }
 
   .meja__jawab {
@@ -121,7 +162,17 @@
       color var(--motion-fast) var(--ease);
   }
 
-  .meja button:hover,
+  .meja .meja__lain {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .meja .meja__lain:hover {
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .meja button:not(.meja__lain):hover,
   .kira button:hover {
     background-color: var(--color-ink);
     color: var(--color-bg);
@@ -419,7 +470,7 @@
     font-weight: bold;
   }
 
-  /* ----- Kira lubang (partials/kira.html) ----- */
+  /* ----- Kira kebocoran (partials/kira.html) ----- */
 
   .kira-satah {
     padding-block: 0;
@@ -430,134 +481,90 @@
     background: none;
   }
 
-  .kira > h2,
-  .kira > .lead,
+  .kira__kepala,
+  .kira-rajah,
   .kira-isian,
   .kira-hasil {
     padding-inline: var(--ukur-side);
   }
 
-  .kira > h2 {
-    max-inline-size: none;
-    padding-block-start: var(--space-5);
-    font-size: var(--fs-ukur-h3);
+  .kira__kepala {
+    padding-block-start: var(--space-6);
   }
 
-  .kira > .lead {
-    max-inline-size: none;
-    margin-block-start: var(--space-2);
-    font-size: var(--fs-01);
+  .kira__kepala > h2 {
+    max-inline-size: 20ch;
+    font-size: var(--fs-ukur-h2);
   }
 
-  /* The board runs off the page's left edge at every width.
-     isolation keeps the seeds' z-index (0 to 71) inside the board; without it
-     they paint over the sticky header and its button on scroll. */
-  .kira-papan {
-    position: relative;
-    isolation: isolate;
-    container-type: inline-size;
-    aspect-ratio: 1080 / 548;
-    overflow: hidden;
-    max-inline-size: calc(var(--ukur-max) + var(--page-x) * 3);
-    margin-block-start: var(--space-4);
+  .kira__kepala > .lead {
+    margin-block-start: var(--space-3);
   }
 
-  .kira-papan > img {
-    position: absolute;
-    inset-block-start: 5.74cqw;
-    inset-inline-start: 0;
-    inline-size: 100%;
-    block-size: auto;
+  .kira-rajah {
+    margin-block-start: var(--space-5);
   }
 
-  .kira-biji {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    inline-size: 3.7037cqw;
-    block-size: 3.5185cqw;
-    background-image: url("./img/kira-biji.webp");
-    background-repeat: no-repeat;
-    background-size: 800% 100%;
-    pointer-events: none;
-    transition: transform var(--motion-enter) var(--ease);
-  }
-
-  .kira-biji[data-v="1"] { background-position: 14.2857% 0; }
-  .kira-biji[data-v="2"] { background-position: 28.5714% 0; }
-  .kira-biji[data-v="3"] { background-position: 42.8571% 0; }
-  .kira-biji[data-v="4"] { background-position: 57.1429% 0; }
-  .kira-biji[data-v="5"] { background-position: 71.4286% 0; }
-  .kira-biji[data-v="6"] { background-position: 85.7143% 0; }
-  .kira-biji[data-v="7"] { background-position: 100% 0; }
-
-  .kira-gelang {
-    position: absolute;
-    inset-block-start: 11.3cqw;
-    block-size: 23.9cqw;
-    border: calc(var(--hairline) * 3) solid var(--color-lime);
-    pointer-events: none;
-    transition:
-      inset-inline-start var(--motion-base) var(--ease),
-      inline-size var(--motion-base) var(--ease);
-  }
-
-  .kira-lubang {
-    position: absolute;
-    inset: 0 0 auto;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: lubang;
-  }
-
-  .kira-lubang > li {
-    position: absolute;
-    inset-block-start: 0;
-    inline-size: 11.019%;
-    counter-increment: lubang;
-    font-family: var(--font-mono);
-    font-size: 0;
-    text-align: center;
-  }
-
-  .kira-lubang > li::before {
-    content: counter(lubang);
+  /* The pipe's own units are 640 wide, so its text is about 14 px on a phone
+     and grows with the drawing. */
+  .paip {
     display: block;
-    font-family: var(--font-display);
-    font-size: 4cqw;
+    inline-size: 100%;
+    max-inline-size: calc(var(--ukur-square) * 6);
+    block-size: auto;
+    overflow: visible;
+    fill: var(--color-ink);
+  }
+
+  .paip text {
+    font-size: var(--fs-paip);
     font-weight: bold;
-    line-height: 1;
+  }
+
+  .paip .paip__n {
+    font-family: var(--font-display);
+    font-size: var(--fs-paip-n);
     letter-spacing: var(--tracking-ukur);
   }
 
-  .kira-lubang > li:nth-child(1) { inset-inline-start: 5.139%; }
-  .kira-lubang > li:nth-child(2) { inset-inline-start: 16.157%; }
-  .kira-lubang > li:nth-child(3) { inset-inline-start: 27.176%; }
-  .kira-lubang > li:nth-child(4) { inset-inline-start: 38.194%; }
-  .kira-lubang > li:nth-child(5) { inset-inline-start: 49.213%; }
-  .kira-lubang > li:nth-child(6) { inset-inline-start: 60.231%; }
-  .kira-lubang > li:nth-child(7) { inset-inline-start: 71.25%; }
-
-  .kira-lubang > li[data-mati] {
-    color: var(--color-warm);
+  .paip__kolar {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 4;
   }
 
-  .kira-rumah {
-    display: none;
+  .paip__bocor path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+  }
+
+  .paip__bocor[data-besar] {
+    fill: var(--color-warm);
+  }
+
+  .paip__bocor[data-besar] path {
+    stroke: var(--color-warm);
+  }
+
+  .kira-rajah figcaption {
+    margin-block-start: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-ukur-label);
+    letter-spacing: var(--tracking-label);
+    line-height: 1.5;
   }
 
   .kira-isian {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4) var(--space-3);
+    align-content: start;
     align-items: end;
-    padding-block: var(--space-5) var(--space-7);
-    counter-reset: medan 2;
+    padding-block: var(--space-6) var(--space-7);
   }
 
   .kira-isian > p,
-  .kira-isian > label:first-of-type,
   .kira-aksi {
     grid-column: 1 / -1;
   }
@@ -566,19 +573,11 @@
     font-weight: bold;
   }
 
-  .kira-isian > label + label {
-    counter-increment: medan;
-  }
-
   .kira-isian > label > span {
     display: block;
     margin-block-end: var(--space-1);
     font-size: var(--fs-00);
     line-height: 1.35;
-  }
-
-  .kira-isian > label + label > span::before {
-    content: "Lubang " counter(medan) ". ";
   }
 
   .kira-isian input {
@@ -622,7 +621,7 @@
     border-block-start: var(--hairline) solid var(--color-rule);
   }
 
-  .kira-hasil li[data-mati],
+  .kira-hasil li[data-besar],
   .kira-tajuk {
     color: var(--color-lime);
     font-weight: bold;
@@ -951,6 +950,10 @@
       align-items: center;
     }
 
+    .meja__jawab {
+      grid-column: 1 / -1;
+    }
+
     [data-service] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1050,47 +1053,30 @@
       inline-size: var(--space-7);
     }
 
-    .kira-lubang > li {
-      font-size: 1.35cqw;
+    /* The words and the form on the left, the pipe on the right, so the
+       numbers and the leak they cause are seen together. */
+    .kira {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr;
     }
 
-    .kira-rumah {
-      display: block;
-      position: absolute;
-      inset-block-start: 4.6cqw;
-      inset-inline-start: 81.065%;
-      inline-size: 15.741%;
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 1.35cqw;
-      text-align: center;
-    }
-
-    /* Each field sits under its hole: the columns repeat the board (55, 238,
-       five times 119 and 192 of 1080 units). */
+    .kira__kepala,
     .kira-isian {
-      grid-template-columns: 55fr 238fr repeat(5, 119fr) 192fr;
-      column-gap: 0;
-      max-inline-size: calc(var(--ukur-max) + var(--page-x) * 3);
-      padding-inline: 0;
+      grid-column: 1;
+      padding-inline-start: max(var(--page-x), (100vw - var(--ukur-max)) / 2);
+      padding-inline-end: 0;
     }
 
-    .kira-isian > p,
-    .kira-aksi {
-      grid-column: 2 / -1;
-      padding-inline: var(--space-2);
-    }
-
-    .kira-isian > label {
-      padding-inline: var(--space-2);
-    }
-
-    .kira-isian > label:first-of-type {
+    .kira-rajah {
       grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-block: var(--space-6);
+      padding-inline: var(--space-8) max(var(--page-x), (100vw - var(--ukur-max)) / 2);
     }
 
-    .kira-isian > label + label > span::before {
-      content: none;
+    .kira-hasil {
+      grid-column: 1 / -1;
     }
 
     .kira-hasil {

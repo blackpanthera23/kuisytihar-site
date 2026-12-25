@@ -105,7 +105,7 @@ export function enhanceAnchors(root = document) {
   });
 }
 
-// Kira lubang (partials/kira.html): the board on the booking page. Its script is
+// Kira kebocoran (partials/kira.html): the leaking pipe on the booking page. Its script is
 // a separate chunk, fetched only when the block is on the page, so the other
 // pages do not download it.
 export function loadKira(root = document) {

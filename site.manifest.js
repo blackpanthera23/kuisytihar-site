@@ -49,7 +49,7 @@ const BOOKING_ACTION = Object.freeze({
 //
 // Every page carries the same Organization and WebSite nodes, linked by @id,
 // so search engines and AI answer engines resolve one entity: Kuisytihar
-// Digital Hub (KDH), run by Akmal, offering three services. Every string and
+// Digital Hub (KDH), run by Akmal, offering five services. Every string and
 // number still has to appear in claims/facts.yaml or a Source_Record `date`
 // (meta audit, Requirement 9.9); the names and service titles below live in
 // the `structured_data` site constants, copied verbatim from index.html,
@@ -88,6 +88,8 @@ const ORGANIZATION_NODE = Object.freeze({
     '@type': 'OfferCatalog',
     itemListElement: Object.freeze([
       Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Iklan berbayar untuk lead' }) }),
+      Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Iklan TikTok' }) }),
+      Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Iklan Shopee' }) }),
       Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Pengurusan akaun Threads' }) }),
       Object.freeze({ '@type': 'Offer', itemOffered: Object.freeze({ '@type': 'Service', name: 'Audit dan konsultasi pertumbuhan' }) }),
     ]),
@@ -361,7 +363,7 @@ export const pages = Object.freeze([
     navLabel: 'Laman utama',
     title: 'Iklan, Threads dan audit untuk SME | Kuisytihar Digital Hub',
     description:
-      'Saya Akmal. Saya jalankan Kuisytihar Digital Hub seorang diri: iklan berbayar, akaun Threads dan audit funnel untuk SME. Mula dengan sesi semakan 30 minit.',
+      'Iklan Meta, Google, TikTok dan Shopee, akaun Threads dan audit funnel untuk SME. Anda berurusan terus dengan Akmal. Mula dengan sesi semakan 30 minit.',
     jsonld: HOME_JSONLD,
     inHeaderNav: false, // the logo link already goes to index.html (Requirement 4.4)
     inFooter: true,
