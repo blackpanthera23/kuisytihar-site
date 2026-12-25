@@ -257,3 +257,10 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Date (P03):** "last updated on" moves from 13 October 2026 to 25 December 2026, with a dated note under "Changes to this policy" and an entry in `changelog.html`, as the policy promises for every change. `dateModified` in `site.manifest.js` follows.
 - **Records:** `claims/sources/privacy-update-2026-12-25.yaml`; four entries in `claims/registry.yaml` carry the confirmation date.
 - **If the merge happens on another day:** the date changes to that day in all of these places.
+
+## 2026-12-25: share image in style Satah Ukur
+
+- **Akmal's words:** "Buat gambar", to whether to make a new share image in style Satah Ukur.
+- **What changes:** `og:image` and `twitter:image` point to `public/og-ukur.jpg` (1200x630) on every page that has a share image, the blog included. It repeats the home page's headline, tables and question, with no new claim. This is the replacement that the task 3.2 entry set aside for `public/og-image.jpg` ("keep for now, replace once the look is chosen").
+- **File kept:** `public/og-image.jpg` stays, because links already shared may still ask for it.
+- **Not decided yet:** the image itself, which Akmal looks at before it goes live.
