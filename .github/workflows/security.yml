@@ -1,0 +1,79 @@
+name: Security
+
+# Secrets: every push, only the commits in that push. Blocks on a finding.
+# Code and dependencies: pull requests and weekly. Report only for now.
+# Tools are pinned: Go checks module checksums, pip installs an exact version,
+# and the one action used is pinned to a commit.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  schedule:
+    - cron: "17 19 * * 0" # Monday 3:17am in Malaysia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Leaked keys (Gitleaks)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Scan the pushed commits
+        env:
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          BASE: origin/${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            range="${BEFORE}..${SHA}"
+          else
+            range="${BASE}..${SHA}"
+          fi
+          echo "Scanning ${range}"
+          "$(go env GOPATH)/bin/gitleaks" git . --log-opts="${range}" --redact --no-banner --verbose --exit-code 1
+
+  code:
+    name: Code (Semgrep, report only)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: pipx install semgrep==1.190.0
+      - name: Scan
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          args=(--config p/default --config p/owasp-top-ten --metrics=off --error)
+          if [ -n "${BASE_SHA}" ]; then args+=(--baseline-commit "$(git merge-base "${BASE_SHA}" HEAD)"); fi
+          semgrep scan "${args[@]}"
+
+  dependencies:
+    name: Dependencies (OSV-Scanner, report only)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.8.1
+      - name: Scan
+        continue-on-error: true
+        run: '"$(go env GOPATH)/bin/osv-scanner" scan source -r .'
