@@ -41,7 +41,7 @@ import {
   VIDEO_PAGE_ID,
   pages as manifestPages,
 } from '../site.manifest.js';
-import { articleContext, BLOG_INDEX_ID, blogIndexContext } from './blog.js';
+import { articleContext, BLOG_INDEX_ID, blogIndexContext, loadPosts } from './blog.js';
 import { GALLERIES, galleryContext, loadGallery } from './gallery.js';
 import { loadPortfolio, portfolioContext } from './portfolio.js';
 
@@ -81,6 +81,16 @@ export const LABELS = Object.freeze({
 export const SESSION_PAGE_ID = 'consulting';
 export const SESSION_CALENDAR_ANCHOR = '#tempah';
 
+// The articles the home page links to, in this order (Akmal, 2026-12-28). The
+// title and the reader come from the article itself; an unknown slug or a
+// draft fails the build.
+export const HOME_PAGE_ID = 'home';
+export const HOME_ARTICLES = Object.freeze([
+  'kos-lead-facebook-ads-malaysia',
+  'lead-whatsapp-senyap-lepas-tanya-harga',
+  'cara-guna-threads-untuk-bisnes',
+]);
+
 const OG_LOCALES = Object.freeze({ ms: 'ms_MY', en: 'en_MY' });
 
 // The href from one page to another, as the partials write it.
@@ -101,9 +111,20 @@ export function resolveContentLink(from, href, pages = manifestPages) {
 
 // The blog index gets `blog`, an article page gets `artikel`; both are read
 // from content/blog/ on every render, so `vite dev` shows an edit on reload.
+// The home page gets `homeArticles`.
 function blogContext(page, pages) {
   const hrefToPost = (post) => resolveContentLink(page, `blog:${post.slug}`, pages);
   if (page.id === BLOG_INDEX_ID) return { blog: blogIndexContext({ hrefToPost }) };
+  if (page.id === HOME_PAGE_ID) {
+    const posts = loadPosts();
+    return {
+      homeArticles: HOME_ARTICLES.map((slug) => {
+        const href = hrefToPost({ slug });
+        const { title, untuk } = posts.find((post) => post.slug === slug);
+        return { href, title, untuk };
+      }),
+    };
+  }
   if (!page.postSlug) return {};
   const resolveLink = (href) => resolveContentLink(page, href, pages);
   return {

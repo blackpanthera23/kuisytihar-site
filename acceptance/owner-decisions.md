@@ -336,3 +336,11 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Done:** the game Klinik Kampung (private repo `blackpanthera23/klinik-kampung`, static files only) was deployed to Cloudflare at `https://game.kuisytihar.com/`, which sends visitors to `/klinik/`. One entry was added to `OUTSIDE_SITES`, first in the list; the link reads "Klinik Kampung (game)".
 - **Draft, not read by Akmal:** the label "Klinik Kampung (game)".
 - **For Akmal to know:** the game says on its start screen and result cards that its first aid is simplified and not reviewed by a doctor. Nobody has played it on a real phone or heard its sound yet.
+
+## 2026-12-28: first picks from the weekly improvement loop
+
+- **Offered:** three proposals, each with its reason: an article about auditing Meta ads, a small block on the home page that links to three articles, and a PageSpeed API key for the weekly snapshot (Akmal makes the key, the agent changes the script).
+- **Akmal's words, typed:** "go all"
+- **How it is built:** one pull request for each. Akmal reads and merges them; merging publishes.
+- **Home page block:** it sits at the end of the "Kesesuaian" section, because the order of the home sections is fixed. The three articles are listed in `HOME_ARTICLES` in `build/partials.js`; titles and readers come from the articles themselves.
+- **Draft, not read by Akmal:** the heading "Belum bersedia untuk menempah? Baca tiga artikel ini dahulu".

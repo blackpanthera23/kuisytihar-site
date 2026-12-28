@@ -13,8 +13,8 @@ import {
   pages,
   validateManifest,
 } from '../site.manifest.js';
-import { headingId } from '../build/blog.js';
-import { hrefFor, loadPartials, pageContext, partialsPlugin, renderPage } from '../build/partials.js';
+import { headingId, loadPosts } from '../build/blog.js';
+import { hrefFor, HOME_ARTICLES, loadPartials, pageContext, partialsPlugin, renderPage } from '../build/partials.js';
 
 // A page as tasks 15 to 17 will write it: its own body, shared head, header
 // and footer.
@@ -38,6 +38,21 @@ const byId = (id) => pages.find((page) => page.id === id);
 const render = (id) => renderPage(FIXTURE, pageContext(byId(id), pages), partials);
 const parse = (html) => parseHTML(html).document;
 const hrefs = (nodes) => [...nodes].map((node) => node.getAttribute('href'));
+
+describe('articles on the home page', () => {
+  test('the home page links to the chosen articles, in order, with their own titles', () => {
+    const document = parse(renderPage(readFileSync('index.html', 'utf8'), pageContext(byId('home'), pages), partials));
+    const links = [...document.querySelectorAll('main a[href^="blog/"]')];
+    expect(hrefs(links)).toEqual(HOME_ARTICLES.map((slug) => `blog/${slug}/index.html`));
+    const titles = Object.fromEntries(loadPosts().map((post) => [post.slug, post.title]));
+    expect(links.map((link) => link.textContent)).toEqual(HOME_ARTICLES.map((slug) => titles[slug]));
+  });
+
+  test('an article that is gone or still a draft fails the build', () => {
+    const without = pages.filter((page) => page.postSlug !== HOME_ARTICLES[0]);
+    expect(() => pageContext(byId('home'), without)).toThrow(HOME_ARTICLES[0]);
+  });
+});
 
 describe('renderPage with a manifest record', () => {
   test('portfolio gets the head, header, nav, primary CTA and footer, with no token left', () => {
