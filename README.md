@@ -92,10 +92,15 @@ Limits to know:
   it at once. Mark such an image `data-above-fold`.
 - CSS background images are not counted at all. Check the size of a new one by
   hand.
-- PageSpeed Insights is called without a key. On 2026-12-25 Google answered
-  every such call with HTTP 429 and a daily quota of 0. The snapshot then
+- PageSpeed Insights needs an API key. Without one Google answers with HTTP 429
+  and a daily quota of 0 (seen on 2026-12-25 and 2026-12-28), and the snapshot
   records `"status": "unavailable"` with the reason. Do not read that as a
-  score.
+  score. The key is Akmal's: he enables "PageSpeed Insights API" in Google
+  Cloud, creates a key restricted to that API, and stores it on his Mac with
+  `security add-generic-password -a "$USER" -s kdh-pagespeed -w`, which asks for
+  the key without showing it. The snapshot reads it from there, or from the
+  variable `PAGESPEED_API_KEY`. Never put it in a file here: the repository is
+  public.
 - The speed targets of the spec (Performance 90, LCP 2.5 s, CLS 0.1, TBT
   200 ms) need a browser, so no check here fails on them.
 - The timings of the live pages depend on the network of the machine that runs

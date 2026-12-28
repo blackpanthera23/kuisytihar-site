@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildSnapshot, liveSnapshot, main, PAGESPEED_ENDPOINT, pagespeed, pagespeedNumbers, parseArgs, probe, sitemapUrls, wordCount } from '../scripts/loop-snapshot.mjs';
+import { buildSnapshot, liveSnapshot, main, PAGESPEED_ENDPOINT, pagespeed, pagespeedKey, pagespeedNumbers, parseArgs, probe, sitemapUrls, wordCount } from '../scripts/loop-snapshot.mjs';
 
 const ORIGIN = 'https://kuisytihar.com';
 const post = (slug, date) => ({ slug, date, updated: date, lead: 'Dua patah.', body: 'Baca [sini](blog:lain).' });
@@ -119,6 +119,29 @@ describe('PageSpeed Insights', () => {
   });
 });
 
+describe('the PageSpeed key', () => {
+  it('comes from the variable, then the macOS Keychain, else there is none', () => {
+    const run = vi.fn(() => 'dari-keychain\n');
+    expect(pagespeedKey({ env: { PAGESPEED_API_KEY: ' dari-env ' }, platform: 'darwin', run })).toBe('dari-env');
+    expect(run).not.toHaveBeenCalled();
+    expect(pagespeedKey({ env: {}, platform: 'darwin', run })).toBe('dari-keychain');
+    expect(pagespeedKey({ env: {}, platform: 'linux', run })).toBeNull();
+    const missing = () => { throw new Error('not found'); };
+    expect(pagespeedKey({ env: {}, platform: 'darwin', run: missing })).toBeNull();
+  });
+
+  it('travels in a header only, and never reaches the snapshot', async () => {
+    const fetch = vi.fn(async () => reply({ error: { message: 'Bad key rahsia123.' } }, 400));
+    const live = await liveSnapshot({ urls: [], articles: [], fetch, key: 'rahsia123' });
+    const [address, init] = fetch.mock.calls[0];
+    expect(address).not.toContain('rahsia123');
+    expect(init.headers).toEqual({ 'X-Goog-Api-Key': 'rahsia123' });
+    expect(live.pagespeed.withKey).toBe(true);
+    expect(live.pagespeed.results[0].reason).toBe('HTTP 400: Bad key [key].');
+    expect(JSON.stringify(live)).not.toContain('rahsia123');
+  });
+});
+
 describe('--live', () => {
   it('records status and timing, without following redirects', async () => {
     const times = [100, 130, 145];
@@ -157,7 +180,7 @@ describe('command line', () => {
     const log = vi.fn();
     const error = vi.fn();
     const fetch = vi.fn();
-    const code = await main(argv, { distDir: join(root, 'dist'), build: { pages: PAGES, posts: POSTS }, log, error, fetch, ...extra });
+    const code = await main(argv, { distDir: join(root, 'dist'), build: { pages: PAGES, posts: POSTS }, log, error, fetch, readKey: () => null, ...extra });
     return { code, log, error, fetch };
   };
 
