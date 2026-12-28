@@ -9,8 +9,9 @@
 //
 // Without --live nothing leaves this machine. With --live the script fetches
 // the public URLs of the sitemap and asks the public PageSpeed Insights API
-// (v5, no key) about three of them. It sends nothing else. A number that could
-// not be measured is recorded as { status: "unavailable", reason }, never
+// (v5) about three of them. It sends nothing else, except Akmal's API key to
+// that API when there is one (see pagespeedKey). The key is never printed or
+// written to a file. A number that could not be measured is recorded as { status: "unavailable", reason }, never
 // guessed. The only file it ever writes is the one --out names. A relative
 // name starts at the folder the command was typed in, also through npm.
 //
@@ -200,6 +201,24 @@ export function pagespeedNumbers(data) {
   };
 }
 
+// Akmal's PageSpeed API key: the PAGESPEED_API_KEY variable, otherwise the item
+// "kdh-pagespeed" in the macOS Keychain, otherwise null. README.md, "Weekly
+// improvement loop", says how he stores it. The repository is public, so the
+// key has no place in a file here.
+export const PAGESPEED_KEY_NAME = 'kdh-pagespeed';
+
+export function pagespeedKey({ env = process.env, platform = process.platform, run = execFileSync } = {}) {
+  const fromEnv = env.PAGESPEED_API_KEY?.trim();
+  if (fromEnv) return fromEnv;
+  if (platform !== 'darwin') return null;
+  try {
+    const args = ['find-generic-password', '-s', PAGESPEED_KEY_NAME, '-w'];
+    return run('security', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 30_000 }).trim() || null;
+  } catch {
+    return null; // no such item, or the Keychain said no: measure without a key
+  }
+}
+
 // The reason in an error response. On 2026-12-25 Google answered every call
 // without a key with 429 and a daily quota of 0, so the quota is part of it.
 function pagespeedError(status, error) {
@@ -207,10 +226,20 @@ function pagespeedError(status, error) {
   return `HTTP ${status}: ${error?.message ?? 'no error message'}${quota === undefined ? '' : ` Quota: ${quota}.`}`;
 }
 
-export async function pagespeed(url, { fetch = globalThis.fetch } = {}) {
+// The key goes in a header, not in the address, so no error message or log can
+// carry it by quoting the address. A reply that repeats it is cleaned too.
+export async function pagespeed(url, { fetch = globalThis.fetch, key = null } = {}) {
+  const row = await askPagespeed(url, { fetch, key });
+  return key && row.reason ? { ...row, reason: row.reason.replaceAll(key, '[key]') } : row;
+}
+
+async function askPagespeed(url, { fetch, key }) {
   const query = new URLSearchParams({ url, strategy: 'MOBILE', category: 'PERFORMANCE' });
   try {
-    const response = await fetch(`${PAGESPEED_ENDPOINT}?${query}`, { signal: AbortSignal.timeout(PAGESPEED_TIMEOUT_MS) });
+    const response = await fetch(`${PAGESPEED_ENDPOINT}?${query}`, {
+      headers: key ? { 'X-Goog-Api-Key': key } : {},
+      signal: AbortSignal.timeout(PAGESPEED_TIMEOUT_MS),
+    });
     const data = await response.json().catch((error) => {
       if (error instanceof SyntaxError) return null; // not JSON, such as a proxy's HTML page
       throw new Error(`HTTP ${response.status}, but the body could not be read: ${failure(error)}`);
@@ -223,7 +252,7 @@ export async function pagespeed(url, { fetch = globalThis.fetch } = {}) {
 }
 
 // One request at a time, so the timings do not disturb each other.
-export async function liveSnapshot({ urls, articles, siteOrigin = SITE_ORIGIN, fetch = globalThis.fetch }) {
+export async function liveSnapshot({ urls, articles, siteOrigin = SITE_ORIGIN, fetch = globalThis.fetch, key = null }) {
   const probes = [];
   for (const url of urls) probes.push(await probe(url, { fetch }));
   const home = probes.find((item) => item.url === `${siteOrigin}/`);
@@ -233,14 +262,14 @@ export async function liveSnapshot({ urls, articles, siteOrigin = SITE_ORIGIN, f
   const targets = [`${siteOrigin}/`, `${siteOrigin}/consulting`];
   if (newest) targets.push(`${siteOrigin}/blog/${newest.slug}/`);
   const results = [];
-  for (const url of targets) results.push(await pagespeed(url, { fetch }));
+  for (const url of targets) results.push(await pagespeed(url, { fetch, key }));
 
   return {
     pages: probes.map(({ headers, ...row }) => row),
     homeHeaders: home?.headers
       ? { cacheControl: header('cache-control'), contentEncoding: header('content-encoding') }
       : unavailable(home?.reason ?? 'the home page is not in the sitemap'),
-    pagespeed: { strategy: 'mobile', results },
+    pagespeed: { strategy: 'mobile', withKey: key !== null, results },
   };
 }
 
@@ -279,7 +308,7 @@ function gitCommit() {
 }
 
 export async function main(argv = process.argv.slice(2), options = {}) {
-  const { distDir = join(ROOT, 'dist'), log = console.log, error: errorLog = console.error, fetch = globalThis.fetch } = options;
+  const { distDir = join(ROOT, 'dist'), log = console.log, error: errorLog = console.error, fetch = globalThis.fetch, readKey = pagespeedKey } = options;
   let args;
   try {
     args = parseArgs(argv);
@@ -297,7 +326,7 @@ export async function main(argv = process.argv.slice(2), options = {}) {
     errorLog(`loop-snapshot: ${error.message}`);
     return 2;
   }
-  if (args.live) snapshot.live = await liveSnapshot({ urls: snapshot.pages.map((page) => page.url), articles: snapshot.articles, fetch });
+  if (args.live) snapshot.live = await liveSnapshot({ urls: snapshot.pages.map((page) => page.url), articles: snapshot.articles, fetch, key: readKey() });
   const json = JSON.stringify(snapshot, null, 2);
   log(json);
   if (args.out) {
