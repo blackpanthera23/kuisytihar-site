@@ -310,6 +310,17 @@
         </div>
       </div>
       <p class="prose">Kalau kebanyakan perkara dalam senarai pertama kena dengan anda, langkah seterusnya ialah menempah sesi.</p>
+      <div class="work-more">
+        <h2>Belum bersedia untuk menempah? Baca tiga artikel ini dahulu</h2>
+        <ul class="work-list">
+          {{#each homeArticles}}
+          <li>
+            <h3><a href="{{href}}">{{title}}</a></h3>
+            <p>{{untuk}}</p>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
     </section>
     <section class="on-grid" data-section="booking" data-layout="split" data-label="Tempah">
       <div class="stack">
