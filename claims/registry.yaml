@@ -745,3 +745,18 @@ claims:
     text_hash: "cb716bf36ca2"
     source_record: claims/sources/semak-data.yaml
     confirmed: "2026-12-31"
+  - id: branding-name
+    page: branding
+    text_hash: "9b2ce69f6bce"
+    source_record: claims/sources/branding-guideline.yaml
+    confirmed: "2026-12-31"
+  - id: branding-one-person
+    page: branding
+    text_hash: "c20b760abb50"
+    source_record: claims/sources/branding-guideline.yaml
+    confirmed: "2026-12-31"
+  - id: poster-contoh
+    page: poster
+    text_hash: "9690e161ab6b"
+    source_record: claims/sources/poster-gallery.yaml
+    confirmed: "2026-12-31"

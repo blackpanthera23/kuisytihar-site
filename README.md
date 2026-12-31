@@ -30,7 +30,8 @@ Hand-written HTML entries are wired in `vite.config.js`:
 | `privacy.html` | English | Privacy policy for the Meta apps built by this business (data, sharing, retention, deletion, contact) |
 | `blog/index.html` | BM | Blog index, newest article first. Built from `content/blog/` |
 | `blog/<slug>/index.html` | BM | One page per article in `content/blog/<slug>.md`. Written by `npm run generate`; how to add one is in `CONTENT-GUIDE.md` |
-| `poster.html` | BM | Poster gallery, served at `/poster`, newest first. Built from `content/poster.yaml`, and only while that list has a record. Each poster links to its large WebP file |
+| `branding.html` | EN | The brand guideline 2.0, served at `/branding`, in its own look: `branding/` for tokens, layout, pictures and script, `build/branding.js` for its data, `public/brand/` for the logo files and the kit |
+| `poster.html` | BM | Poster gallery, served at `/poster`, one series at a time. Built from `content/poster.yaml`, and only while that list has a record. Each poster links to its large WebP file |
 | `video.html` | BM | Video gallery, served at `/video`, newest first. Built from `content/video.yaml`, and only while that list has a record. Self-hosted thumbnails that link out to YouTube; nothing is embedded |
 
 `poster.html` and `video.html` are in the repository all the time, but

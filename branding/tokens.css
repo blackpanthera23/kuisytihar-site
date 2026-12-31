@@ -1,0 +1,126 @@
+/*
+  Tokens of the Kuisytihar brand 2.0 (31 December 2026), for branding.html only.
+  The rest of the site keeps src/tokens.css. Every colour, size and duration of
+  the page is here; branding/branding.css reads them through var().
+  Two font files, self-hosted: public/fonts/SOURCES.md.
+*/
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --font-serif: Newsreader, "Source Serif 4", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, Arial, sans-serif;
+
+  --fs-muka: clamp(4.25rem, 1.4rem + 13.4vw, 13rem);
+  --fs-besar: clamp(2.75rem, 1.5rem + 5.4vw, 6.5rem);
+  --fs-h2: clamp(2.375rem, 1.55rem + 3.5vw, 4.75rem);
+  --fs-h3: clamp(1.625rem, 1.35rem + 1.15vw, 2.375rem);
+  --fs-ayat: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+  --fs-lead: clamp(1.25rem, 1.1rem + 0.62vw, 1.6875rem);
+  --fs-isi: clamp(1.0625rem, 1.01rem + 0.22vw, 1.1875rem);
+  --fs-nota: 0.9375rem;
+
+  --lh-muka: 0.92;
+  --lh-tajuk: 1.06;
+  --lh-ayat: 1.2;
+  --lh-lead: 1.42;
+  --lh-isi: 1.6;
+  --rapat: -0.018em;
+
+  --s1: 0.5rem;
+  --s2: 0.75rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.5rem;
+  --s6: 4rem;
+  --s7: 6rem;
+  --bahagian: clamp(5rem, 3.2rem + 7vw, 10rem);
+  --tepi: max(clamp(1.5rem, 5.6vw, 6rem), (100vw - 78rem) / 2);
+  --baca: 37em;
+  --lead: 31em;
+  --tekan: 44px;
+
+  --pen: 2px;
+  --fokus: 3px;
+  --jarak-fokus: 4px;
+
+  --tekan-masa: 200ms;
+  --tanda-masa: 360ms;
+  --laluan-masa: 900ms;
+  --lengkung: cubic-bezier(0.2, 0, 0, 1);
+
+  /* The marker stroke and the pen underline, as masks, so they take any token colour. */
+  --hujung-kiri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40' preserveAspectRatio='none'%3E%3Cpath d='M24.5 1.6 C14 2.2 5 3.2 2.6 8.8 C.4 15 .4 27 1.7 33.2 C2.5 37.6 8 38.4 24.5 38.6 Z'/%3E%3C/svg%3E");
+  --tengah: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 1.6 C30 .4 70 .8 100 2.4 L100 37.4 C70 39.4 30 39.2 0 38.6 Z'/%3E%3C/svg%3E");
+  --hujung-kanan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40' preserveAspectRatio='none'%3E%3Cpath d='M-.5 2.4 C12 2 19.7 2.4 21.6 4.8 C24 10.8 23.6 28.8 21.6 34.8 C20.4 38 12 37.8 -.5 37.4 Z'/%3E%3C/svg%3E");
+  --sapuan: var(--hujung-kiri) left / 0.56em 100% no-repeat, var(--hujung-kanan) right / 0.56em 100% no-repeat, var(--tengah) center / calc(100% - 1.12em + 1px) 100% no-repeat;
+  --garis-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 7 C40 2.6 120 2.4 199 4.6' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+[data-theme="kertas"] {
+  --ground: #f7f7f5;
+  --text: #0e1015;
+  --text-quiet: #575a61;
+  --line: #0e1015;
+  --shape-1: #e9e9e4;
+  --shape-2: #cfcfc8;
+  --dot: #b9bab4;
+  --dot-won: #d9f84a;
+  --dot-won-line: #0e1015;
+  --marker: #d9f84a;
+  --on-marker: #0e1015;
+  --action: #d9f84a;
+  --on-action: #0e1015;
+  --focus: #0e1015;
+  --leak: #a3401a;
+}
+
+[data-theme="lime"] {
+  --ground: #d9f84a;
+  --text: #0e1015;
+  --text-quiet: #3c4218;
+  --line: #0e1015;
+  --shape-1: #cdeb3f;
+  --shape-2: #bbd934;
+  --dot: #a9c42f;
+  --dot-won: #0e1015;
+  --dot-won-line: #0e1015;
+  --marker: #f7f7f5;
+  --on-marker: #0e1015;
+  --action: #0e1015;
+  --on-action: #d9f84a;
+  --focus: #0e1015;
+  --leak: #a3401a;
+}
+
+[data-theme="malam"] {
+  --ground: #0e1015;
+  --text: #fcfcfc;
+  --text-quiet: #b4b6bd;
+  --line: #fcfcfc;
+  --shape-1: #1b1e26;
+  --shape-2: #2c303b;
+  --dot: #565963;
+  --dot-won: #d9f84a;
+  --dot-won-line: #d9f84a;
+  --marker: #d9f84a;
+  --on-marker: #0e1015;
+  --action: #d9f84a;
+  --on-action: #0e1015;
+  --focus: #d9f84a;
+  --leak: #e8845c;
+}

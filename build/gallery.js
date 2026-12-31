@@ -10,7 +10,8 @@
 // Every problem in the data throws, naming the file and the record, so a bad
 // record fails the build, the generator, the tests and the audits at once:
 //   - the file must be a mapping with exactly one key (`posters` or `videos`)
-//     whose value is a list
+//     whose value is a list. content/poster.yaml may also hold `series`, the
+//     headings of the page in page order: { id, title, note }
 //   - id: lower case letters, digits and hyphens, unique in the file
 //   - title and alt: non-empty strings
 //   - date: a real calendar date written as a YYYY-MM-DD string, at most one
@@ -24,6 +25,9 @@
 //     file cut short fails
 //   - srcset: a non-empty list of { path, w }; every file exists, every w
 //     equals that file's real width, and `image` is one of them
+//   - posters only: series, the id of one entry in `series`. A poster without
+//     one is shown first on the page, under no heading. A series that no poster
+//     names is an error, so the page never shows a heading over nothing
 //   - videos only: youtube_id matches YOUTUBE_ID
 // Records come back newest first; equal dates keep their order in the file.
 //
@@ -49,9 +53,10 @@ export const GALLERIES = Object.freeze({
     kind: 'poster',
     file: 'content/poster.yaml',
     key: 'posters',
+    seriesKey: 'series',
     imageDir: 'img/poster',
     widths: Object.freeze([720, 1440]),
-    sizes: '(min-width: 1024px) 33vw, (min-width: 480px) 50vw, 100vw',
+    sizes: '(min-width: 1296px) 24rem, (min-width: 768px) 31vw, 46vw',
     eager: 1,
   }),
   video: Object.freeze({
@@ -154,7 +159,27 @@ function positiveInteger(value) {
   return Number.isInteger(value) && value > 0;
 }
 
-function checkRecord(record, index, config, root, latest) {
+// The `series` list of content/poster.yaml: Map of id -> { id, title, note,
+// order }, in the order of the file. Empty when the file holds none.
+function checkSeries(data, config) {
+  const list = config.seriesKey === undefined ? undefined : data[config.seriesKey];
+  if (list === undefined) return new Map();
+  if (!Array.isArray(list) || list.length === 0) fail(config.file, `"${config.seriesKey}" must be a non-empty list, or left out`);
+  const series = new Map();
+  for (const [index, item] of list.entries()) {
+    const at = `${config.file}: series ${isFilled(item?.id) ? item.id : index + 1}`;
+    if (item === null || typeof item !== 'object' || Array.isArray(item)) fail(at, 'must be a mapping');
+    for (const field of ['id', 'title', 'note']) {
+      if (!isFilled(item[field])) fail(at, `${field} must be a non-empty string`);
+    }
+    if (!GALLERY_ID.test(item.id)) fail(at, 'id must be lower case letters, digits and hyphens');
+    if (series.has(item.id)) fail(at, 'id is used twice');
+    series.set(item.id, Object.freeze({ id: item.id, title: item.title.trim(), note: item.note.trim(), order: index }));
+  }
+  return series;
+}
+
+function checkRecord(record, index, config, root, latest, series) {
   const name = isFilled(record?.id) ? record.id : `record ${index + 1}`;
   const at = `${config.file}: ${name}`;
   if (record === null || typeof record !== 'object' || Array.isArray(record)) fail(at, 'must be a mapping');
@@ -199,6 +224,11 @@ function checkRecord(record, index, config, root, latest) {
     height: record.height,
     srcset,
   };
+  if (record.series !== undefined) {
+    if (config.seriesKey === undefined) fail(at, 'series is for posters only');
+    if (!series.has(record.series)) fail(at, `series "${record.series}" is not in the "${config.seriesKey}" list`);
+    clean.series = series.get(record.series);
+  }
   if (config.kind === 'video') {
     if (record.youtube_id === undefined || record.youtube_id === null) fail(at, 'missing field youtube_id');
     if (typeof record.youtube_id !== 'string' || !YOUTUBE_ID.test(record.youtube_id)) {
@@ -216,17 +246,21 @@ export function validateGallery(kind, data, { root = REPO_ROOT, now = new Date()
   if (data === null || typeof data !== 'object' || Array.isArray(data)) {
     fail(config.file, `expected a mapping with the list "${config.key}"`);
   }
-  const extra = Object.keys(data).filter((key) => key !== config.key);
-  if (extra.length > 0) fail(config.file, `unknown key ${extra.join(', ')}; the file holds only "${config.key}"`);
+  const keys = [config.key, config.seriesKey].filter(Boolean);
+  const extra = Object.keys(data).filter((key) => !keys.includes(key));
+  if (extra.length > 0) fail(config.file, `unknown key ${extra.join(', ')}; the file holds only ${keys.map((key) => `"${key}"`).join(' and ')}`);
   if (!Array.isArray(data[config.key])) fail(config.file, `"${config.key}" must be a list; write "${config.key}: []" when it is empty`);
 
   const latest = latestDate(now);
-  const records = data[config.key].map((record, index) => checkRecord(record, index, config, root, latest));
+  const series = checkSeries(data, config);
+  const records = data[config.key].map((record, index) => checkRecord(record, index, config, root, latest, series));
   const seen = new Set();
   for (const record of records) {
     if (seen.has(record.id)) fail(`${config.file}: ${record.id}`, 'id is used twice');
     seen.add(record.id);
   }
+  const unused = [...series.keys()].filter((id) => !records.some((record) => record.series?.id === id));
+  if (unused.length > 0) fail(config.file, `series ${unused.join(', ')} has no item`);
   // Array.prototype.sort is stable, so equal dates keep their file order.
   return Object.freeze([...records].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)));
 }
@@ -250,12 +284,30 @@ export function newestDate(records) {
   return records.length > 0 ? records[0].date : null;
 }
 
-// The `poster` or `video` object of the page's Handlebars context. `prefix`
-// is the path from the page to the site root ("" for a top-level page).
+// The records in the order a page shows them, as [series or null, records]
+// pairs: first the records without a series, then each series in the order of
+// the file. Inside a series the records keep the order they came in.
+function bySeries(records) {
+  const groups = new Map();
+  for (const record of records) {
+    const key = record.series ?? null;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(record);
+  }
+  return [...groups].sort(([a], [b]) => (a?.order ?? -1) - (b?.order ?? -1));
+}
+
+// The `poster` or `video` object of the page's Handlebars context. `items` is
+// every record in page order; `groups` is the same items under their series
+// headings (`series` is null for the items without one). `prefix` is the path
+// from the page to the site root ("" for a top-level page).
 export function galleryContext(kind, records, { prefix = '' } = {}) {
   const config = gallery(kind);
-  return {
-    items: records.map((record, index) => ({
+  let shown = 0;
+  const item = (record) => {
+    const index = shown;
+    shown += 1;
+    return {
       id: record.id,
       title: record.title,
       alt: record.alt,
@@ -263,11 +315,16 @@ export function galleryContext(kind, records, { prefix = '' } = {}) {
       dateLabel: dateLabel(record.date),
       href: config.kind === 'video' ? `https://www.youtube.com/watch?v=${record.youtubeId}` : `${prefix}${record.image}`,
       src: `${prefix}${record.image}`,
-      srcset: record.srcset.map((item) => `${prefix}${item.path} ${item.w}w`).join(', '),
+      srcset: record.srcset.map((source) => `${prefix}${source.path} ${source.w}w`).join(', '),
       sizes: config.sizes,
       width: record.width,
       height: record.height,
       lazy: index >= config.eager,
-    })),
+    };
   };
+  const groups = bySeries(records).map(([series, list]) => ({
+    series: series && { id: series.id, title: series.title, note: series.note, count: list.length },
+    items: list.map(item),
+  }));
+  return { items: groups.flatMap((group) => group.items), groups };
 }

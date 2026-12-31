@@ -37,6 +37,17 @@ Booking flow:
 
 Motion: on the home page's puzzle (four pairs: tables, chairs, bananas, kuih) the outline of one piece moves onto the other for 900 ms after a visitor answers, because the move is the answer. It is off under reduced motion. The next pair waits for a click. The calculator's pipe is redrawn when a number changes, without movement. Nothing moves on scroll.
 
+## Brand 2.0: /branding only (2026-12-31)
+
+Akmal asked for his brand guideline on the site: "bro masukkan ni kat kuisytihar.com/branding". `branding.html` shows the guideline by wearing it, so this one page does not follow the sections below. The other pages keep Satah Ukur, and the two looks never share a page.
+
+- **Files:** tokens in `branding/tokens.css`, layout in `branding/branding.css`, the eight pictures, the icons and the logo in `branding/gambar.js`, the page's data in `build/branding.js`. The style audit reads `src/` and the blog, so `tests/branding.test.js` holds this page to the same bans (no gradient, blur, shadow or colour outside the tokens) and checks the contrast of every pair and the counts in the pictures.
+- **Grounds:** paper #f7f7f5 to read, lime #d9f84a to arrive, ink #0e1015 to act. Each runs edge to edge. Lime is a fill, never the colour of words on a light ground. Brick #a3401a is for a loss.
+- **Type:** Newsreader 500 for titles and numbers, Hanken Grotesk 400 and 600 for the rest. Two self-hosted files, used by this page alone.
+- **Layout:** one left edge for every word. No box, rule, pill, stripe, shadow or rounded corner; a corner is square or a full circle. Pictures may cross the margin.
+- **Motion:** people are counted in (1,200 ms), the way is drawn (900 ms), the number is marked (360 ms), then nothing moves. A picture is hidden only while the script is watching it, so the page is whole without JavaScript and with Reduce Motion on.
+- **Downloads:** `public/brand/` holds the logo files and one zip. There is no `public/branding/` folder, because GitHub Pages could serve it in place of `branding.html`.
+
 ## How the identity was chosen (task 20)
 
 1. Akmal named the references, each with a note on what to take from it (Requirement 1.2). They are recorded below.
@@ -338,7 +349,8 @@ Lowest ratio: 3.50:1 (Diagram secondary box on surface (rule, dashed)).
 - Exception approved by Akmal on 2026-12-24: one self-made 3D render of a congkak board, with its seed sprite, in the "Kira lubang" block on the home page (`partials/kira.html`). It is a fifth illustration and does not follow the flat print style above. It covers this board only; the record is in `acceptance/owner-decisions.md`.
 - Satah Ukur (2026-12-25): the pages outside the blog use self-made 3D renders from Akmal's canvas "Poster kolaj editorial Kuisytihar", in `public/img/ukur/`: two tables, a switch panel, single switches, coins and the congkak board (the 2026-12-24 render with its shadow trimmed so the right side is not cut). No image generator and no stock. The two lime coins measure the same in the file (264 by 251 px), so the caption "Dua syiling lime ini sama besar." is true; `tests/meja.test.js` holds the same for the tables. The Magnific illustrations of 2026-11-30 are no longer on any page; their files are kept.
 - Satah Ukur, second set (2026-12-25): the chairs, bananas, kuih, phones, parcels and leaking pipe in `public/img/ukur/` are drawn by a script of our own (Python, dots 10.8 px apart, one lime object), to match the first set. In each puzzle pair both pieces are the same drawing, and `tests/meja.test.js` checks the sizes. The pipe replaces the congkak board on the home page and on the booking page; the files of the board are kept. The pipe on the booking page is an SVG from `src/kira-paip.js`, whose static example is always labelled "Contoh sahaja, bukan data pelanggan."
-- Share image (2026-12-25): `public/og-ukur.jpg`, 1200x630 JPEG under 300 KB, one for every page. It repeats the home page's headline, tables and question on the paper plane, with the header and the tape. Set its address in `OG_IMAGE` in `site.manifest.js`, and give a changed image a new file name.
+- Posters (2026-12-31): the wall on `/poster` is a night plane, with no frame, rule or caption, two abreast on a phone and three from 768 px. Every poster is drawn by code or is a 3D render of our own; the two early posters with cut-out photographs of people are not on the page.
+- Share image (2026-12-25): `public/og-ukur.jpg`, 1200x630 JPEG under 300 KB, one for every page except `/branding` (`public/og-branding.jpg`) and `/poster` (`public/og-poster.jpg`). It repeats the home page's headline, tables and question on the paper plane, with the header and the tape. Set its address in `OG_IMAGE` in `site.manifest.js`, and give a changed image a new file name.
 - WebP or AVIF, with `width` and `height`, `srcset` when more than one display size exists, and `loading="lazy"` below the first viewport.
 
 ## Banned: AI_Slop_Patterns

@@ -35,6 +35,7 @@ import {
   BUSINESS_EMAIL,
   MORE_BLOCK,
   OUTSIDE_SITES,
+  BRANDING_PAGE_ID,
   POSTER_PAGE_ID,
   PRIMARY_CTA_LABEL,
   SITE_ORIGIN,
@@ -42,6 +43,7 @@ import {
   pages as manifestPages,
 } from '../site.manifest.js';
 import { articleContext, BLOG_INDEX_ID, blogIndexContext, loadPosts } from './blog.js';
+import { brandingContext } from './branding.js';
 import { GALLERIES, galleryContext, loadGallery } from './gallery.js';
 import { loadPortfolio, portfolioContext } from './portfolio.js';
 
@@ -148,17 +150,23 @@ function galleryPageContext(page) {
   return { [page.id]: galleryContext(page.id, loadGallery(page.id), { prefix }) };
 }
 
-// The "Lagi" block in the footer and the header link to it: the gallery pages
-// that are in the manifest, then the outside sites. These links never carry
+// The brand guideline gets `brand`: its pictures, files and tables.
+function brandingPageContext(page) {
+  return page.id === BRANDING_PAGE_ID ? { brand: brandingContext() } : {};
+}
+
+// The "Lagi" block in the footer and the header link to it: the brand
+// guideline and the gallery pages that are in the manifest, then the outside
+// sites. These links never carry
 // aria-current; the page's own link in the main footer list does.
 function moreContext(page, pages) {
-  const galleries = [POSTER_PAGE_ID, VIDEO_PAGE_ID]
+  const own = [BRANDING_PAGE_ID, POSTER_PAGE_ID, VIDEO_PAGE_ID]
     .map((id) => pages.find((p) => p.id === id))
     .filter(Boolean)
     .map((target) => ({ href: hrefFor(page, target), label: target.navLabel, note: null, outside: false }));
   return {
     ...MORE_BLOCK,
-    links: [...galleries, ...OUTSIDE_SITES.map((site) => ({ ...site, outside: true }))],
+    links: [...own, ...OUTSIDE_SITES.map((site) => ({ ...site, outside: true }))],
   };
 }
 
@@ -212,6 +220,7 @@ export function pageContext(page, pages = manifestPages) {
     ...(page.id === PORTFOLIO_PAGE_ID ? { portfolio: portfolioContext(loadPortfolio()) } : {}),
     ...blogContext(page, pages),
     ...galleryPageContext(page),
+    ...brandingPageContext(page),
   };
 }
 

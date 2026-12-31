@@ -354,3 +354,25 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **`privacy.html`:** unchanged, because it covers the Meta apps. The form has its own notice on the page, as `/klinik` does.
 - **Reach:** in the footer and the sitemap; the header nav is full.
 - **Wording confirmed, deploy and merge approved:** shown the full wording of the notice and the order of work, and asked "Sahkan ayat notis data, deploy server dan merge PR 19?", he answered "Kau buatkan" on 2026-12-31.
+
+## 2026-12-31: the brand guideline at /branding, and the posters at /poster
+
+- **Akmal's words, typed (one message, in full):** "bro masukkan ni kat kuisytihar.com/branding" and, on the next line, "pastu check poster2 yg generate dalam semua chat dalam claude sama ada code dan repo atau local dan claude masukkan kat kuisytihar.com/poster"
+- **What "ni" is:** the design system "Kuisytihar", version 2.0, open beside the chat. He had picked its lime look earlier the same day: "betul bro lime tu lagi best la. ok kiranya macam mana nak expand konsep ni lock terus jadi brand guideline."
+- **What this changes:** for Kuisytihar's own posters it replaces two answers of 2026-12-25, "Poster lama takyah, nak susun poster baru je" and the option "Aku pilih satu-satu". He now asked for all of them.
+- **Where the agent looked:** his Claude chats and artifacts, the repositories `kuisytihar-site` and `kuisytihar-brand`, and four folders on his Mac that he opened read-only for this. His other repositories were not open to the session.
+- **What went in:** 67 posters in seven series, listed in `content/poster.yaml`. Copies of the same picture were counted once. Statements about KDH inside the artwork are listed with their sources in `claims/sources/poster-gallery.yaml`.
+- **Held back, each with its reason:**
+  1. Posters made for clients: they show a client's name and medical advertising. The one client with a Permission_Record agreed to its name and its website, not to posters.
+  2. The service sheet of 22 December 2026: it states a career total of ad spend and six services. The total is not a registered Claim, and the site sells five services.
+  3. The two earliest posters and their English version: cut-out photographs of people from an unknown source, the retired logo, and "kami" in the text.
+  4. A study poster for another product of his, and three internal posters (offers not yet for sale, a tool map, a list of gaps).
+  5. Slides and posters for his personal Threads account. They are not Kuisytihar's.
+  6. Blank templates, calendars, report pages and video frames, and versions he turned down (blue, green, and the earlier lime).
+  7. A poster of progress from July to December 2026: it dates work for other parties.
+- **Left out of the public guideline:** what owners may be thinking, who KDH does not suit, the WhatsApp replies, the client journey, and the proposal and invoice. They are working notes, not brand rules.
+- **The agent's choices, not Akmal's words:** the guideline is in English with the samples in Malay, as his main documents are; it wears brand 2.0 while the other pages keep Satah Ukur; the poster wall is dark, with no frame and no caption, because he does not want to see boxes ("aku taknak nampak petak", 2026-12-31, about the carousel); both pages are in the footer and in the "Lagi" block, since the header is full.
+- **Draft, not read by Akmal:** the wording of both pages, the names of the series, and the two share images.
+- **For Akmal to know:** twelve of the posters are his calendar for January 2027. Once the page is live, visitors can see them before their posting days.
+- **Merging:** on 2027-01-01 the agent asked "Nak aku merge PR 21 sekarang, supaya halaman branding dan halaman poster terus live di laman kau?", after sending phone previews of both pages and the list of what was held back. Akmal answered: "Ok go". The agent merges it on that word.
+- **Still open:** whether the rest of the site moves to brand 2.0.
