@@ -1,0 +1,20 @@
+# Source_Record (design.md, "Claim register and Source_Record").
+# Fields: claim_ids, document (where the fact was found and the source it
+# cites), date (the date the cited source shows), confirmed_by (Akmal, once
+# confirmed), note.
+claim_ids:
+  - semak-data
+document: >-
+  workers/semak/src/index.js, workers/semak/src/baca.js and
+  workers/semak/wrangler.jsonc in this repository: the address arrives in the
+  body of a POST, no storage is bound, nothing holding an address is logged,
+  observability is off, and the visitor's IP address is used only as the key of
+  the two rate limiters. The request to the checked website carries no detail
+  of the visitor
+date: "2026-12-31"
+confirmed_by: ""
+note: >-
+  Waiting for Akmal to read the wording on /semak, section "Apa jadi dengan
+  alamat yang anda isi". The claims audit fails until he confirms it, so the
+  page cannot be published before that. If storage, logging or analytics is
+  ever added to the Worker, this wording must change first.

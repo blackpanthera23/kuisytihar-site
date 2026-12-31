@@ -1,0 +1,20 @@
+{
+  // The server behind kuisytihar.com/semak. README.md says how to deploy it.
+  "name": "semak-website",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-15",
+  // Only address: the custom domain. Deploying creates its DNS record, so
+  // Akmal approves the first deploy.
+  "routes": [{ "pattern": "semak.kuisytihar.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Off on purpose: the page tells visitors that their address is not kept.
+  "observability": { "enabled": false },
+  "vars": { "ORIGIN": "https://kuisytihar.com" },
+  // Approximate, counted per Cloudflare location: 8 checks a minute for one
+  // visitor, 120 a minute for everyone together.
+  "ratelimits": [
+    { "name": "HAD_ORANG", "namespace_id": "47101", "simple": { "limit": 8, "period": 60 } },
+    { "name": "HAD_SEMUA", "namespace_id": "47102", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

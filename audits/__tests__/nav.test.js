@@ -259,7 +259,8 @@ describe('run', () => {
     // /poster and /video are content pages too, and are in the manifest only
     // while their lists have an item (tests/gallery.test.js).
     const galleries = pages.filter((page) => page.id === 'poster' || page.id === 'video').map((page) => page.outPath);
-    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, ...blog, ...galleries].sort());
+    // /semak is a content page with the shared header and footer.
+    expect(exempt.map((entry) => entry.page).sort()).toEqual([...frozen, 'semak.html', ...blog, ...galleries].sort());
     expect(lines[0]).toContain('nav per rule: shared-layout 0');
   });
 
