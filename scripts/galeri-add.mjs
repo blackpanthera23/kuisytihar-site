@@ -4,7 +4,9 @@
 //
 //   npm run galeri:add -- poster <image> --title "..." --alt "..." --date YYYY-MM-DD
 //   npm run galeri:add -- video  <image> --title "..." --alt "..." --date YYYY-MM-DD --youtube <id>
-//   optional: --id <slug>   (default: made from the title)
+//   optional: --id <slug>       (default: made from the title)
+//             --series <id>     (poster only: a heading in content/poster.yaml;
+//                                without it the poster is shown first)
 //
 // What it does, in order, stopping with a message at the first problem:
 //   1. checks the arguments: kind, title, alt, date (not after today in
@@ -53,8 +55,9 @@ export const QUALITY = 82;
 
 const ROOT = resolve(import.meta.dirname, '..');
 const USAGE = [
-  'usage: npm run galeri:add -- <poster|video> <image> --title "..." --alt "..." --date YYYY-MM-DD [--youtube <id>] [--id <slug>]',
+  'usage: npm run galeri:add -- <poster|video> <image> --title "..." --alt "..." --date YYYY-MM-DD [--series <id>] [--youtube <id>] [--id <slug>]',
   '  <image>    one PNG, JPEG or WebP file',
+  '  --series   the id of a series in content/poster.yaml (poster only, optional)',
   '  --youtube  the 11 characters after "v=" in the YouTube address (video only, required)',
 ].join('\n');
 
@@ -83,7 +86,7 @@ function refuse(message, code = 1) {
 export function parseArgs(argv) {
   const options = {};
   const positional = [];
-  const flags = { '--title': 'title', '--alt': 'alt', '--date': 'date', '--youtube': 'youtube', '--id': 'id' };
+  const flags = { '--title': 'title', '--alt': 'alt', '--date': 'date', '--youtube': 'youtube', '--id': 'id', '--series': 'series' };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (Object.hasOwn(flags, arg)) {
@@ -224,6 +227,7 @@ export function recordYaml(record) {
     `    alt: ${quote(record.alt)}`,
     `    date: ${quote(record.date)}`,
     ...(record.youtube_id ? [`    youtube_id: ${quote(record.youtube_id)}`] : []),
+    ...(record.series ? [`    series: ${quote(record.series)}`] : []),
     `    image: ${record.image}`,
     `    width: ${record.width}`,
     `    height: ${record.height}`,
@@ -291,6 +295,7 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     } else if (args.youtube !== undefined) {
       refuse('--youtube is for a video only', 2);
     }
+    if (args.series !== undefined && config.seriesKey === undefined) refuse('--series is for a poster only', 2);
     const id = args.id ?? slugify(args.title);
     if (!GALLERY_ID.test(id)) refuse(`id "${id}" must be lower case letters, digits and hyphens; pass --id`);
     // The id becomes the public file name and the page anchor, so the rule on
@@ -311,7 +316,12 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
     }
     lock = lockPath;
     const before = readFileSync(yamlPath, 'utf8');
-    const existing = validateGallery(config.kind, parseYaml(before), { root, now });
+    const list = parseYaml(before);
+    const existing = validateGallery(config.kind, list, { root, now });
+    if (args.series !== undefined) {
+      const known = (list[config.seriesKey] ?? []).map((series) => series.id);
+      if (!known.includes(args.series)) refuse(`--series "${args.series}" is not in ${config.file}; use ${known.join(', ') || 'none, the file holds no series'}`);
+    }
     if (existing.some((record) => record.id === id)) refuse(`id "${id}" is already in ${config.file}; pass another --id`);
 
     const source = resolve(args.source);
@@ -344,6 +354,7 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, cwebp = 
       alt: args.alt.trim(),
       date: args.date,
       ...(config.kind === 'video' ? { youtube_id: args.youtube } : {}),
+      ...(args.series !== undefined ? { series: args.series } : {}),
       image: largest.path,
       width: largest.w,
       height: largest.height,

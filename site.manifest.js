@@ -294,6 +294,9 @@ function postRecord(post) {
 
 const POSTS = loadPosts();
 
+// The brand guideline 2.0 (Akmal, 2026-12-31; acceptance/owner-decisions.md).
+export const BRANDING_PAGE_ID = 'branding';
+
 // The galleries (Akmal, 2026-12-25; acceptance/owner-decisions.md). Each page
 // is a content page like the blog: in the footer, not in the header nav, in
 // the sitemap, with the newest item's date as its lastmod.
@@ -309,7 +312,8 @@ const GALLERY_PAGES = Object.freeze([
     navLabel: 'Poster',
     title: 'Galeri poster | Kuisytihar Digital Hub',
     description:
-      'Poster di kuisytihar.com, disusun daripada yang terbaru. Tekan mana-mana poster untuk membuka saiz penuhnya.',
+      'Semua poster Kuisytihar dalam satu dinding, disusun ikut siri. Tekan mana-mana poster untuk membuka saiz penuhnya.',
+    ogImage: `${SITE_ORIGIN}/og-poster.jpg`, // three posters on the dark wall
   }),
   Object.freeze({
     id: VIDEO_PAGE_ID,
@@ -345,7 +349,7 @@ export function galleryRecords({ posters = [], videos = [] } = {}) {
       indexable: true,
       inSitemap: true,
       lastmod: newestDate(lists[page.list]),
-      ogImage: OG_IMAGE,
+      ogImage: page.ogImage ?? OG_IMAGE,
     }),
   );
 }
@@ -534,6 +538,29 @@ export const pages = Object.freeze([
     inSitemap: true,
     lastmod: '2026-12-31',
     ogImage: OG_IMAGE,
+  }),
+  record({
+    // The brand guideline 2.0 (Akmal, 2026-12-31: "bro masukkan ni kat
+    // kuisytihar.com/branding"). A content page in its own look, brand 2.0,
+    // with its own header and footer; its styles live in branding/. English,
+    // like his other main documents, with the Malay samples marked lang="ms".
+    id: BRANDING_PAGE_ID,
+    file: 'branding.html',
+    outPath: 'branding.html',
+    url: '/branding',
+    lang: 'en',
+    group: 'content',
+    navLabel: 'Branding',
+    title: 'Kuisytihar brand guideline: logo, colour, voice',
+    description:
+      'How Kuisytihar looks, sounds and counts. Download the logo, copy the colours, and read the rules for type, pictures, words and numbers.',
+    jsonld: graph(webPageNode({ url: `${SITE_ORIGIN}/branding`, lang: 'en' })),
+    inHeaderNav: false,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-12-31',
+    ogImage: `${SITE_ORIGIN}/og-branding.jpg`,
   }),
   // /poster and /video, each only while its list has an item.
   ...galleryRecords({ posters: loadGallery('poster'), videos: loadGallery('video') }),

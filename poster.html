@@ -9,23 +9,39 @@
   {{> ukur-header }}
   <main id="main">
     {{!--
-      /poster: the posters Akmal picks, one by one (Akmal, 2026-12-25;
-      acceptance/owner-decisions.md). The list comes from content/poster.yaml
-      through build/gallery.js and partials/poster-grid.html. The page is in
+      /poster: the posters made in Akmal's chats, repositories and local folders
+      (Akmal, 2026-12-31; acceptance/owner-decisions.md). The list and its
+      headings come from content/poster.yaml through build/gallery.js, one
+      series at a time, in the order of the file. The page is in
       site.manifest.js only while that list holds a record, so it is never
       built empty. Each poster links to its large WebP file: no lightbox, no
       button, no script of its own.
-      The wording says only what the page does. It states no fact about KDH,
-      so it carries no data-claim.
+      The one sentence about KDH carries data-claim; its Source_Record also
+      lists every statement about KDH inside the artwork.
       The Primary_CTA is the header's a.header-cta[data-cta="primary"].
     --}}
     <section data-section="intro" data-layout="stack" data-first-view>
       <h1>Galeri <span class="blok"><span>poster</span></span></h1>
-      <p class="lead">Tekan mana-mana poster untuk membuka saiz penuhnya.</p>
+      <p class="lead">Tekan mana-mana poster untuk membuka saiz penuhnya. <span data-claim="poster-contoh">Nombor di dalam poster ialah contoh, bukan data pelanggan.</span></p>
+      <ul class="galeri-siri">
+        {{#each poster.groups}}{{#if series}}
+        <li><a href="#siri-{{series.id}}">{{series.title}}</a> <span class="label">{{series.count}}</span></li>
+        {{/if}}{{/each}}
+      </ul>
+      <p><a href="branding.html">Baca panduan brand Kuisytihar</a></p>
     </section>
-    <section id="senarai" data-section="list" data-layout="stack" data-plane="white" data-label="Poster">
-      <h2>Senarai poster, yang terbaru dahulu</h2>
-      {{> poster-grid }}
+    <section id="senarai" data-section="list" data-layout="stack" data-plane="night">
+      {{#each poster.groups}}
+      <div class="siri"{{#if series}} id="siri-{{series.id}}"{{/if}}>
+        {{#if series}}
+        <h2>{{series.title}}</h2>
+        <p>{{series.note}}</p>
+        {{else}}
+        <h2>Terbaru</h2>
+        {{/if}}
+        {{> poster-grid }}
+      </div>
+      {{/each}}
     </section>
   </main>
   {{> ukur-footer }}

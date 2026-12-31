@@ -255,6 +255,25 @@ describe('build/gallery.js: validation', () => {
     expect(videos([record])).toThrow(/youtube_id/);
   });
 
+  test('a series groups posters in the order of the file; a bad one fails', () => {
+    const series = [{ id: 'lama', title: 'Lama', note: 'Nota.' }, { id: 'baru', title: ' Baru ', note: 'Nota.' }];
+    const check = (data) => () => validateGallery('poster', data, { root, now: NOW });
+    const records = validateGallery('poster', { series, posters: [poster(1, { series: 'baru' }), poster(2, { series: 'lama' }), poster(3)] }, { root, now: NOW });
+    expect(records.map((record) => [record.id, record.series?.title])).toEqual([['p3', undefined], ['p2', 'Lama'], ['p1', 'Baru']]);
+    expect(galleryContext('poster', records).groups.map((group) => [group.series?.id, group.items.map((item) => item.id)]))
+      .toEqual([[undefined, ['p3']], ['lama', ['p2']], ['baru', ['p1']]]);
+    expect(galleryContext('poster', records).items.map((item) => item.id)).toEqual(['p3', 'p2', 'p1']);
+
+    expect(check({ series, posters: [poster(1, { series: 'tiada' })] })).toThrow(/series "tiada" is not in the "series" list/);
+    expect(check({ series, posters: [poster(1, { series: 'lama' })] })).toThrow(/series baru has no item/);
+    expect(check({ series: [series[0], series[0]], posters: [poster(1, { series: 'lama' })] })).toThrow(/used twice/);
+    expect(check({ series: [], posters: [poster(1)] })).toThrow(/non-empty list/);
+    expect(check({ series: [{ id: 'lama', title: 'Lama' }], posters: [poster(1, { series: 'lama' })] })).toThrow(/note must be/);
+    expect(check({ series: [{ id: 'Lama!', title: 'Lama', note: 'Nota.' }], posters: [poster(1)] })).toThrow(/lower case/);
+    expect(() => validateGallery('video', { videos: [video(1, { series: 'lama' })] }, { root, now: NOW })).toThrow(/for posters only/);
+    expect(() => validateGallery('video', { series, videos: [video(1)] }, { root, now: NOW })).toThrow(/unknown key series/);
+  });
+
   test('an id used twice fails', () => {
     expect(posters([poster(1), poster(2, { id: 'p1' })])).toThrow(/p1: id is used twice/);
   });
@@ -370,6 +389,8 @@ describe('the "Lagi" footer block lists a gallery only while its page exists', (
   const posters = validateGallery('poster', { posters: [poster(1)] }, { root, now: NOW });
   const videos = validateGallery('video', { videos: [video(1)] }, { root, now: NOW });
   const partials = loadPartials();
+  // The brand guideline is always there, before the galleries (tests/branding.test.js).
+  const branding = (href) => ['Branding', href];
   const sites = [
     ['Klinik Kampung (game)', 'https://game.kuisytihar.com/'],
     ['Minal (salasilah keluarga)', 'https://minal.kuisytihar.com/'],
@@ -383,14 +404,14 @@ describe('the "Lagi" footer block lists a gallery only while its page exists', (
     ['one of each', { posters, videos }, [['Poster', 'poster.html'], ['Video', 'video.html']]],
   ])('%s', (_name, lists, galleries) => {
     const list = manifestWith(galleryRecords(lists));
-    for (const links of moreLinks(list, 'home', partials)) expect(links).toEqual([...galleries, ...sites]);
+    for (const links of moreLinks(list, 'home', partials)) expect(links).toEqual([branding('branding.html'), ...galleries, ...sites]);
   });
 
   test('the links are relative from an article and absolute on the 404 page', () => {
     const list = manifestWith(galleryRecords({ posters }));
     const article = list.find((page) => page.postSlug).id;
-    for (const links of moreLinks(list, article, partials)) expect(links[0]).toEqual(['Poster', '../../poster.html']);
-    for (const links of moreLinks(list, 'not-found', partials)) expect(links[0]).toEqual(['Poster', 'https://kuisytihar.com/poster']);
+    for (const links of moreLinks(list, article, partials)) expect(links.slice(0, 2)).toEqual([branding('../../branding.html'), ['Poster', '../../poster.html']]);
+    for (const links of moreLinks(list, 'not-found', partials)) expect(links.slice(0, 2)).toEqual([branding('https://kuisytihar.com/branding'), ['Poster', 'https://kuisytihar.com/poster']]);
   });
 });
 
@@ -480,9 +501,31 @@ describe('one record: the page, the footer and the sitemap', () => {
       expect(img.getAttribute('sizes')).toBe(GALLERIES.poster.sizes);
       expect(img.getAttribute('loading')).toBe(index === 0 ? null : 'lazy');
       expect(img.hasAttribute('data-above-fold')).toBe(index === 0);
-      expect(item.querySelector('time').getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // The headline is the largest thing on a poster, so the page prints no
+      // caption; the title is still part of the link's name.
+      expect(link.querySelector('.visually-hidden').textContent).toBe(posters[index].title);
     }
+    // Posters without a series come first, under a plain heading.
+    expect([...document.querySelectorAll('#senarai h2')].map((node) => node.textContent)).toEqual(['Terbaru']);
+    expect(document.querySelectorAll('.galeri-siri li')).toHaveLength(0);
     expect(document.querySelector('.footer-links a[aria-current="page"]').textContent).toBe('Poster');
+  });
+
+  test('poster.html shows each series under its own heading, with a link to it', () => {
+    const series = [{ id: 'b', title: 'Siri B', note: 'Nota B.' }, { id: 'a', title: 'Siri A', note: 'Nota A.' }];
+    const data = { series, posters: [poster(1, { series: 'a' }), poster(2, { series: 'b' }), poster(3)] };
+    const records = validateGallery('poster', data, { root, now: NOW });
+    const list = manifestWith(galleryRecords({ posters: records }));
+    const context = { ...pageContext(list.find((entry) => entry.id === 'poster'), list), poster: galleryContext('poster', records) };
+    const { document } = parseHTML(renderPage(source('poster.html'), context, partials));
+
+    expect([...document.querySelectorAll('#senarai h2')].map((node) => node.textContent)).toEqual(['Terbaru', 'Siri B', 'Siri A']);
+    expect([...document.querySelectorAll('.siri')].map((node) => [node.id, [...node.querySelectorAll('li')].map((item) => item.id)]))
+      .toEqual([['', ['poster-p3']], ['siri-b', ['poster-p2']], ['siri-a', ['poster-p1']]]);
+    expect([...document.querySelectorAll('.galeri-siri a')].map((link) => [link.textContent, link.getAttribute('href')]))
+      .toEqual([['Siri B', '#siri-b'], ['Siri A', '#siri-a']]);
+    // One picture is eager on the whole page, not one per series.
+    expect([...document.querySelectorAll('img')].map((img) => img.getAttribute('loading'))).toEqual([null, 'lazy', 'lazy']);
   });
 
   test('video.html links out to YouTube and asks no other origin for anything', () => {
@@ -732,6 +775,28 @@ describe('scripts/galeri-add.mjs', () => {
     const all = loadGallery('poster', { root, now: NOW });
     expect(all.map((item) => item.id)).toEqual(['poster-ujian', 'poster-kecil']);
     expect(all[1]).toMatchObject({ width: 300, height: 200, srcset: [{ path: 'img/poster/poster-kecil-300.webp', w: 300 }] });
+  });
+
+  const WITH_SERIES = 'series:\n  - id: lama\n    title: "Lama"\n    note: "Nota."\n\nposters:\n';
+
+  test('--series must name a series of the file, and is for posters only', async () => {
+    const root = helperRoot(`${WITH_SERIES}${recordYaml(poster(1, { series: 'lama' }))}`);
+    const unknown = await runHelper(root, args(root, { series: 'baru' }));
+    expect(unknown).toMatchObject({ code: 1 });
+    expect(unknown.text).toMatch(/--series "baru" is not in content\/poster\.yaml; use lama/);
+    const none = helperRoot();
+    expect((await runHelper(none, args(none, { series: 'lama' }))).text).toMatch(/the file holds no series/);
+    const forVideo = await runHelper(root, ['video', ...args(root, { series: 'lama', youtube: 'abc_DEF-001' }).slice(1)]);
+    expect(forVideo).toMatchObject({ code: 2 });
+    expect(forVideo.text).toMatch(/--series is for a poster only/);
+  });
+
+  test.skipIf(!existsSync(CWEBP))('--series puts the poster under that heading', async () => {
+    const root = helperRoot(`${WITH_SERIES}${recordYaml(poster(1, { series: 'lama' }))}`);
+    expect((await runHelper(root, args(root, { series: 'lama' }))).code).toBe(0);
+    expect((await runHelper(root, args(root, { title: 'Tanpa siri' }))).code).toBe(0);
+    expect(loadGallery('poster', { root, now: NOW }).map((item) => [item.id, item.series?.id]))
+      .toEqual([['poster-ujian', 'lama'], ['tanpa-siri', undefined], ['p1', 'lama']]);
   });
 
   test.skipIf(!existsSync(CWEBP))('a title that is a year, "TRUE" or "Null" is added with a quoted id', async () => {

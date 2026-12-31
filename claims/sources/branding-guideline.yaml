@@ -1,0 +1,15 @@
+# Source_Record for the brand guideline at /branding (fields: see business-start.yaml).
+claim_ids:
+  - branding-name
+  - branding-one-person
+document: >-
+  The design system "Kuisytihar", version 2.0, made with Akmal on 31 December
+  2026: its README, line 1 of "In ten lines", and its chapter Strategy, "The
+  idea", which gives the name as "Ku isytihar: I declare". That Akmal runs the
+  business alone is the same fact as about-owner (about-page.yaml).
+date: "2026-12-31"
+confirmed_by: "Akmal, 2026-12-31: \"bro masukkan ni kat kuisytihar.com/branding\""
+note: >-
+  "ni" is that design system, which he had open beside the chat. The
+  instruction to publish covers the guideline as a whole; the sentences on the
+  page were not confirmed one by one.

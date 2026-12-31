@@ -1,21 +1,22 @@
 {{!--
-  The poster grid on poster.html. Context: `poster.items` from
-  build/gallery.js galleryContext(), newest first. Each item is one link to
-  the large WebP file, so a visitor opens the full poster without a script.
+  One series of posters on poster.html. Context: one entry of `poster.groups`
+  from build/gallery.js galleryContext(). Each item is one link to the large
+  WebP file, so a visitor opens the full poster without a script.
   The picture meets DESIGN.md "Images": WebP, integer width and height,
   srcset with w descriptors, sizes, and loading="lazy" on every picture after
-  the first, which is marked data-above-fold instead.
+  the first on the page, which is marked data-above-fold instead.
   The element id is "poster-<id>", so a record id such as "main" or "senarai"
   can never repeat an id the page itself uses.
+  The title is in the link for screen readers only: on the picture itself it
+  is the largest thing there is.
 --}}
-<ol class="galeri" data-galeri="poster">
-  {{#each poster.items}}
+<ol class="galeri galeri--poster" data-galeri="poster">
+  {{#each items}}
   <li class="galeri__item" id="poster-{{id}}">
     <a class="galeri__link" href="{{href}}">
       <img src="{{src}}" srcset="{{srcset}}" sizes="{{sizes}}" width="{{width}}" height="{{height}}" alt="{{alt}}"{{#if lazy}} loading="lazy"{{else}} data-above-fold{{/if}} decoding="async">
-      <span class="galeri__title">{{title}}</span>
+      <span class="visually-hidden">{{title}}</span>
     </a>
-    <time class="label" datetime="{{date}}">{{dateLabel}}</time>
   </li>
   {{/each}}
 </ol>

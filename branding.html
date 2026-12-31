@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="{{page.lang}}" data-theme="kertas">
+<head>
+  {{> head-meta }}
+  <script type="module" src="./branding/branding.js"></script>
+</head>
+<body>
+  {{!--
+    /branding: the Kuisytihar brand guideline 2.0 (Akmal, 2026-12-31: "bro
+    masukkan ni kat kuisytihar.com/branding"; acceptance/owner-decisions.md).
+    A content page that wears the brand it describes, so it does not use the
+    Satah Ukur header, footer or styles: tokens in branding/tokens.css, layout
+    in branding/branding.css, pictures from branding/gambar.js, data from
+    build/branding.js. No box, no rule, no pill, one left edge.
+    Everything can be read without JavaScript. The script adds the measuring,
+    the seven holes, the calculator, the copy buttons and the three movements.
+    Statements about KDH carry data-claim (claims/sources/branding-guideline.yaml).
+  --}}
+  <a class="langkau" href="#main">Skip to content</a>
+  <header class="muka" data-theme="lime">
+    <a class="muka__nama" href="{{homeHref}}" aria-label="Kuisytihar, back to the home page">{{{brand.pic.wordmarkLime}}}</a>
+    <div class="muka__isi">
+      <h1 lang="ms">Jangan agak. <br>Ukur.</h1>
+      <p class="besar">The Kuisytihar brand guideline. Don’t guess, measure: every rule on this page comes from that line.</p>
+    </div>
+    <div class="ujian" id="ujian">
+      <div class="ujian__gambar">{{{brand.pic.pair}}}</div>
+      <p class="ujian__soalan" id="ujian-soalan">Which black circle is bigger?</p>
+      <p class="ujian__jawapan" id="ujian-jawapan" aria-live="polite">Neither. They are the same size.</p>
+      <button class="butang" type="button" data-action="ukur" lang="ms" hidden>Ukur</button>
+    </div>
+    <nav class="isi" aria-label="On this page">
+      <ul>
+        <li><a href="#rules">Ten rules</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#voice">Voice</a></li>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#pictures">Pictures</a></li>
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#ai">For AI</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="bahagian" id="idea" data-layout="stack">
+      <h2 class="h-besar" data-claim="branding-name"><span lang="ms">Ku isytihar</span> means I declare.</h2>
+      <p class="besar">So every piece declares three things: the number, where it came from, and what happens next.</p>
+      <dl class="isytihar">
+        <div><dt>The number</dt><dd lang="ms"><span class="tanda">RM166.67</span> per pesakit yang hadir</dd></div>
+        <div><dt>Where it came from</dt><dd lang="ms">RM1,500 iklan, dibahagi 9 orang yang datang</dd></div>
+        <div><dt>What happens next</dt><dd lang="ms">Baiki balasan dulu. Baru tambah bajet.</dd></div>
+      </dl>
+      <p class="nota"><span lang="ms">Contoh.</span> An example, not a client’s number.</p>
+    </section>
+
+    <section class="bahagian" id="rules" data-layout="stack">
+      <h2>Ten rules, if you read nothing else</h2>
+      <ol class="sepuluh">
+        <li data-claim="branding-one-person">Kuisytihar Digital Hub is one person, Akmal. Write <span lang="ms">saya</span> and <span lang="ms">anda</span>. Never <span lang="ms">kami</span>, never <span lang="ms">aku</span>.</li>
+        <li>The idea is <strong lang="ms">Jangan agak. Ukur.</strong> The line under the logo is <strong lang="ms">Diukur, bukan diagak.</strong> Use one or the other in a block, never both.</li>
+        <li>The clinic owner is the hero. Open on their clinic, then on Kuisytihar.</li>
+        <li>The number that counts is <strong lang="ms">kos per pesakit yang hadir</strong>. A number arrives with its sum and its source, or with the word <span lang="ms">Contoh</span>.</li>
+        <li>The method is <strong lang="ms">Ukur, Kira, Putus</strong>: four numbers, seven holes, three decisions.</li>
+        <li>One piece carries one concept, one picture, one number and one action.</li>
+        <li>Lime is the front door, and it marks the one thing that matters. It is never the colour of words on a light ground.</li>
+        <li>Titles and numbers are Newsreader. Everything that explains is Hanken Grotesk.</li>
+        <li>No boxes. Group with space, size and one marker.</li>
+        <li>A dot is a person, a line is the way they came, a circle is an amount. All of it can be counted.</li>
+      </ol>
+    </section>
+
+    <section class="bahagian" id="method" data-layout="stack">
+      <h2 class="h-besar" lang="ms">Ukur. Kira. Putus.</h2>
+      <p class="besar">Four numbers, seven holes, three decisions, always in that order. A decision without a count is a guess.</p>
+
+      <h3><span lang="ms">Ukur</span>: four numbers</h3>
+      <ul class="empat">
+        <li>
+          <div class="empat__gambar" data-main>{{{brand.pic.field}}}</div>
+          <h4 lang="ms">Kos per pesakit</h4>
+          <p>Ad spend, divided by the people who came and paid.</p>
+        </li>
+        <li>
+          <div class="empat__gambar empat__gambar--lebar" data-main>{{{brand.pic.bottleneck}}}</div>
+          <h4 lang="ms">Bottleneck</h4>
+          <p>The step where most people stop, from the ad to the booking.</p>
+        </li>
+        <li>
+          <div class="empat__gambar" data-main>{{{brand.pic.circles}}}</div>
+          <h4 lang="ms">Maksimum kos per lead</h4>
+          <p>Profit from one treatment, divided by the leads it takes to win one patient.</p>
+        </li>
+        <li>
+          <div class="empat__gambar" data-main>{{{brand.pic.spiral}}}</div>
+          <h4 lang="ms">Masa staff untuk balas leads</h4>
+          <p>Leads, multiplied by the minutes one reply takes. One turn is one working day.</p>
+        </li>
+      </ul>
+
+      <h3><span lang="ms">Kira</span>: seven holes</h3>
+      <p class="baca">Between the ad and the clinic door there are seven places where people stop. The board is a <span lang="ms">congkak</span>, a game that is won by counting. <span class="perlu-js">Press a hole.</span></p>
+      <div class="congkak" id="congkak">
+        <div class="congkak__papan">{{{brand.pic.congkak}}}</div>
+        <ol class="congkak__lubang">
+          {{#each brand.holes}}
+          <li><button type="button" data-action="lubang" data-lubang="{{n}}" data-line="{{line}}" data-count="{{count}}" data-fix="{{fix}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"><b>{{n}}</b> <span lang="ms">{{name}}</span></button></li>
+          {{/each}}
+        </ol>
+        <div class="congkak__isi" id="congkak-isi" aria-live="polite">
+          <p class="ayat" lang="ms" data-isi="line">{{brand.hole.line}}</p>
+          <p><strong>Count</strong> <span data-isi="count">{{brand.hole.count}}</span></p>
+          <p><strong>Fix first</strong> <span data-isi="fix">{{brand.hole.fix}}</span></p>
+        </div>
+      </div>
+
+      <h3><span lang="ms">Putus</span>: three decisions</h3>
+      <p class="baca">Every ad gets exactly one, every week. <strong lang="ms">Tutup</strong> when the agreed amount is spent and nobody came. <strong lang="ms">Biar</strong> when people are coming, and nobody touches it. <strong lang="ms">Uji</strong> when it is too early to know: change one thing, and only one.</p>
+      <div class="lintang" data-main>{{{brand.pic.decisions}}}</div>
+      <p class="nota">Each dot is a patient that ad brought last week. <span lang="ms">Contoh.</span></p>
+    </section>
+
+    <section class="petikan" data-layout="band" data-theme="lime">
+      <h2 lang="ms">Kos per pesakit <br>yang hadir, <br>bukan kos per lead.</h2>
+      <p class="nota">The core message. It is repeated word for word, because a line is remembered by staying the same.</p>
+      <div class="petikan__gambar" aria-hidden="true">{{{brand.pic.fieldLime}}}</div>
+    </section>
+
+    <section class="bahagian" id="voice" data-layout="stack">
+      <h2>Say it the way an owner says it</h2>
+      <p class="besar"><span lang="ms">Tenang, terus, berdata.</span> Calm, direct, with the number. Think of a senior who knows the work, explaining it over <span lang="ms">teh tarik</span>.</p>
+      <table class="tulis">
+        <caption class="tersembunyi">Three qualities of the voice, each with a line to write and a line to avoid</caption>
+        <thead><tr><th scope="col">Quality</th><th scope="col">Write</th><th scope="col">Leave out</th></tr></thead>
+        <tbody lang="ms">
+          <tr><th scope="row">Tenang</th><td>45 chat tak dibalas bulan lepas. Kita mula dari situ.</td><td>Klinik anda sedang rugi besar setiap hari!</td></tr>
+          <tr><th scope="row">Terus</th><td>Kalau puncanya bukan iklan, saya cakap bukan iklan.</td><td>Terdapat beberapa faktor yang menyumbang kepada prestasi.</td></tr>
+          <tr><th scope="row">Berdata</th><td>RM1,500 dibahagi 9 orang yang datang. RM166.67 seorang.</td><td>Kos yang sangat berbaloi!</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">The numbers in these lines are examples.</p>
+
+      <h3>Keep the words owners already use</h3>
+      <p class="baca">Do not translate a term word for word, and do not drop a word to make a line shorter. Both change the meaning.</p>
+      <table class="tulis tulis--kata">
+        <caption class="tersembunyi">Words to keep, the translation to avoid, and what the translation loses</caption>
+        <thead><tr><th scope="col">Write</th><th scope="col">Leave out</th><th scope="col">What it loses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" lang="ms">Bottleneck</th><td lang="ms">Titik paling sempit</td><td>The word they already know</td></tr>
+          <tr><th scope="row" lang="ms">Maksimum kos per lead</th><td lang="ms">Had kos satu lead</td><td>That it is the most you may pay</td></tr>
+          <tr><th scope="row" lang="ms">Leads klinik anda bocor di mana?</th><td lang="ms">Klinik anda bocor di mana?</td><td>What is leaking</td></tr>
+          <tr><th scope="row" lang="ms">Follow up</th><td lang="ms">Susulan</td><td>The daily job it names</td></tr>
+          <tr><th scope="row" lang="ms">Landing page</th><td lang="ms">Halaman pendaratan</td><td>Any meaning at all</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Three tests for a line</h3>
+      <ol class="tiga">
+        <li><strong>The counter.</strong> Would the owner or the front desk say this? If they say it in English, keep the English.</li>
+        <li><strong>The way back.</strong> Put the line back into English. If something is missing, a word was cut that should have stayed.</li>
+        <li><strong>Aloud.</strong> If it sounds like a textbook, rewrite the sentence. Changing one word will not save it.</li>
+      </ol>
+    </section>
+
+    <section class="bahagian bahagian--rapat" id="colour" data-layout="stack">
+      <h2>Three grounds, one accent</h2>
+      <p class="besar">Colour says what the reader is doing: reading, arriving or acting. A ground runs edge to edge. It is never a panel on top of another.</p>
+    </section>
+    <div class="latar">
+      {{#each brand.grounds}}
+      <section class="latar__satu" data-layout="band" data-theme="{{id}}">
+        <h3 lang="ms">{{name}}</h3>
+        <p>{{job}}</p>
+        <div class="latar__gambar" data-main>{{{field}}}</div>
+        <p class="latar__angka" lang="ms"><span class="tanda">RM125</span> <small>per pesakit</small></p>
+        <p class="nota" lang="ms">Contoh: 40 leads, 8 orang datang. RM1,000 dibahagi 8.</p>
+      </section>
+      {{/each}}
+    </div>
+    <section class="bahagian" data-layout="stack">
+      <h3>How much of each, over a month</h3>
+      <p class="baca">The size of a circle is its share. <span class="perlu-js">Press one to copy its code.</span></p>
+      <ul class="warna">
+        {{#each brand.colours}}
+        <li style="--kongsi: {{share}}">
+          <button type="button" class="warna__satu" data-action="salin-warna" data-salin="{{hex}}">
+            <span class="warna__bulat" style="background: {{hex}}"></span>
+            <span class="warna__nama">{{name}} {{share}}</span>
+            <span class="warna__kod" data-kod>{{hex}}</span>
+            <span class="warna__guna">{{use}}</span>
+          </button>
+        </li>
+        {{/each}}
+      </ul>
+      <p class="baca">White #FCFCFC is for words on ink. There are no gradients, no tints in between and no second accent. Lime is recognised because it is alone.</p>
+    </section>
+
+    <section class="bahagian" id="type" data-layout="split">
+      <h2>One face says it, the other explains it</h2>
+      <div class="huruf">
+        <div>
+          <p class="huruf__besar" lang="ms">16 jam <br>40 minit</p>
+          <p class="huruf__nama"><strong>Newsreader</strong>, weight 500</p>
+          <p>Titles, quotes, and every number that is the point.</p>
+        </div>
+        <div>
+          <p class="huruf__isi" lang="ms">Masa untuk balas 100 leads, kalau setiap chat ambil 10 minit. Satu pusingan penuh ialah 8 jam kerja seorang staff.</p>
+          <p class="huruf__nama"><strong>Hanken Grotesk</strong>, weights 400 and 600</p>
+          <p>Everything people read. 600 is for the first words of a line, labels and buttons.</p>
+        </div>
+      </div>
+      <p class="baca">Sentence case everywhere. No capitals for emphasis, no italics, and at most 66 characters a line. Both are free: <a href="https://fonts.google.com/specimen/Newsreader" rel="noopener">Newsreader</a> and <a href="https://fonts.google.com/specimen/Hanken+Grotesk" rel="noopener">Hanken Grotesk</a> on Google Fonts, or in the kit below.</p>
+    </section>
+
+    <section class="bahagian" id="layout" data-layout="split">
+      <h2>No boxes</h2>
+      <p class="besar">The page should read like a good article with a drawing in it. Boxes inside boxes are the first thing that looks generated.</p>
+      <div class="banding">
+        <figure>
+          <img src="{{brand.right.src}}" srcset="{{brand.right.srcset}}" sizes="(min-width: 768px) 26rem, 88vw" width="{{brand.right.width}}" height="{{brand.right.height}}" alt="{{brand.right.alt}}" loading="lazy" decoding="async">
+          <figcaption><strong>Like this.</strong> Space, size and one marker do the grouping. Everything starts on one left edge.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{brand.wrong.src}}" srcset="{{brand.wrong.srcset}}" sizes="(min-width: 768px) 26rem, 88vw" width="{{brand.wrong.width}}" height="{{brand.wrong.height}}" alt="{{brand.wrong.alt}}" loading="lazy" decoding="async">
+          <figcaption><strong>Not this.</strong> Pills, stripes and rounded cards could belong to anyone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bahagian" id="pictures" data-layout="split">
+      <h2>Draw what can be counted</h2>
+      <p class="besar">A picture is made from the real number, one dot for each person. Print the count beside it, because the crowd is pale on purpose. <span class="perlu-js">Type your own numbers over the example.</span></p>
+      <div class="kira" id="kira">
+        <div class="kira__gambar" id="kira-gambar" data-main>{{{brand.pic.field}}}</div>
+        <form class="kira__isi" id="kira-isi">
+          <p class="kira__medan"><label for="k-duit">Ad spend, RM</label> <input id="k-duit" name="duit" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1000"></p>
+          <p class="kira__medan"><label for="k-leads">Leads</label> <input id="k-leads" name="leads" type="number" inputmode="numeric" min="1" max="1000" step="1" value="100"></p>
+          <p class="kira__medan"><label for="k-datang">People who came</label> <input id="k-datang" name="datang" type="number" inputmode="numeric" min="0" max="1000" step="1" value="4"></p>
+          <output class="kira__hasil" id="kira-hasil" for="k-duit k-leads k-datang"><span class="tanda" lang="ms">RM250</span> <small lang="ms">per pesakit yang hadir</small> <br><small>RM10 per lead</small></output>
+          <p class="kira__ambil perlu-js"><button type="button" class="butang butang--senyap" data-action="muat-turun">Download this picture</button></p>
+        </form>
+      </div>
+      <ul class="dua">
+        <li><div class="dua__gambar" data-main>{{{brand.pic.leak}}}</div><h3>The whole way, step by step</h3><p>The path is as wide as the number of people still on it. The biggest loss is brick, and nothing else is.</p></li>
+        <li><div class="dua__gambar" data-main>{{{brand.pic.tables}}}</div><h3>Looking is not measuring</h3><p>Two tables with the same top. This is the Monday puzzle, and the answer is always the same: measure.</p></li>
+      </ul>
+      <h3>Twelve icons, and no thirteenth</h3>
+      <p class="baca">Seven holes, two amounts, three decisions. An idea such as growth or trust gets no icon, because an icon cannot say how many or where.</p>
+      <ul class="ikon" lang="ms">
+        {{#each brand.icons}}
+        <li><span aria-hidden="true">{{{svg}}}</span>{{label}}</li>
+        {{/each}}
+      </ul>
+      <h3>Three movements, then still</h3>
+      <p class="baca">People are counted in. The way is drawn. The number is marked. After that nothing moves: no loops, no bounce, nothing that follows the cursor.</p>
+      <p class="perlu-js"><button type="button" class="butang butang--senyap" data-action="main-semula">Play the pictures again</button></p>
+    </section>
+
+    <section class="bahagian" id="logo" data-layout="stack">
+      <h2>The name, as drawn</h2>
+      <div class="logo">
+        <div class="logo__satu" data-theme="kertas">{{{brand.pic.wordmarkInk}}}</div>
+        <div class="logo__satu" data-theme="lime">{{{brand.pic.wordmarkLime}}}</div>
+        <div class="logo__satu" data-theme="malam">{{{brand.pic.wordmarkWhite}}}</div>
+      </div>
+      <div class="logo-had">
+        <figure>
+          {{{brand.pic.clearSpace}}}
+          <figcaption><strong>Clear space.</strong> The height of the K, on every side.</figcaption>
+        </figure>
+        <figure>
+          <div class="logo-had__kecil">{{{brand.pic.wordmarkInk}}}</div>
+          <figcaption><strong>Smallest size.</strong> 100 px on screen, 20 mm in print. This one is 100 px.</figcaption>
+        </figure>
+        <figure>
+          <div class="logo-had__k" aria-hidden="true"><div>{{{brand.pic.avatarLime}}}</div><div>{{{brand.pic.avatarLime}}}</div></div>
+          <figcaption><strong>The K.</strong> For profile pictures, and anywhere smaller than that.</figcaption>
+        </figure>
+      </div>
+      <p class="baca">Do not retype it, stretch it, outline it, box it, or set it on a busy photo. On a carousel it appears on the cover and on the last slide, not on every page.</p>
+      <table class="fail">
+        <caption class="tersembunyi">Logo files to download</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">Print, design</th><th scope="col">Canva, slides</th></tr></thead>
+        <tbody>
+          {{#each brand.logos}}
+          <tr><th scope="row">{{label}}</th><td><a href="{{svg.href}}" download="{{svg.name}}">SVG, {{svg.size}}</a></td><td><a href="{{png.href}}" download="{{png.name}}">PNG, {{png.size}}</a></td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <p><a class="butang" href="{{brand.kit.href}}" download>Download the whole kit, {{brand.kit.size}}</a></p>
+      <p class="nota">Logo, fonts, colour codes, pictures and icons in one zip.</p>
+    </section>
+
+    <section class="bahagian" id="check" data-layout="stack">
+      <h2>Six questions before it goes out</h2>
+      <p class="besar">One “no” stops the piece.</p>
+      <ol class="enam">
+        <li>Is the first sentence about the clinic or the patient?</li>
+        <li>Is there one goal, said once?</li>
+        <li>Is the obstacle named exactly, such as <span lang="ms">45 chat tak dibalas</span>?</li>
+        <li>Can the reader act in three steps or fewer?</li>
+        <li>Is there one call to action, and does it say what happens next?</li>
+        <li>Is every number, name and claim real, sourced, or marked <span lang="ms">Contoh</span>?</li>
+      </ol>
+    </section>
+
+    <section class="bahagian" id="ai" data-layout="stack">
+      <h2>Give this to any AI</h2>
+      <p class="besar">Paste it before you ask for a post, a slide or a page.</p>
+      <p class="perlu-js"><button type="button" class="butang" data-action="salin-arahan">Copy the prompt</button></p>
+      <div class="arahan" id="arahan">
+        {{#each brand.prompt}}
+        <p>{{this}}</p>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="siap" data-theme="malam" id="pieces" data-layout="band">
+      <h2>One kit, every surface</h2>
+      <p class="besar">Posts, stories, reports and slides, all made from the same few parts. The numbers are examples.</p>
+      <ul class="jalur" tabindex="0" aria-label="Finished pieces, scroll sideways">
+        {{#each brand.pieces}}
+        <li style="--nisbah: {{ratio}}"><img src="{{src}}" srcset="{{srcset}}" sizes="(min-width: 768px) calc(30rem * {{ratio}}), calc(24rem * {{ratio}})" width="{{width}}" height="{{height}}" alt="{{alt}}" loading="lazy" decoding="async"></li>
+        {{/each}}
+      </ul>
+      <p><a href="poster.html">See all the posters</a></p>
+    </section>
+  </main>
+
+  <footer class="kaki" data-theme="malam">
+    <div class="kaki__isi">
+      <h2 class="h-besar" lang="ms">Leads klinik anda bocor di mana?</h2>
+      <p><a class="butang" href="{{site.primaryCtaHref}}" lang="ms">{{site.primaryCtaLabel}}</a></p>
+    </div>
+    <div class="kaki__gambar" aria-hidden="true" data-main>{{{brand.pic.leakScene}}}</div>
+    <div class="kaki__hujung">
+      <p>Version 2.0, 31 December 2026. Akmal decides what changes. The other pages of this website still wear the earlier look.</p>
+      <ul>
+        <li><a href="{{homeHref}}">Home</a></li>
+        <li><a href="poster.html">Posters</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="mailto:{{site.businessEmail}}">{{site.businessEmail}}</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

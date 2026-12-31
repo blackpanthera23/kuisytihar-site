@@ -1,21 +1,25 @@
-# Posters shown on /poster (poster.html), newest first by `date`.
+# Posters shown on /poster (poster.html). `series` holds the headings of the
+# page, in page order; `posters` holds the posters.
 #
-# The page exists only while this list holds at least one record. With
-# "posters: []" there is no /poster page, no footer link and no sitemap line.
+# The page exists only while `posters` holds at least one record. With
+# "posters: []" and no `series` there is no /poster page, no footer link and no
+# sitemap line.
 #
 # Add a record with the helper, not by hand (CONTENT-GUIDE.md, "How to add a
 # poster or a video"):
 #
 #   npm run galeri:add -- poster /path/to/poster.png \
-#     --title "Tajuk pendek" --alt "Apa yang kelihatan pada poster" --date 2026-12-25
+#     --title "Tajuk pendek" --alt "Apa yang kelihatan pada poster" \
+#     --date 2026-12-25 --series lime
 #
 # Shape of one record (build/gallery.js checks every field and fails the build
 # on a bad one):
 #
 #   - id: "tajuk-pendek"              # quoted; lower case letters, digits, hyphens; unique
-#     title: "Tajuk pendek"           # shown under the poster
+#     title: "Tajuk pendek"           # the poster's own headline
 #     alt: "Apa yang kelihatan"       # describes the picture; never empty
-#     date: "2026-12-25"              # YYYY-MM-DD, quoted; not in the future
+#     date: "2026-12-25"              # the day it was made, YYYY-MM-DD, quoted; not in the future
+#     series: lime                    # an id from `series`; left out, it is shown first, under no heading
 #     image: img/poster/tajuk-pendek-1440.webp   # the large file, under public/
 #     width: 1440                     # pixel size of `image`, read from the file
 #     height: 1800
@@ -23,13 +27,777 @@
 #       - { path: img/poster/tajuk-pendek-720.webp, w: 720 }
 #       - { path: img/poster/tajuk-pendek-1440.webp, w: 1440 }
 #
-# The repository is public. A poster goes here only after Akmal picks it, and
-# only a new poster: he does not want the old ones here.
+# The repository is public. A poster goes here only on Akmal's word. On
+# 2026-12-31 he asked for the posters made in all his chats, repositories and
+# local folders (acceptance/owner-decisions.md, which also lists what was held
+# back and why).
 # No client name and no result figure in a title, an alt text or a file name,
 # and none VISIBLE IN THE PICTURE either: look at the poster itself before it
 # is published. The only exception is a name covered by a Permission_Record,
 # and for a figure a Source_Record as well (CONTENT-GUIDE.md). No check reads
 # the pixels, so this one is done by eye.
-# A poster that carries a Claim which is not registered is not published.
+# A statement about KDH inside a poster is listed with its source in
+# claims/sources/poster-gallery.yaml. A poster that carries a statement which
+# is not listed there is not published.
 
-posters: []
+series:
+  - id: lime
+    title: "Lime"
+    note: "Rupa sekarang. Satu konsep, satu gambar dan satu nombor bagi setiap poster."
+  - id: nota
+    title: "Nota"
+    note: "Kertas kosong, satu ayat, dan satu perkataan yang ditanda."
+  - id: januari
+    title: "Ukur, Kira, Putus"
+    note: "Dua belas poster untuk Januari 2027. Setiap minggu ada satu teka-teki, satu lubang dan satu keputusan."
+  - id: benda
+    title: "Benda harian"
+    note: "Pita ukur, nombor giliran, papan tanda, pruf dan resit."
+  - id: sudut
+    title: "Tujuh belas sudut"
+    note: "Masalah yang sama, dimulakan dengan tujuh belas cara."
+  - id: format
+    title: "Carousel, story dan kad"
+    note: "Satu carousel lima slaid, satu story, satu iklan menegak, dan kad yang boleh diisi."
+  - id: awal
+    title: "Versi awal"
+    note: "Percubaan pertama pada 23 Disember 2026."
+
+posters:
+  - id: "lime-iklan-dah-jalan"
+    title: "Iklan dah jalan, tapi klinik masih senyap?"
+    alt: "Seratus titik mengalir di atas latar lime dan semakin berkurang. Hanya empat titik hitam sampai ke hujung."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-iklan-dah-jalan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-iklan-dah-jalan-720.webp, w: 720 }
+      - { path: img/poster/lime-iklan-dah-jalan-1440.webp, w: 1440 }
+  - id: "lime-kos-per-pesakit"
+    title: "Kos per pesakit"
+    alt: "Dua kumpulan titik bersebelahan. Kumpulan besar ada empat titik lime, kumpulan kecil ada lapan."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-kos-per-pesakit-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-kos-per-pesakit-720.webp, w: 720 }
+      - { path: img/poster/lime-kos-per-pesakit-1440.webp, w: 1440 }
+  - id: "lime-bottleneck"
+    title: "Bottleneck"
+    alt: "Laluan lebar yang menjadi sempit di tengah. Titik kelabu tersekat di kiri, beberapa titik lime lepas ke kanan."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-bottleneck-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-bottleneck-720.webp, w: 720 }
+      - { path: img/poster/lime-bottleneck-1440.webp, w: 1440 }
+  - id: "lime-maksimum-kos-per-lead"
+    title: "Maksimum kos per lead"
+    alt: "Tiga bulatan bersarang. Yang paling kecil berwarna lime, iaitu maksimum kos per lead."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-maksimum-kos-per-lead-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-maksimum-kos-per-lead-720.webp, w: 720 }
+      - { path: img/poster/lime-maksimum-kos-per-lead-1440.webp, w: 1440 }
+  - id: "lime-masa-staff"
+    title: "Masa staff untuk balas leads"
+    alt: "Lingkaran lime yang berpusing. Setiap pusingan penuh ialah satu hari kerja seorang staff."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-masa-staff-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-masa-staff-720.webp, w: 720 }
+      - { path: img/poster/lime-masa-staff-1440.webp, w: 1440 }
+  - id: "lime-empat-nombor"
+    title: "Sebelum tambah bajet iklan, semak empat nombor ni dulu"
+    alt: "Garisan beralun dengan empat bulatan bernombor, dan satu nombor contoh di sebelah setiap langkah."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-empat-nombor-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-empat-nombor-720.webp, w: 720 }
+      - { path: img/poster/lime-empat-nombor-1440.webp, w: 1440 }
+  - id: "lime-lima-perkara"
+    title: "Lima perkara yang patut siap sebelum tambah bajet iklan"
+    alt: "Lima bulatan kosong yang dilukis tangan, satu untuk ditanda bagi setiap perkara."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-lima-perkara-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-lima-perkara-720.webp, w: 720 }
+      - { path: img/poster/lime-lima-perkara-1440.webp, w: 1440 }
+  - id: "lime-kos-yang-hadir"
+    title: "Kos per pesakit yang hadir, bukan kos per lead."
+    alt: "Satu ayat besar di atas latar lime, dengan sekumpulan titik di sudut bawah. Empat daripadanya hitam."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-kos-yang-hadir-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-kos-yang-hadir-720.webp, w: 720 }
+      - { path: img/poster/lime-kos-yang-hadir-1440.webp, w: 1440 }
+  - id: "lime-bocor-di-mana"
+    title: "Leads klinik anda bocor di mana?"
+    alt: "Laluan yang bocor di tengah, di atas latar gelap. Titik kelabu jatuh keluar, empat titik lime sampai ke hujung."
+    date: "2026-12-31"
+    series: lime
+    image: img/poster/lime-bocor-di-mana-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/lime-bocor-di-mana-720.webp, w: 720 }
+      - { path: img/poster/lime-bocor-di-mana-1440.webp, w: 1440 }
+  - id: "nota-balasan"
+    title: "Iklan anda okay. Yang lambat ialah balasan."
+    alt: "Kertas kosong dengan tiga baris ayat. Satu perkataan ditanda marker lime dan ditunjuk anak panah bata."
+    date: "2026-12-27"
+    series: nota
+    image: img/poster/nota-balasan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/nota-balasan-720.webp, w: 720 }
+      - { path: img/poster/nota-balasan-1440.webp, w: 1440 }
+  - id: "nota-tempat-bocor"
+    title: "Jangan tambah dulu. Cari tempat bocor."
+    alt: "Kotak hitam berisi soalan contoh daripada pemilik bisnes, dengan jawapan dua baris di bawahnya."
+    date: "2026-12-27"
+    series: nota
+    image: img/poster/nota-tempat-bocor-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/nota-tempat-bocor-720.webp, w: 720 }
+      - { path: img/poster/nota-tempat-bocor-1440.webp, w: 1440 }
+  - id: "nota-lead-dan-pesakit"
+    title: "Apa beza lead dan pesakit?"
+    alt: "Dua perkataan ditanda marker lime, setiap satu dengan nota tangan berwarna bata."
+    date: "2026-12-27"
+    series: nota
+    image: img/poster/nota-lead-dan-pesakit-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/nota-lead-dan-pesakit-720.webp, w: 720 }
+      - { path: img/poster/nota-lead-dan-pesakit-1440.webp, w: 1440 }
+  - id: "nota-bukan-iklan"
+    title: "Kalau puncanya bukan iklan, saya cakap bukan iklan."
+    alt: "Petikan empat baris di kiri, dan papan congkak yang pudar terpotong di tepi kanan."
+    date: "2026-12-27"
+    series: nota
+    image: img/poster/nota-bukan-iklan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/nota-bukan-iklan-720.webp, w: 720 }
+      - { path: img/poster/nota-bukan-iklan-1440.webp, w: 1440 }
+  - id: "nota-semak-malam-ini"
+    title: "Chat masuk, lepas tu senyap"
+    alt: "Latar hitam dengan satu perkataan dibulatkan pen lime, dan kad kertas berisi tiga perkara untuk ditulis."
+    date: "2026-12-27"
+    series: nota
+    image: img/poster/nota-semak-malam-ini-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/nota-semak-malam-ini-720.webp, w: 720 }
+      - { path: img/poster/nota-semak-malam-ini-1440.webp, w: 1440 }
+  - id: "nota-sedikit-demi-sedikit"
+    title: "Lead anda hilang sedikit demi sedikit."
+    alt: "Garis menurun melalui lima langkah. Bahagian yang paling curam berwarna bata."
+    date: "2026-12-27"
+    series: nota
+    image: img/poster/nota-sedikit-demi-sedikit-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/nota-sedikit-demi-sedikit-720.webp, w: 720 }
+      - { path: img/poster/nota-sedikit-demi-sedikit-1440.webp, w: 1440 }
+  - id: "januari-meja"
+    title: "Meja mana lagi panjang?"
+    alt: "Dua meja lime yang nampak berlainan panjang, dengan pembaris yang menunjukkan ukuran yang sama."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-meja-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-meja-720.webp, w: 720 }
+      - { path: img/poster/januari-meja-1440.webp, w: 1440 }
+  - id: "januari-lubang-3"
+    title: "Ramai klik. Siapa yang tanya?"
+    alt: "Papan congkak di atas latar lime. Biji bata tersangkut di lubang ketiga dan beberapa biji terjatuh di bawah."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-lubang-3-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-lubang-3-720.webp, w: 720 }
+      - { path: img/poster/januari-lubang-3-1440.webp, w: 1440 }
+  - id: "januari-boost"
+    title: "Tekan boost. Lepas tu lupa."
+    alt: "Satu suis lime yang masih hidup di atas panel putih, dengan latar hitam."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-boost-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-boost-720.webp, w: 720 }
+      - { path: img/poster/januari-boost-1440.webp, w: 1440 }
+  - id: "januari-syiling"
+    title: "Syiling mana lagi besar?"
+    alt: "Dua syiling lime. Satu dikelilingi syiling besar, satu lagi syiling kecil, dan pembaris terletak di tengah kedua-duanya."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-syiling-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-syiling-720.webp, w: 720 }
+      - { path: img/poster/januari-syiling-1440.webp, w: 1440 }
+  - id: "januari-lubang-4"
+    title: "Pesakit tanya. Siapa yang balas?"
+    alt: "Papan congkak di atas latar lime dengan biji bata tersangkut di lubang keempat."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-lubang-4-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-lubang-4-720.webp, w: 720 }
+      - { path: img/poster/januari-lubang-4-1440.webp, w: 1440 }
+  - id: "januari-tutup"
+    title: "Ada iklan yang patut tutup bulan lepas."
+    alt: "Panel enam suis. Satu sudah ditutup, lima lagi masih hidup, dan satu ditampal pelekat bata."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-tutup-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-tutup-720.webp, w: 720 }
+      - { path: img/poster/januari-tutup-1440.webp, w: 1440 }
+  - id: "januari-kuih"
+    title: "Kuih mana lagi besar?"
+    alt: "Dua biji kuih lime yang sama besar, satu di atas pinggan besar dan satu di atas pinggan kecil."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-kuih-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-kuih-720.webp, w: 720 }
+      - { path: img/poster/januari-kuih-1440.webp, w: 1440 }
+  - id: "januari-lubang-5"
+    title: "Balas sekali. Lepas tu?"
+    alt: "Papan congkak di atas latar lime dengan biji bata tersangkut di lubang kelima."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-lubang-5-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-lubang-5-720.webp, w: 720 }
+      - { path: img/poster/januari-lubang-5-1440.webp, w: 1440 }
+  - id: "januari-biar"
+    title: "Iklan ni jalan elok. Jangan kacau."
+    alt: "Satu suis lime yang hidup, ditampal pelekat bata supaya tiada siapa menyentuhnya."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-biar-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-biar-720.webp, w: 720 }
+      - { path: img/poster/januari-biar-1440.webp, w: 1440 }
+  - id: "januari-pisang"
+    title: "Pisang mana lagi panjang?"
+    alt: "Dua biji pisang lime yang sama panjang, setiap satu dengan pembaris di bawahnya."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-pisang-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-pisang-720.webp, w: 720 }
+      - { path: img/poster/januari-pisang-1440.webp, w: 1440 }
+  - id: "januari-lubang-7"
+    title: "Pesakit sangkut di lubang mana?"
+    alt: "Papan congkak di atas latar lime dengan biji bata tersangkut di lubang ketujuh, yang terakhir."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-lubang-7-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-lubang-7-720.webp, w: 720 }
+      - { path: img/poster/januari-lubang-7-1440.webp, w: 1440 }
+  - id: "januari-uji"
+    title: "Tukar satu benda. Bukan lima."
+    alt: "Panel enam suis. Dua gambar sedang diuji, empat suis lain ditutup."
+    date: "2026-12-24"
+    series: januari
+    image: img/poster/januari-uji-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/januari-uji-720.webp, w: 720 }
+      - { path: img/poster/januari-uji-1440.webp, w: 1440 }
+  - id: "benda-alat"
+    title: "Chat masuk 10:02. Anda balas pukul berapa?"
+    alt: "Pita ukur minit. Jarak antara chat masuk dan balasan ditanda anak panah bata."
+    date: "2026-12-24"
+    series: benda
+    image: img/poster/benda-alat-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/benda-alat-720.webp, w: 720 }
+      - { path: img/poster/benda-alat-1440.webp, w: 1440 }
+  - id: "benda-giliran"
+    title: "45 orang ambil nombor. Tiada siapa panggil."
+    alt: "Papan nombor giliran bertitik lime di atas latar hitam, dan sekeping tiket giliran kertas."
+    date: "2026-12-24"
+    series: benda
+    image: img/poster/benda-giliran-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/benda-giliran-720.webp, w: 720 }
+      - { path: img/poster/benda-giliran-1440.webp, w: 1440 }
+  - id: "benda-jalan"
+    title: "Satu iklan. Lima arah."
+    alt: "Tiang papan tanda dengan lima anak panah ke arah berlainan. Satu berwarna lime."
+    date: "2026-12-24"
+    series: benda
+    image: img/poster/benda-jalan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/benda-jalan-720.webp, w: 720 }
+      - { path: img/poster/benda-jalan-1440.webp, w: 1440 }
+  - id: "benda-pruf"
+    title: "Iklan ni tak salah. Cuma tak cakap apa-apa."
+    alt: "Ayat iklan contoh yang disemak dengan pen bata. Ada yang dipotong, ada yang dibulatkan."
+    date: "2026-12-24"
+    series: benda
+    image: img/poster/benda-pruf-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/benda-pruf-720.webp, w: 720 }
+      - { path: img/poster/benda-pruf-1440.webp, w: 1440 }
+  - id: "benda-resit"
+    title: "Resit iklan: berapa orang datang?"
+    alt: "Resit kertas contoh yang menyenaraikan langkah dari chat masuk sampai orang datang, dengan cop contoh."
+    date: "2026-12-24"
+    series: benda
+    image: img/poster/benda-resit-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/benda-resit-720.webp, w: 720 }
+      - { path: img/poster/benda-resit-1440.webp, w: 1440 }
+  - id: "sudut-soalan"
+    title: "Berapa orang datang dari iklan bulan lepas?"
+    alt: "Borang report iklan dengan baris kosong. Baris terakhir dibulatkan dengan pen bata."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-soalan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-soalan-720.webp, w: 720 }
+      - { path: img/poster/sudut-soalan-1440.webp, w: 1440 }
+  - id: "sudut-angka"
+    title: "Reach naik. Temu janji tak naik."
+    alt: "Dua pita ukur di atas kertas. Reach panjang di atas, temu janji pendek di bawah."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-angka-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-angka-720.webp, w: 720 }
+      - { path: img/poster/sudut-angka-1440.webp, w: 1440 }
+  - id: "sudut-turutan"
+    title: "Baiki balasan dulu. Baru tambah bajet."
+    alt: "Papan congkak di atas latar lime, dengan dua langkah bernombor di bawahnya."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-turutan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-turutan-720.webp, w: 720 }
+      - { path: img/poster/sudut-turutan-1440.webp, w: 1440 }
+  - id: "sudut-kerangka"
+    title: "Ukur. Kira. Putus."
+    alt: "Meja, papan congkak dan suis lime berbaris sebagai tiga langkah."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-kerangka-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-kerangka-720.webp, w: 720 }
+      - { path: img/poster/sudut-kerangka-1440.webp, w: 1440 }
+  - id: "sudut-bantahan"
+    title: "“Saya dah ada agensi.” Bagus. Semak lubang 4."
+    alt: "Kad berisi tiga soalan untuk agensi, dengan nota tangan warna bata di sebelah setiap satu."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-bantahan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-bantahan-720.webp, w: 720 }
+      - { path: img/poster/sudut-bantahan-1440.webp, w: 1440 }
+  - id: "sudut-lepas-tempah"
+    title: "Lepas tekan tempah, ini yang berlaku."
+    alt: "Empat langkah bernombor di atas latar hitam, dari memilih slot sampai balik dengan senarai."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-lepas-tempah-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-lepas-tempah-720.webp, w: 720 }
+      - { path: img/poster/sudut-lepas-tempah-1440.webp, w: 1440 }
+  - id: "sudut-nanti"
+    title: "“Nanti saya balas.” Tiga hari kemudian."
+    alt: "Papan nombor giliran yang menunjukkan nombor yang sama pada hari Isnin, Selasa dan Rabu."
+    date: "2026-12-25"
+    series: sudut
+    image: img/poster/sudut-nanti-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-nanti-720.webp, w: 720 }
+      - { path: img/poster/sudut-nanti-1440.webp, w: 1440 }
+  - id: "sudut-bulan-depan"
+    title: "Bulan depan, iklan ini masih jalan."
+    alt: "Panel enam suis lime yang condong di atas kertas. Semuanya masih hidup."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-bulan-depan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-bulan-depan-720.webp, w: 720 }
+      - { path: img/poster/sudut-bulan-depan-1440.webp, w: 1440 }
+  - id: "sudut-lead-murah"
+    title: "Lead murah belum tentu datang."
+    alt: "Dua syiling lime yang sama besar, satu di antara syiling besar dan satu di antara syiling kecil."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-lead-murah-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-lead-murah-720.webp, w: 720 }
+      - { path: img/poster/sudut-lead-murah-1440.webp, w: 1440 }
+  - id: "sudut-ditutup"
+    title: "Iklan terbaik anda? Mungkin yang ditutup."
+    alt: "Panel enam suis putih yang condong di atas kertas. Semuanya sudah ditutup."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-ditutup-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-ditutup-720.webp, w: 720 }
+      - { path: img/poster/sudut-ditutup-1440.webp, w: 1440 }
+  - id: "sudut-ada-harganya"
+    title: "Chat tak berbalas pun ada harganya."
+    alt: "Resit kertas dengan ruang kosong untuk diisi sendiri, condong di atas latar lime."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-ada-harganya-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-ada-harganya-720.webp, w: 720 }
+      - { path: img/poster/sudut-ada-harganya-1440.webp, w: 1440 }
+  - id: "sudut-dua-belas-jam"
+    title: "9 malam: pesakit tanya. 9 pagi: baru dibalas."
+    alt: "Dua waktu digital, malam di atas dan pagi di bawah, dengan garis kosong di antaranya."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-dua-belas-jam-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-dua-belas-jam-720.webp, w: 720 }
+      - { path: img/poster/sudut-dua-belas-jam-1440.webp, w: 1440 }
+  - id: "sudut-jangan-agak"
+    title: "Jangan agak. Ukur."
+    alt: "Dua meja lime yang sama panjang tetapi nampak berbeza."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-jangan-agak-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-jangan-agak-720.webp, w: 720 }
+      - { path: img/poster/sudut-jangan-agak-1440.webp, w: 1440 }
+  - id: "sudut-tambah-bajet"
+    title: "Tambah bajet tak tutup lubang."
+    alt: "Papan congkak yang dibesarkan sampai terpotong di tepi. Biji bata bertimbun di lubang keempat."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-tambah-bajet-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-tambah-bajet-720.webp, w: 720 }
+      - { path: img/poster/sudut-tambah-bajet-1440.webp, w: 1440 }
+  - id: "sudut-30-minit"
+    title: "30 minit. Mula, tengah, akhir."
+    alt: "Pita ukur hitam yang condong merentasi kertas, ditanda mula, tengah dan akhir."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-30-minit-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-30-minit-720.webp, w: 720 }
+      - { path: img/poster/sudut-30-minit-1440.webp, w: 1440 }
+  - id: "sudut-tahu-lubang"
+    title: "Tahu lubang anda? Kalau tidak, tempah."
+    alt: "Dua panel suis bersebelahan. Satu hidup dan bertanda ya, satu mati dan bertanda tidak."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-tahu-lubang-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-tahu-lubang-720.webp, w: 720 }
+      - { path: img/poster/sudut-tahu-lubang-1440.webp, w: 1440 }
+  - id: "sudut-pisang"
+    title: "Pisang mana lagi panjang?"
+    alt: "Dua biji pisang lime di atas kertas, dengan pelekat bata di hujungnya."
+    date: "2026-12-26"
+    series: sudut
+    image: img/poster/sudut-pisang-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/sudut-pisang-720.webp, w: 720 }
+      - { path: img/poster/sudut-pisang-1440.webp, w: 1440 }
+  - id: "format-carousel-1"
+    title: "Pesakit tanya. Siapa yang balas?"
+    alt: "Slaid pertama carousel: tajuk dua baris di atas latar lime."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-carousel-1-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-carousel-1-720.webp, w: 720 }
+      - { path: img/poster/format-carousel-1-1440.webp, w: 1440 }
+  - id: "format-carousel-2"
+    title: "Chat masuk. Tiada siapa balas."
+    alt: "Slaid kedua carousel: papan congkak dengan biji bata tersangkut di lubang keempat."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-carousel-2-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-carousel-2-720.webp, w: 720 }
+      - { path: img/poster/format-carousel-2-1440.webp, w: 1440 }
+  - id: "format-carousel-3"
+    title: "Kira dua nombor minggu lepas."
+    alt: "Slaid ketiga carousel: dua baris bernombor di atas kertas."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-carousel-3-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-carousel-3-720.webp, w: 720 }
+      - { path: img/poster/format-carousel-3-1440.webp, w: 1440 }
+  - id: "format-carousel-4"
+    title: "Tiga soalan untuk kaunter anda."
+    alt: "Slaid keempat carousel: tiga soalan pendek di atas latar hitam."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-carousel-4-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-carousel-4-720.webp, w: 720 }
+      - { path: img/poster/format-carousel-4-1440.webp, w: 1440 }
+  - id: "format-carousel-5"
+    title: "Jom kira sama-sama."
+    alt: "Slaid terakhir carousel: ajakan menempah sesi di atas latar lime."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-carousel-5-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-carousel-5-720.webp, w: 720 }
+      - { path: img/poster/format-carousel-5-1440.webp, w: 1440 }
+  - id: "format-lima-servis"
+    title: "Bisnes anda sangkut di mana?"
+    alt: "Papan congkak di atas latar lime, dan lima masalah yang dipadankan dengan lima servis."
+    date: "2026-12-26"
+    series: format
+    image: img/poster/format-lima-servis-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-lima-servis-720.webp, w: 720 }
+      - { path: img/poster/format-lima-servis-1440.webp, w: 1440 }
+  - id: "format-pixel"
+    title: "Tanpa pixel, iklan anda meneka."
+    alt: "Empat langkah memasang pixel, setiap satu dengan nombor dalam petak hitam."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-pixel-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-pixel-720.webp, w: 720 }
+      - { path: img/poster/format-pixel-1440.webp, w: 1440 }
+  - id: "format-kad-laporan"
+    title: "Kad laporan iklan anda."
+    alt: "Borang tujuh baris dengan pilihan gred A hingga D bagi setiap lubang."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-kad-laporan-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-kad-laporan-720.webp, w: 720 }
+      - { path: img/poster/format-kad-laporan-1440.webp, w: 1440 }
+  - id: "format-threads"
+    title: "Berapa minit anda ambil untuk balas satu chat?"
+    alt: "Satu soalan besar di atas kertas, tanpa gambar."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-threads-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/format-threads-720.webp, w: 720 }
+      - { path: img/poster/format-threads-1440.webp, w: 1440 }
+  - id: "format-senarai-semak"
+    title: "Tujuh lubang. Tujuh nombor."
+    alt: "Senarai semak satu muka dengan tujuh petak dan ruang untuk mengisi nombor."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-senarai-semak-1440.webp
+    width: 1440
+    height: 2037
+    srcset:
+      - { path: img/poster/format-senarai-semak-720.webp, w: 720 }
+      - { path: img/poster/format-senarai-semak-1440.webp, w: 1440 }
+  - id: "format-iklan-menegak"
+    title: "45 orang ambil nombor. Tiada siapa panggil."
+    alt: "Iklan menegak dengan papan nombor giliran bertitik lime di atas latar hitam."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-iklan-menegak-1440.webp
+    width: 1440
+    height: 2560
+    srcset:
+      - { path: img/poster/format-iklan-menegak-720.webp, w: 720 }
+      - { path: img/poster/format-iklan-menegak-1440.webp, w: 1440 }
+  - id: "format-story"
+    title: "Meja mana lagi panjang?"
+    alt: "Story menegak dengan dua meja lime dan petak undian kiri atau kanan."
+    date: "2026-12-25"
+    series: format
+    image: img/poster/format-story-1440.webp
+    width: 1440
+    height: 2560
+    srcset:
+      - { path: img/poster/format-story-720.webp, w: 720 }
+      - { path: img/poster/format-story-1440.webp, w: 1440 }
+  - id: "awal-lubang-mana"
+    title: "Lead anda mati di lubang mana?"
+    alt: "Papan congkak yang pertama, di atas latar lime. Biji bata tersangkut di lubang keempat."
+    date: "2026-12-23"
+    series: awal
+    image: img/poster/awal-lubang-mana-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/awal-lubang-mana-720.webp, w: 720 }
+      - { path: img/poster/awal-lubang-mana-1440.webp, w: 1440 }
+  - id: "awal-siapa-bayar"
+    title: "Ramai tengok. Siapa yang bayar?"
+    alt: "Papan congkak versi kedai online. Biji bata tersangkut di lubang kelima."
+    date: "2026-12-23"
+    series: awal
+    image: img/poster/awal-siapa-bayar-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/awal-siapa-bayar-720.webp, w: 720 }
+      - { path: img/poster/awal-siapa-bayar-1440.webp, w: 1440 }
+  - id: "awal-klinik-sebelah"
+    title: "Klinik sebelah lagi mahal. Kenapa dia penuh?"
+    alt: "Dua alas kaki klinik dilihat dari atas. Satu ada sepasang selipar, satu lagi penuh dengan kasut."
+    date: "2026-12-23"
+    series: awal
+    image: img/poster/awal-klinik-sebelah-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/awal-klinik-sebelah-720.webp, w: 720 }
+      - { path: img/poster/awal-klinik-sebelah-1440.webp, w: 1440 }
+  - id: "awal-klinik-sebelah-biru"
+    title: "Klinik sebelah lagi mahal. Kenapa dia penuh? Versi biru"
+    alt: "Dua alas kaki klinik yang sama dalam warna biru. Satu hampir kosong, satu lagi penuh dengan kasut."
+    date: "2026-12-23"
+    series: awal
+    image: img/poster/awal-klinik-sebelah-biru-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/awal-klinik-sebelah-biru-720.webp, w: 720 }
+      - { path: img/poster/awal-klinik-sebelah-biru-1440.webp, w: 1440 }
+  - id: "awal-report-cantik"
+    title: "Report cantik. Klinik kosong."
+    alt: "Carta yang barnya ialah timbunan kerusi menunggu yang kosong, di atas latar biru."
+    date: "2026-12-23"
+    series: awal
+    image: img/poster/awal-report-cantik-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/awal-report-cantik-720.webp, w: 720 }
+      - { path: img/poster/awal-report-cantik-1440.webp, w: 1440 }
+  - id: "awal-report-cantik-krim"
+    title: "Report cantik. Klinik kosong. Versi krim"
+    alt: "Carta timbunan kerusi menunggu yang sama, di atas latar krim."
+    date: "2026-12-23"
+    series: awal
+    image: img/poster/awal-report-cantik-krim-1440.webp
+    width: 1440
+    height: 1800
+    srcset:
+      - { path: img/poster/awal-report-cantik-krim-720.webp, w: 720 }
+      - { path: img/poster/awal-report-cantik-krim-1440.webp, w: 1440 }

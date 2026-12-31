@@ -34,6 +34,8 @@ Pages in the build:
 - BM: `index.html` (home), `portfolio.html` (work), `consulting.html` (booking, served at `/consulting`), `404.html` (from `public/404.html`).
 - BM blog: `blog/index.html` and one page per article, built from the Markdown files in `content/blog/`. `CONTENT-GUIDE.md` says how to add one. Never edit `blog/<slug>/index.html` by hand; `npm run generate` writes it.
 - BM tool: `semak.html` (served at `/semak`), a website check. Its answers come from the Cloudflare Worker in `workers/semak/`, at `semak.kuisytihar.com`. Merging a pull request does not deploy the Worker; `workers/semak/README.md` says how.
+- BM gallery: `poster.html` (served at `/poster`), the posters in `content/poster.yaml`, by series. `CONTENT-GUIDE.md` says how to add one.
+- English brand guideline: `branding.html` (served at `/branding`), brand 2.0. It wears its own look, from `branding/`, and does not use `src/`. Do not carry its look to another page, or the other way round, before Akmal says so.
 - English, on purpose: `about.html`, `facts.html` and `changelog.html` (the Verification_Pages), and `privacy.html`. Do not translate them.
 - Utility pages, kept working and out of the navigation and the sitemap: `book/index.html` (the `/book/` short link), `start-here.html` and `oauth-callback.html`. Task 10.1 asks Akmal whether each stays.
 

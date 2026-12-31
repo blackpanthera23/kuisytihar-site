@@ -1,0 +1,31 @@
+# Source_Record for the gallery at /poster (fields: see business-start.yaml).
+# It also lists the statements about KDH inside the artwork, because no check
+# can read a picture. A poster with a statement that is not here is not added.
+claim_ids:
+  - poster-contoh
+document: >-
+  The design files of the posters in content/poster.yaml: Akmal's canvas
+  "Poster kolaj editorial Kuisytihar" (23 to 26 December 2026), the PNG files
+  exported from it on 24 December 2026, the chat that made the six Nota posters
+  and the poster of five services (26 and 27 December 2026), and the carousel
+  canvas of 31 December 2026. The numbers in the artwork were written for the
+  posters as examples. No client report was used.
+date: "2026-12-31"
+confirmed_by: "Akmal, 2026-12-31: \"pastu check poster2 yg generate dalam semua chat dalam claude sama ada code dan repo atau local dan claude masukkan kat kuisytihar.com/poster\""
+note: >-
+  The instruction to publish covers the posters as a group; the sentence on the
+  page was not confirmed by itself. Statements about KDH inside the artwork,
+  each already on the site, with its Source_Record.
+  (1) The session lasts 30 minutes, on Google Meet, Monday to Friday, 9 am to
+  5 pm; Google Calendar sends the link; the visitor leaves with a list of three
+  things to fix: lime-bocor-di-mana, sudut-lepas-tempah, sudut-30-minit,
+  sudut-tahu-lubang, format-carousel-5, and the line "Tempah sesi 30 minit" on
+  the others. Source: review-session.yaml.
+  (2) Every week each ad is stopped, kept or tested: januari-tutup. Source:
+  home-service-scope.yaml.
+  (3) "Kalau puncanya bukan iklan, saya cakap bukan iklan", with the funnel
+  review for clinics: nota-bukan-iklan. Source: klinik-offer.yaml.
+  (4) The five services: format-lima-servis. Source: home-service-scope.yaml.
+  (5) "Hantar report iklan klinik anda. Saya semak berapa lead jadi pesakit",
+  the first wording of the review that is now at /klinik: awal-report-cantik
+  and awal-report-cantik-krim. Source: klinik-offer.yaml.

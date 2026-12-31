@@ -1,0 +1,1402 @@
+/*
+  Layout of branding.html, in the Kuisytihar brand 2.0. One left edge for every
+  word; pictures may cross the margin and run off the right side. No box, rule,
+  pill, shadow, gradient or rounded corner. Mobile first. Colours and sizes come
+  from branding/tokens.css.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+table {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  background: var(--ground);
+  color: var(--text);
+  font: 400 var(--fs-isi) / var(--lh-isi) var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme] {
+  background: var(--ground);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: var(--lh-tajuk);
+  text-wrap: balance;
+}
+
+h2 {
+  max-width: 15em;
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  max-width: 20em;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-ayat);
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+p {
+  max-width: var(--baca);
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: var(--fokus) solid var(--focus);
+  outline-offset: var(--jarak-fokus);
+}
+
+.tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.langkau {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  padding: var(--s3) var(--s4);
+  background: var(--text);
+  color: var(--ground);
+  transform: translateY(-110%);
+}
+
+.langkau:focus {
+  transform: none;
+}
+
+/* ----- Words ----- */
+
+.besar {
+  max-width: var(--lead);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.h-besar {
+  max-width: 11em;
+  font-size: var(--fs-besar);
+  line-height: 1;
+}
+
+.nota {
+  color: var(--text-quiet);
+  font-size: var(--fs-nota);
+  line-height: 1.5;
+}
+
+.tanda {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  margin-inline: 0.16em 0.14em;
+  color: var(--on-marker);
+  white-space: nowrap;
+}
+
+.tanda::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.02em -0.18em -0.02em -0.17em;
+  background: var(--marker);
+  -webkit-mask: var(--sapuan);
+  mask: var(--sapuan);
+  transform-origin: left center;
+}
+
+.butang {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.375rem 1.75rem 0.4375rem;
+  border: 0;
+  background: none;
+  color: var(--on-action);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.butang::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--action);
+  -webkit-mask: var(--sapuan);
+  mask: var(--sapuan);
+}
+
+.butang:hover {
+  color: var(--ground);
+}
+
+.butang:hover::before {
+  background: var(--text);
+}
+
+[data-theme="lime"] .butang:hover {
+  color: var(--text);
+}
+
+[data-theme="lime"] .butang:hover::before {
+  background: var(--marker);
+}
+
+.butang--senyap {
+  padding-inline: 0.125rem;
+  color: var(--text);
+}
+
+.butang--senyap::before {
+  inset: auto 0 0.3rem;
+  height: 0.5625rem;
+  background: var(--text);
+  -webkit-mask: var(--garis-pen) 0 0 / 100% 100% no-repeat;
+  mask: var(--garis-pen) 0 0 / 100% 100% no-repeat;
+}
+
+.butang--senyap:hover {
+  color: var(--on-marker);
+}
+
+.butang--senyap:hover::before {
+  inset: 0.375rem -0.625rem;
+  height: auto;
+  background: var(--marker);
+  -webkit-mask: var(--sapuan);
+  mask: var(--sapuan);
+}
+
+.pautan {
+  min-height: var(--tekan);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+html:not(.js) .perlu-js {
+  display: none;
+}
+
+/* ----- Opening ----- */
+
+.muka {
+  position: relative;
+  display: grid;
+  gap: var(--s5);
+  padding: var(--s4) var(--tepi) var(--s5);
+}
+
+.muka__nama {
+  display: block;
+  width: 10rem;
+}
+
+.muka h1 {
+  margin-block: var(--s4) var(--s4);
+  font-size: var(--fs-muka);
+  line-height: var(--lh-muka);
+  letter-spacing: -0.03em;
+}
+
+.muka .besar {
+  max-width: 25em;
+}
+
+.ujian__gambar {
+  position: relative;
+  margin-inline: -0.75rem;
+}
+
+.ujian__soalan,
+.ujian__jawapan {
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: var(--lh-lead);
+}
+
+.ujian__soalan {
+  margin-block-start: var(--s4);
+}
+
+.ujian__jawapan {
+  min-height: calc(var(--lh-lead) * 2em);
+  margin-block-start: var(--s1);
+  font-weight: 400;
+}
+
+.js .ujian:not(.sudah) .ujian__jawapan {
+  display: none;
+}
+
+.ujian .butang {
+  margin-block: var(--s3) 0.1rem;
+}
+
+.ukuran {
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.isi ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+}
+
+.isi a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tekan);
+}
+
+/* ----- Sections ----- */
+
+.bahagian {
+  padding: var(--bahagian) var(--tepi);
+}
+
+.bahagian + .bahagian {
+  padding-block-start: 0;
+}
+
+.bahagian--rapat {
+  padding-block-end: var(--s6);
+}
+
+.bahagian > h2 + .besar {
+  margin-block-start: var(--s4);
+}
+
+.bahagian > h3 {
+  margin-block-start: var(--s7);
+}
+
+.bahagian > h3:first-child {
+  margin-block-start: 0;
+}
+
+.bahagian > h3 + * {
+  margin-block-start: var(--s3);
+}
+
+.bahagian > * + .nota,
+.bahagian > * + .baca {
+  margin-block-start: var(--s4);
+}
+
+.bahagian > h3 + .baca {
+  margin-block-start: var(--s3);
+}
+
+.isytihar {
+  display: grid;
+  gap: var(--s4);
+  margin-block-start: var(--s6);
+}
+
+.isytihar dt {
+  font-weight: 600;
+}
+
+.isytihar dd {
+  font-family: var(--font-serif);
+  font-size: var(--fs-ayat);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: var(--lh-ayat);
+}
+
+.isytihar .tanda:first-child {
+  margin-inline-start: 0;
+}
+
+.sepuluh,
+.enam,
+.tiga {
+  display: grid;
+  gap: var(--s4) var(--s6);
+  margin-block-start: var(--s5);
+  counter-reset: nombor;
+}
+
+.sepuluh li,
+.enam li,
+.tiga li {
+  position: relative;
+  max-width: 34em;
+  padding-inline-start: clamp(2.9rem, 2.4rem + 1.4vw, 3.75rem);
+  counter-increment: nombor;
+}
+
+.sepuluh li::before,
+.enam li::before,
+.tiga li::before {
+  content: counter(nombor);
+  position: absolute;
+  top: -0.32em;
+  left: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ----- Method ----- */
+
+.empat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s4);
+}
+
+.bahagian > h3 + .empat {
+  margin-block-start: var(--s5);
+}
+
+.empat__gambar {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(8.5rem, 34vw, 13rem);
+}
+
+.empat__gambar svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+.empat__gambar--lebar {
+  overflow: hidden;
+}
+
+.empat__gambar--lebar svg {
+  width: 190%;
+  max-width: none;
+  height: auto;
+  margin-inline-start: -28%;
+  align-self: center;
+}
+
+.empat h4 {
+  margin-block: var(--s3) var(--s1);
+  font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
+  line-height: var(--lh-ayat);
+}
+
+.empat p {
+  font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  line-height: 1.5;
+}
+
+.congkak {
+  display: grid;
+  max-width: 68rem;
+  margin-inline: -0.75rem;
+}
+
+.bahagian > .baca + .congkak {
+  margin-block-start: var(--s5);
+}
+
+/* One button over each hole. The board and the buttons share one grid cell;
+   the padding of a button is the height of the board, in shares of its width. */
+.congkak__papan,
+.congkak__lubang {
+  grid-area: 1 / 1;
+}
+
+.congkak__lubang {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-inline: 5.1%;
+}
+
+.congkak__lubang button {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-height: var(--tekan);
+  padding: 165% 0 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--text-quiet);
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.congkak__lubang b {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.congkak__lubang span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.congkak__lubang [aria-pressed="true"],
+.congkak__lubang button:hover {
+  color: var(--text);
+}
+
+.congkak__isi {
+  grid-area: 2 / 1;
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s4) 0.75rem 0;
+}
+
+.congkak__isi .ayat {
+  margin-block-end: var(--s2);
+}
+
+.ayat {
+  max-width: 17em;
+  font-family: var(--font-serif);
+  font-size: var(--fs-ayat);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: var(--lh-ayat);
+}
+
+/* A picture that starts on the left edge and runs off the right side. */
+.lintang {
+  margin-inline-end: calc(-1 * var(--tepi));
+}
+
+.bahagian > .baca + .lintang {
+  margin-block-start: var(--s4);
+}
+
+/* ----- The one lime page in the middle ----- */
+
+.petikan {
+  position: relative;
+  overflow: hidden;
+  padding: var(--bahagian) var(--tepi) calc(var(--bahagian) + 9rem);
+}
+
+.petikan h2 {
+  max-width: none;
+  font-size: var(--fs-besar);
+  line-height: 1.04;
+}
+
+.petikan .nota {
+  max-width: 24em;
+  margin-block-start: var(--s5);
+  font-size: var(--fs-isi);
+}
+
+.petikan__gambar {
+  position: absolute;
+  right: -3.5rem;
+  bottom: -5.5rem;
+  width: clamp(17rem, 40vw, 34rem);
+  padding: 3.5%;
+  background: var(--shape-1);
+  border-radius: 50%;
+}
+
+.petikan + .bahagian {
+  padding-block-start: var(--bahagian);
+}
+
+/* ----- Tables without lines ----- */
+
+.tulis,
+.fail {
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.tulis th,
+.tulis td,
+.fail th,
+.fail td {
+  padding: 0;
+  font-weight: 400;
+  text-align: start;
+  text-wrap: balance;
+  vertical-align: baseline;
+}
+
+.tulis {
+  display: block;
+  margin-block-start: var(--s5);
+}
+
+.bahagian > .baca + .tulis {
+  margin-block-start: var(--s5);
+}
+
+.bahagian > .tulis + .nota {
+  margin-block-start: var(--s4);
+}
+
+.tulis thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tulis tbody,
+.tulis tr {
+  display: grid;
+}
+
+.tulis tbody {
+  gap: var(--s5);
+}
+
+.tulis tr {
+  gap: var(--s1);
+}
+
+.tulis tbody th {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: var(--lh-ayat);
+}
+
+.tulis td:nth-child(3),
+.tulis--kata td:nth-child(2) {
+  color: var(--text-quiet);
+}
+
+.tulis td:nth-child(3)::before {
+  content: "Leave out: ";
+}
+
+.tulis--kata td:nth-child(2)::before {
+  content: "Leave out: ";
+}
+
+.tulis--kata td:nth-child(3) {
+  color: var(--text);
+}
+
+.tulis--kata td:nth-child(3)::before {
+  content: "It loses: ";
+}
+
+/* ----- Colour ----- */
+
+.latar {
+  display: grid;
+}
+
+.latar__satu {
+  padding: var(--s6) var(--tepi);
+}
+
+.latar__satu h3 {
+  font-size: var(--fs-besar);
+  line-height: 1;
+}
+
+.latar__satu h3 + p {
+  max-width: 19em;
+  margin-block-start: var(--s3);
+}
+
+.latar__gambar {
+  width: 13rem;
+  margin-block: var(--s5) var(--s4);
+}
+
+.latar__angka {
+  font-family: var(--font-serif);
+  font-size: var(--fs-ayat);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: var(--lh-ayat);
+}
+
+.latar__angka .tanda {
+  margin-inline-start: 0;
+}
+
+.latar__angka small,
+.kira__hasil small {
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--fs-isi);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* On lime the ground is already the marker, so the number is underlined. */
+[data-theme="lime"] .latar__angka .tanda::before {
+  inset: auto -0.04em -0.12em;
+  height: 0.24em;
+  background: var(--text);
+  -webkit-mask: var(--garis-pen) 0 0 / 100% 100% no-repeat;
+  mask: var(--garis-pen) 0 0 / 100% 100% no-repeat;
+}
+
+.latar + .bahagian {
+  padding-block-start: var(--s7);
+}
+
+.warna {
+  display: grid;
+  gap: var(--s4);
+}
+
+.bahagian > .baca + .warna {
+  margin-block-start: var(--s5);
+}
+
+.warna__satu {
+  display: grid;
+  grid-template-columns: calc(sqrt(60) * 1.15rem) auto;
+  justify-content: start;
+  column-gap: var(--s4);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* Area follows the share: the width is the square root of it. */
+.warna__bulat {
+  grid-row: 1 / 5;
+  align-self: center;
+  justify-self: center;
+  width: calc(sqrt(var(--kongsi)) * 1.15rem);
+  aspect-ratio: 1;
+  border: var(--pen) solid var(--line);
+  border-radius: 50%;
+}
+
+.warna__nama {
+  align-self: end;
+  font-weight: 600;
+}
+
+.warna__kod {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: 1.3;
+}
+
+.warna__satu:hover .warna__kod {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.16em;
+}
+
+.warna__guna {
+  max-width: 11em;
+  color: var(--text-quiet);
+  font-size: var(--fs-nota);
+  line-height: 1.4;
+}
+
+/* ----- Type ----- */
+
+.huruf {
+  display: grid;
+  gap: var(--s6);
+  margin-block-start: var(--s5);
+}
+
+.huruf__besar {
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 1.6rem + 8.8vw, 10rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+}
+
+.huruf__isi {
+  max-width: 22em;
+  font-size: var(--fs-ayat);
+  line-height: 1.34;
+}
+
+.huruf__nama {
+  margin-block-start: var(--s4);
+}
+
+.bahagian > .huruf + .baca {
+  margin-block-start: var(--s6);
+}
+
+/* ----- Like this, not this ----- */
+
+.banding {
+  display: grid;
+  gap: var(--s6) var(--s7);
+  margin-block-start: var(--s5);
+}
+
+.banding figure {
+  max-width: 26rem;
+}
+
+.banding figcaption {
+  margin-block-start: var(--s4);
+}
+
+.banding figure:first-child img {
+  margin-inline-start: calc(-1 * var(--s4));
+}
+
+/* ----- Pictures ----- */
+
+.kira {
+  display: grid;
+  gap: var(--s5);
+  margin-block-start: var(--s5);
+}
+
+.kira__gambar {
+  width: min(100%, 34rem);
+}
+
+.kira__isi {
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+}
+
+.kira__medan label {
+  display: block;
+  font-weight: 600;
+}
+
+.kira__medan input {
+  width: min(100%, 15rem);
+  min-height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-block-end: var(--pen) solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: var(--fs-ayat);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  appearance: textfield;
+}
+
+/* A field is a line to write on, so the line is what shows the focus. */
+.kira__medan input:focus-visible {
+  border-block-end-width: 5px;
+  margin-block-end: -3px;
+  outline: none;
+}
+
+.kira__medan input::-webkit-inner-spin-button,
+.kira__medan input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.kira__hasil {
+  display: block;
+  margin-block-start: var(--s3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-ayat);
+  font-weight: 500;
+  letter-spacing: var(--rapat);
+  line-height: 1.36;
+}
+
+.kira__hasil .tanda {
+  margin-inline-start: 0;
+}
+
+.kira__hasil small + br + small {
+  color: var(--text-quiet);
+}
+
+.dua {
+  display: grid;
+  gap: var(--s6);
+  margin-block-start: var(--s7);
+}
+
+.dua h3 {
+  margin-block: var(--s3) var(--s1);
+}
+
+.dua__gambar {
+  margin-inline-start: calc(-1 * var(--tepi));
+}
+
+.dua li + li .dua__gambar {
+  max-width: 34rem;
+  margin-inline-start: -0.75rem;
+}
+
+.ikon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s4) var(--s3);
+  max-width: 62rem;
+  font-size: var(--fs-nota);
+}
+
+.bahagian > .baca + .ikon {
+  margin-block-start: var(--s5);
+}
+
+.ikon span {
+  display: block;
+  width: 3.75rem;
+  margin-block-end: var(--s1);
+}
+
+/* ----- Logo ----- */
+
+.logo {
+  display: grid;
+  margin-block-start: var(--s5);
+  margin-inline: calc(-1 * var(--tepi));
+}
+
+.logo__satu {
+  display: grid;
+  align-items: center;
+  padding: clamp(3rem, 12vw, 6rem) var(--tepi);
+}
+
+.logo__satu svg {
+  max-width: 21rem;
+}
+
+.logo__satu:first-child {
+  padding-block-start: var(--s4);
+}
+
+.logo-had {
+  display: grid;
+  gap: var(--s5) var(--s6);
+  margin-block-start: var(--s6);
+}
+
+.logo-had figcaption {
+  max-width: 22em;
+  margin-block-start: var(--s3);
+}
+
+.logo-had figure {
+  display: grid;
+  align-content: end;
+}
+
+.logo-had__kecil {
+  width: 100px;
+}
+
+.logo-had__k {
+  display: flex;
+  align-items: end;
+  gap: var(--s4);
+}
+
+.logo-had__k > * {
+  width: 6rem;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.logo-had__k > * + * {
+  width: 2.5rem;
+}
+
+.fail {
+  margin-block: var(--s5) var(--s5);
+  font-size: clamp(0.875rem, 4.3vw, var(--fs-isi));
+}
+
+.fail th,
+.fail td {
+  padding-block: 0.15rem;
+}
+
+.fail thead th {
+  color: var(--text-quiet);
+  font-size: var(--fs-nota);
+}
+
+.fail th,
+.fail td {
+  padding-inline-end: var(--s3);
+}
+
+.fail tbody th {
+  font-weight: 600;
+}
+
+.fail a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tekan);
+}
+
+.butang + .nota,
+p + .nota {
+  margin-block-start: var(--s3);
+}
+
+/* ----- For AI ----- */
+
+#ai .butang {
+  margin-block-start: var(--s4);
+}
+
+.arahan {
+  display: grid;
+  gap: var(--s3);
+  margin-block-start: var(--s5);
+}
+
+/* ----- Pieces and close ----- */
+
+.siap {
+  padding: var(--bahagian) 0 var(--s7);
+}
+
+.siap > :not(.jalur) {
+  margin-inline: var(--tepi);
+}
+
+.siap h2 + .besar {
+  margin-block-start: var(--s4);
+}
+
+.siap .besar {
+  color: var(--text-quiet);
+}
+
+.jalur {
+  display: flex;
+  gap: var(--s4);
+  margin-block: var(--s5) var(--s4);
+  padding-inline: var(--tepi);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--tepi);
+  scrollbar-width: none;
+}
+
+.jalur::-webkit-scrollbar {
+  display: none;
+}
+
+.jalur li {
+  flex: none;
+  width: calc(24rem * var(--nisbah));
+  scroll-snap-align: start;
+}
+
+.kaki {
+  overflow: hidden;
+}
+
+.kaki__isi {
+  padding: var(--s7) var(--tepi) 0;
+}
+
+.kaki__isi .butang {
+  margin-block-start: var(--s5);
+}
+
+.kaki__gambar {
+  width: max(100%, 46rem);
+  margin-block-start: var(--s5);
+}
+
+.kaki__gambar svg {
+  width: 100%;
+}
+
+.kaki__hujung {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5) var(--tepi) var(--s5);
+  color: var(--text-quiet);
+  font-size: var(--fs-nota);
+}
+
+.kaki__hujung ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+}
+
+.kaki__hujung a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tekan);
+  color: var(--text);
+}
+
+/* ----- Motion ----- */
+
+/* Set by the script just before it watches the pictures, so a picture is
+   never hidden unless something is there to show it again. */
+.siaga [data-main]:not(.mula) svg {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .butang::before {
+    transition: background-color var(--tekan-masa) var(--lengkung), inset var(--tekan-masa) var(--lengkung);
+  }
+}
+
+/* ----- Wider screens ----- */
+
+@media (min-width: 640px) {
+  .muka__nama {
+    width: 12rem;
+  }
+
+  .congkak__lubang span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .congkak__lubang [aria-pressed="true"] span {
+    font-weight: 600;
+  }
+
+  .congkak__isi {
+    margin-block-start: var(--s5);
+  }
+
+  .ikon {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .isytihar > div {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 768px) {
+  .sepuluh {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    gap: var(--s5) var(--s7);
+  }
+
+  .enam {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+  }
+
+  .empat {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s5);
+  }
+
+  .empat__gambar {
+    height: 11rem;
+  }
+
+  .tulis {
+    display: table;
+    width: 100%;
+    max-width: 70rem;
+  }
+
+  .tulis thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .tulis tbody {
+    display: table-row-group;
+  }
+
+  .tulis tr {
+    display: table-row;
+  }
+
+  .tulis thead th {
+    padding-block-end: var(--s2);
+    font-weight: 600;
+  }
+
+  .tulis tbody th,
+  .tulis td {
+    padding-block: var(--s3);
+  }
+
+  .tulis th:not(:last-child),
+  .tulis td:not(:last-child) {
+    padding-inline-end: var(--s5);
+  }
+
+  .tulis tbody th {
+    width: 22%;
+  }
+
+  .tulis--kata tbody th {
+    width: 42%;
+  }
+
+  .tulis--kata td:nth-child(2) {
+    width: 30%;
+  }
+
+  .tulis td:nth-child(n)::before {
+    content: none;
+  }
+
+  .latar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .latar__satu {
+    padding-inline: clamp(1.5rem, 3.4vw, 4rem);
+  }
+
+  .latar__satu:first-child {
+    padding-inline-start: var(--tepi);
+  }
+
+  .warna {
+    display: flex;
+    align-items: end;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .warna__satu {
+    display: grid;
+    grid-template-columns: auto;
+    width: auto;
+  }
+
+  .warna__bulat {
+    grid-row: auto;
+    justify-self: start;
+    width: calc(sqrt(var(--kongsi)) * clamp(1.4rem, 3.3vw, 2.9rem));
+    margin-block-end: var(--s3);
+  }
+
+  .warna__guna {
+    min-height: 2.8em;
+  }
+
+  .huruf {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: end;
+  }
+
+  .banding {
+    grid-template-columns: repeat(2, minmax(0, 26rem));
+  }
+
+  .kira {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+
+  .dua {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+  }
+
+  .logo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .logo-had {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .logo__satu,
+  .logo__satu:first-child {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    padding-inline: clamp(1.5rem, 3.4vw, 4rem);
+  }
+
+  .logo__satu:first-child {
+    padding-inline-start: var(--tepi);
+  }
+
+  .jalur li {
+    width: calc(30rem * var(--nisbah));
+  }
+
+  .kaki__hujung {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .muka {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 0 var(--s5);
+    min-height: min(100svh, 62rem);
+    padding-block: var(--s5) var(--s4);
+  }
+
+  .muka__nama {
+    grid-column: 1 / -1;
+  }
+
+  .muka__isi {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .muka h1 {
+    margin-block: clamp(1.5rem, 5svh, 4rem) var(--s4);
+    font-size: clamp(8rem, min(12.4vw, 23svh), 13rem);
+  }
+
+  .muka .besar {
+    max-width: 22em;
+  }
+
+  .ujian {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    padding-block-end: var(--s4);
+  }
+
+  .ujian__gambar {
+    margin-inline: -0.5rem 0;
+  }
+
+  .isi {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
