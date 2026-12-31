@@ -12,9 +12,8 @@ document: >-
   the two rate limiters. The request to the checked website carries no detail
   of the visitor
 date: "2026-12-31"
-confirmed_by: ""
+confirmed_by: "Akmal, 2026-12-31: \"Kau buatkan\""
 note: >-
-  Waiting for Akmal to read the wording on /semak, section "Apa jadi dengan
-  alamat yang anda isi". The claims audit fails until he confirms it, so the
-  page cannot be published before that. If storage, logging or analytics is
+  Akmal was shown the full wording and asked "Sahkan ayat notis data, deploy
+  server dan merge PR 19?". He answered "Kau buatkan". If storage, logging or analytics is
   ever added to the Worker, this wording must change first.

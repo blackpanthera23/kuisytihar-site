@@ -353,4 +353,4 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **Not a third party:** the page asks Akmal's own Worker. No origin was added to `approved-origins.json`.
 - **`privacy.html`:** unchanged, because it covers the Meta apps. The form has its own notice on the page, as `/klinik` does.
 - **Reach:** in the footer and the sitemap; the header nav is full.
-- **Waiting for Akmal:** the wording of the notice (claim `semak-data`; the claims audit fails on purpose until he confirms it), the first deploy, and the merge.
+- **Wording confirmed, deploy and merge approved:** shown the full wording of the notice and the order of work, and asked "Sahkan ayat notis data, deploy server dan merge PR 19?", he answered "Kau buatkan" on 2026-12-31.
