@@ -374,6 +374,5 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **The agent's choices, not Akmal's words:** the guideline is in English with the samples in Malay, as his main documents are; it wears brand 2.0 while the other pages keep Satah Ukur; the poster wall is dark, with no frame and no caption, because he does not want to see boxes ("aku taknak nampak petak", 2026-12-31, about the carousel); both pages are in the footer and in the "Lagi" block, since the header is full.
 - **Draft, not read by Akmal:** the wording of both pages, the names of the series, and the two share images.
 - **For Akmal to know:** twelve of the posters are his calendar for January 2027. Once the page is live, visitors can see them before their posting days.
-- **Still open:**
-  1. Merging, which publishes both pages.
-  2. Whether the rest of the site moves to brand 2.0.
+- **Merging:** on 2027-01-01 the agent asked "Nak aku merge PR 21 sekarang, supaya halaman branding dan halaman poster terus live di laman kau?", after sending phone previews of both pages and the list of what was held back. Akmal answered: "Ok go". The agent merges it on that word.
+- **Still open:** whether the rest of the site moves to brand 2.0.
