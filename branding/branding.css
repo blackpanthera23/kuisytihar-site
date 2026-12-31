@@ -284,9 +284,12 @@ html:not(.js) .perlu-js {
   padding: var(--s4) var(--tepi) var(--s5);
 }
 
+/* The logo is 21 px high on a phone; the link around it is a full tap target. */
 .muka__nama {
   display: block;
   width: 10rem;
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
 }
 
 .muka h1 {
