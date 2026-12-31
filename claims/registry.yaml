@@ -740,3 +740,8 @@ claims:
     text_hash: "7310f17ed3ef"
     source_record: claims/sources/klinik-privacy.yaml
     confirmed: "2026-12-25"
+  - id: semak-data
+    page: semak
+    text_hash: "cb716bf36ca2"
+    source_record: claims/sources/semak-data.yaml
+    confirmed: "2026-12-31"

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{page.lang}}" class="ukur">
+<head>
+  {{> head-meta }}
+  <script type="module" src="./src/semak.js"></script>
+</head>
+<body>
+  {{!--
+    /semak: a visitor types a website address and sees what a customer meets on
+    the way in (Akmal, 2026-12-31: "Buat contoh", then "Sediakan untuk live").
+    A content page. src/semak.js sends the address to the Worker in
+    workers/semak/ and draws the answer; without JavaScript the button stays
+    disabled. The address is never put in a URL that reaches a server: a result
+    is shared as /semak#kedai.com, and browsers do not send that part.
+    No score on purpose: a number out of 100 would be made up.
+    privacy.html covers the Meta apps; the notice for this form is #data below.
+    No Handlebars inside a data-claim element (audits/claims.js).
+  --}}
+  {{> ukur-header }}
+  <main id="main">
+    <section class="hero hero-ask" data-section="intro" data-layout="stack" data-plane="lime" data-first-view>
+      <h1>Orang jumpa website anda. <span class="blok"><span>Lepas tu?</span></span></h1>
+      <div class="semak-mula">
+        <p class="lead">Masukkan alamat website. Alat ini lalu jalan yang sama macam pelanggan: dari Google, buka page, sampai nak hubungi anda.</p>
+        <form class="semak-borang" data-borang novalidate>
+          <label for="alamat">Alamat website anda</label>
+          <div>
+            <input id="alamat" name="alamat" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="kedaianda.com" maxlength="300" aria-describedby="nota ralat">
+            <button class="button" type="submit" data-hantar data-action="semak" disabled>Semak website</button>
+          </div>
+          <p id="ralat" class="semak-ralat" role="alert" data-ralat></p>
+          <p id="nota" class="semak-nota">Satu page sahaja dibaca. Tak perlu emel. <a href="#data">Apa jadi dengan alamat ini</a></p>
+          <noscript><p>Alat ini perlukan JavaScript.</p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <div data-hasil hidden>
+      <section class="putusan" data-section="verdict" data-layout="stack" data-plane="night">
+        <p class="label" data-h="url"></p>
+        <h2 tabindex="-1" data-h="host">Keputusan semakan</h2>
+        <div data-h="dulu"></div>
+      </section>
+
+      <section class="di-google" data-section="google" data-layout="stack" data-plane="white">
+        <h2>Lebih kurang begini <span class="blok"><span>anda di Google</span></span></h2>
+        <div class="serpihan">
+          <p class="serpihan__alamat" data-h="g-alamat"></p>
+          <p class="serpihan__tajuk" data-h="g-tajuk"></p>
+          <p class="serpihan__ayat" data-h="g-ayat"></p>
+        </div>
+        <p class="note">Google boleh tukar tajuk dan ayat ini ikut carian orang.</p>
+      </section>
+
+      <section class="jalan" data-section="path" data-layout="stack">
+        <h2>Jalan pelanggan, <span class="blok"><span>satu demi satu</span></span></h2>
+        <ol class="jalan__senarai" data-h="bahagian"></ol>
+        <p class="prose note">Alat ini baca kod page dari luar. Ia tak nampak rupa page, tak uji butang, dan tak baca page lain. Kalau tulis "Tak pasti", itu maksudnya kena tengok sendiri.</p>
+      </section>
+
+      <section data-section="next" data-layout="stack" data-plane="lime">
+        <h2>Website lepas semak, <span class="blok"><span>lead masih senyap?</span></span></h2>
+        <p class="lead prose">Masalahnya mungkin selepas chat masuk. Isi nombor bulan lepas dan tengok lead hilang di peringkat mana.</p>
+        <p class="next-step"><a href="consulting.html#kira">Kira kebocoran, kemudian pilih masa</a></p>
+      </section>
+    </div>
+
+    <section class="belum" data-section="checks" data-layout="stack" data-plane="white" data-belum>
+      <h2>Empat tempat <span class="blok"><span>orang boleh hilang</span></span></h2>
+      <dl class="belum__senarai">
+        <div><dt>Jumpa di Google</dt><dd>Tajuk dan ayat apa yang keluar, dan Google dibenarkan masuk atau tak.</dd></div>
+        <div><dt>Buka page</dt><dd>Selamat, muat di phone, dan ada tajuk yang terus cakap anda jual apa.</dd></div>
+        <div><dt>Nak hubungi anda</dt><dd>Link WhatsApp, telefon, emel atau borang.</dd></div>
+        <div><dt>Anda nak tahu iklan jadi ke tak</dt><dd>Pixel iklan dan alat kira pelawat.</dd></div>
+      </dl>
+    </section>
+    <section id="data" data-section="data" data-layout="split">
+      <h2>Apa jadi dengan <span class="blok"><span>alamat yang anda isi</span></span></h2>
+      <div class="prose" data-claim="semak-data">
+        <p>Alamat website dihantar ke server saya di Cloudflare. Server itu membuka page tersebut sekali, membaca kodnya, dan menghantar jawapan ke skrin anda.</p>
+        <p>Saya tidak menyimpan alamat itu atau keputusannya. Alamat IP anda digunakan sekejap untuk mengehadkan bilangan semakan seminit. Cloudflare memproses permintaan ini bagi pihak saya.</p>
+        <p>Pemilik website yang disemak mungkin nampak satu lawatan daripada alat ini dalam rekod server mereka, tetapi bukan nama atau alamat IP anda.</p>
+      </div>
+    </section>
+  </main>
+  {{> ukur-footer }}
+</body>
+</html>

@@ -1,0 +1,302 @@
+/*
+  /semak, on top of style Satah Ukur (src/ukur.css): the form, the verdict, the
+  Google preview and the four stages. Tokens only, mobile first, nothing moves.
+*/
+
+@layer reset, base, components, utilities, responsive;
+
+@layer components {
+  .semak-mula {
+    display: grid;
+    gap: var(--space-5);
+    max-inline-size: calc(var(--ukur-square) * 7);
+  }
+
+  .hero-ask > .semak-mula {
+    margin-block-start: var(--space-6);
+  }
+
+  .semak-borang {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .semak-borang > label {
+    font-weight: bold;
+  }
+
+  .semak-borang > div {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .semak-borang input {
+    inline-size: 100%;
+    min-block-size: calc(var(--ukur-field) + var(--space-2));
+    padding: 0 var(--space-4);
+    border: var(--ukur-line) solid var(--color-ink);
+    border-radius: 0;
+    background-color: var(--color-white);
+    color: var(--color-lime-text);
+    font-size: var(--fs-02);
+    font-weight: bold;
+  }
+
+  .semak-borang input::placeholder {
+    color: var(--color-lime-muted);
+    font-weight: normal;
+    opacity: 1;
+  }
+
+  .semak-borang .button {
+    min-block-size: calc(var(--ukur-field) + var(--space-2));
+    cursor: pointer;
+    font-size: inherit;
+  }
+
+  .semak-borang .button[aria-disabled="true"] {
+    cursor: progress;
+  }
+
+  .semak-ralat {
+    font-weight: bold;
+    color: var(--color-warm);
+  }
+
+  .semak-ralat:empty {
+    display: none;
+  }
+
+  .semak-nota {
+    font-size: var(--fs-00);
+  }
+
+  .putusan h2 {
+    max-inline-size: none;
+    font-size: var(--fs-ukur-h2);
+    overflow-wrap: anywhere;
+  }
+
+  .putusan h2:focus {
+    outline: none;
+  }
+
+  .putusan .label {
+    overflow-wrap: anywhere;
+  }
+
+  .putusan ol {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    max-inline-size: calc(var(--ukur-square) * 7);
+    list-style: none;
+    counter-reset: dulu;
+  }
+
+  .putusan li {
+    counter-increment: dulu;
+    display: grid;
+    grid-template-columns: var(--space-6) minmax(0, 1fr);
+    padding-block: var(--space-4);
+    border-block-start: var(--hairline) solid var(--color-rule);
+    max-inline-size: none;
+  }
+
+  .putusan li::before {
+    content: counter(dulu);
+    color: var(--color-lime);
+    font-size: var(--fs-ukur-h3);
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .putusan li strong {
+    display: block;
+    font-size: var(--fs-ukur-h3);
+    letter-spacing: var(--tracking-ukur);
+    line-height: 1.2;
+  }
+
+  .putusan li span {
+    display: block;
+    margin-block-start: var(--space-2);
+  }
+
+  .putusan div > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  .putusan details summary {
+    min-block-size: var(--tap-min);
+    align-content: center;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .serpihan {
+    max-inline-size: calc(var(--ukur-square) * 6);
+    padding: var(--space-5);
+    border: var(--ukur-line) solid var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .serpihan > * + * {
+    margin-block-start: var(--space-2);
+  }
+
+  .serpihan__alamat {
+    font-size: var(--fs-00);
+    color: var(--color-muted);
+  }
+
+  .serpihan__tajuk {
+    font-size: var(--fs-ukur-h3);
+    line-height: 1.25;
+  }
+
+  .serpihan .tiada {
+    color: var(--color-warm);
+    font-weight: bold;
+  }
+
+  .jalan__senarai {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+    list-style: none;
+  }
+
+  .jalan__senarai > li {
+    display: grid;
+    gap: var(--space-4) var(--gutter);
+    max-inline-size: none;
+    padding-block: var(--space-5) var(--space-6);
+    border-block-start: var(--ukur-line) solid var(--color-ink);
+  }
+
+  .jalan__senarai ul {
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+    list-style: none;
+  }
+
+  .jalan__senarai ul > li {
+    display: grid;
+    grid-template-columns: calc(var(--ukur-square) * 0.85) minmax(0, 1fr);
+    gap: var(--space-3);
+    max-inline-size: none;
+    padding-block: var(--space-3);
+  }
+
+  .jalan__senarai ul > li + li {
+    border-block-start: var(--hairline) solid var(--color-rule);
+  }
+
+  .jalan__senarai ul > li:first-child {
+    padding-block-start: 0;
+  }
+
+  .tanda {
+    font-family: var(--font-mono);
+    font-size: var(--fs-ukur-label);
+    line-height: 1.8;
+  }
+
+  .tanda > span {
+    padding-inline: var(--space-2);
+    border: var(--hairline) solid var(--color-rule);
+    white-space: nowrap;
+  }
+
+  .tanda--baiki > span {
+    background-color: var(--color-warm);
+    border-color: var(--color-warm);
+    color: var(--color-white);
+  }
+
+  .tanda--ada > span {
+    background-color: var(--color-lime);
+    border-color: var(--color-lime);
+    color: var(--color-lime-text);
+  }
+
+  .perkara {
+    overflow-wrap: anywhere;
+  }
+
+  .perkara strong {
+    display: block;
+  }
+
+  .belum__senarai {
+    display: grid;
+    gap: 0 var(--gutter);
+    margin: 0;
+  }
+
+  .belum__senarai > div {
+    padding-block: var(--space-4);
+    border-block-start: var(--ukur-line) solid var(--color-ink);
+  }
+
+  .belum__senarai dt {
+    font-weight: bold;
+    font-size: var(--fs-02);
+  }
+
+  .belum__senarai dd {
+    margin: var(--space-2) 0 0;
+    max-inline-size: 44ch;
+  }
+
+  .putusan {
+    scroll-margin-block-start: var(--space-8);
+  }
+
+  .jalan > .jalan__senarai, .belum > .belum__senarai {
+    margin-block-start: var(--space-6);
+  }
+}
+
+@layer responsive {
+  @media (min-width: 768px) {
+    .semak-borang > div {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .belum__senarai {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jalan__senarai > li {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .di-google {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-4) var(--gutter);
+      align-items: start;
+    }
+
+    .di-google > * + * {
+      margin-block-start: 0;
+    }
+
+    .di-google > .note {
+      grid-column: 2;
+    }
+
+    .serpihan {
+      max-inline-size: none;
+    }
+  }
+}

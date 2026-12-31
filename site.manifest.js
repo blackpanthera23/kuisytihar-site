@@ -514,6 +514,27 @@ export const pages = Object.freeze([
     lastmod: POSTS.map((post) => post.updated).sort().at(-1) ?? '2026-12-24',
     ogImage: OG_IMAGE,
   }),
+  record({
+    // The website check (Akmal, 2026-12-31). Its answers come from the Worker
+    // in workers/semak/. A content page: in the footer, not in the header nav.
+    id: 'semak',
+    file: 'semak.html',
+    outPath: 'semak.html',
+    url: '/semak',
+    lang: 'ms',
+    group: 'content',
+    navLabel: 'Semak website',
+    title: 'Semak website anda, percuma | Kuisytihar',
+    description:
+      'Masukkan alamat website. Tengok apa yang keluar di Google, page itu muat di phone atau tidak, dan senang atau tidak untuk orang hubungi anda. Tak perlu emel.',
+    jsonld: graph(webPageNode({ url: `${SITE_ORIGIN}/semak`, lang: 'ms' })),
+    inHeaderNav: false,
+    inFooter: true,
+    indexable: true,
+    inSitemap: true,
+    lastmod: '2026-12-31',
+    ogImage: OG_IMAGE,
+  }),
   // /poster and /video, each only while its list has an item.
   ...galleryRecords({ posters: loadGallery('poster'), videos: loadGallery('video') }),
   record({

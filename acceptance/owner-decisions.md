@@ -344,3 +344,13 @@ Removing any file from `public/` or from the project tree needs Akmal's explicit
 - **How it is built:** one pull request for each. Akmal reads and merges them; merging publishes.
 - **Home page block:** it sits at the end of the "Kesesuaian" section, because the order of the home sections is fixed. The three articles are listed in `HOME_ARTICLES` in `build/partials.js`; titles and readers come from the articles themselves.
 - **Draft, not read by Akmal:** the heading "Belum bersedia untuk menempah? Baca tiga artikel ini dahulu".
+
+## 2026-12-31: the website check, /semak
+
+- **Akmal's words, typed:** he sent a link to whowillfund.me and asked "can we like to this feature in my website". Offered a KDH version (type an address, see what a customer meets) or a plain link, he answered "Buat contoh". After a working local example and screenshots: "Sediakan untuk live".
+- **What it is:** `semak.html` at `/semak` and a Cloudflare Worker in `workers/semak/`. No email is asked, no score is given, and the end of the result leads to "Kira kebocoran" and the session.
+- **New address:** the Worker answers at `semak.kuisytihar.com`. Its first deploy creates that DNS record. Nothing is deployed by the pull request.
+- **Not a third party:** the page asks Akmal's own Worker. No origin was added to `approved-origins.json`.
+- **`privacy.html`:** unchanged, because it covers the Meta apps. The form has its own notice on the page, as `/klinik` does.
+- **Reach:** in the footer and the sitemap; the header nav is full.
+- **Wording confirmed, deploy and merge approved:** shown the full wording of the notice and the order of work, and asked "Sahkan ayat notis data, deploy server dan merge PR 19?", he answered "Kau buatkan" on 2026-12-31.
