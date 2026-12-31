@@ -10,11 +10,16 @@
 //   - the static example in partials/kira.html is what lukisPaip() draws for
 //     CONTOH, and it is always labelled as an example;
 //   - the enhancement in a DOM: the form appears, typing redraws the pipe.
+//
+// Properties use sifat.prop() from @fast-check/vitest. Fixed examples must use
+// Vitest's own test(): the @fast-check/vitest one repeats a plain test numRuns
+// times (100, set in tests/setup.js), so every DOM test here built 100 pages
+// and ran past the 5 second limit on a busy machine.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { describe, expect } from 'vitest';
-import { test, fc } from '@fast-check/vitest';
+import { describe, expect, test } from 'vitest';
+import { test as sifat, fc } from '@fast-check/vitest';
 import { Window } from 'happy-dom';
 
 import { CONTOH, TAHAP, fmt, kira, nombor } from '../src/kira-core.js';
@@ -49,7 +54,7 @@ const funnel = fc
   });
 
 describe('kira-core: arithmetic', () => {
-  test.prop([funnel])('nobody is lost or invented: the leaks and the people left add up to the first number', (nilai) => {
+  sifat.prop([funnel])('nobody is lost or invented: the leaks and the people left add up to the first number', (nilai) => {
     const k = kira(nilai);
     expect(k.status).toBe('kira');
     expect(k.paip.map((p) => p.n)).toEqual(TAHAP.filter((t) => nilai[t.id] !== undefined).map((t) => nilai[t.id]));
@@ -57,7 +62,7 @@ describe('kira-core: arithmetic', () => {
     expect(jumlah(k.bocor.map((b) => b.n)) + k.paip.at(-1).n).toBe(k.paip[0].n);
   });
 
-  test.prop([funnel])('the marked leak has the largest loss, and nothing is marked when nobody is lost', (nilai) => {
+  sifat.prop([funnel])('the marked leak has the largest loss, and nothing is marked when nobody is lost', (nilai) => {
     const k = kira(nilai);
     const terbesar = Math.max(...k.bocor.map((b) => b.n));
     if (terbesar === 0) expect(k.besar).toBe(null);
@@ -65,13 +70,13 @@ describe('kira-core: arithmetic', () => {
     expect(k.pecahan.filter((p) => p.besar)).toHaveLength(terbesar === 0 ? 0 : 1);
   });
 
-  test.prop([funnel])('a leak across a blank stage is not pinned on one stage', (nilai) => {
+  sifat.prop([funnel])('a leak across a blank stage is not pinned on one stage', (nilai) => {
     const k = kira(nilai);
     const isi = TAHAP.map((t, i) => (nilai[t.id] === undefined ? -1 : i)).filter((i) => i >= 0);
     k.bocor.forEach((b, i) => expect(b.kabur).toBe(isi[i + 1] - isi[i] > 1));
   });
 
-  test.prop([fc.integer({ min: 0, max: 3 }), fc.integer({ min: 1, max: 5000 }), fc.integer({ min: 1, max: 5000 })])(
+  sifat.prop([fc.integer({ min: 0, max: 3 }), fc.integer({ min: 1, max: 5000 }), fc.integer({ min: 1, max: 5000 })])(
     'a later stage larger than the one before it is refused, not drawn',
     (i, asas, lebih) => {
       const k = kira({ [TAHAP[i].id]: asas, [TAHAP[i + 1].id]: asas + lebih });
@@ -130,14 +135,14 @@ describe('kira-core: wording', () => {
 describe('kira-paip: the drawing', () => {
   const nombor1 = (teks) => [...teks.matchAll(/-?[\d.]+/g)].map((m) => Number(m[0]));
 
-  test.prop([funnel])('the collars are as wide as the people left, on one scale', (nilai) => {
+  sifat.prop([funnel])('the collars are as wide as the people left, on one scale', (nilai) => {
     const k = kira(nilai);
     const lebar = [...lukisPaip(k).matchAll(/class="paip__kolar"[^>]* width="([\d.]+)"/g)].map((m) => Number(m[1]) - 24);
     expect(lebar).toHaveLength(k.paip.length);
     k.paip.forEach((p, i) => expect(Math.abs(lebar[i] - (p.n / k.paip[0].n) * 150)).toBeLessThan(0.11));
   });
 
-  test.prop([funnel])('each leak that lost people is drawn once with its number, and only the largest is marked', (nilai) => {
+  sifat.prop([funnel])('each leak that lost people is drawn once with its number, and only the largest is marked', (nilai) => {
     const k = kira(nilai);
     const svg = lukisPaip(k);
     const ada = k.bocor.filter((b) => b.n > 0);
@@ -146,7 +151,7 @@ describe('kira-paip: the drawing', () => {
     if (ada.length) expect(/data-besar>[\s\S]*?class="paip__n"[^>]*>([^<]+)</.exec(svg)[1]).toBe(fmt(k.bocor[k.besar].n));
   });
 
-  test.prop([funnel])('nothing is drawn outside the frame', (nilai) => {
+  sifat.prop([funnel])('nothing is drawn outside the frame', (nilai) => {
     for (const [, d] of lukisPaip(kira(nilai)).matchAll(/ d="([^"]+)"/g)) {
       expect(d).not.toMatch(/NaN|Infinity/);
       for (const n of nombor1(d)) {
