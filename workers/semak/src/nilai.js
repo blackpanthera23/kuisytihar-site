@@ -47,6 +47,7 @@ const WHATSAPP = /(?:\/\/(?:www\.)?(?:wa\.me|wa\.link|wasap\.my|(?:api|web|chat)
 // Cloudflare hides addresses from robots by rewriting mailto: links to the
 // second form, so this Worker sees that one on many sites.
 const EMEL = /^mailto:|\/cdn-cgi\/l\/email-protection/i;
+const HUBUNGI = /[/#](?:contact|hubungi)(?:[-_]?(?:us|kami|saya))?(?:\.\w+)?\/?(?:[?#]|$)/i;
 const PIXELS = [
   ['Meta', /connect\.facebook\.net\/[^"']*fbevents|\bfbq\s*\(\s*['"]init/i],
   ['TikTok', /analytics\.tiktok\.com|\bttq\.load\s*\(/i],
@@ -72,7 +73,7 @@ export function nilai({ url, masa, robotsHeader = '', fakta }) {
   const pixels = PIXELS.filter(([, pattern]) => pattern.test(scripts)).map(([name]) => name);
   const noindex = /\b(?:noindex|none)\b/i.test(`${meta('robots')} ${meta('googlebot')} ${robotsHeader}`);
   const wa = links.some((href) => WHATSAPP.test(href));
-  const lain = [links.some((h) => /^tel:/i.test(h)) && 'telefon', links.some((h) => EMEL.test(h)) && 'emel', fakta.borang && 'borang'].filter(Boolean);
+  const lain = [links.some((h) => /^tel:/i.test(h)) && 'telefon', links.some((h) => EMEL.test(h)) && 'emel', fakta.borang && 'borang', links.some((h) => HUBUNGI.test(h)) && 'page hubungi'].filter(Boolean);
   const https = url.startsWith('https:');
 
   const google = [

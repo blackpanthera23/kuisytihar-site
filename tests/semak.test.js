@@ -47,6 +47,8 @@ describe('the verdicts', () => {
   it('asks for WhatsApp only when no other contact is there', () => {
     expect(baris(semak({ links: ['mailto:a@kedai.com'] }), 'wa').status).toBe('taksure');
     expect(baris(semak({ links: ['/cdn-cgi/l/email-protection#a1b2'] }), 'lain').kata).toBe('Jumpa: emel.');
+    for (const link of ['/contact-us', 'https://a.com/hubungi-kami/', '#contact', '/contact.html?x=1']) expect(baris(semak({ links: [link] }), 'lain').kata).toBe('Jumpa: page hubungi.');
+    expect(baris(semak({ links: ['/contact-lens-murah'] }), 'wa').status).toBe('baiki');
     expect(baris(semak({ links: ['https://kedai.com/wa.me.html'] }), 'wa').status).toBe('baiki');
   });
 
